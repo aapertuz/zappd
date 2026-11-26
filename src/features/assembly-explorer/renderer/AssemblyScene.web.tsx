@@ -37,6 +37,10 @@ import {
   settleAssemblyPlayback,
 } from '../model/assemblyAnimation';
 import {
+  resolveDualScorpionDisplayStyles,
+  type DualScorpionDisplayStyle,
+} from '../model/dualScorpionDisplayStyle';
+import {
   orbitExplorerCamera,
   reconcileCameraTarget,
   zoomExplorerCamera,
@@ -465,29 +469,30 @@ function disposeObjectSubtree(root: THREE.Object3D): void {
 function buildPhysicalCadMaterial(
   baseMaterial: THREE.Material,
   materialHint: string,
+  displayStyle?: DualScorpionDisplayStyle,
 ): THREE.MeshPhysicalMaterial {
   const profile = SURFACE_PROFILES[materialHint] ?? DEFAULT_SURFACE_PROFILE;
   if (baseMaterial instanceof THREE.MeshStandardMaterial) {
     const upgraded = new THREE.MeshPhysicalMaterial({
-      color: baseMaterial.color.clone(),
-      metalness: baseMaterial.metalness,
-      roughness: baseMaterial.roughness,
-      clearcoat: profile.clearcoat,
-      clearcoatRoughness: profile.clearcoatRoughness,
-      envMapIntensity: profile.envMapIntensity,
-      ior: profile.ior,
+      color: displayStyle?.colorHex ?? baseMaterial.color.clone(),
+      metalness: displayStyle?.metalness ?? baseMaterial.metalness,
+      roughness: displayStyle?.roughness ?? baseMaterial.roughness,
+      clearcoat: displayStyle?.clearcoat ?? profile.clearcoat,
+      clearcoatRoughness: displayStyle?.clearcoatRoughness ?? profile.clearcoatRoughness,
+      envMapIntensity: displayStyle?.envMapIntensity ?? profile.envMapIntensity,
+      ior: displayStyle?.ior ?? profile.ior,
     });
     baseMaterial.dispose();
     return upgraded;
   }
   return new THREE.MeshPhysicalMaterial({
-    color: new THREE.Color('#71717a'),
-    metalness: 0.35,
-    roughness: 0.45,
-    clearcoat: profile.clearcoat,
-    clearcoatRoughness: profile.clearcoatRoughness,
-    envMapIntensity: profile.envMapIntensity,
-    ior: profile.ior,
+    color: displayStyle?.colorHex ?? '#71717a',
+    metalness: displayStyle?.metalness ?? 0.35,
+    roughness: displayStyle?.roughness ?? 0.45,
+    clearcoat: displayStyle?.clearcoat ?? profile.clearcoat,
+    clearcoatRoughness: displayStyle?.clearcoatRoughness ?? profile.clearcoatRoughness,
+    envMapIntensity: displayStyle?.envMapIntensity ?? profile.envMapIntensity,
+    ior: displayStyle?.ior ?? profile.ior,
   });
 }
 
@@ -495,6 +500,7 @@ type MeshBinding = {
   readonly mesh: THREE.Mesh;
   readonly ownerId: ComponentId;
   readonly restScale: THREE.Vector3;
+  readonly displayStyle?: DualScorpionDisplayStyle;
   edgeMaterial?: THREE.LineBasicMaterial;
 };
 
@@ -514,6 +520,7 @@ type SceneRuntime = {
   readonly rootGroup: THREE.Group;
   readonly gridHelper: THREE.GridHelper;
   readonly shadowFloor: THREE.Mesh;
+  readonly renderer: THREE.WebGLRenderer | null;
   readonly webglActive: boolean;
   readonly requestRender: () => void;
   model: WebAssemblyModel | null;
@@ -550,6 +557,7 @@ function bindAssemblyModel(
   root: THREE.Group,
   schedule: readonly NodeAssemblyWindow[],
   buildEdges: boolean,
+  displayStyles: ReadonlyMap<ComponentId, DualScorpionDisplayStyle>,
 ): WebAssemblyModel {
   const objectsById = new Map<ComponentId, THREE.Object3D>();
   const meshes: { readonly mesh: THREE.Mesh; readonly ownerId: ComponentId }[] = [];
@@ -563,16 +571,19 @@ function bindAssemblyModel(
 
   const bindings = meshes.map(({ mesh, ownerId }): MeshBinding => {
     const materialHint = findAncestorUserDataString(mesh, 'materialHint') ?? 'default';
+    const displayStyle = displayStyles.get(ownerId);
     if (objectsById.get(ownerId) === mesh) {
       const anchor = separateMeshFromPartAnchor(mesh);
       objectsById.set(ownerId, anchor);
     }
     mesh.userData.componentId = ownerId;
     mesh.material = Array.isArray(mesh.material)
-      ? mesh.material.map((material) => buildPhysicalCadMaterial(material, materialHint))
-      : buildPhysicalCadMaterial(mesh.material, materialHint);
+      ? mesh.material.map((material) =>
+          buildPhysicalCadMaterial(material, materialHint, displayStyle),
+        )
+      : buildPhysicalCadMaterial(mesh.material, materialHint, displayStyle);
     mesh.receiveShadow = true;
-    return { mesh, ownerId, restScale: mesh.scale.clone() };
+    return { mesh, ownerId, restScale: mesh.scale.clone(), displayStyle };
   });
 
   const startTimes = new Map(schedule.map(({ nodeId, startSec }) => [nodeId, startSec]));
@@ -602,10 +613,12 @@ function buildQueuedEdges(model: WebAssemblyModel): void {
     const geometry = new THREE.EdgesGeometry(binding.mesh.geometry, 32);
     const selected = model.selectedComponentId === binding.ownerId;
     const material = new THREE.LineBasicMaterial({
-      color: selected ? '#f5c451' : '#a8a29e',
+      color: selected ? '#f5c451' : (binding.displayStyle?.edgeColorHex ?? '#a8a29e'),
       transparent: true,
       depthWrite: false,
-      opacity: (selected ? 0.8 : 0.18) * (model.lastPoses?.[binding.ownerId]?.opacity ?? 1),
+      opacity:
+        (selected ? 0.8 : (binding.displayStyle?.edgeOpacity ?? 0.18)) *
+        (model.lastPoses?.[binding.ownerId]?.opacity ?? 1),
     });
     const lines = new THREE.LineSegments(geometry, material);
     lines.raycast = () => {};
@@ -615,7 +628,7 @@ function buildQueuedEdges(model: WebAssemblyModel): void {
 }
 
 function applyMeshPose(binding: MeshBinding, pose: AnimatedNodePose, isSelected: boolean): void {
-  const { mesh, restScale, edgeMaterial } = binding;
+  const { mesh, restScale, edgeMaterial, displayStyle } = binding;
   mesh.visible = pose.visible;
   mesh.castShadow = pose.visible && !pose.isAnimatingOpacity;
   mesh.scale.copy(restScale).multiplyScalar(pose.scale);
@@ -634,8 +647,8 @@ function applyMeshPose(binding: MeshBinding, pose: AnimatedNodePose, isSelected:
     }
   }
   if (edgeMaterial !== undefined) {
-    edgeMaterial.color.set(isSelected ? '#f5c451' : '#a8a29e');
-    edgeMaterial.opacity = (isSelected ? 0.8 : 0.18) * pose.opacity;
+    edgeMaterial.color.set(isSelected ? '#f5c451' : (displayStyle?.edgeColorHex ?? '#a8a29e'));
+    edgeMaterial.opacity = (isSelected ? 0.8 : (displayStyle?.edgeOpacity ?? 0.18)) * pose.opacity;
   }
 }
 
@@ -877,6 +890,7 @@ export function AssemblyScene({
       rootGroup,
       gridHelper,
       shadowFloor,
+      renderer,
       webglActive: renderer !== null,
       requestRender,
       model: null,
@@ -1069,7 +1083,10 @@ export function AssemblyScene({
   useEffect(() => {
     const runtime = runtimeRef.current;
     if (runtime === null) return;
-    const { rootGroup, gridHelper, shadowFloor } = runtime;
+    const { rootGroup, gridHelper, shadowFloor, renderer } = runtime;
+    if (renderer !== null) {
+      renderer.toneMappingExposure = assembly.archetypeId === 'dual_scorpion_v1' ? 0.55 : 1.18;
+    }
     const floorY = resolveStudioFloorY(assembly.archetypeId);
     gridHelper.position.y = floorY;
     shadowFloor.position.y = floorY + 0.0005;
@@ -1095,7 +1112,12 @@ export function AssemblyScene({
         });
         if (playbackInterruptedRef.current) settleAssemblyPlayback(animation);
         animationRef.current = animation;
-        runtime.model = bindAssemblyModel(gltf.scene, animation.schedule, runtime.webglActive);
+        runtime.model = bindAssemblyModel(
+          gltf.scene,
+          animation.schedule,
+          runtime.webglActive,
+          resolveDualScorpionDisplayStyles(assembly),
+        );
         rootGroup.add(gltf.scene);
         runtime.shadowDirty = true;
         runtime.requestRender();
