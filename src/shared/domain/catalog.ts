@@ -1,3 +1,5 @@
+import { z } from 'zod';
+
 import type {
   AssemblyInstructionStep,
   AssemblyStepId,
@@ -10,6 +12,7 @@ import type {
   RelationshipId,
   Vector3Tuple,
 } from './assembly';
+import dualScorpionSourceCatalog from './data/dual_scorpion_v1.json' with { type: 'json' };
 
 export type CatalogComponentBlueprint = {
   readonly id: ComponentId;
@@ -104,6 +107,92 @@ function makeNode(
     specifications,
   };
 }
+
+const dualScorpionVectorSchema = z.tuple([z.number(), z.number(), z.number()]);
+
+const dualScorpionCatalogSchema = z.object({
+  semantics: z.literal('source_inspection'),
+  archetypeId: z.literal('dual_scorpion_v1'),
+  title: z.string(),
+  summary: z.string(),
+  keywords: z.array(z.string()),
+  rootNodeId: z.string(),
+  nodes: z.array(
+    z.object({
+      id: z.string(),
+      parentId: z.string().nullable(),
+      name: z.string(),
+      level: z.enum(['project', 'subsystem', 'component', 'subcomponent']),
+      depth: z.number(),
+      category: z.string(),
+      colorHex: z.string(),
+      dimensionsMm: dualScorpionVectorSchema,
+      restPositionMeters: dualScorpionVectorSchema,
+      explodeDirection: dualScorpionVectorSchema,
+      explodeDistanceMeters: z.number(),
+      materialHint: z.string(),
+      origin: z.literal('open_step_catalog'),
+      spdxLicense: z.string(),
+      sourceUrl: z.string(),
+      sourceName: z.string(),
+      stepFixtureName: z.string().nullable(),
+      geometry: z.discriminatedUnion('kind', [
+        z.object({ kind: z.literal('assembly') }),
+        z.object({ kind: z.literal('available'), role: z.enum(['solid', 'surface']) }),
+        z.object({ kind: z.literal('unavailable'), reason: z.string() }),
+      ]),
+      specifications: z.record(z.string(), z.union([z.string(), z.number(), z.boolean()])),
+    }),
+  ),
+  relationships: z.array(z.never()),
+  assemblySteps: z.array(z.never()),
+  sourceCommit: z.string(),
+  sourceRepository: z.string(),
+  sourceArchiveSha256: z.string(),
+  sourceLicense: z.string(),
+  coordinateMapping: z.string(),
+  sourceAlignment: z.object({
+    matchedStepParts: z.number(),
+    urdfLinkTransform: z.string(),
+    maximumCollisionBoundsErrorMm: z.number(),
+    maximumAcceptedErrorMm: z.number(),
+  }),
+  urdfLinkWorldPositions: z.record(z.string(), dualScorpionVectorSchema),
+});
+
+const dualScorpionCatalog = dualScorpionCatalogSchema.parse(dualScorpionSourceCatalog);
+
+const DUAL_SCORPION_ARCHETYPE: CatalogArchetypeDefinition = {
+  semantics: dualScorpionCatalog.semantics,
+  archetypeId: aid(dualScorpionCatalog.archetypeId),
+  title: dualScorpionCatalog.title,
+  summary: dualScorpionCatalog.summary,
+  keywords: dualScorpionCatalog.keywords,
+  rootNodeId: cid(dualScorpionCatalog.rootNodeId),
+  nodes: dualScorpionCatalog.nodes.map((node) =>
+    makeNode(
+      node.id,
+      node.parentId,
+      node.name,
+      node.level,
+      node.depth,
+      node.category,
+      node.colorHex,
+      node.dimensionsMm,
+      node.restPositionMeters,
+      node.explodeDirection,
+      node.explodeDistanceMeters,
+      node.materialHint,
+      node.spdxLicense,
+      node.sourceUrl,
+      node.sourceName,
+      node.stepFixtureName,
+      node.specifications,
+    ),
+  ),
+  relationships: [],
+  assemblySteps: [],
+};
 
 function makeConnection(
   id: string,
@@ -8548,6 +8637,7 @@ export const CATALOG_ARCHETYPES: readonly CatalogArchetypeDefinition[] = [
   ROBOTIC_ARM_ARCHETYPE,
   ROVER_ARCHETYPE,
   POPPY_ARCHETYPE,
+  DUAL_SCORPION_ARCHETYPE,
 ];
 
 export function listCatalogArchetypes(): readonly CatalogArchetypeDefinition[] {

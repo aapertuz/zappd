@@ -425,6 +425,8 @@ function HudIcon({ kind }: { readonly kind: keyof typeof HUD_ICON_PATHS }) {
 
 function resolveStudioFloorY(archetypeId: string): number {
   switch (archetypeId) {
+    case 'dual_scorpion_v1':
+      return -0.025;
     case 'robotic_arm_3dof_v1':
       return -0.002;
     case 'open_source_rover_v1':
@@ -1242,14 +1244,17 @@ export function AssemblyScene({
             color: '#533f03',
             borderRadius: 8,
           }}>
-          Partial CAD inspection · engineering unverified. Head shell is visual only; two thighs are
-          surfaces.
+          {assembly.archetypeId === 'dual_scorpion_v1'
+            ? 'Source CAD inspection · engineering unverified. Thirteen motor-case STEP files are unavailable because their source topology is invalid.'
+            : 'Partial CAD inspection · engineering unverified. Head shell is visual only; two thighs are surfaces.'}
           <div>
             <a
               href={
                 assembly.nodes.find((node) => node.id === assembly.rootNodeId)?.provenance.sourceUrl
               }>
-              Poppy project and authors · CC-BY-SA-4.0 · Official source STEP
+              {assembly.archetypeId === 'dual_scorpion_v1'
+                ? 'Dual Scorpion upstream · Apache-2.0 · Official source STEP'
+                : 'Poppy project and authors · CC-BY-SA-4.0 · Official source STEP'}
             </a>
           </div>
           {assembly.nodes.map((node) =>
