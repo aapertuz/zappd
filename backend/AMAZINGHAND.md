@@ -2,18 +2,28 @@
 
 Use the pinned AmazingHand source catalog to inspect its STEP parts in Zappd.
 
+## Set up the CAD worker
+
+Run these commands from the repository root:
+
+```bash
+python3.11 -m venv backend/.venv
+uv pip install --python backend/.venv/bin/python \
+  cadquery-ocp==7.8.1.1.post1 numpy==2.4.6 pygltflib==1.16.5 pytest==9.0.2
+```
+
 ## Generate the catalog
 
 The catalog records the pinned source archive SHA-256 and a SHA-256 for each STEP file. Run the importer with the source ZIP to regenerate the checked-in catalog:
 
 ```bash
-python backend/cad_worker/amazinghand_catalog.py --archive /path/to/AmazingHand.zip
+backend/.venv/bin/python backend/cad_worker/amazinghand_catalog.py --archive /path/to/AmazingHand.zip
 ```
 
 Generate the GLB, USDZ, and STEP exports with:
 
 ```bash
-python backend/cad_worker/cli.py --archetype amazinghand_v1 --source-archive /path/to/AmazingHand.zip --public-dir public/assemblies
+backend/.venv/bin/python backend/cad_worker/cli.py --archetype amazinghand_v1 --source-archive /path/to/AmazingHand.zip --public-dir public/assemblies
 ```
 
 The command validates the archive hash, per-file SHA-256 values, and STEP topology before creating local fixtures and exports. Use `--download-source` instead of `--source-archive /path/to/AmazingHand.zip` to fetch the pinned archive.
