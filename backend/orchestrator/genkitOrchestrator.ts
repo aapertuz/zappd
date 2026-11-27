@@ -266,6 +266,9 @@ async function runCadAssemblyAndValidation(args: {
   if (args.injectCollisionTest === true) {
     cliArgs.push('--inject-collision-test');
   }
+  if (args.archetypeId === 'amazinghand_v1') {
+    cliArgs.push('--download-source');
+  }
 
   await execFileAsync(pythonBin, cliArgs, { cwd: repoRoot });
   const rawJson: unknown = JSON.parse(await fs.readFile(jsonOutPath, 'utf8'));

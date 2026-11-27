@@ -31,7 +31,9 @@ def main() -> int:
     cache_dir = Path(args.cache_dir) if args.cache_dir else repo_root / "backend" / "data" / "open_step_cache"
 
     targets = [*CATALOG_SPECS, "poppy_humanoid_v1"] if args.all_archetypes else [args.archetype]
-    if args.all_archetypes and (args.source_archive or args.download_source):
+    if args.all_archetypes and args.download_source:
+        targets.extend(["dual_scorpion_v1", "amazinghand_v1"])
+    elif args.all_archetypes and args.source_archive:
         targets.append("dual_scorpion_v1")
     results = []
     for archetype_id in targets:
@@ -70,6 +72,23 @@ def main() -> int:
                 raise ValueError(
                     "Dual Scorpion source inspection needs --source-archive or --download-source"
                 )
+        elif archetype_id == "amazinghand_v1":
+            from amazinghand_catalog import CATALOG_PATH, download_pinned_archive, prepare_pinned_source
+
+            catalog_path = Path(args.catalog_json) if args.catalog_json else CATALOG_PATH
+
+            if args.source_archive and args.download_source:
+                raise ValueError("Choose either --source-archive or --download-source")
+            if args.source_archive:
+                source_archive = Path(args.source_archive)
+                spec = prepare_pinned_source(source_archive, cache_dir, catalog_path)
+            elif args.download_source:
+                source_archive = download_pinned_archive(cache_dir / "amazinghand_pinned_source.zip")
+                spec = prepare_pinned_source(source_archive, cache_dir, catalog_path)
+            else:
+                raise ValueError(
+                    "AmazingHand source inspection needs --source-archive or --download-source"
+                )
         else:
             spec = resolve_catalog_spec(archetype_id, args.catalog_json)
         pipeline = run_cad_pipeline
@@ -79,6 +98,9 @@ def main() -> int:
         elif archetype_id == "dual_scorpion_v1":
             from dual_scorpion_pipeline import run_dual_scorpion_pipeline
             pipeline = run_dual_scorpion_pipeline
+        elif archetype_id == "amazinghand_v1":
+            from amazinghand_pipeline import run_amazinghand_pipeline
+            pipeline = run_amazinghand_pipeline
         result = pipeline(
             spec,
             output_dir=out_dir,

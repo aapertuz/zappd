@@ -12,6 +12,7 @@ import type {
   RelationshipId,
   Vector3Tuple,
 } from './assembly';
+import amazingHandSourceCatalog from './data/amazinghand_v1.json' with { type: 'json' };
 import dualScorpionSourceCatalog from './data/dual_scorpion_v1.json' with { type: 'json' };
 
 export type CatalogComponentBlueprint = {
@@ -110,9 +111,9 @@ function makeNode(
 
 const dualScorpionVectorSchema = z.tuple([z.number(), z.number(), z.number()]);
 
-const dualScorpionCatalogSchema = z.object({
+const sourceInspectionCatalogSchema = z.object({
   semantics: z.literal('source_inspection'),
-  archetypeId: z.literal('dual_scorpion_v1'),
+  archetypeId: z.string(),
   title: z.string(),
   summary: z.string(),
   keywords: z.array(z.string()),
@@ -146,21 +147,51 @@ const dualScorpionCatalogSchema = z.object({
   ),
   relationships: z.array(z.never()),
   assemblySteps: z.array(z.never()),
-  sourceCommit: z.string(),
-  sourceRepository: z.string(),
-  sourceArchiveSha256: z.string(),
-  sourceLicense: z.string(),
-  coordinateMapping: z.string(),
-  sourceAlignment: z.object({
-    matchedStepParts: z.number(),
-    urdfLinkTransform: z.string(),
-    maximumCollisionBoundsErrorMm: z.number(),
-    maximumAcceptedErrorMm: z.number(),
-  }),
-  urdfLinkWorldPositions: z.record(z.string(), dualScorpionVectorSchema),
+});
+
+const dualScorpionCatalogSchema = sourceInspectionCatalogSchema.extend({
+  archetypeId: z.literal('dual_scorpion_v1'),
+});
+
+const amazingHandCatalogSchema = sourceInspectionCatalogSchema.extend({
+  archetypeId: z.literal('amazinghand_v1'),
 });
 
 const dualScorpionCatalog = dualScorpionCatalogSchema.parse(dualScorpionSourceCatalog);
+
+const amazingHandCatalog = amazingHandCatalogSchema.parse(amazingHandSourceCatalog);
+
+const AMAZINGHAND_ARCHETYPE: CatalogArchetypeDefinition = {
+  semantics: amazingHandCatalog.semantics,
+  archetypeId: aid(amazingHandCatalog.archetypeId),
+  title: amazingHandCatalog.title,
+  summary: amazingHandCatalog.summary,
+  keywords: amazingHandCatalog.keywords,
+  rootNodeId: cid(amazingHandCatalog.rootNodeId),
+  nodes: amazingHandCatalog.nodes.map((node) =>
+    makeNode(
+      node.id,
+      node.parentId,
+      node.name,
+      node.level,
+      node.depth,
+      node.category,
+      node.colorHex,
+      node.dimensionsMm,
+      node.restPositionMeters,
+      node.explodeDirection,
+      node.explodeDistanceMeters,
+      node.materialHint,
+      node.spdxLicense,
+      node.sourceUrl,
+      node.sourceName,
+      node.stepFixtureName,
+      node.specifications,
+    ),
+  ),
+  relationships: [],
+  assemblySteps: [],
+};
 
 const DUAL_SCORPION_ARCHETYPE: CatalogArchetypeDefinition = {
   semantics: dualScorpionCatalog.semantics,
@@ -8638,6 +8669,7 @@ export const CATALOG_ARCHETYPES: readonly CatalogArchetypeDefinition[] = [
   ROVER_ARCHETYPE,
   POPPY_ARCHETYPE,
   DUAL_SCORPION_ARCHETYPE,
+  AMAZINGHAND_ARCHETYPE,
 ];
 
 export function listCatalogArchetypes(): readonly CatalogArchetypeDefinition[] {

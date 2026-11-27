@@ -289,6 +289,10 @@
 }
 
 @media (max-width: 640px) {
+  .amazingHandNotice {
+    top: calc(max(20px, env(safe-area-inset-top)) + 52px) !important;
+  }
+
   .hudBar {
     right: max(12px, env(safe-area-inset-right));
     max-width: calc(100% - 24px);

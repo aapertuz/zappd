@@ -49,6 +49,22 @@ export function computeDefaultCameraForAssembly(
         distanceMeters: 0.42,
         targetMeters: [0, 0.035, 0],
       };
+    case 'amazinghand_v1': {
+      const rootNode = assembly.nodes.find(({ id }) => id === assembly.rootNodeId);
+      if (rootNode === undefined) return DEFAULT_EXPLORER_CAMERA;
+      const largestDimensionMeters = Math.max(...rootNode.dimensionsMm) / 1000;
+      const fieldOfViewRadians = (40 * Math.PI) / 180;
+      const distanceMeters = Math.max(
+        DEFAULT_EXPLORER_CAMERA.distanceMeters,
+        (largestDimensionMeters / (2 * Math.tan(fieldOfViewRadians / 2))) * 1.5,
+      );
+      return {
+        azimuthDeg: 38,
+        elevationDeg: 28,
+        distanceMeters,
+        targetMeters: rootNode.restPositionMeters,
+      };
+    }
     default:
       return DEFAULT_EXPLORER_CAMERA;
   }

@@ -27,6 +27,8 @@ import {
 } from '@/features/learning';
 
 import classes from './AssemblyScene.web.module.css';
+import { resolveAmazingHandDisplayStyles } from '../model/amazingHandDisplayStyle';
+import { AMAZING_HAND_SOURCE_PRESENTATION } from '../model/amazingHandSourcePresentation';
 import {
   type AnimatedNodePose,
   type AssemblyAnimationController,
@@ -38,7 +40,7 @@ import {
 } from '../model/assemblyAnimation';
 import {
   resolveDualScorpionDisplayStyles,
-  type DualScorpionDisplayStyle,
+  type CadDisplayStyle,
 } from '../model/dualScorpionDisplayStyle';
 import {
   orbitExplorerCamera,
@@ -469,7 +471,7 @@ function disposeObjectSubtree(root: THREE.Object3D): void {
 function buildPhysicalCadMaterial(
   baseMaterial: THREE.Material,
   materialHint: string,
-  displayStyle?: DualScorpionDisplayStyle,
+  displayStyle?: CadDisplayStyle,
 ): THREE.MeshPhysicalMaterial {
   const profile = SURFACE_PROFILES[materialHint] ?? DEFAULT_SURFACE_PROFILE;
   if (baseMaterial instanceof THREE.MeshStandardMaterial) {
@@ -500,7 +502,7 @@ type MeshBinding = {
   readonly mesh: THREE.Mesh;
   readonly ownerId: ComponentId;
   readonly restScale: THREE.Vector3;
-  readonly displayStyle?: DualScorpionDisplayStyle;
+  readonly displayStyle?: CadDisplayStyle;
   edgeMaterial?: THREE.LineBasicMaterial;
 };
 
@@ -557,7 +559,7 @@ function bindAssemblyModel(
   root: THREE.Group,
   schedule: readonly NodeAssemblyWindow[],
   buildEdges: boolean,
-  displayStyles: ReadonlyMap<ComponentId, DualScorpionDisplayStyle>,
+  displayStyles: ReadonlyMap<ComponentId, CadDisplayStyle>,
 ): WebAssemblyModel {
   const objectsById = new Map<ComponentId, THREE.Object3D>();
   const meshes: { readonly mesh: THREE.Mesh; readonly ownerId: ComponentId }[] = [];
@@ -1116,7 +1118,10 @@ export function AssemblyScene({
           gltf.scene,
           animation.schedule,
           runtime.webglActive,
-          resolveDualScorpionDisplayStyles(assembly),
+          new Map([
+            ...resolveDualScorpionDisplayStyles(assembly),
+            ...resolveAmazingHandDisplayStyles(assembly),
+          ]),
         );
         rootGroup.add(gltf.scene);
         runtime.shadowDirty = true;
@@ -1250,10 +1255,14 @@ export function AssemblyScene({
 
   return (
     <section className={classes.explorerRoot} aria-label="3D Assembly Explorer">
-      {assembly.nodes.some(
+      {assembly.archetypeId === 'amazinghand_v1' ||
+      assembly.nodes.some(
         (node) => node.geometry?.kind === 'unavailable' || node.geometry?.kind === 'visual_only',
       ) ? (
         <div
+          className={
+            assembly.archetypeId === 'amazinghand_v1' ? classes.amazingHandNotice : undefined
+          }
           role="status"
           style={{
             position: 'absolute',
@@ -1266,17 +1275,21 @@ export function AssemblyScene({
             color: '#533f03',
             borderRadius: 8,
           }}>
-          {assembly.archetypeId === 'dual_scorpion_v1'
-            ? 'Source CAD inspection · engineering unverified. Thirteen motor-case STEP files are unavailable because their source topology is invalid.'
-            : 'Partial CAD inspection · engineering unverified. Head shell is visual only; two thighs are surfaces.'}
+          {assembly.archetypeId === 'amazinghand_v1'
+            ? AMAZING_HAND_SOURCE_PRESENTATION.description
+            : assembly.archetypeId === 'dual_scorpion_v1'
+              ? 'Source CAD inspection · engineering unverified. Thirteen motor-case STEP files are unavailable because their source topology is invalid.'
+              : 'Partial CAD inspection · engineering unverified. Head shell is visual only; two thighs are surfaces.'}
           <div>
             <a
               href={
                 assembly.nodes.find((node) => node.id === assembly.rootNodeId)?.provenance.sourceUrl
               }>
-              {assembly.archetypeId === 'dual_scorpion_v1'
-                ? 'Dual Scorpion upstream · Apache-2.0 · Official source STEP'
-                : 'Poppy project and authors · CC-BY-SA-4.0 · Official source STEP'}
+              {assembly.archetypeId === 'amazinghand_v1'
+                ? AMAZING_HAND_SOURCE_PRESENTATION.attribution
+                : assembly.archetypeId === 'dual_scorpion_v1'
+                  ? 'Dual Scorpion upstream · Apache-2.0 · Official source STEP'
+                  : 'Poppy project and authors · CC-BY-SA-4.0 · Official source STEP'}
             </a>
           </div>
           {assembly.nodes.map((node) =>
@@ -1446,7 +1459,14 @@ export function AssemblyScene({
         </button>
       ) : null}
 
-      <div className={classes.hudBar} role="group" aria-label="Assembly controls">
+      <div
+        className={classes.hudBar}
+        role="group"
+        aria-label={
+          assembly.archetypeId === 'amazinghand_v1'
+            ? 'Parts inspection controls'
+            : 'Assembly controls'
+        }>
         <button
           type="button"
           className={classes.explodeButton}
@@ -1458,7 +1478,11 @@ export function AssemblyScene({
             onToggleExplodePreset();
           }}>
           <HudIcon kind="explode" />
-          {supportsExplode ? `Explode (${explodePercent}%)` : 'Explode unavailable'}
+          {assembly.archetypeId === 'amazinghand_v1'
+            ? `Spread parts (${explodePercent}%)`
+            : supportsExplode
+              ? `Explode (${explodePercent}%)`
+              : 'Explode unavailable'}
         </button>
         <input
           type="range"

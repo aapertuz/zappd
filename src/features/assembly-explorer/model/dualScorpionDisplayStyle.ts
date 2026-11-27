@@ -1,7 +1,6 @@
 import type { AssemblyNode, ComponentId, VerifiedProjectAssembly } from '@/shared/domain';
 
-export type DualScorpionDisplayStyle = {
-  readonly role: 'base' | 'left_arm' | 'right_arm' | 'joint' | 'gripper';
+export type CadDisplayStyle = {
   readonly colorHex: string;
   readonly metalness: number;
   readonly roughness: number;
@@ -11,6 +10,10 @@ export type DualScorpionDisplayStyle = {
   readonly ior: number;
   readonly edgeColorHex: string;
   readonly edgeOpacity: number;
+};
+
+export type DualScorpionDisplayStyle = CadDisplayStyle & {
+  readonly role: 'base' | 'left_arm' | 'right_arm' | 'joint' | 'gripper';
 };
 
 type DisplayStyleNode = Pick<AssemblyNode, 'id' | 'parentId'>;
