@@ -14,12 +14,6 @@ uv pip install --python backend/.venv/bin/python \
 
 ## Generate the catalog
 
-Install the CAD worker dependencies from the repository's requirements file:
-
-```bash
-uv pip install --python backend/.venv/bin/python -r backend/requirements.txt
-```
-
 Fetch the pinned ZIP and generate the GLB, USDZ, STEP, manifest, and pipeline result files:
 
 ```bash
