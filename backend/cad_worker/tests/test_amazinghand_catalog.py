@@ -35,6 +35,9 @@ def test_amazinghand_catalog_preserves_the_pinned_right_hand_assembly() -> None:
     assert catalog["sourceAssembly"]["stepBackedOccurrenceCount"] == 42
     assert catalog["sourceAssembly"]["visualOnlyOccurrenceCount"] == 120
     assert catalog["inspectionLayout"]["kind"] == "source_mjcf_assembled_pose"
+    root = next(node for node in nodes if node["parentId"] is None)
+    assert root["specifications"]["assemblyPose"] == "reference pose"
+    assert all("reference pose" in node["specifications"]["poseSource"] for node in components)
     assert catalog["relationships"] == []
     assert catalog["assemblySteps"] == []
     assert len(components) == 162

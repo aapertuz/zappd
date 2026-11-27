@@ -96,7 +96,7 @@ def run_amazinghand_pipeline(
     result["validation"]["sourceInspection"] = True
     result["validation"]["inspectionLayout"] = "source_mjcf_assembled_pose"
     result["validation"]["stepBackedComponentIds"] = step_backed_ids
-    result["validation"]["assemblyPoseSource"] = "pinned MJCF zero keyframe and composed body/geom transforms"
+    result["validation"]["assemblyPoseSource"] = "pinned MJCF reference pose and composed body/geom transforms"
     result["manifest"]["componentGeometry"] = {
         node["id"]: node["geometry"] for node in component_nodes if node["geometry"]["kind"] == "visual_only"
     }

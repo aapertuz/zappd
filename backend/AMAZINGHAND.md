@@ -38,6 +38,6 @@ Rerun the export command after changing the catalog.
 
 The source is Pollen Robotics' AmazingHand commit `3e8241074df3436a3044ced4881e3bb2133aa725`. Its archive SHA-256 is `0a4ddf6ad476f4f9329d728c59a7f0a5065e914c8da7b61ebb3c109a36430573`. The mechanical design uses `CC-BY-4.0`. The repository's software license is Apache-2.0. Zappd attributes the mechanical design to Pollen Robotics.
 
-The catalog keeps each MJCF body path and visual geom index as an occurrence identity. It composes the body and geom transforms from the right-hand zero keyframe. Repeated source meshes therefore remain distinct and selectable. The catalog has no inferred relationships or assembly instructions.
+The catalog keeps each MJCF body path and visual geom index as an occurrence identity. It composes the body and geom transforms from the right-hand reference pose. Repeated source meshes therefore remain distinct and selectable. The catalog has no inferred relationships or assembly instructions.
 
 The exporter places mapped STEP solids in the source pose and uses STL geometry only for visual-only occurrences. `model.step` contains the 42 STEP-backed occurrences. `model.glb` and `model.usdz` contain all 162 occurrences, each mapped to its catalog ID. These exports do not establish fit, mechanical validity, or manufacturing readiness. The inspection result stays unverified, and the pipeline does not run interference analysis.

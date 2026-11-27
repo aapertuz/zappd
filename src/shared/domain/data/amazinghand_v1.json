@@ -42,7 +42,7 @@
         "geometryStatus": "assembly",
         "sourceCoordinateFrame": "mjcf_z_up_meters_to_app_y_up_meters",
         "mjcfRootPath": "worldbody",
-        "assemblyPose": "zero keyframe"
+        "assemblyPose": "reference pose"
       }
     },
     {
@@ -116,7 +116,7 @@
         "sourceMeshPath": "Demo/AHSimulation/AHSimulation/AH_Right/mjcf/assets/scs0009.stl",
         "sourceMeshSha256": "8a663fa3796995ac1b2c7186f8d67b1ae7af8e6c7a415d16b7ee832233449ac2",
         "mjcfWorldTransform": "2.22044604925e-16,-1,-5.01528057281e-16,-0.022075,8.33050726411e-16,-5.01528057281e-16,1,0.0698,-1,-2.22044604925e-16,8.33050726411e-16,-0.03055,0,0,0,1",
-        "poseSource": "MJCF robot.xml body and visual geom transforms at zero keyframe",
+        "poseSource": "MJCF robot.xml body and visual geom transforms at reference pose",
         "geometryDetail": "visual_only_source_stl_no_mapped_step_solid"
       }
     },
@@ -154,7 +154,7 @@
         "sourceMeshPath": "Demo/AHSimulation/AHSimulation/AH_Right/mjcf/assets/finger_frame_1.stl",
         "sourceMeshSha256": "50c439686722f30d165c1604a1ffdb3289c6b4af3d68ff79ca0daabd25251f49",
         "mjcfWorldTransform": "0,0,-1,-0.0115,0,1,0,0.1022,1,0,0,-0.0245,0,0,0,1",
-        "poseSource": "MJCF robot.xml body and visual geom transforms at zero keyframe",
+        "poseSource": "MJCF robot.xml body and visual geom transforms at reference pose",
         "sourceCadPath": "cad/step/Amazing Hand Parts - Finger_Frame-1.step",
         "sourceCadSha256": "32f92268cd440cd742101b1716363ce32260c23f3f1513f79e9fcb5d662ad76a",
         "brepFaces": 25,
@@ -196,7 +196,7 @@
         "sourceMeshPath": "Demo/AHSimulation/AHSimulation/AH_Right/mjcf/assets/r_hand_plate.stl",
         "sourceMeshSha256": "0dc8fd0db8aba29c7c2effdeeee7eb58279ab282a69a1d9cf189421cd55357fe",
         "mjcfWorldTransform": "0,0,-1,-0.0115,0,1,0,0.1022,1,0,0,-0.0245,0,0,0,1",
-        "poseSource": "MJCF robot.xml body and visual geom transforms at zero keyframe",
+        "poseSource": "MJCF robot.xml body and visual geom transforms at reference pose",
         "sourceCadPath": "cad/step/Amazing Hand Parts - R-Hand_Plate.step",
         "sourceCadSha256": "933cc8a07883ce9b2549a1d4b63bc208ea4a991d0d2ab5041c316ca3269aeb53",
         "brepFaces": 245,
@@ -245,7 +245,7 @@
         "sourceMeshPath": "Demo/AHSimulation/AHSimulation/AH_Right/mjcf/assets/scs0009.stl",
         "sourceMeshSha256": "8a663fa3796995ac1b2c7186f8d67b1ae7af8e6c7a415d16b7ee832233449ac2",
         "mjcfWorldTransform": "0.342019733889,0,0.939692769809,-0.00443741,0,-1,0,0.019125,0.939692769809,0,-0.342019733889,-0.0191037,0,0,0,1",
-        "poseSource": "MJCF robot.xml body and visual geom transforms at zero keyframe",
+        "poseSource": "MJCF robot.xml body and visual geom transforms at reference pose",
         "geometryDetail": "visual_only_source_stl_no_mapped_step_solid"
       }
     },
@@ -283,7 +283,7 @@
         "sourceMeshPath": "Demo/AHSimulation/AHSimulation/AH_Right/mjcf/assets/finger_frame_2.stl",
         "sourceMeshSha256": "0e618d270bfcb5055bfdf6bb41c52c2098ef78e25d43e7972df346e5085cf91f",
         "mjcfWorldTransform": "0,0,-1,-0.0115,-0.104528501752,0.994521891323,0,0.0961543,0.994521891323,0.104528501752,0,0.0083,0,0,0,1",
-        "poseSource": "MJCF robot.xml body and visual geom transforms at zero keyframe",
+        "poseSource": "MJCF robot.xml body and visual geom transforms at reference pose",
         "sourceCadPath": "cad/step/Amazing Hand Parts - Finger_Frame-2.step",
         "sourceCadSha256": "aaf979d0bfd60702780d1b3ebf4c67e1a1d8cce9399c13e4c8db9c78ea72bfda",
         "brepFaces": 17,
@@ -325,7 +325,7 @@
         "sourceMeshPath": "Demo/AHSimulation/AHSimulation/AH_Right/mjcf/assets/finger_frame_2.stl",
         "sourceMeshSha256": "0e618d270bfcb5055bfdf6bb41c52c2098ef78e25d43e7972df346e5085cf91f",
         "mjcfWorldTransform": "1.11022302463e-16,0,-1,-0.0115,-0.233444472133,0.972370134481,1.11022302463e-16,0.0851417,0.972370134481,0.233444472133,0,0.0405,0,0,0,1",
-        "poseSource": "MJCF robot.xml body and visual geom transforms at zero keyframe",
+        "poseSource": "MJCF robot.xml body and visual geom transforms at reference pose",
         "sourceCadPath": "cad/step/Amazing Hand Parts - Finger_Frame-2.step",
         "sourceCadSha256": "aaf979d0bfd60702780d1b3ebf4c67e1a1d8cce9399c13e4c8db9c78ea72bfda",
         "brepFaces": 17,
@@ -374,7 +374,7 @@
         "sourceMeshPath": "Demo/AHSimulation/AHSimulation/AH_Right/mjcf/assets/bushing_0608_04.stl",
         "sourceMeshSha256": "a4654c50399a5a2e2e929aaa9cc81b9243b4542a85bf3896838c65fb935709ca",
         "mjcfWorldTransform": "0,0,1,-0.015,-0.104528501752,-0.994521891323,0,0.0961543,0.994521891323,-0.104528501752,0,0.0083,0,0,0,1",
-        "poseSource": "MJCF robot.xml body and visual geom transforms at zero keyframe",
+        "poseSource": "MJCF robot.xml body and visual geom transforms at reference pose",
         "geometryDetail": "visual_only_source_stl_no_mapped_step_solid"
       }
     },
@@ -419,7 +419,7 @@
         "sourceMeshPath": "Demo/AHSimulation/AHSimulation/AH_Right/mjcf/assets/bushing_0608_04.stl",
         "sourceMeshSha256": "a4654c50399a5a2e2e929aaa9cc81b9243b4542a85bf3896838c65fb935709ca",
         "mjcfWorldTransform": "0,0,1,-0.015,0,-1,0,0.1022,1,0,0,-0.0245,0,0,0,1",
-        "poseSource": "MJCF robot.xml body and visual geom transforms at zero keyframe",
+        "poseSource": "MJCF robot.xml body and visual geom transforms at reference pose",
         "geometryDetail": "visual_only_source_stl_no_mapped_step_solid"
       }
     },
@@ -464,7 +464,7 @@
         "sourceMeshPath": "Demo/AHSimulation/AHSimulation/AH_Right/mjcf/assets/bushing_0608_04.stl",
         "sourceMeshSha256": "a4654c50399a5a2e2e929aaa9cc81b9243b4542a85bf3896838c65fb935709ca",
         "mjcfWorldTransform": "1.11022302463e-16,0,1,-0.015,-0.233444472133,-0.972370134481,1.11022302463e-16,0.0851417,0.972370134481,-0.233444472133,0,0.0405,0,0,0,1",
-        "poseSource": "MJCF robot.xml body and visual geom transforms at zero keyframe",
+        "poseSource": "MJCF robot.xml body and visual geom transforms at reference pose",
         "geometryDetail": "visual_only_source_stl_no_mapped_step_solid"
       }
     },
@@ -509,7 +509,7 @@
         "sourceMeshPath": "Demo/AHSimulation/AHSimulation/AH_Right/mjcf/assets/bushing_0608_04.stl",
         "sourceMeshSha256": "a4654c50399a5a2e2e929aaa9cc81b9243b4542a85bf3896838c65fb935709ca",
         "mjcfWorldTransform": "0,0,-1,-0.025,-0.104528501752,0.994521891323,0,0.0961543,0.994521891323,0.104528501752,0,0.0083,0,0,0,1",
-        "poseSource": "MJCF robot.xml body and visual geom transforms at zero keyframe",
+        "poseSource": "MJCF robot.xml body and visual geom transforms at reference pose",
         "geometryDetail": "visual_only_source_stl_no_mapped_step_solid"
       }
     },
@@ -547,7 +547,7 @@
         "sourceMeshPath": "Demo/AHSimulation/AHSimulation/AH_Right/mjcf/assets/finger_frame_2.stl",
         "sourceMeshSha256": "0e618d270bfcb5055bfdf6bb41c52c2098ef78e25d43e7972df346e5085cf91f",
         "mjcfWorldTransform": "-0.342020767347,0.939692393661,1.4335280145e-15,0.0280778,2.8331671279e-16,1.62864808136e-15,-1,0.0297,-0.939692393661,-0.342020767347,-8.23262026532e-16,-0.0245,0,0,0,1",
-        "poseSource": "MJCF robot.xml body and visual geom transforms at zero keyframe",
+        "poseSource": "MJCF robot.xml body and visual geom transforms at reference pose",
         "sourceCadPath": "cad/step/Amazing Hand Parts - Finger_Frame-2.step",
         "sourceCadSha256": "aaf979d0bfd60702780d1b3ebf4c67e1a1d8cce9399c13e4c8db9c78ea72bfda",
         "brepFaces": 17,
@@ -596,7 +596,7 @@
         "sourceMeshPath": "Demo/AHSimulation/AHSimulation/AH_Right/mjcf/assets/scs0009.stl",
         "sourceMeshSha256": "8a663fa3796995ac1b2c7186f8d67b1ae7af8e6c7a415d16b7ee832233449ac2",
         "mjcfWorldTransform": "1.11022302463e-16,-1,0,-0.022075,0.104528394593,0,0.994521902586,0.0632994,-0.994521902586,-1.11022302463e-16,0.104528394593,0.0109301,0,0,0,1",
-        "poseSource": "MJCF robot.xml body and visual geom transforms at zero keyframe",
+        "poseSource": "MJCF robot.xml body and visual geom transforms at reference pose",
         "geometryDetail": "visual_only_source_stl_no_mapped_step_solid"
       }
     },
@@ -641,7 +641,7 @@
         "sourceMeshPath": "Demo/AHSimulation/AHSimulation/AH_Right/mjcf/assets/scs0009.stl",
         "sourceMeshSha256": "8a663fa3796995ac1b2c7186f8d67b1ae7af8e6c7a415d16b7ee832233449ac2",
         "mjcfWorldTransform": "2.22044604925e-16,-1,-4.25707000496e-16,-0.022075,6.83171853765e-16,-4.25707000496e-16,1,0.0698,-1,-2.22044604925e-16,6.83171853765e-16,-0.01845,0,0,0,1",
-        "poseSource": "MJCF robot.xml body and visual geom transforms at zero keyframe",
+        "poseSource": "MJCF robot.xml body and visual geom transforms at reference pose",
         "geometryDetail": "visual_only_source_stl_no_mapped_step_solid"
       }
     },
@@ -679,7 +679,7 @@
         "sourceMeshPath": "Demo/AHSimulation/AHSimulation/AH_Right/mjcf/assets/finger_frame_2.stl",
         "sourceMeshSha256": "0e618d270bfcb5055bfdf6bb41c52c2098ef78e25d43e7972df346e5085cf91f",
         "mjcfWorldTransform": "0,0,-1,-0.0109,0,1,0,0.1022,1,0,0,-0.0245,0,0,0,1",
-        "poseSource": "MJCF robot.xml body and visual geom transforms at zero keyframe",
+        "poseSource": "MJCF robot.xml body and visual geom transforms at reference pose",
         "sourceCadPath": "cad/step/Amazing Hand Parts - Finger_Frame-2.step",
         "sourceCadSha256": "aaf979d0bfd60702780d1b3ebf4c67e1a1d8cce9399c13e4c8db9c78ea72bfda",
         "brepFaces": 17,
@@ -728,7 +728,7 @@
         "sourceMeshPath": "Demo/AHSimulation/AHSimulation/AH_Right/mjcf/assets/scs0009.stl",
         "sourceMeshSha256": "8a663fa3796995ac1b2c7186f8d67b1ae7af8e6c7a415d16b7ee832233449ac2",
         "mjcfWorldTransform": "1.11022302463e-16,-1,0,-0.022075,0.104528394593,0,0.994521902586,0.0645642,-0.994521902586,-1.11022302463e-16,0.104528394593,-0.00110358,0,0,0,1",
-        "poseSource": "MJCF robot.xml body and visual geom transforms at zero keyframe",
+        "poseSource": "MJCF robot.xml body and visual geom transforms at reference pose",
         "geometryDetail": "visual_only_source_stl_no_mapped_step_solid"
       }
     },
@@ -773,7 +773,7 @@
         "sourceMeshPath": "Demo/AHSimulation/AHSimulation/AH_Right/mjcf/assets/scs0009.stl",
         "sourceMeshSha256": "8a663fa3796995ac1b2c7186f8d67b1ae7af8e6c7a415d16b7ee832233449ac2",
         "mjcfWorldTransform": "-2.22044604925e-16,-1,0,-0.022075,0.233445531288,0,0.972369880201,0.0522246,-0.972369880201,2.22044604925e-16,0.233445531288,0.0388192,0,0,0,1",
-        "poseSource": "MJCF robot.xml body and visual geom transforms at zero keyframe",
+        "poseSource": "MJCF robot.xml body and visual geom transforms at reference pose",
         "geometryDetail": "visual_only_source_stl_no_mapped_step_solid"
       }
     },
@@ -811,7 +811,7 @@
         "sourceMeshPath": "Demo/AHSimulation/AHSimulation/AH_Right/mjcf/assets/finger_frame_1.stl",
         "sourceMeshSha256": "50c439686722f30d165c1604a1ffdb3289c6b4af3d68ff79ca0daabd25251f49",
         "mjcfWorldTransform": "0,0,-1,-0.0115,-0.104528501752,0.994521891323,0,0.0961543,0.994521891323,0.104528501752,0,0.0083,0,0,0,1",
-        "poseSource": "MJCF robot.xml body and visual geom transforms at zero keyframe",
+        "poseSource": "MJCF robot.xml body and visual geom transforms at reference pose",
         "sourceCadPath": "cad/step/Amazing Hand Parts - Finger_Frame-1.step",
         "sourceCadSha256": "32f92268cd440cd742101b1716363ce32260c23f3f1513f79e9fcb5d662ad76a",
         "brepFaces": 25,
@@ -860,7 +860,7 @@
         "sourceMeshPath": "Demo/AHSimulation/AHSimulation/AH_Right/mjcf/assets/bushing_0608_04.stl",
         "sourceMeshSha256": "a4654c50399a5a2e2e929aaa9cc81b9243b4542a85bf3896838c65fb935709ca",
         "mjcfWorldTransform": "-0.342020767347,-0.939692393661,-1.564132264e-15,0.0280778,2.78609566557e-17,-1.67465577075e-15,1,0.0262,-0.939692393661,0.342020767347,5.98947780805e-16,-0.0245,0,0,0,1",
-        "poseSource": "MJCF robot.xml body and visual geom transforms at zero keyframe",
+        "poseSource": "MJCF robot.xml body and visual geom transforms at reference pose",
         "geometryDetail": "visual_only_source_stl_no_mapped_step_solid"
       }
     },
@@ -905,7 +905,7 @@
         "sourceMeshPath": "Demo/AHSimulation/AHSimulation/AH_Right/mjcf/assets/scs0009.stl",
         "sourceMeshSha256": "8a663fa3796995ac1b2c7186f8d67b1ae7af8e6c7a415d16b7ee832233449ac2",
         "mjcfWorldTransform": "-2.22044604925e-16,-1,0,-0.022075,0.233445531288,0,0.972369880201,0.0550493,-0.972369880201,2.22044604925e-16,0.233445531288,0.0270535,0,0,0,1",
-        "poseSource": "MJCF robot.xml body and visual geom transforms at zero keyframe",
+        "poseSource": "MJCF robot.xml body and visual geom transforms at reference pose",
         "geometryDetail": "visual_only_source_stl_no_mapped_step_solid"
       }
     },
@@ -943,7 +943,7 @@
         "sourceMeshPath": "Demo/AHSimulation/AHSimulation/AH_Right/mjcf/assets/r_wrist_interface.stl",
         "sourceMeshSha256": "488a7333dad4b9b162643249a9f2b59408725bd8ae276385ee2f793a4c25d5f1",
         "mjcfWorldTransform": "0,0,-1,-0.0115,0,1,0,0.1022,1,0,0,-0.0245,0,0,0,1",
-        "poseSource": "MJCF robot.xml body and visual geom transforms at zero keyframe",
+        "poseSource": "MJCF robot.xml body and visual geom transforms at reference pose",
         "sourceCadPath": "cad/step/Amazing Hand Parts - R-Wrist_Interface.step",
         "sourceCadSha256": "6eb6f932d877948ef7fe3d23608fd02aaa9b2dfb8cefb5d3e2550b44c12f8b8f",
         "brepFaces": 155,
@@ -992,7 +992,7 @@
         "sourceMeshPath": "Demo/AHSimulation/AHSimulation/AH_Right/mjcf/assets/scs0009.stl",
         "sourceMeshSha256": "8a663fa3796995ac1b2c7186f8d67b1ae7af8e6c7a415d16b7ee832233449ac2",
         "mjcfWorldTransform": "0.342019733889,0,0.939692769809,-0.000298971,0,-1,0,0.019125,0.939692769809,0,-0.342019733889,-0.00773341,0,0,0,1",
-        "poseSource": "MJCF robot.xml body and visual geom transforms at zero keyframe",
+        "poseSource": "MJCF robot.xml body and visual geom transforms at reference pose",
         "geometryDetail": "visual_only_source_stl_no_mapped_step_solid"
       }
     },
@@ -1037,7 +1037,7 @@
         "sourceMeshPath": "Demo/AHSimulation/AHSimulation/AH_Right/mjcf/assets/bushing_0608_04.stl",
         "sourceMeshSha256": "a4654c50399a5a2e2e929aaa9cc81b9243b4542a85bf3896838c65fb935709ca",
         "mjcfWorldTransform": "0,0,-1,-0.025,0,1,0,0.1022,1,0,0,-0.0245,0,0,0,1",
-        "poseSource": "MJCF robot.xml body and visual geom transforms at zero keyframe",
+        "poseSource": "MJCF robot.xml body and visual geom transforms at reference pose",
         "geometryDetail": "visual_only_source_stl_no_mapped_step_solid"
       }
     },
@@ -1082,7 +1082,7 @@
         "sourceMeshPath": "Demo/AHSimulation/AHSimulation/AH_Right/mjcf/assets/bushing_0608_04.stl",
         "sourceMeshSha256": "a4654c50399a5a2e2e929aaa9cc81b9243b4542a85bf3896838c65fb935709ca",
         "mjcfWorldTransform": "1.11022302463e-16,0,-1,-0.025,-0.233444472133,0.972370134481,1.11022302463e-16,0.0851417,0.972370134481,0.233444472133,0,0.0405,0,0,0,1",
-        "poseSource": "MJCF robot.xml body and visual geom transforms at zero keyframe",
+        "poseSource": "MJCF robot.xml body and visual geom transforms at reference pose",
         "geometryDetail": "visual_only_source_stl_no_mapped_step_solid"
       }
     },
@@ -1127,7 +1127,7 @@
         "sourceMeshPath": "Demo/AHSimulation/AHSimulation/AH_Right/mjcf/assets/bushing_0608_04.stl",
         "sourceMeshSha256": "a4654c50399a5a2e2e929aaa9cc81b9243b4542a85bf3896838c65fb935709ca",
         "mjcfWorldTransform": "-0.342020767347,0.939692393661,1.09746656375e-15,0.0280778,-7.08190269878e-18,1.16532219835e-15,-1,0.0162,-0.939692393661,-0.342020767347,-3.91909582387e-16,-0.0245,0,0,0,1",
-        "poseSource": "MJCF robot.xml body and visual geom transforms at zero keyframe",
+        "poseSource": "MJCF robot.xml body and visual geom transforms at reference pose",
         "geometryDetail": "visual_only_source_stl_no_mapped_step_solid"
       }
     },
@@ -1165,7 +1165,7 @@
         "sourceMeshPath": "Demo/AHSimulation/AHSimulation/AH_Right/mjcf/assets/finger_frame_1.stl",
         "sourceMeshSha256": "50c439686722f30d165c1604a1ffdb3289c6b4af3d68ff79ca0daabd25251f49",
         "mjcfWorldTransform": "1.11022302463e-16,0,-1,-0.0115,-0.233444472133,0.972370134481,1.11022302463e-16,0.0851417,0.972370134481,0.233444472133,0,0.0405,0,0,0,1",
-        "poseSource": "MJCF robot.xml body and visual geom transforms at zero keyframe",
+        "poseSource": "MJCF robot.xml body and visual geom transforms at reference pose",
         "sourceCadPath": "cad/step/Amazing Hand Parts - Finger_Frame-1.step",
         "sourceCadSha256": "32f92268cd440cd742101b1716363ce32260c23f3f1513f79e9fcb5d662ad76a",
         "brepFaces": 25,
@@ -1207,7 +1207,7 @@
         "sourceMeshPath": "Demo/AHSimulation/AHSimulation/AH_Right/mjcf/assets/finger_frame_1.stl",
         "sourceMeshSha256": "50c439686722f30d165c1604a1ffdb3289c6b4af3d68ff79ca0daabd25251f49",
         "mjcfWorldTransform": "-0.342020767347,0.939692393661,1.7225159026e-15,0.0280778,-1.88029444659e-16,1.76462631691e-15,-1,0.0297,-0.939692393661,-0.342020767347,-4.2684900806e-16,-0.0245,0,0,0,1",
-        "poseSource": "MJCF robot.xml body and visual geom transforms at zero keyframe",
+        "poseSource": "MJCF robot.xml body and visual geom transforms at reference pose",
         "sourceCadPath": "cad/step/Amazing Hand Parts - Finger_Frame-1.step",
         "sourceCadSha256": "32f92268cd440cd742101b1716363ce32260c23f3f1513f79e9fcb5d662ad76a",
         "brepFaces": 25,
@@ -1286,7 +1286,7 @@
         "sourceMeshPath": "Demo/AHSimulation/AHSimulation/AH_Right/mjcf/assets/rotule_ball.stl",
         "sourceMeshSha256": "c78afd69e2d4c0fada853805771e25fc0547dd85b1764e3e58d8bf5b1188c64e",
         "mjcfWorldTransform": "-6.66134e-16,-1.941622e-16,-1,-0.00065,6.15606e-16,1,-1.941622e-16,0.0698,1,-6.15606e-16,-6.66134e-16,-0.03555,0,0,0,1",
-        "poseSource": "MJCF robot.xml body and visual geom transforms at zero keyframe",
+        "poseSource": "MJCF robot.xml body and visual geom transforms at reference pose",
         "geometryDetail": "visual_only_source_stl_no_mapped_step_solid"
       }
     },
@@ -1331,7 +1331,7 @@
         "sourceMeshPath": "Demo/AHSimulation/AHSimulation/AH_Right/mjcf/assets/ph_pan_head_screw_m2x0_40_x_10__2803432263e518bbd16bccbbef8784ed.stl",
         "sourceMeshSha256": "3026c6ffc1b7012cce54aa32a0b33aab7719539ea4df675f84e34223340c05c1",
         "mjcfWorldTransform": "1.66533353509e-16,-5.55111178365e-17,1,0.00385,1,2.22044604925e-16,-1.66533353509e-16,0.0698,2.22044604925e-16,1,5.55111178365e-17,-0.03555,0,0,0,1",
-        "poseSource": "MJCF robot.xml body and visual geom transforms at zero keyframe",
+        "poseSource": "MJCF robot.xml body and visual geom transforms at reference pose",
         "geometryDetail": "visual_only_source_stl_no_mapped_step_solid"
       }
     },
@@ -1376,7 +1376,7 @@
         "sourceMeshPath": "Demo/AHSimulation/AHSimulation/AH_Right/mjcf/assets/custom_servo_horn.stl",
         "sourceMeshSha256": "ac1bf3bf06f64f2b8b85e48c1605a92c0fbd5643f0a01345aad81db8bb850dfa",
         "mjcfWorldTransform": "0,0,1,-0.00505,0,-1,0,0.0698,1,0,0,-0.03055,0,0,0,1",
-        "poseSource": "MJCF robot.xml body and visual geom transforms at zero keyframe",
+        "poseSource": "MJCF robot.xml body and visual geom transforms at reference pose",
         "geometryDetail": "visual_only_source_stl_no_mapped_step_solid"
       }
     },
@@ -1451,7 +1451,7 @@
         "sourceMeshPath": "Demo/AHSimulation/AHSimulation/AH_Right/mjcf/assets/rotule_lever.stl",
         "sourceMeshSha256": "e50867e9e235a312d5b3aa279aae7cc8a29c705ef0dbfb6d89b0bb30364c5f84",
         "mjcfWorldTransform": "0.586515102561,0.0404503504881,0.808927563885,0.000684861566108,0.0585909047608,0.99401641185,-0.0921871946197,0.102602541591,-0.807816278833,0.101464979761,0.58063561511,-0.0322016556679,0,0,0,1",
-        "poseSource": "MJCF robot.xml body and visual geom transforms at zero keyframe",
+        "poseSource": "MJCF robot.xml body and visual geom transforms at reference pose",
         "geometryDetail": "visual_only_source_stl_no_mapped_step_solid"
       }
     },
@@ -1496,7 +1496,7 @@
         "sourceMeshPath": "Demo/AHSimulation/AHSimulation/AH_Right/mjcf/assets/rotule_lever.stl",
         "sourceMeshSha256": "e50867e9e235a312d5b3aa279aae7cc8a29c705ef0dbfb6d89b0bb30364c5f84",
         "mjcfWorldTransform": "0.808927563885,-0.0404503504881,0.586515102561,-0.00065,-0.0921871946197,-0.99401641185,0.0585909047608,0.0698,0.58063561511,-0.101464979761,-0.807816278833,-0.03555,0,0,0,1",
-        "poseSource": "MJCF robot.xml body and visual geom transforms at zero keyframe",
+        "poseSource": "MJCF robot.xml body and visual geom transforms at reference pose",
         "geometryDetail": "visual_only_source_stl_no_mapped_step_solid"
       }
     },
@@ -1541,7 +1541,7 @@
         "sourceMeshPath": "Demo/AHSimulation/AHSimulation/AH_Right/mjcf/assets/m2_rod_l18.stl",
         "sourceMeshSha256": "f78dcdda6669f36df4de6241f7869362e80fc4e7bd9fa0cf68eb22564d5d131e",
         "mjcfWorldTransform": "-0.808927563885,0.0404503504881,0.586515102561,0.00069497415373,0.0921871946197,0.99401641185,0.0585909047608,0.102851045694,-0.58063561511,0.101464979761,-0.807816278833,-0.0321762894229,0,0,0,1",
-        "poseSource": "MJCF robot.xml body and visual geom transforms at zero keyframe",
+        "poseSource": "MJCF robot.xml body and visual geom transforms at reference pose",
         "geometryDetail": "visual_only_source_stl_no_mapped_step_solid"
       }
     },
@@ -1579,7 +1579,7 @@
         "sourceMeshPath": "Demo/AHSimulation/AHSimulation/AH_Right/mjcf/assets/spacer.stl",
         "sourceMeshSha256": "216a38b439575331c784abe34b81b6ecca092a816588dd06ed24c9bd45cd2cc8",
         "mjcfWorldTransform": "-0.808927563885,0.0404503504881,0.586515102561,0.000684861566108,0.0921871946197,0.99401641185,0.0585909047608,0.102602541591,-0.58063561511,0.101464979761,-0.807816278833,-0.0322016556679,0,0,0,1",
-        "poseSource": "MJCF robot.xml body and visual geom transforms at zero keyframe",
+        "poseSource": "MJCF robot.xml body and visual geom transforms at reference pose",
         "sourceCadPath": "cad/step/BallJoint_Rod - Spacer.step",
         "sourceCadSha256": "9e9932f4753cfff536b4e4ddc9f6d48f478dcb93b1a46ce3c7747e9aa91ccf5c",
         "brepFaces": 4,
@@ -1651,7 +1651,7 @@
         "sourceMeshPath": "Demo/AHSimulation/AHSimulation/AH_Right/mjcf/assets/link.stl",
         "sourceMeshSha256": "77acb1b7675a799fed66ca06224d484dc371c76c3308e626fd339ecc6086917b",
         "mjcfWorldTransform": "3.93910354991e-07,0.521650309948,-0.853159395501,-0.0106189303821,0.00395410262534,0.85315272512,0.521646233278,0.105331269569,0.999992182506,-0.00337368528744,-0.00206232279438,-0.0241624094711,0,0,0,1",
-        "poseSource": "MJCF robot.xml body and visual geom transforms at zero keyframe",
+        "poseSource": "MJCF robot.xml body and visual geom transforms at reference pose",
         "sourceCadPath": "cad/step/Amazing Hand Parts - Link.step",
         "sourceCadSha256": "682d87c9be4d2ac59f3996d6c2a98cb98c512b73698959d61d604a67a283ece6",
         "brepFaces": 16,
@@ -1700,7 +1700,7 @@
         "sourceMeshPath": "Demo/AHSimulation/AHSimulation/AH_Right/mjcf/assets/ph_pan_head_screw_m2x0_40_x_10__2803432263e518bbd16bccbbef8784ed.stl",
         "sourceMeshSha256": "3026c6ffc1b7012cce54aa32a0b33aab7719539ea4df675f84e34223340c05c1",
         "mjcfWorldTransform": "0.521650558795,0.853159243347,-6.58839859673e-07,0.000684859976879,0.853152577356,-0.521646486034,-0.00395263955791,0.102584751849,-0.00337257465595,0.00206133454318,-0.99999218829,-0.0367016185238,0,0,0,1",
-        "poseSource": "MJCF robot.xml body and visual geom transforms at zero keyframe",
+        "poseSource": "MJCF robot.xml body and visual geom transforms at reference pose",
         "geometryDetail": "visual_only_source_stl_no_mapped_step_solid"
       }
     },
@@ -1745,7 +1745,7 @@
         "sourceMeshPath": "Demo/AHSimulation/AHSimulation/AH_Right/mjcf/assets/rotule_ball.stl",
         "sourceMeshSha256": "c78afd69e2d4c0fada853805771e25fc0547dd85b1764e3e58d8bf5b1188c64e",
         "mjcfWorldTransform": "0.853159154878,0.521650703486,-2.39040357361e-08,0.000684861566108,-0.521646626923,0.853152487845,0.0039533660437,0.102602541591,0.00206229657162,-0.00337283796331,0.999992185418,-0.0322016556679,0,0,0,1",
-        "poseSource": "MJCF robot.xml body and visual geom transforms at zero keyframe",
+        "poseSource": "MJCF robot.xml body and visual geom transforms at reference pose",
         "geometryDetail": "visual_only_source_stl_no_mapped_step_solid"
       }
     },
@@ -1790,7 +1790,7 @@
         "sourceMeshPath": "Demo/AHSimulation/AHSimulation/AH_Right/mjcf/assets/ph_pan_head_screw_m2x0_40_x_10__2803432263e518bbd16bccbbef8784ed.stl",
         "sourceMeshSha256": "3026c6ffc1b7012cce54aa32a0b33aab7719539ea4df675f84e34223340c05c1",
         "mjcfWorldTransform": "0.521650558795,-0.853159243347,6.58839859584e-07,0.000684875463751,0.853152577356,0.521646486034,0.00395263955791,0.102683976781,-0.00337257465595,-0.00206133454318,0.99999218829,-0.0116018238142,0,0,0,1",
-        "poseSource": "MJCF robot.xml body and visual geom transforms at zero keyframe",
+        "poseSource": "MJCF robot.xml body and visual geom transforms at reference pose",
         "geometryDetail": "visual_only_source_stl_no_mapped_step_solid"
       }
     },
@@ -1835,7 +1835,7 @@
         "sourceMeshPath": "Demo/AHSimulation/AHSimulation/AH_Right/mjcf/assets/rotule_ball.stl",
         "sourceMeshSha256": "c78afd69e2d4c0fada853805771e25fc0547dd85b1764e3e58d8bf5b1188c64e",
         "mjcfWorldTransform": "0.853159154878,-0.521650703486,2.39040355565e-08,0.000684873955423,-0.521646626923,-0.853152487845,-0.0039533660437,0.102666189027,0.00206229657162,0.00337283796331,-0.999992185418,-0.0161017864672,0,0,0,1",
-        "poseSource": "MJCF robot.xml body and visual geom transforms at zero keyframe",
+        "poseSource": "MJCF robot.xml body and visual geom transforms at reference pose",
         "geometryDetail": "visual_only_source_stl_no_mapped_step_solid"
       }
     },
@@ -1910,7 +1910,7 @@
         "sourceMeshPath": "Demo/AHSimulation/AHSimulation/AH_Right/mjcf/assets/std00333_plast_tcb_torx_2_5x8__configuration_copy_of_default.stl",
         "sourceMeshSha256": "5b16f1bdd7f88c443697e30353512139e38c2d98a333c9653f2b9cb56fb84d4a",
         "mjcfWorldTransform": "6.58839859557e-07,1.2830470747e-07,1,-0.0272000453813,0.00395263955791,-0.99999218829,1.2569954877e-07,0.102200038082,0.99999218829,0.00395263955783,-6.59341854677e-07,-0.0244999647022,0,0,0,1",
-        "poseSource": "MJCF robot.xml body and visual geom transforms at zero keyframe",
+        "poseSource": "MJCF robot.xml body and visual geom transforms at reference pose",
         "geometryDetail": "visual_only_source_stl_no_mapped_step_solid"
       }
     },
@@ -1948,7 +1948,7 @@
         "sourceMeshPath": "Demo/AHSimulation/AHSimulation/AH_Right/mjcf/assets/gimbal.stl",
         "sourceMeshSha256": "54cdf9367ab1b30419c750b37c18c38d03425056beba1a56192287414496c50e",
         "mjcfWorldTransform": "6.58839859557e-07,-1.28304707747e-07,-1,-0.0115000100109,0.00395263955791,0.99999218829,-1.2569954877e-07,0.102200000272,0.99999218829,-0.00395263955783,6.59341855121e-07,-0.0244999748966,0,0,0,1",
-        "poseSource": "MJCF robot.xml body and visual geom transforms at zero keyframe",
+        "poseSource": "MJCF robot.xml body and visual geom transforms at reference pose",
         "sourceCadPath": "cad/step/Amazing Hand Parts - Gimbal.step",
         "sourceCadSha256": "460519cfe9251d671675709d1e64281581efbf432d92ba94a5eba1b38f8b32e6",
         "brepFaces": 39,
@@ -1997,7 +1997,7 @@
         "sourceMeshPath": "Demo/AHSimulation/AHSimulation/AH_Right/mjcf/assets/plain_washer_large_grade_a_m2_5__9a369f0dc77bf9c598cdf3fb468977e5.stl",
         "sourceMeshSha256": "d48a6eb3cb410a29a68ad034b9e51f8fd45e8f4f0da6323a4840e6e19020e0c7",
         "mjcfWorldTransform": "6.58839859557e-07,-1.28304707747e-07,-1,-0.025300066379,0.00395263955791,0.99999218829,-1.2569954877e-07,0.102200008648,0.99999218829,-0.00395263955783,6.59341855121e-07,-0.0244999658376,0,0,0,1",
-        "poseSource": "MJCF robot.xml body and visual geom transforms at zero keyframe",
+        "poseSource": "MJCF robot.xml body and visual geom transforms at reference pose",
         "geometryDetail": "visual_only_source_stl_no_mapped_step_solid"
       }
     },
@@ -2042,7 +2042,7 @@
         "sourceMeshPath": "Demo/AHSimulation/AHSimulation/AH_Right/mjcf/assets/parallel_pin_2_x_10__fee063fca0c8b40e46bbc4ffff61d999.stl",
         "sourceMeshSha256": "01c8bb5014a46b355171bf4672a4b81602caab7d43751eefa7cef2362c12fb0f",
         "mjcfWorldTransform": "1,-1.19855831426e-07,-6.58839867588e-07,-0.00550001641822,-1.22459051788e-07,-0.99999218829,-0.00395263955785,0.102200000244,-6.58360973651e-07,0.00395263955793,-0.99999218829,-0.0244999788496,0,0,0,1",
-        "poseSource": "MJCF robot.xml body and visual geom transforms at zero keyframe",
+        "poseSource": "MJCF robot.xml body and visual geom transforms at reference pose",
         "geometryDetail": "visual_only_source_stl_no_mapped_step_solid"
       }
     },
@@ -2117,7 +2117,7 @@
         "sourceMeshPath": "Demo/AHSimulation/AHSimulation/AH_Right/mjcf/assets/std00447_thermoplastique_m2_5x6__configuration_default.stl",
         "sourceMeshSha256": "62340db6254431a4db1fcc862c6d91dd18119a28c9af4b10d6fd4eea112e05b3",
         "mjcfWorldTransform": "-0.463336534661,-0.886182405404,6.58839869622e-07,0.0348092033407,0.886175484011,-0.463332912903,0.00395263955782,0.158043588888,-0.00350245436885,0.00183198616323,0.99999218829,-0.0336208500427,0,0,0,1",
-        "poseSource": "MJCF robot.xml body and visual geom transforms at zero keyframe",
+        "poseSource": "MJCF robot.xml body and visual geom transforms at reference pose",
         "geometryDetail": "visual_only_source_stl_no_mapped_step_solid"
       }
     },
@@ -2162,7 +2162,7 @@
         "sourceMeshPath": "Demo/AHSimulation/AHSimulation/AH_Right/mjcf/assets/std00447_thermoplastique_m2_5x6__configuration_default.stl",
         "sourceMeshSha256": "62340db6254431a4db1fcc862c6d91dd18119a28c9af4b10d6fd4eea112e05b3",
         "mjcfWorldTransform": "-0.463336534661,0.886182405404,-6.58839868406e-07,0.0348092159904,0.886175484011,0.463332912903,-0.00395263955785,0.158119479567,-0.00350245436888,-0.00183198616324,-0.99999218829,-0.0144210000275,0,0,0,1",
-        "poseSource": "MJCF robot.xml body and visual geom transforms at zero keyframe",
+        "poseSource": "MJCF robot.xml body and visual geom transforms at reference pose",
         "geometryDetail": "visual_only_source_stl_no_mapped_step_solid"
       }
     },
@@ -2200,7 +2200,7 @@
         "sourceMeshPath": "Demo/AHSimulation/AHSimulation/AH_Right/mjcf/assets/distal.stl",
         "sourceMeshSha256": "e3aeab19ecad616e5b859d5326c2966d8dd5db196f9217c340ed5b762e85567b",
         "mjcfWorldTransform": "6.58839859641e-07,0.886182848097,-0.463335687962,-0.0306317220457,0.00395263955791,0.46333206621,0.8861759267,0.122580583036,0.99999218829,-0.00183198281685,-0.0035024561193,-0.0238805583595,0,0,0,1",
-        "poseSource": "MJCF robot.xml body and visual geom transforms at zero keyframe",
+        "poseSource": "MJCF robot.xml body and visual geom transforms at reference pose",
         "sourceCadPath": "cad/step/Amazing Hand Parts - Distal.step",
         "sourceCadSha256": "ae09a65851c28b787eec80f31879315f6e34fe7798ca586805a6387f6917ebdf",
         "brepFaces": 39,
@@ -2242,7 +2242,7 @@
         "sourceMeshPath": "Demo/AHSimulation/AHSimulation/AH_Right/mjcf/assets/distal_shell.stl",
         "sourceMeshSha256": "0a1e136158fb5464704b68d37d30eae450c1a3b507bf694f429d914e4419557b",
         "mjcfWorldTransform": "6.58839859641e-07,0.886182848097,-0.463335687962,-0.0306317220457,0.00395263955791,0.46333206621,0.8861759267,0.122580583036,0.99999218829,-0.00183198281685,-0.0035024561193,-0.0238805583595,0,0,0,1",
-        "poseSource": "MJCF robot.xml body and visual geom transforms at zero keyframe",
+        "poseSource": "MJCF robot.xml body and visual geom transforms at reference pose",
         "sourceCadPath": "cad/step/Amazing Hand Parts - Distal_Shell.step",
         "sourceCadSha256": "b85f679bde54e8e1fe44cc4b012422d0598ad25e5e05608642f6b644d0e2e8af",
         "brepFaces": 29,
@@ -2291,7 +2291,7 @@
         "sourceMeshPath": "Demo/AHSimulation/AHSimulation/AH_Right/mjcf/assets/parallel_pin_2_x_10__fee063fca0c8b40e46bbc4ffff61d999.stl",
         "sourceMeshSha256": "01c8bb5014a46b355171bf4672a4b81602caab7d43751eefa7cef2362c12fb0f",
         "mjcfWorldTransform": "0.463336534661,-0.886182405404,-6.58839866386e-07,0.0105200625613,-0.886175484011,-0.463332912903,-0.00395263955784,0.150094045836,0.00350245436887,0.00183198616323,-0.99999218829,-0.0239893371231,0,0,0,1",
-        "poseSource": "MJCF robot.xml body and visual geom transforms at zero keyframe",
+        "poseSource": "MJCF robot.xml body and visual geom transforms at reference pose",
         "geometryDetail": "visual_only_source_stl_no_mapped_step_solid"
       }
     },
@@ -2366,7 +2366,7 @@
         "sourceMeshPath": "Demo/AHSimulation/AHSimulation/AH_Right/mjcf/assets/std00447_thermoplastique_m2_5x6__configuration_default.stl",
         "sourceMeshSha256": "62340db6254431a4db1fcc862c6d91dd18119a28c9af4b10d6fd4eea112e05b3",
         "mjcfWorldTransform": "-0.855219986052,0.518265159408,-6.5883986799e-07,0.000627089577167,0.518261113098,0.855213303972,-0.00395263955785,0.12997512346,-0.00204795192191,-0.00338071779862,-0.99999218829,-0.0130597223778,0,0,0,1",
-        "poseSource": "MJCF robot.xml body and visual geom transforms at zero keyframe",
+        "poseSource": "MJCF robot.xml body and visual geom transforms at reference pose",
         "geometryDetail": "visual_only_source_stl_no_mapped_step_solid"
       }
     },
@@ -2411,7 +2411,7 @@
         "sourceMeshPath": "Demo/AHSimulation/AHSimulation/AH_Right/mjcf/assets/std00447_thermoplastique_m2_5x6__configuration_default.stl",
         "sourceMeshSha256": "62340db6254431a4db1fcc862c6d91dd18119a28c9af4b10d6fd4eea112e05b3",
         "mjcfWorldTransform": "-0.855219986052,-0.518265159408,6.58839867899e-07,0.000627074160314,0.518261113098,-0.855213303972,0.00395263955785,0.129882631694,-0.00204795192191,0.00338071779862,0.99999218829,-0.0364595395838,0,0,0,1",
-        "poseSource": "MJCF robot.xml body and visual geom transforms at zero keyframe",
+        "poseSource": "MJCF robot.xml body and visual geom transforms at reference pose",
         "geometryDetail": "visual_only_source_stl_no_mapped_step_solid"
       }
     },
@@ -2456,7 +2456,7 @@
         "sourceMeshPath": "Demo/AHSimulation/AHSimulation/AH_Right/mjcf/assets/parallel_pin_2_x_16__da4b7ddbe9d803fe3fbc70f2e822b99b.stl",
         "sourceMeshSha256": "34bf98bac12bf7d6ec7d0024f691e2aa866a7e309344a9fd4f3b8fcc49d73f7e",
         "mjcfWorldTransform": "-0.855219986052,0.518265159408,-6.58839867858e-07,-0.0114999929693,0.518261113098,0.855213303972,-0.00395263955785,0.102199434005,-0.00204795192191,-0.00338071779862,-0.99999218829,-0.0246500176391,0,0,0,1",
-        "poseSource": "MJCF robot.xml body and visual geom transforms at zero keyframe",
+        "poseSource": "MJCF robot.xml body and visual geom transforms at reference pose",
         "geometryDetail": "visual_only_source_stl_no_mapped_step_solid"
       }
     },
@@ -2501,7 +2501,7 @@
         "sourceMeshPath": "Demo/AHSimulation/AHSimulation/AH_Right/mjcf/assets/parallel_pin_2_x_16__da4b7ddbe9d803fe3fbc70f2e822b99b.stl",
         "sourceMeshSha256": "34bf98bac12bf7d6ec7d0024f691e2aa866a7e309344a9fd4f3b8fcc49d73f7e",
         "mjcfWorldTransform": "-0.855219986052,0.518265159408,-6.58839867839e-07,0.0154497953199,0.518261113098,0.855213303972,-0.00395263955785,0.146670525812,-0.00204795192191,-0.00338071779862,-0.99999218829,-0.0248258149647,0,0,0,1",
-        "poseSource": "MJCF robot.xml body and visual geom transforms at zero keyframe",
+        "poseSource": "MJCF robot.xml body and visual geom transforms at reference pose",
         "geometryDetail": "visual_only_source_stl_no_mapped_step_solid"
       }
     },
@@ -2539,7 +2539,7 @@
         "sourceMeshPath": "Demo/AHSimulation/AHSimulation/AH_Right/mjcf/assets/proximal_shell.stl",
         "sourceMeshSha256": "da46e0edefe0f245db0fc6b2230f97dd47a104da7c6c9cf10a923e8d27c742fa",
         "mjcfWorldTransform": "6.5883986794e-07,0.518265159408,-0.855219986052,-0.0114999929693,0.00395263955785,0.855213303972,0.518261113098,0.102199434005,0.99999218829,-0.00338071779862,-0.00204795192191,-0.0246500176391,0,0,0,1",
-        "poseSource": "MJCF robot.xml body and visual geom transforms at zero keyframe",
+        "poseSource": "MJCF robot.xml body and visual geom transforms at reference pose",
         "sourceCadPath": "cad/step/Amazing Hand Parts - Proximal_Shell.step",
         "sourceCadSha256": "190c0f3b43161776c541aebc0ec82f35a19dd93396cb3baf9c8380354193cb14",
         "brepFaces": 26,
@@ -2581,7 +2581,7 @@
         "sourceMeshPath": "Demo/AHSimulation/AHSimulation/AH_Right/mjcf/assets/proximal.stl",
         "sourceMeshSha256": "167f17b5994a179f13b0ca5887740f5f9580604ea7f767d72ff9ad3516f16485",
         "mjcfWorldTransform": "6.5883986794e-07,0.518265159408,-0.855219986052,-0.0114999930352,0.00395263955785,0.855213303972,0.518261113098,0.102199038742,0.99999218829,-0.00338071779862,-0.00204795192191,-0.024750016858,0,0,0,1",
-        "poseSource": "MJCF robot.xml body and visual geom transforms at zero keyframe",
+        "poseSource": "MJCF robot.xml body and visual geom transforms at reference pose",
         "sourceCadPath": "cad/step/Amazing Hand Parts - Proximal.step",
         "sourceCadSha256": "979b42106da4a165b5731f92c9277bac7a038cc42d3dcb67721214c976078a1e",
         "brepFaces": 59,
@@ -2660,7 +2660,7 @@
         "sourceMeshPath": "Demo/AHSimulation/AHSimulation/AH_Right/mjcf/assets/custom_servo_horn.stl",
         "sourceMeshSha256": "ac1bf3bf06f64f2b8b85e48c1605a92c0fbd5643f0a01345aad81db8bb850dfa",
         "mjcfWorldTransform": "0,0,1,-0.00505,0,1,0,0.0698,-1,0,0,-0.01845,0,0,0,1",
-        "poseSource": "MJCF robot.xml body and visual geom transforms at zero keyframe",
+        "poseSource": "MJCF robot.xml body and visual geom transforms at reference pose",
         "geometryDetail": "visual_only_source_stl_no_mapped_step_solid"
       }
     },
@@ -2705,7 +2705,7 @@
         "sourceMeshPath": "Demo/AHSimulation/AHSimulation/AH_Right/mjcf/assets/rotule_ball.stl",
         "sourceMeshSha256": "c78afd69e2d4c0fada853805771e25fc0547dd85b1764e3e58d8bf5b1188c64e",
         "mjcfWorldTransform": "-4.21884e-15,-4.36844e-15,-1,-0.00065,-4.4811e-15,-1,4.36844e-15,0.0698,-1,4.4811e-15,4.21884e-15,-0.01345,0,0,0,1",
-        "poseSource": "MJCF robot.xml body and visual geom transforms at zero keyframe",
+        "poseSource": "MJCF robot.xml body and visual geom transforms at reference pose",
         "geometryDetail": "visual_only_source_stl_no_mapped_step_solid"
       }
     },
@@ -2750,7 +2750,7 @@
         "sourceMeshPath": "Demo/AHSimulation/AHSimulation/AH_Right/mjcf/assets/ph_pan_head_screw_m2x0_40_x_10__2803432263e518bbd16bccbbef8784ed.stl",
         "sourceMeshSha256": "3026c6ffc1b7012cce54aa32a0b33aab7719539ea4df675f84e34223340c05c1",
         "mjcfWorldTransform": "1.77899950078e-16,4.65028630745e-17,1,0.00385,-1,-2.22044604925e-16,1.77899950078e-16,0.0698,-2.22044604925e-16,-1,4.65028630745e-17,-0.01345,0,0,0,1",
-        "poseSource": "MJCF robot.xml body and visual geom transforms at zero keyframe",
+        "poseSource": "MJCF robot.xml body and visual geom transforms at reference pose",
         "geometryDetail": "visual_only_source_stl_no_mapped_step_solid"
       }
     },
@@ -2825,7 +2825,7 @@
         "sourceMeshPath": "Demo/AHSimulation/AHSimulation/AH_Right/mjcf/assets/rotule_lever.stl",
         "sourceMeshSha256": "e50867e9e235a312d5b3aa279aae7cc8a29c705ef0dbfb6d89b0bb30364c5f84",
         "mjcfWorldTransform": "0.754073268395,-0.0404503845121,0.655543493816,-0.00065,0.0223351266655,-0.995945045519,-0.0871470505737,0.0698,0.656410426493,0.0803569082263,-0.750112071154,-0.01345,0,0,0,1",
-        "poseSource": "MJCF robot.xml body and visual geom transforms at zero keyframe",
+        "poseSource": "MJCF robot.xml body and visual geom transforms at reference pose",
         "geometryDetail": "visual_only_source_stl_no_mapped_step_solid"
       }
     },
@@ -2863,7 +2863,7 @@
         "sourceMeshPath": "Demo/AHSimulation/AHSimulation/AH_Right/mjcf/assets/spacer.stl",
         "sourceMeshSha256": "216a38b439575331c784abe34b81b6ecca092a816588dd06ed24c9bd45cd2cc8",
         "mjcfWorldTransform": "-0.655543493816,-0.0404503845121,0.754073268395,-0.00065,0.0871470505737,-0.995945045519,0.0223351266655,0.0698,0.750112071154,0.0803569082263,0.656410426493,-0.01345,0,0,0,1",
-        "poseSource": "MJCF robot.xml body and visual geom transforms at zero keyframe",
+        "poseSource": "MJCF robot.xml body and visual geom transforms at reference pose",
         "sourceCadPath": "cad/step/BallJoint_Rod - Spacer.step",
         "sourceCadSha256": "9e9932f4753cfff536b4e4ddc9f6d48f478dcb93b1a46ce3c7747e9aa91ccf5c",
         "brepFaces": 4,
@@ -2912,7 +2912,7 @@
         "sourceMeshPath": "Demo/AHSimulation/AHSimulation/AH_Right/mjcf/assets/m2_rod_l18.stl",
         "sourceMeshSha256": "f78dcdda6669f36df4de6241f7869362e80fc4e7bd9fa0cf68eb22564d5d131e",
         "mjcfWorldTransform": "-0.655543493816,-0.0404503845121,0.754073268395,-0.000660112596128,0.0871470505737,-0.995945045519,0.0223351266655,0.0695510137386,0.750112071154,0.0803569082263,0.656410426493,-0.0134299107729,0,0,0,1",
-        "poseSource": "MJCF robot.xml body and visual geom transforms at zero keyframe",
+        "poseSource": "MJCF robot.xml body and visual geom transforms at reference pose",
         "geometryDetail": "visual_only_source_stl_no_mapped_step_solid"
       }
     },
@@ -2957,7 +2957,7 @@
         "sourceMeshPath": "Demo/AHSimulation/AHSimulation/AH_Right/mjcf/assets/rotule_lever.stl",
         "sourceMeshSha256": "e50867e9e235a312d5b3aa279aae7cc8a29c705ef0dbfb6d89b0bb30364c5f84",
         "mjcfWorldTransform": "0.655543493816,0.0404503845121,0.754073268395,0.0006848626889,-0.0871470505737,0.995945045519,0.0223351266655,0.102666186502,-0.750112071154,-0.0803569082263,0.656410426493,-0.0161017779715,0,0,0,1",
-        "poseSource": "MJCF robot.xml body and visual geom transforms at zero keyframe",
+        "poseSource": "MJCF robot.xml body and visual geom transforms at reference pose",
         "geometryDetail": "visual_only_source_stl_no_mapped_step_solid"
       }
     },
@@ -3032,7 +3032,7 @@
         "sourceMeshPath": "Demo/AHSimulation/AHSimulation/AH_Right/mjcf/assets/rotule_ball.stl",
         "sourceMeshSha256": "c78afd69e2d4c0fada853805771e25fc0547dd85b1764e3e58d8bf5b1188c64e",
         "mjcfWorldTransform": "1.110224e-16,3.36084e-16,-1,-0.00065,-0.104528501752,0.994521891323,3.22637890191e-16,0.0650868425088,0.994521891323,0.104528501752,1.4554456421e-16,-0.00607618945662,0,0,0,1",
-        "poseSource": "MJCF robot.xml body and visual geom transforms at zero keyframe",
+        "poseSource": "MJCF robot.xml body and visual geom transforms at reference pose",
         "geometryDetail": "visual_only_source_stl_no_mapped_step_solid"
       }
     },
@@ -3077,7 +3077,7 @@
         "sourceMeshPath": "Demo/AHSimulation/AHSimulation/AH_Right/mjcf/assets/ph_pan_head_screw_m2x0_40_x_10__2803432263e518bbd16bccbbef8784ed.stl",
         "sourceMeshSha256": "3026c6ffc1b7012cce54aa32a0b33aab7719539ea4df675f84e34223340c05c1",
         "mjcfWorldTransform": "-5.40937934429e-17,8.740275517e-17,1,0.00385,0.994521891323,-0.104528501752,6.29335408105e-17,0.0650868425088,0.104528501752,0.994521891323,-8.12696101959e-17,-0.00607618945662,0,0,0,1",
-        "poseSource": "MJCF robot.xml body and visual geom transforms at zero keyframe",
+        "poseSource": "MJCF robot.xml body and visual geom transforms at reference pose",
         "geometryDetail": "visual_only_source_stl_no_mapped_step_solid"
       }
     },
@@ -3122,7 +3122,7 @@
         "sourceMeshPath": "Demo/AHSimulation/AHSimulation/AH_Right/mjcf/assets/custom_servo_horn.stl",
         "sourceMeshSha256": "ac1bf3bf06f64f2b8b85e48c1605a92c0fbd5643f0a01345aad81db8bb850dfa",
         "mjcfWorldTransform": "0,0,1,-0.00505,-0.104528501752,-0.994521891323,0,0.0645642,0.994521891323,-0.104528501752,0,-0.00110358,0,0,0,1",
-        "poseSource": "MJCF robot.xml body and visual geom transforms at zero keyframe",
+        "poseSource": "MJCF robot.xml body and visual geom transforms at reference pose",
         "geometryDetail": "visual_only_source_stl_no_mapped_step_solid"
       }
     },
@@ -3197,7 +3197,7 @@
         "sourceMeshPath": "Demo/AHSimulation/AHSimulation/AH_Right/mjcf/assets/rotule_lever.stl",
         "sourceMeshSha256": "e50867e9e235a312d5b3aa279aae7cc8a29c705ef0dbfb6d89b0bb30364c5f84",
         "mjcfWorldTransform": "-0.000226683200374,-0.0404503862532,-0.999181522481,-0.00065,0.204989006978,-0.977965082611,0.039544964434,0.0650868425088,-0.978764249262,-0.204812263905,0.00851357276471,-0.00607618945662,0,0,0,1",
-        "poseSource": "MJCF robot.xml body and visual geom transforms at zero keyframe",
+        "poseSource": "MJCF robot.xml body and visual geom transforms at reference pose",
         "geometryDetail": "visual_only_source_stl_no_mapped_step_solid"
       }
     },
@@ -3242,7 +3242,7 @@
         "sourceMeshPath": "Demo/AHSimulation/AHSimulation/AH_Right/mjcf/assets/rotule_lever.stl",
         "sourceMeshSha256": "e50867e9e235a312d5b3aa279aae7cc8a29c705ef0dbfb6d89b0bb30364c5f84",
         "mjcfWorldTransform": "-0.999181522481,0.0404503862532,-0.000226683200374,0.000684862746355,0.039544964434,0.977965082611,0.204989006978,0.0973596902349,0.00851357276471,0.204812263905,-0.978764249262,0.000682615252255,0,0,0,1",
-        "poseSource": "MJCF robot.xml body and visual geom transforms at zero keyframe",
+        "poseSource": "MJCF robot.xml body and visual geom transforms at reference pose",
         "geometryDetail": "visual_only_source_stl_no_mapped_step_solid"
       }
     },
@@ -3287,7 +3287,7 @@
         "sourceMeshPath": "Demo/AHSimulation/AHSimulation/AH_Right/mjcf/assets/m2_rod_l18.stl",
         "sourceMeshSha256": "f78dcdda6669f36df4de6241f7869362e80fc4e7bd9fa0cf68eb22564d5d131e",
         "mjcfWorldTransform": "0.999181522481,-0.0404503862532,-0.000226683200374,-0.000660112596563,-0.039544964434,-0.977965082611,0.204989006978,0.0648423512381,-0.00851357276471,-0.204812263905,-0.978764249262,-0.00612739252259,0,0,0,1",
-        "poseSource": "MJCF robot.xml body and visual geom transforms at zero keyframe",
+        "poseSource": "MJCF robot.xml body and visual geom transforms at reference pose",
         "geometryDetail": "visual_only_source_stl_no_mapped_step_solid"
       }
     },
@@ -3325,7 +3325,7 @@
         "sourceMeshPath": "Demo/AHSimulation/AHSimulation/AH_Right/mjcf/assets/spacer.stl",
         "sourceMeshSha256": "216a38b439575331c784abe34b81b6ecca092a816588dd06ed24c9bd45cd2cc8",
         "mjcfWorldTransform": "0.999181522481,-0.0404503862532,-0.000226683200375,-0.00065,-0.039544964434,-0.977965082611,0.204989006978,0.0650868425088,-0.00851357276471,-0.204812263905,-0.978764249262,-0.00607618945662,0,0,0,1",
-        "poseSource": "MJCF robot.xml body and visual geom transforms at zero keyframe",
+        "poseSource": "MJCF robot.xml body and visual geom transforms at reference pose",
         "sourceCadPath": "cad/step/BallJoint_Rod - Spacer.step",
         "sourceCadSha256": "9e9932f4753cfff536b4e4ddc9f6d48f478dcb93b1a46ce3c7747e9aa91ccf5c",
         "brepFaces": 4,
@@ -3404,7 +3404,7 @@
         "sourceMeshPath": "Demo/AHSimulation/AHSimulation/AH_Right/mjcf/assets/rotule_ball.stl",
         "sourceMeshSha256": "c78afd69e2d4c0fada853805771e25fc0547dd85b1764e3e58d8bf5b1188c64e",
         "mjcfWorldTransform": "0.853159029114,-0.521650909174,9.37030533409e-08,0.000684862820509,-0.519004757491,-0.848831235206,0.100596201916,0.0957400856432,-0.0524760206509,-0.0858246065915,-0.994927336121,0.016700976032,0,0,0,1",
-        "poseSource": "MJCF robot.xml body and visual geom transforms at zero keyframe",
+        "poseSource": "MJCF robot.xml body and visual geom transforms at reference pose",
         "geometryDetail": "visual_only_source_stl_no_mapped_step_solid"
       }
     },
@@ -3449,7 +3449,7 @@
         "sourceMeshPath": "Demo/AHSimulation/AHSimulation/AH_Right/mjcf/assets/ph_pan_head_screw_m2x0_40_x_10__2803432263e518bbd16bccbbef8784ed.stl",
         "sourceMeshSha256": "3026c6ffc1b7012cce54aa32a0b33aab7719539ea4df675f84e34223340c05c1",
         "mjcfWorldTransform": "0.521650208925,0.853159457269,-3.9313761413e-08,0.000684862732529,0.84883166626,-0.51900404821,0.100596224063,0.0978123726194,0.0858245995213,-0.0524760746705,-0.994927333881,-0.00379455592643,0,0,0,1",
-        "poseSource": "MJCF robot.xml body and visual geom transforms at zero keyframe",
+        "poseSource": "MJCF robot.xml body and visual geom transforms at reference pose",
         "geometryDetail": "visual_only_source_stl_no_mapped_step_solid"
       }
     },
@@ -3487,7 +3487,7 @@
         "sourceMeshPath": "Demo/AHSimulation/AHSimulation/AH_Right/mjcf/assets/link.stl",
         "sourceMeshSha256": "77acb1b7675a799fed66ca06224d484dc371c76c3308e626fd339ecc6086917b",
         "mjcfWorldTransform": "-9.16925485673e-07,0.521650555896,-0.85315924512,-0.0106189075866,-0.10059644511,0.848831385939,0.519004463831,0.0992331315856,0.994927311531,0.08582526306,0.0524754131975,0.00896308448993,0,0,0,1",
-        "poseSource": "MJCF robot.xml body and visual geom transforms at zero keyframe",
+        "poseSource": "MJCF robot.xml body and visual geom transforms at reference pose",
         "sourceCadPath": "cad/step/Amazing Hand Parts - Link.step",
         "sourceCadSha256": "682d87c9be4d2ac59f3996d6c2a98cb98c512b73698959d61d604a67a283ece6",
         "brepFaces": 16,
@@ -3536,7 +3536,7 @@
         "sourceMeshPath": "Demo/AHSimulation/AHSimulation/AH_Right/mjcf/assets/ph_pan_head_screw_m2x0_40_x_10__2803432263e518bbd16bccbbef8784ed.stl",
         "sourceMeshSha256": "3026c6ffc1b7012cce54aa32a0b33aab7719539ea4df675f84e34223340c05c1",
         "mjcfWorldTransform": "0.521650208925,-0.853159457269,3.9313761413e-08,0.000684862755701,0.84883166626,0.51900404821,-0.100596224063,0.0952873992529,0.0858245995213,0.0524760746705,0.994927333881,0.0211781565887,0,0,0,1",
-        "poseSource": "MJCF robot.xml body and visual geom transforms at zero keyframe",
+        "poseSource": "MJCF robot.xml body and visual geom transforms at reference pose",
         "geometryDetail": "visual_only_source_stl_no_mapped_step_solid"
       }
     },
@@ -3581,7 +3581,7 @@
         "sourceMeshPath": "Demo/AHSimulation/AHSimulation/AH_Right/mjcf/assets/rotule_ball.stl",
         "sourceMeshSha256": "c78afd69e2d4c0fada853805771e25fc0547dd85b1764e3e58d8bf5b1188c64e",
         "mjcfWorldTransform": "0.853159029114,0.521650909174,-9.37030533409e-08,0.000684862746355,-0.519004757491,0.848831235206,-0.100596201916,0.0973596902349,-0.0524760206509,0.0858246065915,0.994927336121,0.000682615252255,0,0,0,1",
-        "poseSource": "MJCF robot.xml body and visual geom transforms at zero keyframe",
+        "poseSource": "MJCF robot.xml body and visual geom transforms at reference pose",
         "geometryDetail": "visual_only_source_stl_no_mapped_step_solid"
       }
     },
@@ -3656,7 +3656,7 @@
         "sourceMeshPath": "Demo/AHSimulation/AHSimulation/AH_Right/mjcf/assets/parallel_pin_2_x_10__fee063fca0c8b40e46bbc4ffff61d999.stl",
         "sourceMeshSha256": "01c8bb5014a46b355171bf4672a4b81602caab7d43751eefa7cef2362c12fb0f",
         "mjcfWorldTransform": "1,2.90232072486e-07,-3.9313765355e-08,-0.0054999972839,2.92714638306e-07,-0.994927333881,0.100596224063,0.0961543115063,-9.91808916939e-09,-0.100596224063,-0.994927333881,0.00830000285544,0,0,0,1",
-        "poseSource": "MJCF robot.xml body and visual geom transforms at zero keyframe",
+        "poseSource": "MJCF robot.xml body and visual geom transforms at reference pose",
         "geometryDetail": "visual_only_source_stl_no_mapped_step_solid"
       }
     },
@@ -3701,7 +3701,7 @@
         "sourceMeshPath": "Demo/AHSimulation/AHSimulation/AH_Right/mjcf/assets/std00333_plast_tcb_torx_2_5x8__configuration_copy_of_default.stl",
         "sourceMeshSha256": "5b16f1bdd7f88c443697e30353512139e38c2d98a333c9653f2b9cb56fb84d4a",
         "mjcfWorldTransform": "3.93137612971e-08,5.38392611438e-07,1,-0.027200026247,-0.100596224063,-0.994927333881,5.39616341444e-07,0.0961543401575,0.994927333881,-0.100596224063,1.50459281562e-08,0.0083000066098,0,0,0,1",
-        "poseSource": "MJCF robot.xml body and visual geom transforms at zero keyframe",
+        "poseSource": "MJCF robot.xml body and visual geom transforms at reference pose",
         "geometryDetail": "visual_only_source_stl_no_mapped_step_solid"
       }
     },
@@ -3746,7 +3746,7 @@
         "sourceMeshPath": "Demo/AHSimulation/AHSimulation/AH_Right/mjcf/assets/plain_washer_large_grade_a_m2_5__9a369f0dc77bf9c598cdf3fb468977e5.stl",
         "sourceMeshSha256": "d48a6eb3cb410a29a68ad034b9e51f8fd45e8f4f0da6323a4840e6e19020e0c7",
         "mjcfWorldTransform": "3.93137612971e-08,-5.38392611715e-07,-1,-0.0253000472447,-0.100596224063,0.994927333881,-5.39616341444e-07,0.0961543116598,0.994927333881,0.100596224063,-1.50459277121e-08,0.00830000365334,0,0,0,1",
-        "poseSource": "MJCF robot.xml body and visual geom transforms at zero keyframe",
+        "poseSource": "MJCF robot.xml body and visual geom transforms at reference pose",
         "geometryDetail": "visual_only_source_stl_no_mapped_step_solid"
       }
     },
@@ -3784,7 +3784,7 @@
         "sourceMeshPath": "Demo/AHSimulation/AHSimulation/AH_Right/mjcf/assets/gimbal.stl",
         "sourceMeshSha256": "54cdf9367ab1b30419c750b37c18c38d03425056beba1a56192287414496c50e",
         "mjcfWorldTransform": "3.93137612971e-08,-5.38392611715e-07,-1,-0.0114999908766,-0.100596224063,0.994927333881,-5.39616341444e-07,0.0961543090466,0.994927333881,0.100596224063,-1.50459277121e-08,0.00830000284383,0,0,0,1",
-        "poseSource": "MJCF robot.xml body and visual geom transforms at zero keyframe",
+        "poseSource": "MJCF robot.xml body and visual geom transforms at reference pose",
         "sourceCadPath": "cad/step/Amazing Hand Parts - Gimbal.step",
         "sourceCadSha256": "460519cfe9251d671675709d1e64281581efbf432d92ba94a5eba1b38f8b32e6",
         "brepFaces": 39,
@@ -3856,7 +3856,7 @@
         "sourceMeshPath": "Demo/AHSimulation/AHSimulation/AH_Right/mjcf/assets/distal.stl",
         "sourceMeshSha256": "e3aeab19ecad616e5b859d5326c2966d8dd5db196f9217c340ed5b762e85567b",
         "mjcfWorldTransform": "3.93137614709e-08,0.886182658088,-0.463336051375,-0.0306317064569,-0.100596224063,0.46098570579,0.881687347511,0.11635848148,0.994927333881,0.0466098225783,0.0891466473572,0.0110463964184,0,0,0,1",
-        "poseSource": "MJCF robot.xml body and visual geom transforms at zero keyframe",
+        "poseSource": "MJCF robot.xml body and visual geom transforms at reference pose",
         "sourceCadPath": "cad/step/Amazing Hand Parts - Distal.step",
         "sourceCadSha256": "ae09a65851c28b787eec80f31879315f6e34fe7798ca586805a6387f6917ebdf",
         "brepFaces": 39,
@@ -3905,7 +3905,7 @@
         "sourceMeshPath": "Demo/AHSimulation/AHSimulation/AH_Right/mjcf/assets/std00447_thermoplastique_m2_5x6__configuration_default.stl",
         "sourceMeshSha256": "62340db6254431a4db1fcc862c6d91dd18119a28c9af4b10d6fd4eea112e05b3",
         "mjcfWorldTransform": "-0.463336898074,0.886182215396,-3.93137663538e-08,0.034809211073,0.881686907064,0.460986548194,0.100596224063,0.150713927496,0.089146602824,0.046609907753,-0.994927333881,0.0241689885191,0,0,0,1",
-        "poseSource": "MJCF robot.xml body and visual geom transforms at zero keyframe",
+        "poseSource": "MJCF robot.xml body and visual geom transforms at reference pose",
         "geometryDetail": "visual_only_source_stl_no_mapped_step_solid"
       }
     },
@@ -3943,7 +3943,7 @@
         "sourceMeshPath": "Demo/AHSimulation/AHSimulation/AH_Right/mjcf/assets/distal_shell.stl",
         "sourceMeshSha256": "0a1e136158fb5464704b68d37d30eae450c1a3b507bf694f429d914e4419557b",
         "mjcfWorldTransform": "3.93137614709e-08,0.886182658088,-0.463336051375,-0.0306317064569,-0.100596224063,0.46098570579,0.881687347511,0.11635848148,0.994927333881,0.0466098225783,0.0891466473572,0.0110463964184,0,0,0,1",
-        "poseSource": "MJCF robot.xml body and visual geom transforms at zero keyframe",
+        "poseSource": "MJCF robot.xml body and visual geom transforms at reference pose",
         "sourceCadPath": "cad/step/Amazing Hand Parts - Distal_Shell.step",
         "sourceCadSha256": "b85f679bde54e8e1fe44cc4b012422d0598ad25e5e05608642f6b644d0e2e8af",
         "brepFaces": 29,
@@ -3992,7 +3992,7 @@
         "sourceMeshPath": "Demo/AHSimulation/AHSimulation/AH_Right/mjcf/assets/std00447_thermoplastique_m2_5x6__configuration_default.stl",
         "sourceMeshSha256": "62340db6254431a4db1fcc862c6d91dd18119a28c9af4b10d6fd4eea112e05b3",
         "mjcfWorldTransform": "-0.463336898074,-0.886182215396,3.93137670458e-08,0.0348092103182,0.881686907064,-0.460986548194,-0.100596224063,0.152645374998,0.089146602824,-0.046609907753,0.994927333881,0.00506638370862,0,0,0,1",
-        "poseSource": "MJCF robot.xml body and visual geom transforms at zero keyframe",
+        "poseSource": "MJCF robot.xml body and visual geom transforms at reference pose",
         "geometryDetail": "visual_only_source_stl_no_mapped_step_solid"
       }
     },
@@ -4037,7 +4037,7 @@
         "sourceMeshPath": "Demo/AHSimulation/AHSimulation/AH_Right/mjcf/assets/parallel_pin_2_x_10__fee063fca0c8b40e46bbc4ffff61d999.stl",
         "sourceMeshSha256": "01c8bb5014a46b355171bf4672a4b81602caab7d43751eefa7cef2362c12fb0f",
         "mjcfWorldTransform": "0.463336898074,-0.886182215396,-3.93137614764e-08,0.010520066867,-0.881686907064,-0.460986548194,0.100596224063,0.143732608568,-0.089146602824,-0.046609907753,-0.994927333881,0.0138141686068,0,0,0,1",
-        "poseSource": "MJCF robot.xml body and visual geom transforms at zero keyframe",
+        "poseSource": "MJCF robot.xml body and visual geom transforms at reference pose",
         "geometryDetail": "visual_only_source_stl_no_mapped_step_solid"
       }
     },
@@ -4112,7 +4112,7 @@
         "sourceMeshPath": "Demo/AHSimulation/AHSimulation/AH_Right/mjcf/assets/parallel_pin_2_x_16__da4b7ddbe9d803fe3fbc70f2e822b99b.stl",
         "sourceMeshSha256": "34bf98bac12bf7d6ec7d0024f691e2aa866a7e309344a9fd4f3b8fcc49d73f7e",
         "mjcfWorldTransform": "-0.855220198586,0.518264808693,-3.93137652102e-08,0.0154498015548,0.515635820975,0.850881954111,0.100596224063,0.140415279871,0.0521355162708,0.0860319024489,-0.994927333881,0.0126244224872,0,0,0,1",
-        "poseSource": "MJCF robot.xml body and visual geom transforms at zero keyframe",
+        "poseSource": "MJCF robot.xml body and visual geom transforms at reference pose",
         "geometryDetail": "visual_only_source_stl_no_mapped_step_solid"
       }
     },
@@ -4157,7 +4157,7 @@
         "sourceMeshPath": "Demo/AHSimulation/AHSimulation/AH_Right/mjcf/assets/std00447_thermoplastique_m2_5x6__configuration_default.stl",
         "sourceMeshSha256": "62340db6254431a4db1fcc862c6d91dd18119a28c9af4b10d6fd4eea112e05b3",
         "mjcfWorldTransform": "-0.855220198586,-0.518264808693,3.93137651565e-08,0.000627094509249,0.515635820975,-0.850881954111,-0.100596224063,0.124935395986,0.0521355162708,-0.0860319024489,0.994927333881,-0.000700387107978,0,0,0,1",
-        "poseSource": "MJCF robot.xml body and visual geom transforms at zero keyframe",
+        "poseSource": "MJCF robot.xml body and visual geom transforms at reference pose",
         "geometryDetail": "visual_only_source_stl_no_mapped_step_solid"
       }
     },
@@ -4202,7 +4202,7 @@
         "sourceMeshPath": "Demo/AHSimulation/AHSimulation/AH_Right/mjcf/assets/std00447_thermoplastique_m2_5x6__configuration_default.stl",
         "sourceMeshSha256": "62340db6254431a4db1fcc862c6d91dd18119a28c9af4b10d6fd4eea112e05b3",
         "mjcfWorldTransform": "-0.855220198586,0.518264808693,-3.93137649598e-08,0.000627095429191,0.515635820975,0.850881954111,0.100596224063,0.122581444343,0.0521355162708,0.0860319024489,-0.994927333881,0.0225809125048,0,0,0,1",
-        "poseSource": "MJCF robot.xml body and visual geom transforms at zero keyframe",
+        "poseSource": "MJCF robot.xml body and visual geom transforms at reference pose",
         "geometryDetail": "visual_only_source_stl_no_mapped_step_solid"
       }
     },
@@ -4240,7 +4240,7 @@
         "sourceMeshPath": "Demo/AHSimulation/AHSimulation/AH_Right/mjcf/assets/proximal.stl",
         "sourceMeshSha256": "167f17b5994a179f13b0ca5887740f5f9580604ea7f767d72ff9ad3516f16485",
         "mjcfWorldTransform": "3.93137652266e-08,0.518264808693,-0.855220198586,-0.0114999685012,-0.100596224063,0.850881954111,0.515635820975,0.0961794778793,0.994927333881,0.0860319024489,0.0521355162708,0.00805127082649,0,0,0,1",
-        "poseSource": "MJCF robot.xml body and visual geom transforms at zero keyframe",
+        "poseSource": "MJCF robot.xml body and visual geom transforms at reference pose",
         "sourceCadPath": "cad/step/Amazing Hand Parts - Proximal.step",
         "sourceCadSha256": "979b42106da4a165b5731f92c9277bac7a038cc42d3dcb67721214c976078a1e",
         "brepFaces": 59,
@@ -4282,7 +4282,7 @@
         "sourceMeshPath": "Demo/AHSimulation/AHSimulation/AH_Right/mjcf/assets/proximal_shell.stl",
         "sourceMeshSha256": "da46e0edefe0f245db0fc6b2230f97dd47a104da7c6c9cf10a923e8d27c742fa",
         "mjcfWorldTransform": "3.93137652266e-08,0.518264808693,-0.855220198586,-0.0114999684972,-0.100596224063,0.850881954111,0.515635820975,0.0961694182569,0.994927333881,0.0860319024489,0.0521355162708,0.00815076355988,0,0,0,1",
-        "poseSource": "MJCF robot.xml body and visual geom transforms at zero keyframe",
+        "poseSource": "MJCF robot.xml body and visual geom transforms at reference pose",
         "sourceCadPath": "cad/step/Amazing Hand Parts - Proximal_Shell.step",
         "sourceCadSha256": "190c0f3b43161776c541aebc0ec82f35a19dd93396cb3baf9c8380354193cb14",
         "brepFaces": 26,
@@ -4331,7 +4331,7 @@
         "sourceMeshPath": "Demo/AHSimulation/AHSimulation/AH_Right/mjcf/assets/parallel_pin_2_x_16__da4b7ddbe9d803fe3fbc70f2e822b99b.stl",
         "sourceMeshSha256": "34bf98bac12bf7d6ec7d0024f691e2aa866a7e309344a9fd4f3b8fcc49d73f7e",
         "mjcfWorldTransform": "-0.855220198586,0.518264808693,-3.93137655689e-08,-0.0114999684972,0.515635820975,0.850881954111,0.100596224063,0.0961694182569,0.0521355162708,0.0860319024489,-0.994927333881,0.00815076355988,0,0,0,1",
-        "poseSource": "MJCF robot.xml body and visual geom transforms at zero keyframe",
+        "poseSource": "MJCF robot.xml body and visual geom transforms at reference pose",
         "geometryDetail": "visual_only_source_stl_no_mapped_step_solid"
       }
     },
@@ -4406,7 +4406,7 @@
         "sourceMeshPath": "Demo/AHSimulation/AHSimulation/AH_Right/mjcf/assets/ph_pan_head_screw_m2x0_40_x_10__2803432263e518bbd16bccbbef8784ed.stl",
         "sourceMeshSha256": "3026c6ffc1b7012cce54aa32a0b33aab7719539ea4df675f84e34223340c05c1",
         "mjcfWorldTransform": "-1.47821164265e-15,-1.57877973206e-15,1,0.00385,-0.994521891323,0.104528501752,-1.30508635864e-15,0.0627767574912,-0.104528501752,-0.994521891323,-1.72464625339e-15,0.0159027094566,0,0,0,1",
-        "poseSource": "MJCF robot.xml body and visual geom transforms at zero keyframe",
+        "poseSource": "MJCF robot.xml body and visual geom transforms at reference pose",
         "geometryDetail": "visual_only_source_stl_no_mapped_step_solid"
       }
     },
@@ -4451,7 +4451,7 @@
         "sourceMeshPath": "Demo/AHSimulation/AHSimulation/AH_Right/mjcf/assets/rotule_ball.stl",
         "sourceMeshSha256": "c78afd69e2d4c0fada853805771e25fc0547dd85b1764e3e58d8bf5b1188c64e",
         "mjcfWorldTransform": "-8.04912e-16,-1.959816e-16,-1,-0.00065,0.104528501752,-0.994521891323,1.10771746095e-16,0.0627767574912,-0.994521891323,-0.104528501752,8.20988267608e-16,0.0159027094566,0,0,0,1",
-        "poseSource": "MJCF robot.xml body and visual geom transforms at zero keyframe",
+        "poseSource": "MJCF robot.xml body and visual geom transforms at reference pose",
         "geometryDetail": "visual_only_source_stl_no_mapped_step_solid"
       }
     },
@@ -4496,7 +4496,7 @@
         "sourceMeshPath": "Demo/AHSimulation/AHSimulation/AH_Right/mjcf/assets/custom_servo_horn.stl",
         "sourceMeshSha256": "ac1bf3bf06f64f2b8b85e48c1605a92c0fbd5643f0a01345aad81db8bb850dfa",
         "mjcfWorldTransform": "0,0,1,-0.00505,0.104528501752,0.994521891323,0,0.0632994,-0.994521891323,0.104528501752,0,0.0109301,0,0,0,1",
-        "poseSource": "MJCF robot.xml body and visual geom transforms at zero keyframe",
+        "poseSource": "MJCF robot.xml body and visual geom transforms at reference pose",
         "geometryDetail": "visual_only_source_stl_no_mapped_step_solid"
       }
     },
@@ -4571,7 +4571,7 @@
         "sourceMeshPath": "Demo/AHSimulation/AHSimulation/AH_Right/mjcf/assets/rotule_lever.stl",
         "sourceMeshSha256": "e50867e9e235a312d5b3aa279aae7cc8a29c705ef0dbfb6d89b0bb30364c5f84",
         "mjcfWorldTransform": "-0.999181214716,0.0404503583873,-0.000817719790639,0.00068486182678,0.0404186792161,0.998888735156,0.0242409807878,0.0957400857514,0.00179736744791,0.0241880814756,-0.999705809818,0.0167009161453,0,0,0,1",
-        "poseSource": "MJCF robot.xml body and visual geom transforms at zero keyframe",
+        "poseSource": "MJCF robot.xml body and visual geom transforms at reference pose",
         "geometryDetail": "visual_only_source_stl_no_mapped_step_solid"
       }
     },
@@ -4616,7 +4616,7 @@
         "sourceMeshPath": "Demo/AHSimulation/AHSimulation/AH_Right/mjcf/assets/rotule_lever.stl",
         "sourceMeshSha256": "e50867e9e235a312d5b3aa279aae7cc8a29c705ef0dbfb6d89b0bb30364c5f84",
         "mjcfWorldTransform": "-0.000817719790638,-0.0404503583873,-0.999181214716,-0.00065,0.0242409807878,-0.998888735156,0.0404186792161,0.0627767574912,-0.999705809818,-0.0241880814756,0.00179736744791,0.0159027094566,0,0,0,1",
-        "poseSource": "MJCF robot.xml body and visual geom transforms at zero keyframe",
+        "poseSource": "MJCF robot.xml body and visual geom transforms at reference pose",
         "geometryDetail": "visual_only_source_stl_no_mapped_step_solid"
       }
     },
@@ -4661,7 +4661,7 @@
         "sourceMeshPath": "Demo/AHSimulation/AHSimulation/AH_Right/mjcf/assets/m2_rod_l18.stl",
         "sourceMeshSha256": "f78dcdda6669f36df4de6241f7869362e80fc4e7bd9fa0cf68eb22564d5d131e",
         "mjcfWorldTransform": "0.000817719790639,0.0404503583873,-0.999181214716,0.000694974416377,-0.0242409807878,0.998888735156,0.0404186792161,0.0959898079352,0.999705809818,0.0241880814756,0.00179736744791,0.0167069631657,0,0,0,1",
-        "poseSource": "MJCF robot.xml body and visual geom transforms at zero keyframe",
+        "poseSource": "MJCF robot.xml body and visual geom transforms at reference pose",
         "geometryDetail": "visual_only_source_stl_no_mapped_step_solid"
       }
     },
@@ -4699,7 +4699,7 @@
         "sourceMeshPath": "Demo/AHSimulation/AHSimulation/AH_Right/mjcf/assets/spacer.stl",
         "sourceMeshSha256": "216a38b439575331c784abe34b81b6ecca092a816588dd06ed24c9bd45cd2cc8",
         "mjcfWorldTransform": "0.000817719790647,0.0404503583873,-0.999181214716,0.00068486182678,-0.0242409807878,0.998888735156,0.0404186792161,0.0957400857514,0.999705809818,0.0241880814756,0.00179736744792,0.0167009161453,0,0,0,1",
-        "poseSource": "MJCF robot.xml body and visual geom transforms at zero keyframe",
+        "poseSource": "MJCF robot.xml body and visual geom transforms at reference pose",
         "sourceCadPath": "cad/step/BallJoint_Rod - Spacer.step",
         "sourceCadSha256": "9e9932f4753cfff536b4e4ddc9f6d48f478dcb93b1a46ce3c7747e9aa91ccf5c",
         "brepFaces": 4,
@@ -4778,7 +4778,7 @@
         "sourceMeshPath": "Demo/AHSimulation/AHSimulation/AH_Right/mjcf/assets/rotule_ball.stl",
         "sourceMeshSha256": "c78afd69e2d4c0fada853805771e25fc0547dd85b1764e3e58d8bf5b1188c64e",
         "mjcfWorldTransform": "-6.38377697537e-16,2.63074e-16,-1,-0.00065,-0.233444472133,0.972370134481,5.41770890637e-16,0.0562165223607,0.972370134481,0.233444472133,-6.67281007718e-16,0.0221916493276,0,0,0,1",
-        "poseSource": "MJCF robot.xml body and visual geom transforms at zero keyframe",
+        "poseSource": "MJCF robot.xml body and visual geom transforms at reference pose",
         "geometryDetail": "visual_only_source_stl_no_mapped_step_solid"
       }
     },
@@ -4823,7 +4823,7 @@
         "sourceMeshPath": "Demo/AHSimulation/AHSimulation/AH_Right/mjcf/assets/custom_servo_horn.stl",
         "sourceMeshSha256": "ac1bf3bf06f64f2b8b85e48c1605a92c0fbd5643f0a01345aad81db8bb850dfa",
         "mjcfWorldTransform": "1.11022302463e-16,0,1,-0.00505,-0.233444472133,-0.972370134481,-1.11022302463e-16,0.0550493,0.972370134481,-0.233444472133,0,0.0270535,0,0,0,1",
-        "poseSource": "MJCF robot.xml body and visual geom transforms at zero keyframe",
+        "poseSource": "MJCF robot.xml body and visual geom transforms at reference pose",
         "geometryDetail": "visual_only_source_stl_no_mapped_step_solid"
       }
     },
@@ -4868,7 +4868,7 @@
         "sourceMeshPath": "Demo/AHSimulation/AHSimulation/AH_Right/mjcf/assets/ph_pan_head_screw_m2x0_40_x_10__2803432263e518bbd16bccbbef8784ed.stl",
         "sourceMeshSha256": "3026c6ffc1b7012cce54aa32a0b33aab7719539ea4df675f84e34223340c05c1",
         "mjcfWorldTransform": "-1.22786933236e-15,2.26688414515e-15,1,0.00385,0.972370134481,-0.233444472133,1.58619519523e-15,0.0562165223607,0.233444472133,0.972370134481,-1.80965636176e-15,0.0221916493276,0,0,0,1",
-        "poseSource": "MJCF robot.xml body and visual geom transforms at zero keyframe",
+        "poseSource": "MJCF robot.xml body and visual geom transforms at reference pose",
         "geometryDetail": "visual_only_source_stl_no_mapped_step_solid"
       }
     },
@@ -4943,7 +4943,7 @@
         "sourceMeshPath": "Demo/AHSimulation/AHSimulation/AH_Right/mjcf/assets/rotule_lever.stl",
         "sourceMeshSha256": "e50867e9e235a312d5b3aa279aae7cc8a29c705ef0dbfb6d89b0bb30364c5f84",
         "mjcfWorldTransform": "0.569873572209,-0.0404503737245,0.820736181098,-0.00065,-0.293640137636,-0.942865367143,0.157417816689,0.0562165223607,0.767476111203,-0.330709338706,-0.549191908194,0.0221916493276,0,0,0,1",
-        "poseSource": "MJCF robot.xml body and visual geom transforms at zero keyframe",
+        "poseSource": "MJCF robot.xml body and visual geom transforms at reference pose",
         "geometryDetail": "visual_only_source_stl_no_mapped_step_solid"
       }
     },
@@ -4988,7 +4988,7 @@
         "sourceMeshPath": "Demo/AHSimulation/AHSimulation/AH_Right/mjcf/assets/rotule_lever.stl",
         "sourceMeshSha256": "e50867e9e235a312d5b3aa279aae7cc8a29c705ef0dbfb6d89b0bb30364c5f84",
         "mjcfWorldTransform": "0.820736181098,0.0404503737244,0.569873572209,0.000684862332907,0.157417816689,0.942865367143,-0.293640137636,0.0873310794764,-0.549191908194,0.330709338706,0.767476111203,0.0331050575049,0,0,0,1",
-        "poseSource": "MJCF robot.xml body and visual geom transforms at zero keyframe",
+        "poseSource": "MJCF robot.xml body and visual geom transforms at reference pose",
         "geometryDetail": "visual_only_source_stl_no_mapped_step_solid"
       }
     },
@@ -5033,7 +5033,7 @@
         "sourceMeshPath": "Demo/AHSimulation/AHSimulation/AH_Right/mjcf/assets/m2_rod_l18.stl",
         "sourceMeshSha256": "f78dcdda6669f36df4de6241f7869362e80fc4e7bd9fa0cf68eb22564d5d131e",
         "mjcfWorldTransform": "-0.820736181098,-0.0404503737244,0.569873572209,-0.000660112593431,-0.157417816689,-0.942865367143,-0.293640137636,0.0559808060189,0.549191908194,-0.330709338706,0.767476111203,0.0221089719929,0,0,0,1",
-        "poseSource": "MJCF robot.xml body and visual geom transforms at zero keyframe",
+        "poseSource": "MJCF robot.xml body and visual geom transforms at reference pose",
         "geometryDetail": "visual_only_source_stl_no_mapped_step_solid"
       }
     },
@@ -5071,7 +5071,7 @@
         "sourceMeshPath": "Demo/AHSimulation/AHSimulation/AH_Right/mjcf/assets/spacer.stl",
         "sourceMeshSha256": "216a38b439575331c784abe34b81b6ecca092a816588dd06ed24c9bd45cd2cc8",
         "mjcfWorldTransform": "-0.820736181098,-0.0404503737244,0.569873572209,-0.00065,-0.157417816689,-0.942865367143,-0.293640137636,0.0562165223607,0.549191908194,-0.330709338706,0.767476111203,0.0221916493276,0,0,0,1",
-        "poseSource": "MJCF robot.xml body and visual geom transforms at zero keyframe",
+        "poseSource": "MJCF robot.xml body and visual geom transforms at reference pose",
         "sourceCadPath": "cad/step/BallJoint_Rod - Spacer.step",
         "sourceCadSha256": "9e9932f4753cfff536b4e4ddc9f6d48f478dcb93b1a46ce3c7747e9aa91ccf5c",
         "brepFaces": 4,
@@ -5150,7 +5150,7 @@
         "sourceMeshPath": "Demo/AHSimulation/AHSimulation/AH_Right/mjcf/assets/rotule_ball.stl",
         "sourceMeshSha256": "c78afd69e2d4c0fada853805771e25fc0547dd85b1764e3e58d8bf5b1188c64e",
         "mjcfWorldTransform": "0.853158924441,-0.521651080366,3.10061937228e-07,0.000684841858084,-0.507715429372,-0.830367068637,0.229598724082,0.0836345436531,-0.119770165003,-0.195884357914,-0.97328537742,0.0487749398694,0,0,0,1",
-        "poseSource": "MJCF robot.xml body and visual geom transforms at zero keyframe",
+        "poseSource": "MJCF robot.xml body and visual geom transforms at reference pose",
         "geometryDetail": "visual_only_source_stl_no_mapped_step_solid"
       }
     },
@@ -5195,7 +5195,7 @@
         "sourceMeshPath": "Demo/AHSimulation/AHSimulation/AH_Right/mjcf/assets/rotule_ball.stl",
         "sourceMeshSha256": "c78afd69e2d4c0fada853805771e25fc0547dd85b1764e3e58d8bf5b1188c64e",
         "mjcfWorldTransform": "0.853158924441,0.521651080366,-3.10061937164e-07,0.000684862332907,-0.507715429372,0.830367068637,-0.229598724082,0.0873310794764,-0.119770165003,0.195884357914,0.97328537742,0.0331050575049,0,0,0,1",
-        "poseSource": "MJCF robot.xml body and visual geom transforms at zero keyframe",
+        "poseSource": "MJCF robot.xml body and visual geom transforms at reference pose",
         "geometryDetail": "visual_only_source_stl_no_mapped_step_solid"
       }
     },
@@ -5240,7 +5240,7 @@
         "sourceMeshPath": "Demo/AHSimulation/AHSimulation/AH_Right/mjcf/assets/ph_pan_head_screw_m2x0_40_x_10__2803432263e518bbd16bccbbef8784ed.stl",
         "sourceMeshSha256": "3026c6ffc1b7012cce54aa32a0b33aab7719539ea4df675f84e34223340c05c1",
         "mjcfWorldTransform": "0.521651669568,-0.853158564182,-9.35659715861e-07,0.000684840203842,0.830366737543,0.507716183139,-0.229598254701,0.082601333507,0.195884192369,0.119769535954,0.973285488147,0.053154762152,0,0,0,1",
-        "poseSource": "MJCF robot.xml body and visual geom transforms at zero keyframe",
+        "poseSource": "MJCF robot.xml body and visual geom transforms at reference pose",
         "geometryDetail": "visual_only_source_stl_no_mapped_step_solid"
       }
     },
@@ -5278,7 +5278,7 @@
         "sourceMeshPath": "Demo/AHSimulation/AHSimulation/AH_Right/mjcf/assets/link.stl",
         "sourceMeshSha256": "77acb1b7675a799fed66ca06224d484dc371c76c3308e626fd339ecc6086917b",
         "mjcfWorldTransform": "1.68062410337e-07,0.521650594559,-0.85315922148,-0.0106189949385,-0.229598990166,0.830367361454,0.507714830143,0.0881076799233,0.973285314651,0.195884410374,0.119770589284,0.0415592354141,0,0,0,1",
-        "poseSource": "MJCF robot.xml body and visual geom transforms at zero keyframe",
+        "poseSource": "MJCF robot.xml body and visual geom transforms at reference pose",
         "sourceCadPath": "cad/step/Amazing Hand Parts - Link.step",
         "sourceCadSha256": "682d87c9be4d2ac59f3996d6c2a98cb98c512b73698959d61d604a67a283ece6",
         "brepFaces": 16,
@@ -5327,7 +5327,7 @@
         "sourceMeshPath": "Demo/AHSimulation/AHSimulation/AH_Right/mjcf/assets/ph_pan_head_screw_m2x0_40_x_10__2803432263e518bbd16bccbbef8784ed.stl",
         "sourceMeshSha256": "3026c6ffc1b7012cce54aa32a0b33aab7719539ea4df675f84e34223340c05c1",
         "mjcfWorldTransform": "0.521651669568,0.853158564182,9.35659715924e-07,0.000684864587732,0.830366737543,-0.507716183139,0.229598254701,0.0883642757793,0.195884192369,-0.119769535954,-0.973285488147,0.028725268569,0,0,0,1",
-        "poseSource": "MJCF robot.xml body and visual geom transforms at zero keyframe",
+        "poseSource": "MJCF robot.xml body and visual geom transforms at reference pose",
         "geometryDetail": "visual_only_source_stl_no_mapped_step_solid"
       }
     },
@@ -5395,7 +5395,7 @@
         "sourceMeshPath": "Demo/AHSimulation/AHSimulation/AH_Right/mjcf/assets/gimbal.stl",
         "sourceMeshSha256": "54cdf9367ab1b30419c750b37c18c38d03425056beba1a56192287414496c50e",
         "mjcfWorldTransform": "-9.3565971604e-07,1.1736478549e-06,-0.999999999999,-0.0115000088028,-0.229598254701,0.973285488146,1.35712026345e-06,0.0851417582582,0.973285488147,0.229598254702,-6.41196524348e-07,0.0404999431011,0,0,0,1",
-        "poseSource": "MJCF robot.xml body and visual geom transforms at zero keyframe",
+        "poseSource": "MJCF robot.xml body and visual geom transforms at reference pose",
         "sourceCadPath": "cad/step/Amazing Hand Parts - Gimbal.step",
         "sourceCadSha256": "460519cfe9251d671675709d1e64281581efbf432d92ba94a5eba1b38f8b32e6",
         "brepFaces": 39,
@@ -5444,7 +5444,7 @@
         "sourceMeshPath": "Demo/AHSimulation/AHSimulation/AH_Right/mjcf/assets/std00333_plast_tcb_torx_2_5x8__configuration_copy_of_default.stl",
         "sourceMeshSha256": "5b16f1bdd7f88c443697e30353512139e38c2d98a333c9653f2b9cb56fb84d4a",
         "mjcfWorldTransform": "-9.3565971604e-07,-1.17364785518e-06,0.999999999999,-0.0272000441731,-0.229598254701,-0.973285488146,-1.35712026356e-06,0.0851418182869,0.973285488147,-0.229598254702,6.41196524792e-07,0.0404999421688,0,0,0,1",
-        "poseSource": "MJCF robot.xml body and visual geom transforms at zero keyframe",
+        "poseSource": "MJCF robot.xml body and visual geom transforms at reference pose",
         "geometryDetail": "visual_only_source_stl_no_mapped_step_solid"
       }
     },
@@ -5489,7 +5489,7 @@
         "sourceMeshPath": "Demo/AHSimulation/AHSimulation/AH_Right/mjcf/assets/plain_washer_large_grade_a_m2_5__9a369f0dc77bf9c598cdf3fb468977e5.stl",
         "sourceMeshSha256": "d48a6eb3cb410a29a68ad034b9e51f8fd45e8f4f0da6323a4840e6e19020e0c7",
         "mjcfWorldTransform": "-9.3565971604e-07,1.1736478549e-06,-0.999999999999,-0.0253000651708,-0.229598254701,0.973285488146,1.35712026345e-06,0.0851417868276,0.973285488147,0.229598254702,-6.41196524348e-07,0.0404999365741,0,0,0,1",
-        "poseSource": "MJCF robot.xml body and visual geom transforms at zero keyframe",
+        "poseSource": "MJCF robot.xml body and visual geom transforms at reference pose",
         "geometryDetail": "visual_only_source_stl_no_mapped_step_solid"
       }
     },
@@ -5534,7 +5534,7 @@
         "sourceMeshPath": "Demo/AHSimulation/AHSimulation/AH_Right/mjcf/assets/parallel_pin_2_x_10__fee063fca0c8b40e46bbc4ffff61d999.stl",
         "sourceMeshSha256": "01c8bb5014a46b355171bf4672a4b81602caab7d43751eefa7cef2362c12fb0f",
         "mjcfWorldTransform": "0.999999999999,-1.42180839413e-06,9.35659717764e-07,-0.00550001521007,-1.59865131533e-06,-0.973285488146,0.229598254701,0.0851417493544,5.84219299715e-07,-0.229598254702,-0.973285488147,0.0404999467688,0,0,0,1",
-        "poseSource": "MJCF robot.xml body and visual geom transforms at zero keyframe",
+        "poseSource": "MJCF robot.xml body and visual geom transforms at reference pose",
         "geometryDetail": "visual_only_source_stl_no_mapped_step_solid"
       }
     },
@@ -5609,7 +5609,7 @@
         "sourceMeshPath": "Demo/AHSimulation/AHSimulation/AH_Right/mjcf/assets/std00447_thermoplastique_m2_5x6__configuration_default.stl",
         "sourceMeshSha256": "62340db6254431a4db1fcc862c6d91dd18119a28c9af4b10d6fd4eea112e05b3",
         "mjcfWorldTransform": "-0.463335380893,-0.886183008645,-9.35659717429e-07,0.0348092312265,0.862509161694,-0.450957411994,-0.229598254701,0.1415715508,0.203465650188,-0.106381801809,0.973285488147,0.0446675159973,0,0,0,1",
-        "poseSource": "MJCF robot.xml body and visual geom transforms at zero keyframe",
+        "poseSource": "MJCF robot.xml body and visual geom transforms at reference pose",
         "geometryDetail": "visual_only_source_stl_no_mapped_step_solid"
       }
     },
@@ -5654,7 +5654,7 @@
         "sourceMeshPath": "Demo/AHSimulation/AHSimulation/AH_Right/mjcf/assets/std00447_thermoplastique_m2_5x6__configuration_default.stl",
         "sourceMeshSha256": "62340db6254431a4db1fcc862c6d91dd18119a28c9af4b10d6fd4eea112e05b3",
         "mjcfWorldTransform": "-0.463335380893,0.886183008645,9.35659715368e-07,0.0348092132618,0.862509161694,0.450957411994,0.229598254701,0.13716326431,0.203465650188,0.106381801809,-0.973285488147,0.0633545973697,0,0,0,1",
-        "poseSource": "MJCF robot.xml body and visual geom transforms at zero keyframe",
+        "poseSource": "MJCF robot.xml body and visual geom transforms at reference pose",
         "geometryDetail": "visual_only_source_stl_no_mapped_step_solid"
       }
     },
@@ -5699,7 +5699,7 @@
         "sourceMeshPath": "Demo/AHSimulation/AHSimulation/AH_Right/mjcf/assets/parallel_pin_2_x_10__fee063fca0c8b40e46bbc4ffff61d999.stl",
         "sourceMeshSha256": "01c8bb5014a46b355171bf4672a4b81602caab7d43751eefa7cef2362c12fb0f",
         "mjcfWorldTransform": "0.463335380893,-0.886183008645,9.35659715377e-07,0.0105200647406,-0.862509161694,-0.450957411994,0.229598254701,0.131593276222,-0.203465650188,-0.106381801809,-0.973285488147,0.0521771140901,0,0,0,1",
-        "poseSource": "MJCF robot.xml body and visual geom transforms at zero keyframe",
+        "poseSource": "MJCF robot.xml body and visual geom transforms at reference pose",
         "geometryDetail": "visual_only_source_stl_no_mapped_step_solid"
       }
     },
@@ -5737,7 +5737,7 @@
         "sourceMeshPath": "Demo/AHSimulation/AHSimulation/AH_Right/mjcf/assets/distal.stl",
         "sourceMeshSha256": "e3aeab19ecad616e5b859d5326c2966d8dd5db196f9217c340ed5b762e85567b",
         "mjcfWorldTransform": "-9.35659715803e-07,0.886183451337,-0.463334534193,-0.0306317556879,-0.229598254701,0.450956587913,0.862509592559,0.104814673845,0.973285488147,0.106381607409,0.20346575183,0.0458599965044,0,0,0,1",
-        "poseSource": "MJCF robot.xml body and visual geom transforms at zero keyframe",
+        "poseSource": "MJCF robot.xml body and visual geom transforms at reference pose",
         "sourceCadPath": "cad/step/Amazing Hand Parts - Distal.step",
         "sourceCadSha256": "ae09a65851c28b787eec80f31879315f6e34fe7798ca586805a6387f6917ebdf",
         "brepFaces": 39,
@@ -5779,7 +5779,7 @@
         "sourceMeshPath": "Demo/AHSimulation/AHSimulation/AH_Right/mjcf/assets/distal_shell.stl",
         "sourceMeshSha256": "0a1e136158fb5464704b68d37d30eae450c1a3b507bf694f429d914e4419557b",
         "mjcfWorldTransform": "-9.35659715803e-07,0.886183451337,-0.463334534193,-0.0306317556879,-0.229598254701,0.450956587913,0.862509592559,0.104814673845,0.973285488147,0.106381607409,0.20346575183,0.0458599965044,0,0,0,1",
-        "poseSource": "MJCF robot.xml body and visual geom transforms at zero keyframe",
+        "poseSource": "MJCF robot.xml body and visual geom transforms at reference pose",
         "sourceCadPath": "cad/step/Amazing Hand Parts - Distal_Shell.step",
         "sourceCadSha256": "b85f679bde54e8e1fe44cc4b012422d0598ad25e5e05608642f6b644d0e2e8af",
         "brepFaces": 29,
@@ -5851,7 +5851,7 @@
         "sourceMeshPath": "Demo/AHSimulation/AHSimulation/AH_Right/mjcf/assets/proximal_shell.stl",
         "sourceMeshSha256": "da46e0edefe0f245db0fc6b2230f97dd47a104da7c6c9cf10a923e8d27c742fa",
         "mjcfWorldTransform": "-9.35659715912e-07,0.518266272864,-0.855219311295,-0.0115000517873,-0.229598254701,0.83237243353,0.504421226098,0.0851762425296,0.973285488147,0.196357333226,0.118992252903,0.0403539741506,0,0,0,1",
-        "poseSource": "MJCF robot.xml body and visual geom transforms at zero keyframe",
+        "poseSource": "MJCF robot.xml body and visual geom transforms at reference pose",
         "sourceCadPath": "cad/step/Amazing Hand Parts - Proximal_Shell.step",
         "sourceCadSha256": "190c0f3b43161776c541aebc0ec82f35a19dd93396cb3baf9c8380354193cb14",
         "brepFaces": 26,
@@ -5900,7 +5900,7 @@
         "sourceMeshPath": "Demo/AHSimulation/AHSimulation/AH_Right/mjcf/assets/std00447_thermoplastique_m2_5x6__configuration_default.stl",
         "sourceMeshSha256": "62340db6254431a4db1fcc862c6d91dd18119a28c9af4b10d6fd4eea112e05b3",
         "mjcfWorldTransform": "-0.855219311295,0.518266272864,9.35659715051e-07,0.000627048206195,0.504421226098,0.83237243353,0.229598254701,0.10947880086,0.118992252903,0.196357333226,-0.973285488147,0.0581081033703,0,0,0,1",
-        "poseSource": "MJCF robot.xml body and visual geom transforms at zero keyframe",
+        "poseSource": "MJCF robot.xml body and visual geom transforms at reference pose",
         "geometryDetail": "visual_only_source_stl_no_mapped_step_solid"
       }
     },
@@ -5938,7 +5938,7 @@
         "sourceMeshPath": "Demo/AHSimulation/AHSimulation/AH_Right/mjcf/assets/proximal.stl",
         "sourceMeshSha256": "167f17b5994a179f13b0ca5887740f5f9580604ea7f767d72ff9ad3516f16485",
         "mjcfWorldTransform": "-9.35659715912e-07,0.518266272864,-0.855219311295,-0.0115000516938,-0.229598254701,0.83237243353,0.504421226098,0.085199202355,0.973285488147,0.196357333226,0.118992252903,0.0402566456018,0,0,0,1",
-        "poseSource": "MJCF robot.xml body and visual geom transforms at zero keyframe",
+        "poseSource": "MJCF robot.xml body and visual geom transforms at reference pose",
         "sourceCadPath": "cad/step/Amazing Hand Parts - Proximal.step",
         "sourceCadSha256": "979b42106da4a165b5731f92c9277bac7a038cc42d3dcb67721214c976078a1e",
         "brepFaces": 59,
@@ -5987,7 +5987,7 @@
         "sourceMeshPath": "Demo/AHSimulation/AHSimulation/AH_Right/mjcf/assets/parallel_pin_2_x_16__da4b7ddbe9d803fe3fbc70f2e822b99b.stl",
         "sourceMeshSha256": "34bf98bac12bf7d6ec7d0024f691e2aa866a7e309344a9fd4f3b8fcc49d73f7e",
         "mjcfWorldTransform": "-0.855219311295,0.518266272864,9.35659715058e-07,-0.0115000517873,0.504421226098,0.83237243353,0.229598254701,0.0851762425296,0.118992252903,0.196357333226,-0.973285488147,0.0403539741506,0,0,0,1",
-        "poseSource": "MJCF robot.xml body and visual geom transforms at zero keyframe",
+        "poseSource": "MJCF robot.xml body and visual geom transforms at reference pose",
         "geometryDetail": "visual_only_source_stl_no_mapped_step_solid"
       }
     },
@@ -6032,7 +6032,7 @@
         "sourceMeshPath": "Demo/AHSimulation/AHSimulation/AH_Right/mjcf/assets/std00447_thermoplastique_m2_5x6__configuration_default.stl",
         "sourceMeshSha256": "62340db6254431a4db1fcc862c6d91dd18119a28c9af4b10d6fd4eea112e05b3",
         "mjcfWorldTransform": "-0.855219311295,-0.518266272864,-9.35659714885e-07,0.000627070100633,0.504421226098,-0.83237243353,-0.229598254701,0.11485140002,0.118992252903,-0.196357333226,0.973285488147,0.0353332229476,0,0,0,1",
-        "poseSource": "MJCF robot.xml body and visual geom transforms at zero keyframe",
+        "poseSource": "MJCF robot.xml body and visual geom transforms at reference pose",
         "geometryDetail": "visual_only_source_stl_no_mapped_step_solid"
       }
     },
@@ -6077,7 +6077,7 @@
         "sourceMeshPath": "Demo/AHSimulation/AHSimulation/AH_Right/mjcf/assets/parallel_pin_2_x_16__da4b7ddbe9d803fe3fbc70f2e822b99b.stl",
         "sourceMeshSha256": "34bf98bac12bf7d6ec7d0024f691e2aa866a7e309344a9fd4f3b8fcc49d73f7e",
         "mjcfWorldTransform": "-0.855219311295,0.518266272864,9.35659716422e-07,0.0154497944016,0.504421226098,0.83237243353,0.229598254701,0.128459609073,0.118992252903,0.196357333226,-0.973285488147,0.0505645554783,0,0,0,1",
-        "poseSource": "MJCF robot.xml body and visual geom transforms at zero keyframe",
+        "poseSource": "MJCF robot.xml body and visual geom transforms at reference pose",
         "geometryDetail": "visual_only_source_stl_no_mapped_step_solid"
       }
     },
@@ -6152,7 +6152,7 @@
         "sourceMeshPath": "Demo/AHSimulation/AHSimulation/AH_Right/mjcf/assets/rotule_ball.stl",
         "sourceMeshSha256": "c78afd69e2d4c0fada853805771e25fc0547dd85b1764e3e58d8bf5b1188c64e",
         "mjcfWorldTransform": "-5.55110975375e-17,4.87548e-17,-1,-0.00065,0.233444472133,-0.972370134481,2.47382893744e-17,0.0510573776393,-0.972370134481,-0.233444472133,1.50550566004e-16,0.0436810506724,0,0,0,1",
-        "poseSource": "MJCF robot.xml body and visual geom transforms at zero keyframe",
+        "poseSource": "MJCF robot.xml body and visual geom transforms at reference pose",
         "geometryDetail": "visual_only_source_stl_no_mapped_step_solid"
       }
     },
@@ -6197,7 +6197,7 @@
         "sourceMeshPath": "Demo/AHSimulation/AHSimulation/AH_Right/mjcf/assets/custom_servo_horn.stl",
         "sourceMeshSha256": "ac1bf3bf06f64f2b8b85e48c1605a92c0fbd5643f0a01345aad81db8bb850dfa",
         "mjcfWorldTransform": "1.11022302463e-16,0,1,-0.00505,0.233444472133,0.972370134481,-1.11022302463e-16,0.0522246,-0.972370134481,0.233444472133,0,0.0388192,0,0,0,1",
-        "poseSource": "MJCF robot.xml body and visual geom transforms at zero keyframe",
+        "poseSource": "MJCF robot.xml body and visual geom transforms at reference pose",
         "geometryDetail": "visual_only_source_stl_no_mapped_step_solid"
       }
     },
@@ -6242,7 +6242,7 @@
         "sourceMeshPath": "Demo/AHSimulation/AHSimulation/AH_Right/mjcf/assets/ph_pan_head_screw_m2x0_40_x_10__2803432263e518bbd16bccbbef8784ed.stl",
         "sourceMeshSha256": "3026c6ffc1b7012cce54aa32a0b33aab7719539ea4df675f84e34223340c05c1",
         "mjcfWorldTransform": "-7.98464730232e-20,1.20964475288e-16,1,0.00385,-0.972370134481,0.233444472133,-1.13420888075e-16,0.0510573776393,-0.233444472133,-0.972370134481,9.64883220945e-18,0.0436810506724,0,0,0,1",
-        "poseSource": "MJCF robot.xml body and visual geom transforms at zero keyframe",
+        "poseSource": "MJCF robot.xml body and visual geom transforms at reference pose",
         "geometryDetail": "visual_only_source_stl_no_mapped_step_solid"
       }
     },
@@ -6317,7 +6317,7 @@
         "sourceMeshPath": "Demo/AHSimulation/AHSimulation/AH_Right/mjcf/assets/rotule_lever.stl",
         "sourceMeshSha256": "e50867e9e235a312d5b3aa279aae7cc8a29c705ef0dbfb6d89b0bb30364c5f84",
         "mjcfWorldTransform": "0.727188999579,-0.0404504256822,-0.685244424971,-0.00065,0.0768627628051,-0.987186087149,0.139841857226,0.0510573776393,-0.682120425281,-0.154361239956,-0.714761731638,0.0436810506724,0,0,0,1",
-        "poseSource": "MJCF robot.xml body and visual geom transforms at zero keyframe",
+        "poseSource": "MJCF robot.xml body and visual geom transforms at reference pose",
         "geometryDetail": "visual_only_source_stl_no_mapped_step_solid"
       }
     },
@@ -6362,7 +6362,7 @@
         "sourceMeshPath": "Demo/AHSimulation/AHSimulation/AH_Right/mjcf/assets/rotule_lever.stl",
         "sourceMeshSha256": "e50867e9e235a312d5b3aa279aae7cc8a29c705ef0dbfb6d89b0bb30364c5f84",
         "mjcfWorldTransform": "-0.685244424971,0.0404504256822,0.727188999579,0.000684864047514,0.139841857226,0.987186087149,0.0768627628051,0.0836345185153,-0.714761731638,0.154361239956,-0.682120425281,0.0487749715909,0,0,0,1",
-        "poseSource": "MJCF robot.xml body and visual geom transforms at zero keyframe",
+        "poseSource": "MJCF robot.xml body and visual geom transforms at reference pose",
         "geometryDetail": "visual_only_source_stl_no_mapped_step_solid"
       }
     },
@@ -6407,7 +6407,7 @@
         "sourceMeshPath": "Demo/AHSimulation/AHSimulation/AH_Right/mjcf/assets/m2_rod_l18.stl",
         "sourceMeshSha256": "f78dcdda6669f36df4de6241f7869362e80fc4e7bd9fa0cf68eb22564d5d131e",
         "mjcfWorldTransform": "0.685244424971,-0.0404504256822,0.727188999579,-0.000660112606421,-0.139841857226,-0.987186087149,0.0768627628051,0.0508105811175,0.714761731638,-0.154361239956,-0.682120425281,0.0436424603624,0,0,0,1",
-        "poseSource": "MJCF robot.xml body and visual geom transforms at zero keyframe",
+        "poseSource": "MJCF robot.xml body and visual geom transforms at reference pose",
         "geometryDetail": "visual_only_source_stl_no_mapped_step_solid"
       }
     },
@@ -6445,7 +6445,7 @@
         "sourceMeshPath": "Demo/AHSimulation/AHSimulation/AH_Right/mjcf/assets/spacer.stl",
         "sourceMeshSha256": "216a38b439575331c784abe34b81b6ecca092a816588dd06ed24c9bd45cd2cc8",
         "mjcfWorldTransform": "0.685244424971,-0.0404504256822,0.727188999579,-0.00065,-0.139841857226,-0.987186087149,0.0768627628051,0.0510573776393,0.714761731638,-0.154361239956,-0.682120425281,0.0436810506724,0,0,0,1",
-        "poseSource": "MJCF robot.xml body and visual geom transforms at zero keyframe",
+        "poseSource": "MJCF robot.xml body and visual geom transforms at reference pose",
         "sourceCadPath": "cad/step/BallJoint_Rod - Spacer.step",
         "sourceCadSha256": "9e9932f4753cfff536b4e4ddc9f6d48f478dcb93b1a46ce3c7747e9aa91ccf5c",
         "brepFaces": 4,
@@ -6524,7 +6524,7 @@
         "sourceMeshPath": "Demo/AHSimulation/AHSimulation/AH_Right/mjcf/assets/rotule_ball.stl",
         "sourceMeshSha256": "c78afd69e2d4c0fada853805771e25fc0547dd85b1764e3e58d8bf5b1188c64e",
         "mjcfWorldTransform": "-0.342027541788,0.939689927933,2.08014183383e-15,0.00141116670894,-1.60553008113e-15,1.62926757157e-15,-1,0.04055,-0.939689927933,-0.342027541788,9.51446063808e-16,-0.00303496036034,0,0,0,1",
-        "poseSource": "MJCF robot.xml body and visual geom transforms at zero keyframe",
+        "poseSource": "MJCF robot.xml body and visual geom transforms at reference pose",
         "geometryDetail": "visual_only_source_stl_no_mapped_step_solid"
       }
     },
@@ -6569,7 +6569,7 @@
         "sourceMeshPath": "Demo/AHSimulation/AHSimulation/AH_Right/mjcf/assets/custom_servo_horn.stl",
         "sourceMeshSha256": "ac1bf3bf06f64f2b8b85e48c1605a92c0fbd5643f0a01345aad81db8bb850dfa",
         "mjcfWorldTransform": "-0.342027541788,-0.939689927933,-2.05640888473e-15,-0.000298971,-1.53614108113e-15,-1.62926757157e-15,1,0.03615,-0.939689927933,0.342027541788,-8.86241919399e-16,-0.00773341,0,0,0,1",
-        "poseSource": "MJCF robot.xml body and visual geom transforms at zero keyframe",
+        "poseSource": "MJCF robot.xml body and visual geom transforms at reference pose",
         "geometryDetail": "visual_only_source_stl_no_mapped_step_solid"
       }
     },
@@ -6614,7 +6614,7 @@
         "sourceMeshPath": "Demo/AHSimulation/AHSimulation/AH_Right/mjcf/assets/ph_pan_head_screw_m2x0_40_x_10__2803432263e518bbd16bccbbef8784ed.stl",
         "sourceMeshSha256": "3026c6ffc1b7012cce54aa32a0b33aab7719539ea4df675f84e34223340c05c1",
         "mjcfWorldTransform": "0.939689927933,-0.342027541788,-2.09335456261e-15,0.00141116670894,1.67039105076e-15,-1.53117761732e-15,1,0.04505,-0.342027541788,-0.939689927933,-8.67512439957e-16,-0.00303496036034,0,0,0,1",
-        "poseSource": "MJCF robot.xml body and visual geom transforms at zero keyframe",
+        "poseSource": "MJCF robot.xml body and visual geom transforms at reference pose",
         "geometryDetail": "visual_only_source_stl_no_mapped_step_solid"
       }
     },
@@ -6689,7 +6689,7 @@
         "sourceMeshPath": "Demo/AHSimulation/AHSimulation/AH_Right/mjcf/assets/rotule_lever.stl",
         "sourceMeshSha256": "e50867e9e235a312d5b3aa279aae7cc8a29c705ef0dbfb6d89b0bb30364c5f84",
         "mjcfWorldTransform": "-0.0829603127661,0.89936650337,-0.429252232517,0.0310902613202,0.993409749035,0.0404504034934,-0.107241947852,0.0418848633153,-0.0790863896486,-0.435320178113,-0.896795230529,-0.0174005262381,0,0,0,1",
-        "poseSource": "MJCF robot.xml body and visual geom transforms at zero keyframe",
+        "poseSource": "MJCF robot.xml body and visual geom transforms at reference pose",
         "geometryDetail": "visual_only_source_stl_no_mapped_step_solid"
       }
     },
@@ -6734,7 +6734,7 @@
         "sourceMeshPath": "Demo/AHSimulation/AHSimulation/AH_Right/mjcf/assets/rotule_lever.stl",
         "sourceMeshSha256": "e50867e9e235a312d5b3aa279aae7cc8a29c705ef0dbfb6d89b0bb30364c5f84",
         "mjcfWorldTransform": "-0.429252232517,-0.89936650337,-0.0829603127661,0.00141116670894,-0.107241947852,-0.0404504034934,0.993409749035,0.04055,-0.896795230529,0.435320178113,-0.0790863896486,-0.00303496036034,0,0,0,1",
-        "poseSource": "MJCF robot.xml body and visual geom transforms at zero keyframe",
+        "poseSource": "MJCF robot.xml body and visual geom transforms at reference pose",
         "geometryDetail": "visual_only_source_stl_no_mapped_step_solid"
       }
     },
@@ -6779,7 +6779,7 @@
         "sourceMeshPath": "Demo/AHSimulation/AHSimulation/AH_Right/mjcf/assets/m2_rod_l18.stl",
         "sourceMeshSha256": "f78dcdda6669f36df4de6241f7869362e80fc4e7bd9fa0cf68eb22564d5d131e",
         "mjcfWorldTransform": "0.429252232517,0.89936650337,-0.0829603127661,0.031315102946,0.107241947852,0.0404504034934,0.993409749035,0.0418949759162,0.896795230529,-0.435320178113,-0.0790863896486,-0.0175093562826,0,0,0,1",
-        "poseSource": "MJCF robot.xml body and visual geom transforms at zero keyframe",
+        "poseSource": "MJCF robot.xml body and visual geom transforms at reference pose",
         "geometryDetail": "visual_only_source_stl_no_mapped_step_solid"
       }
     },
@@ -6817,7 +6817,7 @@
         "sourceMeshPath": "Demo/AHSimulation/AHSimulation/AH_Right/mjcf/assets/spacer.stl",
         "sourceMeshSha256": "216a38b439575331c784abe34b81b6ecca092a816588dd06ed24c9bd45cd2cc8",
         "mjcfWorldTransform": "0.429252232517,0.89936650337,-0.0829603127661,0.0310902613202,0.107241947852,0.0404504034934,0.993409749035,0.0418848633153,0.896795230529,-0.435320178113,-0.0790863896486,-0.0174005262381,0,0,0,1",
-        "poseSource": "MJCF robot.xml body and visual geom transforms at zero keyframe",
+        "poseSource": "MJCF robot.xml body and visual geom transforms at reference pose",
         "sourceCadPath": "cad/step/BallJoint_Rod - Spacer.step",
         "sourceCadSha256": "9e9932f4753cfff536b4e4ddc9f6d48f478dcb93b1a46ce3c7747e9aa91ccf5c",
         "brepFaces": 4,
@@ -6896,7 +6896,7 @@
         "sourceMeshPath": "Demo/AHSimulation/AHSimulation/AH_Right/mjcf/assets/rotule_ball.stl",
         "sourceMeshSha256": "c78afd69e2d4c0fada853805771e25fc0547dd85b1764e3e58d8bf5b1188c64e",
         "mjcfWorldTransform": "-0.490890325623,0.802855000229,-0.338305389873,0.0310902613202,0.853160426941,0.521648623023,1.64546954525e-08,0.0418848633153,0.176476553999,-0.288628762783,-0.941036377184,-0.0174005262381,0,0,0,1",
-        "poseSource": "MJCF robot.xml body and visual geom transforms at zero keyframe",
+        "poseSource": "MJCF robot.xml body and visual geom transforms at reference pose",
         "geometryDetail": "visual_only_source_stl_no_mapped_step_solid"
       }
     },
@@ -6934,7 +6934,7 @@
         "sourceMeshPath": "Demo/AHSimulation/AHSimulation/AH_Right/mjcf/assets/link.stl",
         "sourceMeshSha256": "77acb1b7675a799fed66ca06224d484dc371c76c3308e626fd339ecc6086917b",
         "mjcfWorldTransform": "-0.338306764799,0.802854768067,0.49088975777,0.0309047761918,7.97396200987e-08,0.521648313002,-0.853160616497,0.0305810173784,-0.941035882892,-0.288629968878,-0.176477217154,-0.0258882426966,0,0,0,1",
-        "poseSource": "MJCF robot.xml body and visual geom transforms at zero keyframe",
+        "poseSource": "MJCF robot.xml body and visual geom transforms at reference pose",
         "sourceCadPath": "cad/step/Amazing Hand Parts - Link.step",
         "sourceCadSha256": "682d87c9be4d2ac59f3996d6c2a98cb98c512b73698959d61d604a67a283ece6",
         "brepFaces": 16,
@@ -6983,7 +6983,7 @@
         "sourceMeshPath": "Demo/AHSimulation/AHSimulation/AH_Right/mjcf/assets/ph_pan_head_screw_m2x0_40_x_10__2803432263e518bbd16bccbbef8784ed.stl",
         "sourceMeshSha256": "3026c6ffc1b7012cce54aa32a0b33aab7719539ea4df675f84e34223340c05c1",
         "mjcfWorldTransform": "0.802855139562,0.49089013192,-0.338305340279,0.0241211671653,0.521648388066,-0.853160570601,-4.6255839257e-08,0.0418848667299,-0.288628799857,-0.176476398294,-0.941036395013,-0.0367858893062,0,0,0,1",
-        "poseSource": "MJCF robot.xml body and visual geom transforms at zero keyframe",
+        "poseSource": "MJCF robot.xml body and visual geom transforms at reference pose",
         "geometryDetail": "visual_only_source_stl_no_mapped_step_solid"
       }
     },
@@ -7028,7 +7028,7 @@
         "sourceMeshPath": "Demo/AHSimulation/AHSimulation/AH_Right/mjcf/assets/ph_pan_head_screw_m2x0_40_x_10__2803432263e518bbd16bccbbef8784ed.stl",
         "sourceMeshSha256": "3026c6ffc1b7012cce54aa32a0b33aab7719539ea4df675f84e34223340c05c1",
         "mjcfWorldTransform": "0.802855139562,-0.49089013192,0.338305340279,0.0326126362474,0.521648388066,0.853160570601,4.62558392457e-08,0.0418848633629,-0.288628799857,0.176476398294,0.941036395013,-0.0131658614792,0,0,0,1",
-        "poseSource": "MJCF robot.xml body and visual geom transforms at zero keyframe",
+        "poseSource": "MJCF robot.xml body and visual geom transforms at reference pose",
         "geometryDetail": "visual_only_source_stl_no_mapped_step_solid"
       }
     },
@@ -7073,7 +7073,7 @@
         "sourceMeshPath": "Demo/AHSimulation/AHSimulation/AH_Right/mjcf/assets/rotule_ball.stl",
         "sourceMeshSha256": "c78afd69e2d4c0fada853805771e25fc0547dd85b1764e3e58d8bf5b1188c64e",
         "mjcfWorldTransform": "-0.490890325623,-0.802855000229,0.338305389873,0.0256435313517,0.853160426941,-0.521648623023,-1.64546954525e-08,0.0418848564408,0.176476553999,0.288628762783,0.941036377184,-0.032551229321,0,0,0,1",
-        "poseSource": "MJCF robot.xml body and visual geom transforms at zero keyframe",
+        "poseSource": "MJCF robot.xml body and visual geom transforms at reference pose",
         "geometryDetail": "visual_only_source_stl_no_mapped_step_solid"
       }
     },
@@ -7148,7 +7148,7 @@
         "sourceMeshPath": "Demo/AHSimulation/AHSimulation/AH_Right/mjcf/assets/parallel_pin_2_x_10__fee063fca0c8b40e46bbc4ffff61d999.stl",
         "sourceMeshSha256": "01c8bb5014a46b355171bf4672a4b81602caab7d43751eefa7cef2362c12fb0f",
         "mjcfWorldTransform": "-2.96201239092e-07,-0.941036395013,0.338305340279,0.0280778434085,1,-2.98131552667e-07,4.62558393884e-08,0.0356999996278,5.73310680041e-08,0.338305340279,0.941036395013,-0.0245000083317,0,0,0,1",
-        "poseSource": "MJCF robot.xml body and visual geom transforms at zero keyframe",
+        "poseSource": "MJCF robot.xml body and visual geom transforms at reference pose",
         "geometryDetail": "visual_only_source_stl_no_mapped_step_solid"
       }
     },
@@ -7193,7 +7193,7 @@
         "sourceMeshPath": "Demo/AHSimulation/AHSimulation/AH_Right/mjcf/assets/plain_washer_large_grade_a_m2_5__9a369f0dc77bf9c598cdf3fb468977e5.stl",
         "sourceMeshSha256": "d48a6eb3cb410a29a68ad034b9e51f8fd45e8f4f0da6323a4840e6e19020e0c7",
         "mjcfWorldTransform": "-0.338305340279,0.941036395013,-1.77775109578e-07,0.0280778844565,-4.62558392457e-08,-2.05543279896e-07,-1,0.0159000018319,-0.941036395013,-0.338305340279,1.13064817453e-07,-0.0245000221153,0,0,0,1",
-        "poseSource": "MJCF robot.xml body and visual geom transforms at zero keyframe",
+        "poseSource": "MJCF robot.xml body and visual geom transforms at reference pose",
         "geometryDetail": "visual_only_source_stl_no_mapped_step_solid"
       }
     },
@@ -7231,7 +7231,7 @@
         "sourceMeshPath": "Demo/AHSimulation/AHSimulation/AH_Right/mjcf/assets/gimbal.stl",
         "sourceMeshSha256": "54cdf9367ab1b30419c750b37c18c38d03425056beba1a56192287414496c50e",
         "mjcfWorldTransform": "-0.338305340279,0.941036395013,-1.77775109578e-07,0.0280778420854,-4.62558392457e-08,-2.05543279896e-07,-1,0.02970000272,-0.941036395013,-0.338305340279,1.13064817453e-07,-0.0245000075612,0,0,0,1",
-        "poseSource": "MJCF robot.xml body and visual geom transforms at zero keyframe",
+        "poseSource": "MJCF robot.xml body and visual geom transforms at reference pose",
         "sourceCadPath": "cad/step/Amazing Hand Parts - Gimbal.step",
         "sourceCadSha256": "460519cfe9251d671675709d1e64281581efbf432d92ba94a5eba1b38f8b32e6",
         "brepFaces": 39,
@@ -7280,7 +7280,7 @@
         "sourceMeshPath": "Demo/AHSimulation/AHSimulation/AH_Right/mjcf/assets/std00333_plast_tcb_torx_2_5x8__configuration_copy_of_default.stl",
         "sourceMeshSha256": "5b16f1bdd7f88c443697e30353512139e38c2d98a333c9653f2b9cb56fb84d4a",
         "mjcfWorldTransform": "-0.338305340279,-0.941036395013,1.77775109578e-07,0.028077827346,-4.62558392457e-08,2.05543279896e-07,1,0.0139999706647,-0.941036395013,0.338305340279,-1.13064817453e-07,-0.0245000014906,0,0,0,1",
-        "poseSource": "MJCF robot.xml body and visual geom transforms at zero keyframe",
+        "poseSource": "MJCF robot.xml body and visual geom transforms at reference pose",
         "geometryDetail": "visual_only_source_stl_no_mapped_step_solid"
       }
     },
@@ -7348,7 +7348,7 @@
         "sourceMeshPath": "Demo/AHSimulation/AHSimulation/AH_Right/mjcf/assets/distal_shell.stl",
         "sourceMeshSha256": "0a1e136158fb5464704b68d37d30eae450c1a3b507bf694f429d914e4419557b",
         "mjcfWorldTransform": "-0.338305340279,0.436021068165,0.833927529738,0.0470172684382,-4.62558393728e-08,0.88617988306,-0.463341358892,0.0105683789269,-0.941036395013,-0.15675089466,-0.299799366719,-0.0320526631354,0,0,0,1",
-        "poseSource": "MJCF robot.xml body and visual geom transforms at zero keyframe",
+        "poseSource": "MJCF robot.xml body and visual geom transforms at reference pose",
         "sourceCadPath": "cad/step/Amazing Hand Parts - Distal_Shell.step",
         "sourceCadSha256": "b85f679bde54e8e1fe44cc4b012422d0598ad25e5e05608642f6b644d0e2e8af",
         "brepFaces": 29,
@@ -7397,7 +7397,7 @@
         "sourceMeshPath": "Demo/AHSimulation/AHSimulation/AH_Right/mjcf/assets/std00447_thermoplastique_m2_5x6__configuration_default.stl",
         "sourceMeshSha256": "62340db6254431a4db1fcc862c6d91dd18119a28c9af4b10d6fd4eea112e05b3",
         "mjcfWorldTransform": "0.833928035166,0.43602010149,0.338305340279,0.0771777883632,-0.463340331647,0.886180420157,4.62558395001e-08,0.0760089639184,-0.299799548421,-0.156750547137,0.941036395013,-0.0530969798995,0,0,0,1",
-        "poseSource": "MJCF robot.xml body and visual geom transforms at zero keyframe",
+        "poseSource": "MJCF robot.xml body and visual geom transforms at reference pose",
         "geometryDetail": "visual_only_source_stl_no_mapped_step_solid"
       }
     },
@@ -7442,7 +7442,7 @@
         "sourceMeshPath": "Demo/AHSimulation/AHSimulation/AH_Right/mjcf/assets/parallel_pin_2_x_10__fee063fca0c8b40e46bbc4ffff61d999.stl",
         "sourceMeshSha256": "01c8bb5014a46b355171bf4672a4b81602caab7d43751eefa7cef2362c12fb0f",
         "mjcfWorldTransform": "-0.833928035166,-0.43602010149,0.338305340279,0.0729088367071,0.463340331647,-0.886180420157,4.62558393574e-08,0.0517199228975,0.299799548421,0.156750547137,0.941036395013,-0.0413607597865,0,0,0,1",
-        "poseSource": "MJCF robot.xml body and visual geom transforms at zero keyframe",
+        "poseSource": "MJCF robot.xml body and visual geom transforms at reference pose",
         "geometryDetail": "visual_only_source_stl_no_mapped_step_solid"
       }
     },
@@ -7480,7 +7480,7 @@
         "sourceMeshPath": "Demo/AHSimulation/AHSimulation/AH_Right/mjcf/assets/distal.stl",
         "sourceMeshSha256": "e3aeab19ecad616e5b859d5326c2966d8dd5db196f9217c340ed5b762e85567b",
         "mjcfWorldTransform": "-0.338305340279,0.436021068165,0.833927529738,0.0470172684382,-4.62558393728e-08,0.88617988306,-0.463341358892,0.0105683789269,-0.941036395013,-0.15675089466,-0.299799366719,-0.0320526631354,0,0,0,1",
-        "poseSource": "MJCF robot.xml body and visual geom transforms at zero keyframe",
+        "poseSource": "MJCF robot.xml body and visual geom transforms at reference pose",
         "sourceCadPath": "cad/step/Amazing Hand Parts - Distal.step",
         "sourceCadSha256": "ae09a65851c28b787eec80f31879315f6e34fe7798ca586805a6387f6917ebdf",
         "brepFaces": 39,
@@ -7529,7 +7529,7 @@
         "sourceMeshPath": "Demo/AHSimulation/AHSimulation/AH_Right/mjcf/assets/std00447_thermoplastique_m2_5x6__configuration_default.stl",
         "sourceMeshSha256": "62340db6254431a4db1fcc862c6d91dd18119a28c9af4b10d6fd4eea112e05b3",
         "mjcfWorldTransform": "0.833928035166,-0.43602010149,-0.338305340279,0.0836732508966,-0.463340331647,-0.886180420157,-4.62558392339e-08,0.0760089648066,-0.299799548421,0.156750547137,-0.941036395013,-0.0350290811153,0,0,0,1",
-        "poseSource": "MJCF robot.xml body and visual geom transforms at zero keyframe",
+        "poseSource": "MJCF robot.xml body and visual geom transforms at reference pose",
         "geometryDetail": "visual_only_source_stl_no_mapped_step_solid"
       }
     },
@@ -7604,7 +7604,7 @@
         "sourceMeshPath": "Demo/AHSimulation/AHSimulation/AH_Right/mjcf/assets/std00447_thermoplastique_m2_5x6__configuration_default.stl",
         "sourceMeshSha256": "62340db6254431a4db1fcc862c6d91dd18119a28c9af4b10d6fd4eea112e05b3",
         "mjcfWorldTransform": "0.487704503942,-0.804794267855,-0.338305340279,0.0581814120827,-0.85522120104,-0.518263154479,-4.62558478562e-08,0.041827008174,-0.175331155604,0.289325921991,-0.941036395013,-0.0227298471571,0,0,0,1",
-        "poseSource": "MJCF robot.xml body and visual geom transforms at zero keyframe",
+        "poseSource": "MJCF robot.xml body and visual geom transforms at reference pose",
         "geometryDetail": "visual_only_source_stl_no_mapped_step_solid"
       }
     },
@@ -7649,7 +7649,7 @@
         "sourceMeshPath": "Demo/AHSimulation/AHSimulation/AH_Right/mjcf/assets/parallel_pin_2_x_16__da4b7ddbe9d803fe3fbc70f2e822b99b.stl",
         "sourceMeshSha256": "34bf98bac12bf7d6ec7d0024f691e2aa866a7e309344a9fd4f3b8fcc49d73f7e",
         "mjcfWorldTransform": "0.487704503942,0.804794267855,0.338305340279,0.02812859355,-0.85522120104,0.518263154479,4.62558389058e-08,0.0296999978026,-0.175331155604,-0.289325921991,0.941036395013,-0.0243588706966,0,0,0,1",
-        "poseSource": "MJCF robot.xml body and visual geom transforms at zero keyframe",
+        "poseSource": "MJCF robot.xml body and visual geom transforms at reference pose",
         "geometryDetail": "visual_only_source_stl_no_mapped_step_solid"
       }
     },
@@ -7694,7 +7694,7 @@
         "sourceMeshPath": "Demo/AHSimulation/AHSimulation/AH_Right/mjcf/assets/parallel_pin_2_x_16__da4b7ddbe9d803fe3fbc70f2e822b99b.stl",
         "sourceMeshSha256": "34bf98bac12bf7d6ec7d0024f691e2aa866a7e309344a9fd4f3b8fcc49d73f7e",
         "mjcfWorldTransform": "0.487704503942,0.804794267855,0.338305340279,0.0699778954785,-0.85522120104,0.518263154479,4.62558368527e-08,0.0566496818355,-0.175331155604,-0.289325921991,0.941036395013,-0.0394038186402,0,0,0,1",
-        "poseSource": "MJCF robot.xml body and visual geom transforms at zero keyframe",
+        "poseSource": "MJCF robot.xml body and visual geom transforms at reference pose",
         "geometryDetail": "visual_only_source_stl_no_mapped_step_solid"
       }
     },
@@ -7732,7 +7732,7 @@
         "sourceMeshPath": "Demo/AHSimulation/AHSimulation/AH_Right/mjcf/assets/proximal_shell.stl",
         "sourceMeshSha256": "da46e0edefe0f245db0fc6b2230f97dd47a104da7c6c9cf10a923e8d27c742fa",
         "mjcfWorldTransform": "-0.338305340279,0.804794267855,0.487704503942,0.02812859355,-4.62558388724e-08,0.518263154479,-0.85522120104,0.0296999978026,-0.941036395013,-0.289325921991,-0.175331155604,-0.0243588706966,0,0,0,1",
-        "poseSource": "MJCF robot.xml body and visual geom transforms at zero keyframe",
+        "poseSource": "MJCF robot.xml body and visual geom transforms at reference pose",
         "sourceCadPath": "cad/step/Amazing Hand Parts - Proximal_Shell.step",
         "sourceCadSha256": "190c0f3b43161776c541aebc0ec82f35a19dd93396cb3baf9c8380354193cb14",
         "brepFaces": 26,
@@ -7774,7 +7774,7 @@
         "sourceMeshPath": "Demo/AHSimulation/AHSimulation/AH_Right/mjcf/assets/proximal.stl",
         "sourceMeshSha256": "167f17b5994a179f13b0ca5887740f5f9580604ea7f767d72ff9ad3516f16485",
         "mjcfWorldTransform": "-0.338305340279,0.804794267855,0.487704503942,0.0281624240841,-4.62558388724e-08,0.518263154479,-0.85522120104,0.0296999978072,-0.941036395013,-0.289325921991,-0.175331155604,-0.0242647670571,0,0,0,1",
-        "poseSource": "MJCF robot.xml body and visual geom transforms at zero keyframe",
+        "poseSource": "MJCF robot.xml body and visual geom transforms at reference pose",
         "sourceCadPath": "cad/step/Amazing Hand Parts - Proximal.step",
         "sourceCadSha256": "979b42106da4a165b5731f92c9277bac7a038cc42d3dcb67721214c976078a1e",
         "brepFaces": 59,
@@ -7823,7 +7823,7 @@
         "sourceMeshPath": "Demo/AHSimulation/AHSimulation/AH_Right/mjcf/assets/std00447_thermoplastique_m2_5x6__configuration_default.stl",
         "sourceMeshSha256": "62340db6254431a4db1fcc862c6d91dd18119a28c9af4b10d6fd4eea112e05b3",
         "mjcfWorldTransform": "0.487704503942,0.804794267855,0.338305340279,0.0502650671202,-0.85522120104,0.518263154479,4.62558459888e-08,0.0418270070916,-0.175331155604,-0.289325921991,0.941036395013,-0.0447500988004,0,0,0,1",
-        "poseSource": "MJCF robot.xml body and visual geom transforms at zero keyframe",
+        "poseSource": "MJCF robot.xml body and visual geom transforms at reference pose",
         "geometryDetail": "visual_only_source_stl_no_mapped_step_solid"
       }
     },
@@ -7898,7 +7898,7 @@
         "sourceMeshPath": "Demo/AHSimulation/AHSimulation/AH_Right/mjcf/assets/ph_pan_head_screw_m2x0_40_x_10__2803432263e518bbd16bccbbef8784ed.stl",
         "sourceMeshSha256": "3026c6ffc1b7012cce54aa32a0b33aab7719539ea4df675f84e34223340c05c1",
         "mjcfWorldTransform": "-0.939692393661,0.342020767347,-7.05110070031e-16,-0.00614751383673,-1.5006864039e-15,-2.06149332524e-15,1,0.04505,0.342020767347,0.939692393661,2.45043551272e-15,-0.0238021619683,0,0,0,1",
-        "poseSource": "MJCF robot.xml body and visual geom transforms at zero keyframe",
+        "poseSource": "MJCF robot.xml body and visual geom transforms at reference pose",
         "geometryDetail": "visual_only_source_stl_no_mapped_step_solid"
       }
     },
@@ -7943,7 +7943,7 @@
         "sourceMeshPath": "Demo/AHSimulation/AHSimulation/AH_Right/mjcf/assets/rotule_ball.stl",
         "sourceMeshSha256": "c78afd69e2d4c0fada853805771e25fc0547dd85b1764e3e58d8bf5b1188c64e",
         "mjcfWorldTransform": "0.342020767347,-0.939692393661,9.67404272762e-16,-0.00614751383673,-2.07725939751e-15,-1.78555252463e-15,-1,0.04055,0.939692393661,0.342020767347,-2.56268090011e-15,-0.0238021619683,0,0,0,1",
-        "poseSource": "MJCF robot.xml body and visual geom transforms at zero keyframe",
+        "poseSource": "MJCF robot.xml body and visual geom transforms at reference pose",
         "geometryDetail": "visual_only_source_stl_no_mapped_step_solid"
       }
     },
@@ -7988,7 +7988,7 @@
         "sourceMeshPath": "Demo/AHSimulation/AHSimulation/AH_Right/mjcf/assets/custom_servo_horn.stl",
         "sourceMeshSha256": "ac1bf3bf06f64f2b8b85e48c1605a92c0fbd5643f0a01345aad81db8bb850dfa",
         "mjcfWorldTransform": "0.342020767347,0.939692393661,-1.51521144812e-15,-0.00443741,-1.74419339751e-15,2.24729052463e-15,1,0.03615,0.939692393661,-0.342020767347,2.4076252984e-15,-0.0191037,0,0,0,1",
-        "poseSource": "MJCF robot.xml body and visual geom transforms at zero keyframe",
+        "poseSource": "MJCF robot.xml body and visual geom transforms at reference pose",
         "geometryDetail": "visual_only_source_stl_no_mapped_step_solid"
       }
     },
@@ -8063,7 +8063,7 @@
         "sourceMeshPath": "Demo/AHSimulation/AHSimulation/AH_Right/mjcf/assets/rotule_lever.stl",
         "sourceMeshSha256": "e50867e9e235a312d5b3aa279aae7cc8a29c705ef0dbfb6d89b0bb30364c5f84",
         "mjcfWorldTransform": "-0.0384931848192,0.963365711444,-0.265414356689,0.0256435546409,0.99917972246,0.0404503956884,0.00190989855498,0.0418848630577,0.0125760465297,-0.265123125175,-0.964132548746,-0.0325512250991,0,0,0,1",
-        "poseSource": "MJCF robot.xml body and visual geom transforms at zero keyframe",
+        "poseSource": "MJCF robot.xml body and visual geom transforms at reference pose",
         "geometryDetail": "visual_only_source_stl_no_mapped_step_solid"
       }
     },
@@ -8108,7 +8108,7 @@
         "sourceMeshPath": "Demo/AHSimulation/AHSimulation/AH_Right/mjcf/assets/rotule_lever.stl",
         "sourceMeshSha256": "e50867e9e235a312d5b3aa279aae7cc8a29c705ef0dbfb6d89b0bb30364c5f84",
         "mjcfWorldTransform": "-0.265414356689,-0.963365711444,-0.0384931848192,-0.00614751383673,0.00190989855498,-0.0404503956884,0.99917972246,0.04055,-0.964132548746,0.265123125175,0.0125760465297,-0.0238021619683,0,0,0,1",
-        "poseSource": "MJCF robot.xml body and visual geom transforms at zero keyframe",
+        "poseSource": "MJCF robot.xml body and visual geom transforms at reference pose",
         "geometryDetail": "visual_only_source_stl_no_mapped_step_solid"
       }
     },
@@ -8153,7 +8153,7 @@
         "sourceMeshPath": "Demo/AHSimulation/AHSimulation/AH_Right/mjcf/assets/m2_rod_l18.stl",
         "sourceMeshSha256": "f78dcdda6669f36df4de6241f7869362e80fc4e7bd9fa0cf68eb22564d5d131e",
         "mjcfWorldTransform": "0.265414356689,0.963365711444,-0.0384931848192,0.0258843960688,-0.00190989855498,0.0404503956884,0.99917972246,0.0418949756566,0.964132548746,-0.265123125175,0.0125760465297,-0.0326175058804,0,0,0,1",
-        "poseSource": "MJCF robot.xml body and visual geom transforms at zero keyframe",
+        "poseSource": "MJCF robot.xml body and visual geom transforms at reference pose",
         "geometryDetail": "visual_only_source_stl_no_mapped_step_solid"
       }
     },
@@ -8191,7 +8191,7 @@
         "sourceMeshPath": "Demo/AHSimulation/AHSimulation/AH_Right/mjcf/assets/spacer.stl",
         "sourceMeshSha256": "216a38b439575331c784abe34b81b6ecca092a816588dd06ed24c9bd45cd2cc8",
         "mjcfWorldTransform": "0.265414356689,0.963365711444,-0.0384931848192,0.0256435546409,-0.00190989855498,0.0404503956884,0.99917972246,0.0418848630577,0.964132548746,-0.265123125175,0.0125760465297,-0.0325512250991,0,0,0,1",
-        "poseSource": "MJCF robot.xml body and visual geom transforms at zero keyframe",
+        "poseSource": "MJCF robot.xml body and visual geom transforms at reference pose",
         "sourceCadPath": "cad/step/BallJoint_Rod - Spacer.step",
         "sourceCadSha256": "9e9932f4753cfff536b4e4ddc9f6d48f478dcb93b1a46ce3c7747e9aa91ccf5c",
         "brepFaces": 4,

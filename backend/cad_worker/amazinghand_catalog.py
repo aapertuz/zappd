@@ -334,7 +334,7 @@ def _build_catalog_from_archive(archive_path: Path) -> dict[str, Any]:
             np.zeros(3),
             np.zeros(3),
             {"kind": "assembly"},
-            {"mjcfRootPath": "worldbody", "assemblyPose": "zero keyframe"},
+            {"mjcfRootPath": "worldbody", "assemblyPose": "reference pose"},
         )
         nodes.append(root)
         body_nodes: dict[str, dict[str, Any]] = {}
@@ -398,7 +398,7 @@ def _build_catalog_from_archive(archive_path: Path) -> dict[str, Any]:
                     "sourceMeshPath": mesh_path,
                     "sourceMeshSha256": _sha256(mesh_bytes),
                     "mjcfWorldTransform": _matrix_record(app_matrix),
-                    "poseSource": "MJCF robot.xml body and visual geom transforms at zero keyframe",
+                    "poseSource": "MJCF robot.xml body and visual geom transforms at reference pose",
                 }
                 if mesh_name in step_shapes:
                     shape, cad_path, cad_sha256, face_count = step_shapes[mesh_name]
