@@ -8,6 +8,9 @@ export function CanvasView({
   placeholder = 'Describe a CAD assembly to explore...',
   canSubmit,
   surfaceContent,
+  onBackToCatalog,
+  notice,
+  onDismissNotice,
   onDraftChange,
   onSubmit,
 }: CanvasViewProps) {
@@ -32,9 +35,31 @@ export function CanvasView({
   }
 
   return (
-    <main className={classes.canvas}>
+    <main className={classes.canvas} data-catalog-navigation={onBackToCatalog !== undefined}>
+      {onBackToCatalog !== undefined && (
+        <button
+          type="button"
+          aria-label="Back to assemblies"
+          className={classes.catalogBack}
+          onClick={onBackToCatalog}>
+          <span aria-hidden="true">←</span>
+          Assemblies
+        </button>
+      )}
       <div className={classes.surface}>{surfaceContent}</div>
       <div className={classes.composerDock}>
+        {notice !== null ? (
+          <div className={classes.notice}>
+            <span role="status">{notice}</span>
+            <button
+              type="button"
+              className={classes.dismissNotice}
+              aria-label="Dismiss notice"
+              onClick={onDismissNotice}>
+              <span aria-hidden="true">×</span>
+            </button>
+          </div>
+        ) : null}
         <form className={classes.composer} onSubmit={handleFormSubmit}>
           <textarea
             ref={textareaRef}

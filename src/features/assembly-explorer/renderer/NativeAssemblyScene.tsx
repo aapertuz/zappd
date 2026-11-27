@@ -1,13 +1,25 @@
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
+import { assemblyHasShellNodes } from '@/shared/domain';
+
 import { LearningCallouts } from '@/features/learning';
 
-import { type AssemblySceneProps } from '../types';
+import { AssemblyParameters } from './AssemblyParameters';
+import { getAssemblyValidationFailures } from '../model/parameterControls';
+import { type AssemblySceneProps, type ShellVisibilityMode } from '../types';
+
+const SHELL_LABELS = {
+  solid: 'Shell',
+  xray: 'Shell x-ray',
+  hidden: 'Shell off',
+} satisfies Record<ShellVisibilityMode, string>;
 
 export function NativeAssemblyScene({
   assembly,
   state,
+  onApplyParameters,
   onSetExplodeFactor,
+  onCycleShellVisibility,
   onFocusComponent,
   onExitPartFocus,
   learningState,
@@ -43,6 +55,14 @@ export function NativeAssemblyScene({
             {state.isolatedComponentId !== null ? 'Show All' : 'Isolate'}
           </Text>
         </Pressable>
+        {assemblyHasShellNodes(assembly.nodes) ? (
+          <Pressable
+            accessibilityRole="button"
+            style={styles.button}
+            onPress={onCycleShellVisibility}>
+            <Text style={styles.buttonText}>{SHELL_LABELS[state.shellVisibility]}</Text>
+          </Pressable>
+        ) : null}
       </View>
       {focusedPart !== undefined ? (
         <View style={styles.controls}>
@@ -58,10 +78,36 @@ export function NativeAssemblyScene({
           </Text>
         </View>
       ) : null}
+      {assembly.verificationStatus === 'unverified' ? (
+        <View
+          accessibilityRole="alert"
+          accessibilityLabel="Unverified assembly warning"
+          style={styles.warning}>
+          <Text style={styles.warningText}>
+            Unverified assembly. This assembly failed validation checks.
+          </Text>
+          <ScrollView style={styles.warningDetails}>
+            {getAssemblyValidationFailures(assembly.validation).map((failure) => (
+              <Text key={failure} style={styles.warningText}>
+                {failure}
+              </Text>
+            ))}
+          </ScrollView>
+        </View>
+      ) : null}
+      {assembly.parameters !== undefined && assembly.parameters.length > 0 ? (
+        <AssemblyParameters
+          key={assembly.manifest.manifestHash}
+          parameters={assembly.parameters}
+          state={state}
+          onApplyParameters={onApplyParameters}
+        />
+      ) : null}
       <LearningCallouts
         learningState={
           canShowAnswer ? learningState : { ...learningState, answer: { kind: 'idle' } }
         }
+        explanationIsOverview={focusedId === null}
         answeringInOverview={focusedId === null}
         onDismissAnswer={onDismissLearningAnswer}
       />
@@ -97,6 +143,7 @@ const styles = StyleSheet.create({
   },
   controls: {
     flexDirection: 'row',
+    flexWrap: 'wrap',
     gap: 8,
   },
   button: {
@@ -108,6 +155,19 @@ const styles = StyleSheet.create({
   buttonText: {
     color: '#18181b',
     fontWeight: '600',
+    fontSize: 12,
+  },
+  warning: {
+    gap: 6,
+    padding: 10,
+    borderRadius: 10,
+    backgroundColor: '#2e2113',
+  },
+  warningDetails: {
+    maxHeight: 88,
+  },
+  warningText: {
+    color: '#f9c774',
     fontSize: 12,
   },
   list: {

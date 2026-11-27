@@ -5,7 +5,7 @@ import {
   type ProjectLearningDocuments,
   type ResolvedComponentRelationship,
   type VerifiedProjectAssembly,
-  getCatalogArchetypeById,
+  isVerifiedStatus,
   parseProjectLearningDocuments,
 } from '@/shared/domain';
 import {
@@ -14,7 +14,10 @@ import {
   defaultFirebaseEmulatorRepository,
 } from '@/shared/firebase';
 
-import { buildGroundedComponentExplanation } from '../model/catalogExplanations';
+import {
+  buildGroundedComponentExplanation,
+  describeLearningProject,
+} from '../model/catalogExplanations';
 
 export type LearningContextRepository = Pick<
   FirebaseEmulatorRepository,
@@ -34,7 +37,7 @@ function getBrowserStorage(): LearningOfflineStorage | undefined {
 }
 
 function cacheKey({ projectId, manifest }: VerifiedProjectAssembly): string {
-  return `zappd:learning:v1:${projectId}:${manifest.manifestHash}`;
+  return `zappd:learning:v2:${projectId}:${manifest.manifestHash}`;
 }
 
 function readCache(
@@ -100,6 +103,7 @@ export async function hydrateComponentLearningContext({
 }): Promise<void> {
   const documents = buildLearningDocuments(assembly);
   await repository.saveProjectAssembly(assembly, binaries, {
+    allowUnverified: assembly.verificationStatus === 'unverified',
     componentExplanations: documents.explanations,
     syncLearningDocuments,
   });
@@ -127,8 +131,8 @@ function resolveContext(
     (record) => record.componentId === componentId,
   );
   if (
-    component?.provenance.verificationStatus !== 'sourced_verified' ||
-    storedExplanation?.verificationStatus !== 'sourced_verified'
+    !isVerifiedStatus(component?.provenance.verificationStatus) ||
+    !isVerifiedStatus(storedExplanation?.verificationStatus)
   )
     return null;
 
@@ -153,11 +157,12 @@ function resolveContext(
   const parent = component.parentId === null ? null : nodes.get(component.parentId);
   if (parent === undefined) return null;
   const relationshipIds = new Set(relationships.map(({ id }) => id));
+  const { title, catalogSummary, currentDimensions } = describeLearningProject(assembly);
   return {
     projectId: assembly.projectId,
     archetypeId: assembly.archetypeId,
-    projectTitle: assembly.title,
-    projectSummary: getCatalogArchetypeById(assembly.archetypeId)?.summary ?? assembly.title,
+    projectTitle: title,
+    projectSummary: currentDimensions ?? catalogSummary ?? title,
     component,
     parentComponentName: parent?.name ?? null,
     childComponentNames: documents.nodes

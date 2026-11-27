@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useLayoutEffect, useReducer } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useReducer, useRef } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import Animated, { useReducedMotion } from 'react-native-reanimated';
 
@@ -18,9 +18,14 @@ import {
   reduceAssemblyExplorerState,
 } from '../model/explorerState';
 import { AssemblyScene } from '../renderer/AssemblyScene';
-import { loadVerifiedAssemblyForPrompt } from '../services/assemblyRuntimeService';
+import {
+  loadVerifiedAssemblyByArchetypeId,
+  loadVerifiedAssemblyForPrompt,
+  rebuildAssemblyForParameters,
+} from '../services/assemblyRuntimeService';
 import {
   type AssemblyExplorerProps,
+  type AssemblyLoadingProgress,
   type ExplorerCameraState,
   type SeparationAxis,
 } from '../types';
@@ -91,8 +96,9 @@ function ProviderSwitcher({
 }
 
 export function AssemblyExplorerView({
-  submittedPrompt,
+  request,
   submittedQuestion = null,
+  submittedParameterEdit = null,
   onActiveLearningContextChange,
   selectedProvider,
   providerExplicitlySelected,
@@ -103,6 +109,9 @@ export function AssemblyExplorerView({
     reduceAssemblyExplorerState,
     INITIAL_ASSEMBLY_EXPLORER_STATE,
   );
+  const parameterRequest = useRef<AbortController | null>(null);
+  const nextParameterRequestId = useRef(0);
+  const lastSubmittedParameterEditId = useRef<number | null>(null);
   const assembly = state.errorMessage === null ? state.assembly : null;
   const focusedComponentId =
     state.viewMode.kind === 'part_focus' ? state.viewMode.componentId : null;
@@ -134,71 +143,125 @@ export function AssemblyExplorerView({
   );
   const exitPartFocus = useCallback(() => dispatch({ type: 'exitPartFocus' }), []);
 
+  const applyParameters = useCallback(
+    (parameterValues: Readonly<Record<string, number>>) => {
+      if (assembly === null || state.isLoading) return;
+      parameterRequest.current?.abort();
+      const controller = new AbortController();
+      parameterRequest.current = controller;
+      const requestId = ++nextParameterRequestId.current;
+      dispatch({ type: 'startParameterRebuild', requestId });
+
+      void rebuildAssemblyForParameters({ assembly, parameterValues, signal: controller.signal })
+        .then(({ assembly: updatedAssembly, glbArrayBuffer }) => {
+          if (controller.signal.aborted) return;
+          dispatch({
+            type: 'rebuildParametersSuccess',
+            requestId,
+            assembly: updatedAssembly,
+            glbArrayBuffer,
+          });
+        })
+        .catch((error: unknown) => {
+          if (controller.signal.aborted) return;
+          dispatch({
+            type: 'rebuildParametersError',
+            requestId,
+            message: error instanceof Error ? error.message : 'Unable to rebuild CAD assembly',
+          });
+        })
+        .finally(() => {
+          if (parameterRequest.current === controller) parameterRequest.current = null;
+        });
+    },
+    [assembly, state.isLoading],
+  );
+
   useEffect(() => {
     dispatch({ type: 'setProvider', provider: selectedProvider });
   }, [selectedProvider]);
 
+  const promptProvider = request.kind === 'prompt' ? requestedProvider : DEFAULT_AI_PROVIDER;
+  const explicitPromptProvider = request.kind === 'prompt' && providerExplicitlySelected;
+
   useEffect(() => {
-    if (submittedPrompt === null) {
-      return;
-    }
+    const controller = new AbortController();
+    const { signal } = controller;
+    const requestId = request.id;
+    const onProgress = (progress: AssemblyLoadingProgress) => {
+      if (!signal.aborted) {
+        dispatch({ type: 'setLoadingProgress', requestId, ...progress });
+      }
+    };
+    dispatch({ type: 'startLoading', requestId });
 
-    let cancelled = false;
-    const promptId = submittedPrompt.id;
-    dispatch({ type: 'startLoading', promptId });
+    const bundleRequest =
+      request.kind === 'archetype'
+        ? loadVerifiedAssemblyByArchetypeId({
+            archetypeId: request.archetypeId,
+            onProgress,
+            signal,
+          })
+        : loadVerifiedAssemblyForPrompt({
+            prompt: request.text,
+            archetypeId: request.archetypeId,
+            parameterValues: request.parameterValues,
+            provider: promptProvider,
+            providerExplicitlySelected: explicitPromptProvider,
+            onProgress,
+            signal,
+          });
 
-    void loadVerifiedAssemblyForPrompt({
-      prompt: submittedPrompt.text,
-      provider: requestedProvider,
-      providerExplicitlySelected,
-      onProgress: (progress) => {
-        if (!cancelled) {
-          dispatch({ type: 'setLoadingProgress', promptId, ...progress });
-        }
-      },
-    })
+    void bundleRequest
       .then((bundle) => {
-        if (cancelled) {
-          return;
-        }
+        if (signal.aborted) return;
         dispatch({
           type: 'loadAssemblySuccess',
-          promptId,
+          requestId,
           assembly: bundle.assembly,
           glbArrayBuffer: bundle.glbArrayBuffer,
         });
-        onResolveProvider(bundle.assembly.orchestration.provider);
+        if (request.kind === 'prompt') onResolveProvider(bundle.assembly.orchestration.provider);
       })
       .catch((error: unknown) => {
-        if (cancelled) {
-          return;
-        }
+        if (signal.aborted) return;
         const message =
           error instanceof Error ? error.message : 'Unable to load CAD assembly bundle';
-        dispatch({ type: 'loadAssemblyError', promptId, message });
+        dispatch({ type: 'loadAssemblyError', requestId, message });
       });
 
     return () => {
-      cancelled = true;
+      controller.abort();
+      parameterRequest.current?.abort();
     };
-  }, [submittedPrompt, requestedProvider, providerExplicitlySelected, onResolveProvider]);
+  }, [request, promptProvider, explicitPromptProvider, onResolveProvider]);
 
   useEffect(() => {
-    const promptId = state.lastPromptId;
-    if (state.loadingPhase !== 'orchestrating' || promptId === null) return;
+    if (
+      submittedParameterEdit === null ||
+      submittedParameterEdit.id === lastSubmittedParameterEditId.current
+    )
+      return;
+    lastSubmittedParameterEditId.current = submittedParameterEdit.id;
+    applyParameters(submittedParameterEdit.parameterValues);
+  }, [applyParameters, submittedParameterEdit]);
+
+  useEffect(() => {
+    const requestId = state.lastRequestId;
+    if (state.loadingPhase !== 'orchestrating' || requestId === null) return;
 
     const startedAt = Date.now();
     const interval = setInterval(() => {
       const elapsedMs = Date.now() - startedAt;
       dispatch({
         type: 'setLoadingProgress',
-        promptId,
+        requestId,
         phase: 'orchestrating',
         progress: 0.5 - 0.38 * Math.exp(-elapsedMs / 2500),
       });
     }, 120);
     return () => clearInterval(interval);
-  }, [state.lastPromptId, state.loadingPhase]);
+  }, [state.lastRequestId, state.loadingPhase]);
 
   if (state.isLoading && state.assembly === null) {
     return (
@@ -216,10 +279,12 @@ export function AssemblyExplorerView({
           <Text accessibilityRole="alert" style={styles.errorText}>
             {state.errorMessage}
           </Text>
-          <ProviderSwitcher
-            selectedProvider={state.selectedProvider}
-            onSelectProvider={onSelectProvider}
-          />
+          {request.kind === 'prompt' && (
+            <ProviderSwitcher
+              selectedProvider={state.selectedProvider}
+              onSelectProvider={onSelectProvider}
+            />
+          )}
         </View>
       </View>
     );
@@ -237,11 +302,14 @@ export function AssemblyExplorerView({
         state={state}
         learningState={learningState}
         onDismissLearningAnswer={dismissAnswer}
+        onApplyParameters={applyParameters}
         onSetCamera={setCamera}
         onSetExplodeFactor={(explodeFactor: number) =>
           dispatch({ type: 'setExplodeFactor', explodeFactor })
         }
         onToggleExplodePreset={() => dispatch({ type: 'toggleExplodePreset' })}
+        onCycleWiringVisibility={() => dispatch({ type: 'cycleWiringVisibility' })}
+        onCycleShellVisibility={() => dispatch({ type: 'cycleShellVisibility' })}
         onFocusComponent={(componentId) => dispatch({ type: 'focusComponent', componentId })}
         onExitPartFocus={exitPartFocus}
         onSetExplodeStage={(stage: ExplodeStageFilter) =>

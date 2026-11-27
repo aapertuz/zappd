@@ -6,6 +6,7 @@ import {
   type Vector3Tuple,
   type VerifiedProjectAssembly,
   computeNodeWorldPositionMeters,
+  isRelationshipId,
 } from '@/shared/domain/assembly';
 
 import type {
@@ -13,42 +14,153 @@ import type {
   AssemblyExplorerState,
   ExplorerCameraState,
   SeparationAxis,
+  ShellVisibilityMode,
+  WiringVisibilityMode,
 } from '../types';
+import { extrinsicXyzRotationRows } from './restRotation';
 
 export const DEFAULT_EXPLODE_PRESET = 0.65;
 
 export const DEFAULT_EXPLORER_CAMERA: ExplorerCameraState = {
   azimuthDeg: 38,
-  elevationDeg: 28,
+  elevationDeg: 26,
   distanceMeters: 0.38,
   targetMeters: [0, 0.018, 0],
 };
 
+export type AssemblyBoundingBoxMeters = {
+  readonly min: Vector3Tuple;
+  readonly max: Vector3Tuple;
+  readonly center: Vector3Tuple;
+  readonly size: Vector3Tuple;
+};
+
+const AXES = [0, 1, 2] as const;
+const MIN_HALF_EXTENT_METERS = 0.0005;
+const DESKTOP_V_HALF_TAN = Math.tan(Math.PI / 9);
+const MOBILE_H_HALF_TAN = Math.tan((17 * Math.PI) / 180);
+const MOBILE_V_HALF_TAN = MOBILE_H_HALF_TAN / (390 / 844);
+const DEFAULT_ZOOM_LIMITS = { minDistanceMeters: 0.08, maxDistanceMeters: 1.8 };
+const NEXT_WIRING_VISIBILITY: Readonly<Record<WiringVisibilityMode, WiringVisibilityMode>> = {
+  auto: 'show',
+  show: 'hide',
+  hide: 'auto',
+};
+const NEXT_SHELL_VISIBILITY: Readonly<Record<ShellVisibilityMode, ShellVisibilityMode>> = {
+  solid: 'xray',
+  xray: 'hidden',
+  hidden: 'solid',
+};
+
+function halfExtentMeters(dimensionMm: number): number {
+  return Math.max(dimensionMm / 2000, MIN_HALF_EXTENT_METERS);
+}
+
+export function computeAssemblyBoundingBoxMeters(
+  assembly: VerifiedProjectAssembly,
+): AssemblyBoundingBoxMeters {
+  const parents = new Set(assembly.nodes.map(({ parentId }) => parentId));
+  const leaves = assembly.nodes.filter(
+    ({ id, level }) => !parents.has(id) && (level === 'component' || level === 'subcomponent'),
+  );
+  const nonRootNodes = assembly.nodes.filter(({ id }) => id !== assembly.rootNodeId);
+  const physicalNodes =
+    leaves.length > 0 ? leaves : nonRootNodes.length > 0 ? nonRootNodes : assembly.nodes;
+  const min: [number, number, number] = [Infinity, Infinity, Infinity];
+  const max: [number, number, number] = [-Infinity, -Infinity, -Infinity];
+  for (const { restPositionMeters, restRotationDeg, dimensionsMm } of physicalNodes) {
+    const rotation =
+      restRotationDeg === undefined ? undefined : extrinsicXyzRotationRows(restRotationDeg);
+    for (const axis of AXES) {
+      const row = rotation?.[axis];
+      const halfExtent =
+        row === undefined
+          ? halfExtentMeters(dimensionsMm[axis])
+          : AXES.reduce<number>(
+              (extent, index) =>
+                extent + Math.abs(row[index]) * halfExtentMeters(dimensionsMm[index]),
+              0,
+            );
+      min[axis] = Math.min(min[axis], restPositionMeters[axis] - halfExtent);
+      max[axis] = Math.max(max[axis], restPositionMeters[axis] + halfExtent);
+    }
+  }
+  if (physicalNodes.length === 0) {
+    min.fill(-MIN_HALF_EXTENT_METERS);
+    max.fill(MIN_HALF_EXTENT_METERS);
+  }
+  return {
+    min,
+    max,
+    center: [(min[0] + max[0]) / 2, (min[1] + max[1]) / 2, (min[2] + max[2]) / 2],
+    size: [max[0] - min[0], max[1] - min[1], max[2] - min[2]],
+  };
+}
+
+function computeFrustumDistance(
+  halfExtents: Vector3Tuple,
+  azimuthDeg: number,
+  elevationDeg: number,
+  desktopFill: number,
+  minimumDistance: number,
+): number {
+  const azimuth = (azimuthDeg * Math.PI) / 180;
+  const elevation = (elevationDeg * Math.PI) / 180;
+  const sinAz = Math.sin(azimuth);
+  const cosAz = Math.cos(azimuth);
+  const sinEl = Math.sin(elevation);
+  const cosEl = Math.cos(elevation);
+  const [halfX, halfY, halfZ] = halfExtents;
+  let distance = minimumDistance;
+  for (const x of [-halfX, halfX]) {
+    for (const y of [-halfY, halfY]) {
+      for (const z of [-halfZ, halfZ]) {
+        const horizontalDepth = x * sinAz + z * cosAz;
+        const right = Math.abs(x * cosAz - z * sinAz);
+        const up = Math.abs(y * cosEl - horizontalDepth * sinEl);
+        const towardCamera = horizontalDepth * cosEl + y * sinEl;
+        distance = Math.max(
+          distance,
+          towardCamera + right / (desktopFill * DESKTOP_V_HALF_TAN * 1.6),
+          towardCamera + up / (desktopFill * DESKTOP_V_HALF_TAN),
+          towardCamera + right / (0.72 * MOBILE_H_HALF_TAN),
+          towardCamera + up / (0.5 * MOBILE_V_HALF_TAN),
+        );
+      }
+    }
+  }
+  return distance;
+}
+
+export function computeFramedCameraForBoundingBox(
+  { center, size: [x, y, z] }: AssemblyBoundingBoxMeters,
+  {
+    azimuthDeg,
+    elevationDeg,
+  }: Pick<ExplorerCameraState, 'azimuthDeg' | 'elevationDeg'> = DEFAULT_EXPLORER_CAMERA,
+): ExplorerCameraState {
+  return {
+    azimuthDeg,
+    elevationDeg,
+    distanceMeters: computeFrustumDistance(
+      [x / 2, y / 2, z / 2],
+      azimuthDeg,
+      elevationDeg,
+      0.5,
+      0.03,
+    ),
+    targetMeters: center,
+  };
+}
+
 export function computeDefaultCameraForAssembly(
   assembly: VerifiedProjectAssembly | null,
 ): ExplorerCameraState {
-  if (assembly === null) {
-    return DEFAULT_EXPLORER_CAMERA;
-  }
+  if (assembly === null) return DEFAULT_EXPLORER_CAMERA;
+
   switch (assembly.archetypeId) {
     case 'dual_scorpion_v1':
       return { azimuthDeg: 28, elevationDeg: 20, distanceMeters: 1.5, targetMeters: [0, 0.23, 0] };
-    case 'poppy_humanoid_v1':
-      return { azimuthDeg: 22, elevationDeg: 12, distanceMeters: 1.5, targetMeters: [0, 0, 0] };
-    case 'robotic_arm_3dof_v1':
-      return {
-        azimuthDeg: 42,
-        elevationDeg: 24,
-        distanceMeters: 0.36,
-        targetMeters: [0, 0.082, 0.045],
-      };
-    case 'open_source_rover_v1':
-      return {
-        azimuthDeg: 36,
-        elevationDeg: 26,
-        distanceMeters: 0.42,
-        targetMeters: [0, 0.035, 0],
-      };
     case 'amazinghand_v1': {
       const rootNode = assembly.nodes.find(({ id }) => id === assembly.rootNodeId);
       if (rootNode === undefined) return DEFAULT_EXPLORER_CAMERA;
@@ -66,7 +178,7 @@ export function computeDefaultCameraForAssembly(
       };
     }
     default:
-      return DEFAULT_EXPLORER_CAMERA;
+      return computeFramedCameraForBoundingBox(computeAssemblyBoundingBoxMeters(assembly));
   }
 }
 
@@ -74,17 +186,22 @@ const INITIAL_EXPLORER_PROVIDER: AiProviderId = 'deepseek';
 
 export const INITIAL_ASSEMBLY_EXPLORER_STATE: AssemblyExplorerState = {
   selectedProvider: INITIAL_EXPLORER_PROVIDER,
-  lastPromptId: null,
+  lastRequestId: null,
   assembly: null,
   glbArrayBuffer: null,
   isLoading: false,
   loadingPhase: 'idle',
   loadingProgress: 0,
   errorMessage: null,
+  parameterRequestId: null,
+  isRebuildingParameters: false,
+  parameterErrorMessage: null,
   camera: DEFAULT_EXPLORER_CAMERA,
   viewMode: { kind: 'overview' },
   explodeFactor: 0,
   activeExplodeStage: 'all',
+  wiringVisibility: 'auto',
+  shellVisibility: 'solid',
   selectedComponentId: null,
   isolatedComponentId: null,
   separatedOffsets: {},
@@ -134,10 +251,33 @@ export function orbitExplorerCamera(
 export function zoomExplorerCamera(
   camera: ExplorerCameraState,
   deltaDistanceMeters: number,
+  {
+    minDistanceMeters = DEFAULT_ZOOM_LIMITS.minDistanceMeters,
+    maxDistanceMeters = DEFAULT_ZOOM_LIMITS.maxDistanceMeters,
+  }: { readonly minDistanceMeters?: number; readonly maxDistanceMeters?: number } = {},
 ): ExplorerCameraState {
   return {
     ...camera,
-    distanceMeters: clampNumber(camera.distanceMeters + deltaDistanceMeters, 0.08, 1.8),
+    distanceMeters: clampNumber(
+      camera.distanceMeters + deltaDistanceMeters,
+      minDistanceMeters,
+      maxDistanceMeters,
+    ),
+  };
+}
+
+export function computeCameraZoomLimits(assembly: VerifiedProjectAssembly | null) {
+  if (assembly === null) return DEFAULT_ZOOM_LIMITS;
+  const bounds = computeAssemblyBoundingBoxMeters(assembly);
+  return {
+    minDistanceMeters: Math.min(
+      DEFAULT_ZOOM_LIMITS.minDistanceMeters,
+      Math.max(...bounds.size) * 0.15,
+    ),
+    maxDistanceMeters: Math.max(
+      DEFAULT_ZOOM_LIMITS.maxDistanceMeters,
+      computeFramedCameraForBoundingBox(bounds).distanceMeters * 3.5,
+    ),
   };
 }
 
@@ -183,18 +323,21 @@ export function computeFocusedCameraForComponent(
   const node = nodesById[componentId];
   if (node === undefined) return camera;
 
-  const diagonalMeters = Math.hypot(...node.dimensionsMm) / 1000;
-  const overviewDistance = computeDefaultCameraForAssembly(assembly).distanceMeters;
+  const { azimuthDeg } = camera;
+  const elevationDeg =
+    camera.elevationDeg >= 10 && camera.elevationDeg <= 55
+      ? camera.elevationDeg
+      : clampNumber(camera.elevationDeg, 14, 48);
+  const [x, y, z] = node.dimensionsMm;
   return {
-    azimuthDeg: camera.azimuthDeg,
-    elevationDeg:
-      camera.elevationDeg >= 10 && camera.elevationDeg <= 55
-        ? camera.elevationDeg
-        : clampNumber(camera.elevationDeg, 14, 48),
-    distanceMeters: clampNumber(
-      Math.max(diagonalMeters * 2.1, 0.12),
-      0.11,
-      Math.min(0.24, overviewDistance * 0.62),
+    azimuthDeg,
+    elevationDeg,
+    distanceMeters: computeFrustumDistance(
+      [halfExtentMeters(x), halfExtentMeters(y), halfExtentMeters(z)],
+      azimuthDeg,
+      elevationDeg,
+      0.4,
+      0.025,
     ),
     targetMeters: computeNodeWorldPositionMeters(
       node,
@@ -203,6 +346,96 @@ export function computeFocusedCameraForComponent(
       separatedOffsets,
       activeExplodeStage,
     ),
+  };
+}
+
+export function computeCircuitComponentIds(
+  assembly: VerifiedProjectAssembly | null,
+  activeComponentId: ComponentId | null,
+): ReadonlySet<ComponentId> {
+  if (assembly === null || activeComponentId === null) return new Set();
+  const activeNode = assembly.nodes.find(({ id }) => id === activeComponentId);
+  if (activeNode === undefined) return new Set();
+
+  const drivingRelationshipId =
+    activeNode.category === 'wiring' ? activeNode.specifications.relationshipId : undefined;
+  const electricalRelationships = assembly.relationships.filter(
+    ({ id, connectionType, fromComponentId, toComponentId }) =>
+      (connectionType === 'electrical_bus' || connectionType === 'power_bus') &&
+      (id === drivingRelationshipId ||
+        fromComponentId === activeComponentId ||
+        toComponentId === activeComponentId),
+  );
+  const circuitIds = new Set([activeComponentId]);
+  for (const { fromComponentId, toComponentId } of electricalRelationships) {
+    circuitIds.add(fromComponentId);
+    circuitIds.add(toComponentId);
+  }
+  if (activeNode.category !== 'wiring') {
+    const relationshipIds = new Set(electricalRelationships.map(({ id }) => id));
+    for (const { id, category, specifications } of assembly.nodes) {
+      const { relationshipId } = specifications;
+      if (
+        category === 'wiring' &&
+        isRelationshipId(relationshipId) &&
+        relationshipIds.has(relationshipId)
+      ) {
+        circuitIds.add(id);
+      }
+    }
+  }
+  if (circuitIds.size < 2) circuitIds.clear();
+  return circuitIds;
+}
+
+function applyRebuiltAssembly(
+  state: AssemblyExplorerState,
+  assembly: VerifiedProjectAssembly,
+  glbArrayBuffer: ArrayBuffer,
+): AssemblyExplorerState {
+  const nodeIds = new Set<string>(assembly.nodes.map(({ id }) => id));
+  const retainId = (id: ComponentId | null) => (id !== null && nodeIds.has(id) ? id : null);
+  const separatedOffsets = Object.fromEntries(
+    Object.entries(state.separatedOffsets).filter(([id]) => nodeIds.has(id)),
+  );
+  const { viewMode } = state;
+  const focus = viewMode.kind === 'part_focus' ? viewMode : null;
+  const focusedComponentId = retainId(focus?.componentId ?? null);
+  const bounds = computeAssemblyBoundingBoxMeters(assembly);
+  const overviewCamera = computeFramedCameraForBoundingBox(
+    bounds,
+    focus?.restoreCamera ?? state.camera,
+  );
+  const explodeFactor =
+    focusedComponentId === null && focus !== null
+      ? focus.restoreExplodeFactor
+      : state.explodeFactor;
+  return {
+    ...state,
+    assembly,
+    glbArrayBuffer,
+    parameterRequestId: null,
+    isRebuildingParameters: false,
+    parameterErrorMessage: null,
+    selectedComponentId: retainId(state.selectedComponentId),
+    isolatedComponentId: retainId(state.isolatedComponentId),
+    separatedOffsets,
+    explodeFactor,
+    camera:
+      focusedComponentId === null
+        ? overviewCamera
+        : computeFocusedCameraForComponent(
+            assembly,
+            focusedComponentId,
+            explodeFactor,
+            state.camera,
+            separatedOffsets,
+            state.activeExplodeStage,
+          ),
+    viewMode:
+      focus !== null && focusedComponentId !== null
+        ? { ...focus, restoreCamera: overviewCamera }
+        : { kind: 'overview' },
   };
 }
 
@@ -223,17 +456,20 @@ export function reduceAssemblyExplorerState(
     case 'startLoading': {
       return {
         ...state,
-        lastPromptId: action.promptId,
+        lastRequestId: action.requestId,
         isLoading: true,
         loadingPhase: 'orchestrating',
         loadingProgress: 0.12,
         errorMessage: null,
+        parameterRequestId: null,
+        isRebuildingParameters: false,
+        parameterErrorMessage: null,
       };
     }
     case 'setLoadingProgress': {
       if (
         !state.isLoading ||
-        state.lastPromptId !== action.promptId ||
+        state.lastRequestId !== action.requestId ||
         state.loadingPhase === 'ready' ||
         (action.phase === 'orchestrating' && state.loadingPhase !== 'orchestrating')
       ) {
@@ -246,12 +482,12 @@ export function reduceAssemblyExplorerState(
       return { ...state, loadingPhase: action.phase, loadingProgress: progress };
     }
     case 'loadAssemblySuccess': {
-      if (state.lastPromptId !== null && action.promptId < state.lastPromptId) {
+      if (state.lastRequestId !== null && action.requestId < state.lastRequestId) {
         return state;
       }
       return {
         ...state,
-        lastPromptId: action.promptId,
+        lastRequestId: action.requestId,
         assembly: action.assembly,
         glbArrayBuffer: action.glbArrayBuffer,
         isLoading: false,
@@ -262,13 +498,15 @@ export function reduceAssemblyExplorerState(
         viewMode: { kind: 'overview' },
         explodeFactor: 0,
         activeExplodeStage: 'all',
+        wiringVisibility: 'auto',
+        shellVisibility: 'solid',
         selectedComponentId: null,
         isolatedComponentId: null,
         separatedOffsets: {},
       };
     }
     case 'loadAssemblyError': {
-      if (state.lastPromptId !== null && action.promptId < state.lastPromptId) {
+      if (state.lastRequestId !== null && action.requestId < state.lastRequestId) {
         return state;
       }
       return {
@@ -277,6 +515,28 @@ export function reduceAssemblyExplorerState(
         loadingPhase: 'error',
         loadingProgress: 0,
         errorMessage: action.message,
+      };
+    }
+    case 'startParameterRebuild': {
+      if (state.isLoading || state.assembly === null) return state;
+      return {
+        ...state,
+        parameterRequestId: action.requestId,
+        isRebuildingParameters: true,
+        parameterErrorMessage: null,
+      };
+    }
+    case 'rebuildParametersSuccess': {
+      if (state.parameterRequestId !== action.requestId) return state;
+      return applyRebuiltAssembly(state, action.assembly, action.glbArrayBuffer);
+    }
+    case 'rebuildParametersError': {
+      if (state.parameterRequestId !== action.requestId) return state;
+      return {
+        ...state,
+        parameterRequestId: null,
+        isRebuildingParameters: false,
+        parameterErrorMessage: action.message,
       };
     }
     case 'orbitCamera': {
@@ -288,7 +548,11 @@ export function reduceAssemblyExplorerState(
     case 'zoomCamera': {
       return {
         ...state,
-        camera: zoomExplorerCamera(state.camera, action.deltaDistanceMeters),
+        camera: zoomExplorerCamera(
+          state.camera,
+          action.deltaDistanceMeters,
+          computeCameraZoomLimits(state.assembly),
+        ),
       };
     }
     case 'resetCamera': {
@@ -309,9 +573,28 @@ export function reduceAssemblyExplorerState(
     case 'toggleExplodePreset': {
       return { ...state, explodeFactor: state.explodeFactor > 0.001 ? 0 : DEFAULT_EXPLODE_PRESET };
     }
+    case 'cycleWiringVisibility': {
+      return { ...state, wiringVisibility: NEXT_WIRING_VISIBILITY[state.wiringVisibility] };
+    }
+    case 'setWiringVisibility': {
+      return state.wiringVisibility === action.mode
+        ? state
+        : { ...state, wiringVisibility: action.mode };
+    }
+    case 'cycleShellVisibility': {
+      return { ...state, shellVisibility: NEXT_SHELL_VISIBILITY[state.shellVisibility] };
+    }
+    case 'setShellVisibility': {
+      return state.shellVisibility === action.mode
+        ? state
+        : { ...state, shellVisibility: action.mode };
+    }
     case 'focusComponent': {
       const { componentId } = action;
-      const explodeFactor = Math.max(state.explodeFactor, DEFAULT_EXPLODE_PRESET);
+      const explodeFactor =
+        state.shellVisibility === 'solid'
+          ? Math.max(state.explodeFactor, DEFAULT_EXPLODE_PRESET)
+          : state.explodeFactor;
       const restore =
         state.viewMode.kind === 'part_focus'
           ? state.viewMode

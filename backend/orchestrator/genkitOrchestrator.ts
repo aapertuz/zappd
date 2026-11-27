@@ -1,24 +1,22 @@
-import { execFile } from 'node:child_process';
-import { createHash } from 'node:crypto';
 import fs from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
-import { promisify } from 'node:util';
 
 import { z } from 'genkit';
 
 import {
   type AiProviderId,
-  type AssemblyNode,
+  type CatalogArchetypeDefinition,
+  type CatalogArchetypeId,
   type VerifiedProjectAssembly,
   canClassifyAsVerified,
-  canInspectSourceAssembly,
+  clampAssemblyParameterValues,
   getCatalogArchetypeById,
   hasVerifiedUpstreamProvenance,
+  isAllowedProjectAssembly,
+  isCatalogArchetypeId,
+  isVerifiedStatus,
   matchProjectArchetypeFromPrompt,
-  parseVerifiedProjectAssembly,
-  toCatalogArchetypeId,
-  toProjectId,
   verifyOneToOneNodeMapping,
 } from '@/shared/domain';
 import {
@@ -32,24 +30,45 @@ import {
   planProjectWithProvider,
 } from './aiProviders';
 
-const execFileAsync = promisify(execFile);
+import {
+  type AssemblyIdentity,
+  type CadWorkerPayload,
+  OPTIONAL_INSPECTION_REPORT_FILE_NAMES,
+  PUBLISHED_ASSEMBLY_FILE_NAMES,
+  createProjectAssembly,
+  defaultCatalogIdentity,
+  matchesCatalogPlacements,
+  matchesVerifiedCatalogExport,
+  parseCadWorkerPayload,
+  readExportedArtifacts,
+  readOptionalInspectionReports,
+  readVerifiedCatalogExport,
+  usesContentAddressedUrls,
+} from './cadExports';
+
+import {
+  fetchCloudCatalogPayload,
+  matchesCloudArtifactRecords,
+  tryPublishAssemblyToFirebaseCloud,
+} from './firebaseCloudStore';
+import { requestWarmCadBuild } from './warmCadClient';
+
+export { matchesCatalogPlacements } from './cadExports';
+
+const parameterValuesSchema = z.record(z.string(), z.number());
 
 const OrchestrationInputSchema = z.object({
   prompt: z.string().min(1),
+  archetypeId: z.custom<CatalogArchetypeId>(isCatalogArchetypeId).optional(),
   provider: z.enum(['gemini', 'openai', 'deepseek']).default('gemini'),
   apiKey: z.string().optional(),
   baseUrl: z.string().optional(),
   injectCollisionTest: z.boolean().optional(),
+  allowUnverified: z.boolean().optional(),
+  parameterValues: parameterValuesSchema.optional(),
   requireLiveApiKey: z.boolean().optional(),
+  syncCloudStorage: z.boolean().optional(),
 });
-
-const PUBLISHED_ASSEMBLY_FILE_NAMES = [
-  'model.glb',
-  'model.step',
-  'model.usdz',
-  'manifest.json',
-  'pipeline_result.json',
-] as const;
 
 const RetrievalInputSchema = z.object({
   archetypeId: z.string().min(1),
@@ -59,6 +78,8 @@ const CadValidationInputSchema = z.object({
   archetypeId: z.string().min(1),
   outputDir: z.string().min(1),
   injectCollisionTest: z.boolean().optional(),
+  allowUnverified: z.boolean().optional(),
+  parameterValues: parameterValuesSchema.optional(),
 });
 
 export type ComponentRetrievalSummary = {
@@ -70,152 +91,48 @@ export type ComponentRetrievalSummary = {
   readonly assemblyStepsCount: number;
 };
 
-type CadWorkerPayload = {
+type CadBuildOptions = {
   readonly archetypeId: string;
-  readonly verificationStatus: string;
-  readonly nodes: readonly AssemblyNode[];
-  readonly manifest: VerifiedProjectAssembly['manifest'];
-  readonly validation: VerifiedProjectAssembly['validation'];
-  readonly glbNodeIds: readonly string[];
-  readonly usdzPrimPaths: readonly string[];
+  readonly outputDir: string;
+  readonly injectCollisionTest?: boolean;
+  readonly allowUnverified?: boolean;
 };
 
-function resolveRepoRoot(): string {
-  return path.resolve(process.cwd());
-}
+type CadParameters = Readonly<Record<string, number>>;
 
-function isRecord(value: unknown): value is Record<string, unknown> {
-  return typeof value === 'object' && value !== null && !Array.isArray(value);
-}
-
-function parseCadWorkerPayload(raw: unknown): CadWorkerPayload {
-  if (!isRecord(raw)) {
-    throw new Error('CAD worker result must be an object');
-  }
-  const nodes = raw.nodes;
-  const glbNodeIds = raw.glbNodeIds;
-  const usdzPrimPaths = raw.usdzPrimPaths;
-  if (!Array.isArray(nodes) || !Array.isArray(glbNodeIds) || !Array.isArray(usdzPrimPaths)) {
-    throw new Error('CAD worker result missing nodes, glbNodeIds, or usdzPrimPaths');
-  }
-  const dummyAssembly = parseVerifiedProjectAssembly({
-    projectId: 'proj_check',
-    archetypeId: raw.archetypeId,
-    title: 'Validation Check',
-    userPrompt: 'Validation Check',
-    verificationStatus: raw.verificationStatus,
-    rootNodeId: 'proj_root',
-    nodes,
-    relationships: [],
-    assemblySteps: [],
-    manifest: raw.manifest,
-    validation: raw.validation,
-    orchestration: {
-      provider: 'gemini',
-      modelId: 'googleai/gemini-2.5-flash',
-      apiFormat: 'google_genai',
-      baseUrl: 'https://generativelanguage.googleapis.com',
-      executionMode: 'local_catalog_planner',
-      plannedSubsystems: [],
-    },
-  });
-  return {
-    archetypeId: dummyAssembly.archetypeId,
-    verificationStatus: dummyAssembly.verificationStatus,
-    nodes: dummyAssembly.nodes,
-    manifest: dummyAssembly.manifest,
-    validation: dummyAssembly.validation,
-    glbNodeIds: glbNodeIds.map(String),
-    usdzPrimPaths: usdzPrimPaths.map(String),
-  };
-}
-
-async function fileSha256Hex(filePath: string): Promise<string> {
-  const bytes = await fs.readFile(filePath);
-  return createHash('sha256').update(bytes).digest('hex');
-}
+type CadOperation =
+  | { readonly cmd: 'build'; readonly parameterValues?: CadParameters }
+  | { readonly cmd: 'rebuild_params'; readonly parameterValues: CadParameters };
 
 async function tryReuseVerifiedExports(args: {
-  readonly archetypeId: string;
+  readonly archetype: CatalogArchetypeDefinition;
   readonly outputDir: string;
 }): Promise<CadWorkerPayload | null> {
   const precomputedDir = path.join(
-    resolveRepoRoot(),
+    process.cwd(),
     'backend',
     'data',
     'exports',
-    args.archetypeId,
+    args.archetype.archetypeId,
   );
-  const catalogArchetype = getCatalogArchetypeById(args.archetypeId);
-  if (catalogArchetype === undefined) {
-    return null;
-  }
 
   try {
-    await Promise.all(
-      PUBLISHED_ASSEMBLY_FILE_NAMES.map((fileName) =>
-        fs.access(path.join(precomputedDir, fileName)),
-      ),
-    );
-    const rawJson: unknown = JSON.parse(
-      await fs.readFile(path.join(precomputedDir, 'pipeline_result.json'), 'utf8'),
-    );
-    const workerResult = parseCadWorkerPayload(rawJson);
-    if (
-      workerResult.verificationStatus !== 'sourced_verified' &&
-      !canInspectSourceAssembly(workerResult)
-    ) {
-      return null;
-    }
-    if (
-      !canClassifyAsVerified(workerResult.validation, 'sourced_verified') &&
-      !canInspectSourceAssembly(workerResult)
-    ) {
-      return null;
-    }
-    if (
-      !hasVerifiedUpstreamProvenance(workerResult.nodes) &&
-      !canInspectSourceAssembly(workerResult)
-    ) {
-      return null;
-    }
-    const expectedIds = new Set(catalogArchetype.nodes.map((node) => node.id));
-    const actualIds = new Set(workerResult.nodes.map((node) => node.id));
-    if (expectedIds.size !== actualIds.size) {
-      return null;
-    }
-    for (const id of expectedIds) {
-      if (!actualIds.has(id)) {
-        return null;
-      }
-    }
-    const mappingOk = verifyOneToOneNodeMapping(
-      workerResult.nodes,
-      workerResult.glbNodeIds,
-      workerResult.usdzPrimPaths,
-    );
-    if (!mappingOk) {
-      return null;
-    }
-    const [stepSha, glbSha, usdzSha] = await Promise.all([
-      fileSha256Hex(path.join(precomputedDir, 'model.step')),
-      fileSha256Hex(path.join(precomputedDir, 'model.glb')),
-      fileSha256Hex(path.join(precomputedDir, 'model.usdz')),
-    ]);
-    if (
-      stepSha !== workerResult.manifest.files.step.sha256 ||
-      glbSha !== workerResult.manifest.files.glb.sha256 ||
-      usdzSha !== workerResult.manifest.files.usdz.sha256
-    ) {
-      return null;
-    }
+    const { payload } = await readVerifiedCatalogExport(precomputedDir, args.archetype);
     await fs.mkdir(args.outputDir, { recursive: true });
-    await Promise.all(
-      PUBLISHED_ASSEMBLY_FILE_NAMES.map((fileName) =>
+    await Promise.all([
+      ...PUBLISHED_ASSEMBLY_FILE_NAMES.map((fileName) =>
         fs.copyFile(path.join(precomputedDir, fileName), path.join(args.outputDir, fileName)),
       ),
-    );
-    return workerResult;
+      ...OPTIONAL_INSPECTION_REPORT_FILE_NAMES.map(async (fileName) => {
+        try {
+          await fs.copyFile(
+            path.join(precomputedDir, fileName),
+            path.join(args.outputDir, fileName),
+          );
+        } catch {}
+      }),
+    ]);
+    return payload;
   } catch {
     return null;
   }
@@ -237,125 +154,249 @@ async function runComponentRetrieval(archetypeId: string): Promise<ComponentRetr
   };
 }
 
-async function runCadAssemblyAndValidation(args: {
-  readonly archetypeId: string;
-  readonly outputDir: string;
-  readonly injectCollisionTest?: boolean;
-}): Promise<CadWorkerPayload> {
-  if (args.injectCollisionTest !== true) {
-    const reused = await tryReuseVerifiedExports(args);
-    if (reused !== null) {
-      return reused;
-    }
+async function tryReuseCloudCatalogExports(
+  archetype: CatalogArchetypeDefinition,
+): Promise<CadWorkerPayload | null> {
+  try {
+    const result = await fetchCloudCatalogPayload(archetype.archetypeId);
+    if (result === null) return null;
+
+    const { pointer, rawPipelineResult } = result;
+    const payload = parseCadWorkerPayload(rawPipelineResult, archetype);
+    return payload.verificationStatus === pointer.verificationStatus &&
+      matchesVerifiedCatalogExport(payload, archetype) &&
+      matchesCloudArtifactRecords(payload.manifest, pointer)
+      ? payload
+      : null;
+  } catch {
+    return null;
+  }
+}
+
+type CadRunResult = {
+  readonly payload: CadWorkerPayload;
+  readonly source: 'local_export' | 'cloud_catalog' | 'local_build';
+};
+
+async function runCadAssemblyAndValidation(
+  { archetypeId, outputDir, injectCollisionTest, allowUnverified }: CadBuildOptions,
+  operation: CadOperation,
+): Promise<CadRunResult> {
+  const archetype = getCatalogArchetypeById(archetypeId);
+  if (archetype === undefined) {
+    throw new Error(`Unknown CAD archetype "${archetypeId}"`);
   }
 
-  const repoRoot = resolveRepoRoot();
-  const pythonBin = path.join(repoRoot, 'backend', '.venv', 'bin', 'python');
-  const cliScript = path.join(repoRoot, 'backend', 'cad_worker', 'cli.py');
-  const jsonOutPath = path.join(args.outputDir, 'pipeline_result.json');
-
-  const cliArgs = [
-    cliScript,
-    '--archetype',
-    args.archetypeId,
-    '--output-dir',
-    args.outputDir,
-    '--json-out',
-    jsonOutPath,
-  ];
-  if (args.injectCollisionTest === true) {
-    cliArgs.push('--inject-collision-test');
+  const { parameterValues } = operation;
+  if (parameterValues !== undefined && archetype.parameters === undefined) {
+    throw new Error(`CAD archetype "${archetypeId}" does not support parameters`);
   }
-  if (args.archetypeId === 'amazinghand_v1') {
-    cliArgs.push('--download-source');
-  }
-
-  await execFileAsync(pythonBin, cliArgs, { cwd: repoRoot });
-  const rawJson: unknown = JSON.parse(await fs.readFile(jsonOutPath, 'utf8'));
-  const workerResult = parseCadWorkerPayload(rawJson);
-
-  const status =
-    workerResult.verificationStatus === 'sourced_verified' ? 'sourced_verified' : 'unverified';
-  const mappingOk = verifyOneToOneNodeMapping(
-    workerResult.nodes,
-    workerResult.glbNodeIds,
-    workerResult.usdzPrimPaths,
-  );
-  const provenanceOk =
-    status === 'sourced_verified' ? hasVerifiedUpstreamProvenance(workerResult.nodes) : false;
   if (
-    (!canClassifyAsVerified(workerResult.validation, status) &&
-      !canInspectSourceAssembly(workerResult)) ||
-    !mappingOk ||
-    (!provenanceOk && !canInspectSourceAssembly(workerResult))
+    operation.cmd === 'build' &&
+    injectCollisionTest !== true &&
+    (parameterValues === undefined ||
+      archetype.parameters?.every(
+        ({ name, defaultValue }) => parameterValues[name] === defaultValue,
+      ))
   ) {
+    const reused = await tryReuseVerifiedExports({ archetype, outputDir });
+    if (reused !== null) return { payload: reused, source: 'local_export' };
+
+    const cloud = await tryReuseCloudCatalogExports(archetype);
+    if (cloud !== null) return { payload: cloud, source: 'cloud_catalog' };
+  }
+
+  await requestWarmCadBuild({
+    ...operation,
+    archetypeId,
+    outputDir,
+    injectCollisionTest,
+    cacheDir: path.resolve('backend/data/open_step_cache'),
+  });
+  const raw: unknown = JSON.parse(
+    await fs.readFile(path.join(outputDir, 'pipeline_result.json'), 'utf8'),
+  );
+  const workerResult = parseCadWorkerPayload(raw, archetype);
+  if (!usesContentAddressedUrls(workerResult)) {
+    throw new Error('CAD worker exported non-canonical asset URLs');
+  }
+
+  const { verificationStatus, validation, nodes, glbNodeIds, usdzPrimPaths } = workerResult;
+  const isSourceInspection = archetype.semantics === 'source_inspection';
+  const mappingOk = verifyOneToOneNodeMapping(nodes, glbNodeIds, usdzPrimPaths, {
+    allowUnavailableNodes: isSourceInspection,
+  });
+  const placementsMatch =
+    archetype.generationMode === 'parametric_family' ||
+    matchesCatalogPlacements(archetype.nodes, nodes);
+  const accepted =
+    injectCollisionTest === true
+      ? allowUnverified === true && verificationStatus === 'unverified'
+      : isVerifiedStatus(verificationStatus)
+        ? canClassifyAsVerified(validation, verificationStatus) &&
+          hasVerifiedUpstreamProvenance(nodes, verificationStatus) &&
+          mappingOk
+        : (isSourceInspection &&
+            isAllowedProjectAssembly(workerResult) &&
+            mappingOk &&
+            placementsMatch) ||
+          allowUnverified === true;
+  if (!accepted) {
     throw new Error(
-      `OpenCascade validation rejected assembly "${args.archetypeId}": ${workerResult.validation.failures.join('; ')}`,
+      `OpenCascade validation rejected assembly "${archetypeId}": ${validation.failures.join('; ')}`,
     );
   }
 
-  return workerResult;
+  return { payload: workerResult, source: 'local_build' };
 }
 
-async function publishAssemblyArtifacts(workDir: string, archetypeId: string): Promise<void> {
-  const publicDir = path.join(resolveRepoRoot(), 'public', 'assemblies', archetypeId);
-  await fs.mkdir(publicDir, { recursive: true });
-  await Promise.all(
-    PUBLISHED_ASSEMBLY_FILE_NAMES.map((fileName) =>
-      fs.copyFile(path.join(workDir, fileName), path.join(publicDir, fileName)),
-    ),
-  );
+async function hasValidPublishedArtifacts(
+  publicDir: string,
+  cadResult: CadWorkerPayload,
+): Promise<boolean> {
+  try {
+    await Promise.all(
+      PUBLISHED_ASSEMBLY_FILE_NAMES.map((fileName) => fs.access(path.join(publicDir, fileName))),
+    );
+    await readExportedArtifacts(publicDir, cadResult);
+    return true;
+  } catch {
+    return false;
+  }
 }
 
-async function executeProjectOrchestration(
-  args: {
-    readonly prompt: string;
-    readonly provider: AiProviderId;
-    readonly apiKey?: string;
-    readonly baseUrl?: string;
-    readonly injectCollisionTest?: boolean;
-    readonly requireLiveApiKey?: boolean;
-  },
+async function publishAssemblyArtifacts(
+  workDir: string,
+  cadResult: CadWorkerPayload,
+): Promise<void> {
+  const assembliesDir = path.resolve('public/assemblies');
+  const publicDir = path.join(assembliesDir, cadResult.manifest.manifestHash);
+  await fs.mkdir(assembliesDir, { recursive: true });
+  const stagingDir = await fs.mkdtemp(path.join(assembliesDir, '.publish-'));
+  try {
+    await Promise.all([
+      ...PUBLISHED_ASSEMBLY_FILE_NAMES.map((fileName) =>
+        fs.copyFile(path.join(workDir, fileName), path.join(stagingDir, fileName)),
+      ),
+      ...OPTIONAL_INSPECTION_REPORT_FILE_NAMES.map(async (fileName) => {
+        try {
+          await fs.copyFile(path.join(workDir, fileName), path.join(stagingDir, fileName));
+        } catch {}
+      }),
+    ]);
+    try {
+      await fs.rename(stagingDir, publicDir);
+    } catch (error) {
+      if (!(
+        error instanceof Error &&
+        'code' in error &&
+        (error.code === 'ENOTEMPTY' || error.code === 'EEXIST')
+      )) {
+        throw error;
+      }
+      if (!(await hasValidPublishedArtifacts(publicDir, cadResult))) {
+        await fs.rm(publicDir, { recursive: true, force: true });
+        await fs.rename(stagingDir, publicDir);
+      }
+    }
+  } finally {
+    await fs.rm(stagingDir, { recursive: true, force: true });
+  }
+}
+
+async function buildProjectAssembly(
+  options: Omit<CadBuildOptions, 'outputDir'> &
+    AssemblyIdentity & { readonly syncCloudStorage?: boolean },
+  operation: CadOperation,
   repository: FirebaseEmulatorRepository,
 ): Promise<VerifiedProjectAssembly> {
-  const plan: ProviderPlanResolution = await planProjectWithProvider({
-    prompt: args.prompt,
-    provider: args.provider,
-    apiKey: args.apiKey,
-    baseUrl: args.baseUrl,
-    requireLiveApiKey: args.requireLiveApiKey,
-  });
-  const retrieval = await runComponentRetrieval(plan.archetypeId);
+  const archetype = getCatalogArchetypeById(options.archetypeId);
+  if (archetype === undefined) {
+    throw new Error(`Unknown CAD archetype "${options.archetypeId}"`);
+  }
 
   const workDir = await fs.mkdtemp(path.join(os.tmpdir(), 'zappd-cad-run-'));
   try {
-    const cadResult = await runCadAssemblyAndValidation({
-      archetypeId: retrieval.archetypeId,
-      outputDir: workDir,
-      injectCollisionTest: args.injectCollisionTest,
+    const { payload: cadResult, source } = await runCadAssemblyAndValidation(
+      { ...options, outputDir: workDir },
+      operation,
+    );
+    const assembly = createProjectAssembly(cadResult, archetype, options);
+
+    if (source === 'cloud_catalog') {
+      await repository.saveProjectAssembly(assembly, undefined, {
+        allowUnverified: options.allowUnverified,
+        syncLiveEmulator: false,
+      });
+      return assembly;
+    }
+
+    const artifacts = await readExportedArtifacts(workDir, cadResult);
+    await publishAssemblyArtifacts(workDir, cadResult);
+    await repository.saveProjectAssembly(assembly, artifacts, {
+      allowUnverified: options.allowUnverified,
+      syncLiveEmulator: false,
     });
+    if (
+      source === 'local_build' &&
+      (options.syncCloudStorage ?? repository === defaultFirebaseEmulatorRepository) &&
+      process.env.ZAPPD_DISABLE_FIREBASE_CLOUD !== '1' &&
+      isAllowedProjectAssembly(assembly)
+    ) {
+      try {
+        const [rawPipelineResult, optionalReports] = await Promise.all([
+          fs.readFile(path.join(workDir, 'pipeline_result.json')),
+          readOptionalInspectionReports(workDir),
+        ]);
+        await tryPublishAssemblyToFirebaseCloud({
+          assembly: createProjectAssembly(cadResult, archetype),
+          rawPipelineResult,
+          artifacts,
+          optionalReports,
+          updateCatalogPointer: false,
+        });
+      } catch (error) {
+        console.error('Could not prepare CAD artifacts for Firebase publishing', error);
+      }
+    }
+    return assembly;
+  } finally {
+    await fs.rm(workDir, { recursive: true, force: true });
+  }
+}
 
-    const archetype =
-      getCatalogArchetypeById(retrieval.archetypeId) ??
-      matchProjectArchetypeFromPrompt(args.prompt);
+type OrchestrationOptions = Omit<
+  z.infer<typeof OrchestrationInputSchema>,
+  'provider' | 'parameterValues'
+> & {
+  readonly provider?: AiProviderId;
+  readonly parameterValues?: CadParameters;
+};
 
-    const verificationStatus =
-      cadResult.verificationStatus === 'sourced_verified' ? 'sourced_verified' : 'unverified';
+async function executeProjectOrchestration(
+  args: OrchestrationOptions,
+  repository: FirebaseEmulatorRepository,
+): Promise<VerifiedProjectAssembly> {
+  const plan: ProviderPlanResolution = await planProjectWithProvider({
+    ...args,
+    provider: args.provider ?? 'gemini',
+  });
+  const archetype = getCatalogArchetypeById(plan.archetypeId);
+  const parameterValues = archetype?.parameters
+    ? clampAssemblyParameterValues(archetype.parameters, {
+        ...plan.parameterValues,
+        ...args.parameterValues,
+      })
+    : args.parameterValues;
 
-    const assembly: VerifiedProjectAssembly = {
-      projectId: toProjectId(
-        `proj_${archetype.archetypeId}_${cadResult.manifest.manifestHash.slice(0, 8)}`,
-      ),
-      archetypeId: toCatalogArchetypeId(archetype.archetypeId),
+  return buildProjectAssembly(
+    {
+      archetypeId: plan.archetypeId,
       title: plan.projectTitle,
       userPrompt: args.prompt,
-      verificationStatus,
-      rootNodeId: archetype.rootNodeId,
-      nodes: cadResult.nodes,
-      relationships: archetype.relationships,
-      assemblySteps: archetype.assemblySteps,
-      manifest: cadResult.manifest,
-      validation: cadResult.validation,
+      injectCollisionTest: args.injectCollisionTest,
+      allowUnverified: args.allowUnverified,
+      syncCloudStorage: args.syncCloudStorage,
       orchestration: {
         provider: plan.provider,
         modelId: plan.modelId,
@@ -364,31 +405,55 @@ async function executeProjectOrchestration(
         executionMode: plan.executionMode,
         plannedSubsystems: plan.plannedSubsystems,
       },
-    };
+    },
+    { cmd: 'build', parameterValues },
+    repository,
+  );
+}
 
-    const [stepBytes, glbBytes, usdzBytes, manifestBytes] = await Promise.all([
-      fs.readFile(path.join(workDir, 'model.step')),
-      fs.readFile(path.join(workDir, 'model.glb')),
-      fs.readFile(path.join(workDir, 'model.usdz')),
-      fs.readFile(path.join(workDir, 'manifest.json')),
-    ]);
-
-    await repository.saveProjectAssembly(
-      assembly,
-      {
-        step: new Uint8Array(stepBytes),
-        glb: new Uint8Array(glbBytes),
-        usdz: new Uint8Array(usdzBytes),
-        manifest: new Uint8Array(manifestBytes),
-      },
-      { syncLiveEmulator: false },
-    );
-    await publishAssemblyArtifacts(workDir, archetype.archetypeId);
-
-    return assembly;
-  } finally {
-    await fs.rm(workDir, { recursive: true, force: true });
+export async function loadCatalogProjectAssembly({
+  archetypeId,
+  allowUnverified,
+  repository = defaultFirebaseEmulatorRepository,
+  syncCloudStorage,
+}: {
+  readonly archetypeId: string;
+  readonly allowUnverified?: boolean;
+  readonly repository?: FirebaseEmulatorRepository;
+  readonly syncCloudStorage?: boolean;
+}): Promise<VerifiedProjectAssembly> {
+  const archetype = getCatalogArchetypeById(archetypeId);
+  if (archetype === undefined) {
+    throw new Error(`Unknown CAD archetype "${archetypeId}"`);
   }
+  return buildProjectAssembly(
+    { ...defaultCatalogIdentity(archetype), archetypeId, allowUnverified, syncCloudStorage },
+    { cmd: 'build' },
+    repository,
+  );
+}
+
+export async function rebuildAssemblyWithParameters(
+  args: AssemblyIdentity & {
+    readonly archetypeId: string;
+    readonly parameterValues: CadParameters;
+    readonly allowUnverified?: boolean;
+    readonly repository?: FirebaseEmulatorRepository;
+    readonly syncCloudStorage?: boolean;
+  },
+): Promise<VerifiedProjectAssembly> {
+  const parameters = getCatalogArchetypeById(args.archetypeId)?.parameters;
+  if (parameters === undefined || parameters.length === 0) {
+    throw new Error(`CAD archetype "${args.archetypeId}" does not support parameters`);
+  }
+  return buildProjectAssembly(
+    args,
+    {
+      cmd: 'rebuild_params',
+      parameterValues: clampAssemblyParameterValues(parameters, args.parameterValues),
+    },
+    args.repository ?? defaultFirebaseEmulatorRepository,
+  );
 }
 
 export function createZappdOrchestratorFlows(repository: FirebaseEmulatorRepository) {
@@ -402,6 +467,7 @@ export function createZappdOrchestratorFlows(repository: FirebaseEmulatorReposit
     async (input) =>
       planProjectWithProvider({
         prompt: input.prompt,
+        archetypeId: input.archetypeId,
         provider: input.provider,
         apiKey: input.apiKey,
         baseUrl: input.baseUrl,
@@ -423,11 +489,12 @@ export function createZappdOrchestratorFlows(repository: FirebaseEmulatorReposit
       inputSchema: CadValidationInputSchema,
     },
     async (input) =>
-      runCadAssemblyAndValidation({
-        archetypeId: input.archetypeId,
-        outputDir: input.outputDir,
-        injectCollisionTest: input.injectCollisionTest,
-      }),
+      (
+        await runCadAssemblyAndValidation(input, {
+          cmd: 'build',
+          parameterValues: input.parameterValues,
+        })
+      ).payload,
   );
 
   const orchestrateProjectFlow = ai.defineFlow(
@@ -435,18 +502,7 @@ export function createZappdOrchestratorFlows(repository: FirebaseEmulatorReposit
       name: 'orchestrateProjectAssemblyCreation',
       inputSchema: OrchestrationInputSchema,
     },
-    async (input) =>
-      executeProjectOrchestration(
-        {
-          prompt: input.prompt,
-          provider: input.provider,
-          apiKey: input.apiKey,
-          baseUrl: input.baseUrl,
-          injectCollisionTest: input.injectCollisionTest,
-          requireLiveApiKey: input.requireLiveApiKey,
-        },
-        repository,
-      ),
+    async (input) => executeProjectOrchestration(input, repository),
   );
 
   return {
@@ -458,26 +514,8 @@ export function createZappdOrchestratorFlows(repository: FirebaseEmulatorReposit
   };
 }
 
-export async function orchestrateProjectAssemblyCreation(args: {
-  readonly prompt: string;
-  readonly provider?: AiProviderId;
-  readonly apiKey?: string;
-  readonly baseUrl?: string;
-  readonly injectCollisionTest?: boolean;
-  readonly requireLiveApiKey?: boolean;
-  readonly repository?: FirebaseEmulatorRepository;
-}): Promise<VerifiedProjectAssembly> {
-  const repository = args.repository ?? defaultFirebaseEmulatorRepository;
-  createZappdOrchestratorFlows(repository);
-  return executeProjectOrchestration(
-    {
-      prompt: args.prompt,
-      provider: args.provider ?? 'gemini',
-      apiKey: args.apiKey,
-      baseUrl: args.baseUrl,
-      injectCollisionTest: args.injectCollisionTest,
-      requireLiveApiKey: args.requireLiveApiKey,
-    },
-    repository,
-  );
+export function orchestrateProjectAssemblyCreation(
+  args: OrchestrationOptions & { readonly repository?: FirebaseEmulatorRepository },
+): Promise<VerifiedProjectAssembly> {
+  return executeProjectOrchestration(args, args.repository ?? defaultFirebaseEmulatorRepository);
 }

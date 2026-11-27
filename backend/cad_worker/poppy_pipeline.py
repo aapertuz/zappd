@@ -12,9 +12,23 @@ def run_poppy_pipeline(
     output_dir: Path,
     cache_dir: Path,
     inject_collision_test: bool = False,
+    *,
+    asset_cache=None,
+    xbf_cache_dir: Path | None = None,
+    parameter_overrides: dict | None = None,
+    render_views_dir: Path | None = None,
 ) -> dict:
-    cached_interference = load_cached_report(spec, cache_dir)
+    del parameter_overrides
+    catalog_spec = spec
     spec = deepcopy(spec)
+    if inject_collision_test:
+        fixtures = [
+            node for node in spec["nodes"]
+            if node.get("stepFixtureName") and node["origin"] != "procedural_harness"
+            and node["geometry"] == {"kind": "available", "role": "solid"} and not node.get("ports")
+        ]
+        if len(fixtures) >= 2:
+            fixtures[-1]["restPositionMeters"] = list(fixtures[0]["restPositionMeters"])
     head = next((node for node in spec["nodes"] if node["id"] == HEAD_ID), None)
     visual_geometry = {}
     if head is not None:
@@ -22,8 +36,15 @@ def run_poppy_pipeline(
         visual_geometry[HEAD_ID] = load_head_visual(cache_dir, head["restPositionMeters"])
         head["geometry"] = visual_state(cad_reason)
     result = run_cad_pipeline(
-        spec, output_dir, cache_dir, inject_collision_test, check_interference=False,
+        spec,
+        output_dir,
+        cache_dir,
+        check_interference=False,
         visual_geometry_by_id=visual_geometry,
+        allow_partial_geometry=True,
+        asset_cache=asset_cache,
+        xbf_cache_dir=xbf_cache_dir,
+        render_views_dir=render_views_dir,
     )
     by_id = {node["id"]: node for node in result["nodes"]}
     for source in spec["nodes"]:
@@ -43,6 +64,7 @@ def run_poppy_pipeline(
     if set(result["glbNodeIds"]) != expected_geometry:
         raise RuntimeError("Poppy geometry coverage differs from source validation states")
     validation = result["validation"]
+    cached_interference = None if inject_collision_test else load_cached_report(catalog_spec, cache_dir)
     interference = cached_interference or analyze(spec, cache_dir)
     validation["interferenceCheck"] = "partial"
     validation["interferenceCount"] = interference["intersectionCount"]

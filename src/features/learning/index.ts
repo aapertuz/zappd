@@ -2,6 +2,7 @@ export { LearningCallouts } from './components/LearningCallouts';
 export {
   type LearningCalloutsHandle,
   type LearningCalloutsProps,
+  type LearningCalloutsRenderedRects,
 } from './components/calloutPresentation';
 export {
   useComponentLearning,
@@ -10,12 +11,13 @@ export {
 export { useTypewriterText } from './hooks/useTypewriterText';
 export {
   computeLearningCalloutsLayout,
+  type CalloutRect,
   type LearningCalloutPlacement,
   type LearningCalloutsGeometryFrame,
   type LearningCalloutsLayout,
   type PartAnchors,
 } from './model/calloutLayout';
-export { buildGroundedComponentExplanation } from './model/catalogExplanations';
+export { buildGroundedComponentExplanation } from './catalog';
 export {
   buildLearningPrompt,
   evaluateLocalInferenceSufficiency,
@@ -30,7 +32,7 @@ export {
   type LearningCalloutSlotState,
   type LearningState,
 } from './model/learningState';
-export { classifyCanvasPrompt } from './model/promptRouter';
+export { classifyCanvasPrompt, classifyCanvasPromptWithConfidence } from './model/promptRouter';
 export { advanceTypewriterProgress, isTypewriterWriting } from './model/typewriter';
 export {
   hydrateComponentLearningContext,
@@ -43,3 +45,4 @@ export {
   type CloudLearningRunner,
   type LearningResult,
 } from './services/learningEngine';
+export { resolveCanvasPromptRoute } from './services/promptRoutingService';

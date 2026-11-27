@@ -94,6 +94,11 @@ def test_poppy_preserves_repeated_occurrences_and_nested_placements(tmp_path, mo
     assert parts[0]["restPositionMeters"] == pytest.approx([0.098, 0.011, 0.003])
     assert parts[1]["restPositionMeters"] == pytest.approx([0.098, 0.001, 0.003])
     assert parts[0]["dimensionsMm"] == [4.0, 6.0, 2.0]
+    repeated = poppy_catalog.import_poppy(source, tmp_path / "cache_repeat")
+    repeated_parts = [node for node in repeated["nodes"] if node["stepFixtureName"]]
+    assert [part["expectedStepSha256"] for part in repeated_parts] == [
+        part["expectedStepSha256"] for part in parts
+    ]
 
 
 def test_invalid_poppy_occurrence_retains_identity_without_export(tmp_path, monkeypatch):
@@ -162,3 +167,119 @@ def test_partial_pipeline_exports_only_available_source_geometry(tmp_path):
     assert result["glbNodeIds"] == ["comp_base_plate_lower"]
     assert any(node["id"] == "rejected_head" and node["geometry"]["kind"] == "unavailable" for node in result["nodes"])
     assert all(node["provenance"]["verificationStatus"] == "unverified" for node in result["nodes"])
+
+
+def test_default_ingest_cleanup_preserves_poppy_fixtures(tmp_path: Path) -> None:
+    from ingest_upstream_catalog import clean_default_step_fixtures
+
+    for name in (
+        "drone_cad_base_lower.step",
+        "so100_base_housing.step",
+        "nova2_chassis_plate.step",
+        "poppy_1_1_1.step",
+        "Poppy_Humanoid.STEP",
+    ):
+        (tmp_path / name).write_bytes(b"step")
+
+    clean_default_step_fixtures(tmp_path)
+    remaining = sorted(path.name for path in tmp_path.iterdir())
+    assert remaining == ["Poppy_Humanoid.STEP", "poppy_1_1_1.step"]
+
+
+def test_poppy_inject_collision_test_recomputes_shifted_interference(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    import copy
+    import poppy_pipeline
+    from catalog_specs import CATALOG_SPECS
+
+    def fail_if_cached_used(_spec, _cache):
+        raise AssertionError("cached interference report must not be reused during inject_collision_test")
+
+    monkeypatch.setattr(poppy_pipeline, "load_cached_report", fail_if_cached_used)
+    source = CATALOG_SPECS["quadcopter_drone_v1"]["nodes"]
+    root = copy.deepcopy(source[0])
+    first = copy.deepcopy(next(node for node in source if node["id"] == "comp_base_plate_lower"))
+    second = copy.deepcopy(next(node for node in source if node["id"] == "comp_base_plate_upper"))
+    first["parentId"] = root["id"]
+    first["depth"] = 1
+    second["parentId"] = root["id"]
+    second["depth"] = 1
+    second["restPositionMeters"] = [first["restPositionMeters"][0] + 0.5, first["restPositionMeters"][1], first["restPositionMeters"][2]]
+    for node in (root, first, second):
+        node["geometry"] = {"kind": "available", "role": "solid"} if node["stepFixtureName"] else {"kind": "assembly"}
+        node["specifications"]["sourceSha256"] = "a" * 64
+
+    result = poppy_pipeline.run_poppy_pipeline(
+        {"archetypeId": "poppy_humanoid_v1", "semantics": "source_inspection", "nodes": [root, first, second]},
+        tmp_path / "exports",
+        tmp_path / "cache",
+        inject_collision_test=True,
+    )
+    shifted = next(node for node in result["nodes"] if node["id"] == second["id"])
+    assert shifted["restPositionMeters"] == first["restPositionMeters"]
+    report = result["validation"]["sourceInterferenceReport"]
+    assert report["intersectionCount"] == 1
+    assert result["validation"]["interferenceCount"] == 1
+
+
+def test_cli_rejects_inject_collision_test_into_canonical_exports(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
+    import cli
+
+    repo_root = Path(__file__).resolve().parents[3]
+    canonical_export = repo_root / "backend" / "data" / "exports" / "poppy_humanoid_v1"
+    canonical_public = repo_root / "public" / "assemblies" / "poppy_humanoid_v1"
+    upper_export = repo_root / "backend" / "data" / "EXPORTS" / "poppy_humanoid_v1"
+    upper_public = repo_root / "public" / "ASSEMBLIES" / "poppy_humanoid_v1"
+    link_to_export = tmp_path / "export_alias"
+    link_to_export.symlink_to(canonical_export.parent)
+    scratch_with_linked_file = tmp_path / "scratch_with_linked_report"
+    scratch_with_linked_file.mkdir()
+    (scratch_with_linked_file / "pipeline_result.json").symlink_to(
+        canonical_export / "pipeline_result.json"
+    )
+    scratch_with_hardlink = tmp_path / "scratch_with_hardlink"
+    scratch_with_hardlink.mkdir()
+    sample_file = tmp_path / "canonical_sample.json"
+    sample_file.write_text("{}", encoding="utf-8")
+    (scratch_with_hardlink / "pipeline_result.json").hardlink_to(sample_file)
+    empty_scratch = tmp_path / "empty_scratch"
+    empty_scratch.mkdir()
+    cases = [
+        ["cli.py", "--archetype", "poppy_humanoid_v1", "--inject-collision-test"],
+        ["cli.py", "--archetype", "poppy_humanoid_v1", "--inject-collision-test", "--output-dir", str(canonical_export)],
+        ["cli.py", "--archetype", "poppy_humanoid_v1", "--inject-collision-test", "--output-dir", str(canonical_public)],
+        ["cli.py", "--archetype", "poppy_humanoid_v1", "--inject-collision-test", "--output-dir", str(upper_export)],
+        ["cli.py", "--archetype", "poppy_humanoid_v1", "--inject-collision-test", "--output-dir", str(upper_public)],
+        ["cli.py", "--archetype", "poppy_humanoid_v1", "--inject-collision-test", "--output-dir", str(link_to_export / "poppy_humanoid_v1")],
+        ["cli.py", "--archetype", "poppy_humanoid_v1", "--inject-collision-test", "--output-dir", str(scratch_with_linked_file)],
+        ["cli.py", "--archetype", "poppy_humanoid_v1", "--inject-collision-test", "--output-dir", str(scratch_with_hardlink)],
+        ["cli.py", "--archetype", "poppy_humanoid_v1", "--inject-collision-test", "--output-dir", str(empty_scratch), "--json-out", str(sample_file)],
+        ["cli.py", "--archetype", "poppy_humanoid_v1", "--inject-collision-test", "--output-dir", str(empty_scratch), "--json-out", str(canonical_export / "pipeline_result.json")],
+        ["cli.py", "--archetype", "poppy_humanoid_v1", "--inject-collision-test", "--output-dir", str(empty_scratch), "--json-out", str(canonical_public / "pipeline_result.json")],
+        ["cli.py", "--archetype", "poppy_humanoid_v1", "--inject-collision-test", "--output-dir", str(empty_scratch), "--json-out", str(upper_export / "pipeline_result.json")],
+        ["cli.py", "--archetype", "poppy_humanoid_v1", "--inject-collision-test", "--output-dir", str(empty_scratch), "--json-out", str(upper_public / "pipeline_result.json")],
+        ["cli.py", "--archetype", "poppy_humanoid_v1", "--inject-collision-test", "--output-dir", str(empty_scratch), "--json-out", str(link_to_export / "poppy_humanoid_v1" / "pipeline_result.json")],
+        ["cli.py", "--archetype", "poppy_humanoid_v1", "--inject-collision-test", "--output-dir", str(empty_scratch), "--public-dir", str(tmp_path / "pub")],
+        ["cli.py", "--all-archetypes", "--inject-collision-test", "--output-dir", str(empty_scratch)],
+    ]
+    for child in (canonical_export.parent.iterdir() if canonical_export.parent.exists() else ()):
+        if child.is_symlink():
+            resolved_target = child.resolve()
+            cases.append(["cli.py", "--archetype", "poppy_humanoid_v1", "--inject-collision-test", "--output-dir", str(resolved_target)])
+            cases.append(["cli.py", "--archetype", "poppy_humanoid_v1", "--inject-collision-test", "--output-dir", str(empty_scratch), "--json-out", str(resolved_target / "pipeline_result.json")])
+            break
+    for argv in cases:
+        monkeypatch.setattr(sys, "argv", argv)
+        with pytest.raises(SystemExit) as exc:
+            cli.main()
+        assert exc.value.code == 2
+
+    fake_repo = tmp_path / "fake_repo"
+    external_target = tmp_path / "external_exports" / "quadcopter_drone_v1"
+    external_target.mkdir(parents=True)
+    fake_exports = fake_repo / "backend" / "data" / "exports"
+    fake_exports.mkdir(parents=True)
+    (fake_exports / "quadcopter_drone_v1").symlink_to(external_target)
+    roots = cli._collect_forbidden_roots(fake_repo)
+    assert cli._is_within_forbidden_root(external_target, roots)
+    assert cli._is_within_forbidden_root(external_target / "missing_dir" / "pipeline_result.json", roots)
+    assert not cli._is_within_forbidden_root(tmp_path / "safe_output", roots)

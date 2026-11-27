@@ -4,6 +4,9 @@ import type { AiApiFormat, AiProviderId } from './aiProvider';
 
 export type ProjectId = string & { readonly __brand: 'ProjectId' };
 export type ComponentId = string & { readonly __brand: 'ComponentId' };
+export type PortId = string & { readonly __brand: 'PortId' };
+export type MountingInterfaceId = string & { readonly __brand: 'MountingInterfaceId' };
+export type ParameterName = string & { readonly __brand: 'ParameterName' };
 export type RelationshipId = string & { readonly __brand: 'RelationshipId' };
 export type AssemblyStepId = string & { readonly __brand: 'AssemblyStepId' };
 export type AssetChecksum = string & { readonly __brand: 'AssetChecksum' };
@@ -11,21 +14,127 @@ export type CatalogArchetypeId = string & { readonly __brand: 'CatalogArchetypeI
 
 export type Vector3Tuple = readonly [number, number, number];
 
-export type VerificationStatus = 'sourced_verified' | 'unverified';
+export type VerificationStatus = 'sourced_verified' | 'composed_validated' | 'unverified';
 
-export type GeometryOrigin = 'open_step_catalog';
+export const GEOMETRY_ORIGINS = [
+  'open_step_catalog',
+  'cots_library_step',
+  'kicad_pcb_step',
+  'procedural_harness',
+  'parametric_cad',
+] as const;
 
-export type HierarchyLevel = 'project' | 'subsystem' | 'component' | 'subcomponent';
+export type GeometryOrigin = (typeof GEOMETRY_ORIGINS)[number];
+
+export const GEOMETRY_ORIGIN_POLICY: Readonly<
+  Record<
+    GeometryOrigin,
+    {
+      readonly allowedUriPrefixes: readonly string[];
+      readonly targetVerifiedStatus: Exclude<VerificationStatus, 'unverified'>;
+    }
+  >
+> = {
+  open_step_catalog: {
+    allowedUriPrefixes: ['https://'],
+    targetVerifiedStatus: 'sourced_verified',
+  },
+  cots_library_step: {
+    allowedUriPrefixes: ['https://'],
+    targetVerifiedStatus: 'sourced_verified',
+  },
+  kicad_pcb_step: {
+    allowedUriPrefixes: ['https://', 'kicad://'],
+    targetVerifiedStatus: 'composed_validated',
+  },
+  procedural_harness: {
+    allowedUriPrefixes: ['https://', 'harness://'],
+    targetVerifiedStatus: 'composed_validated',
+  },
+  parametric_cad: {
+    allowedUriPrefixes: ['https://', 'parametric://'],
+    targetVerifiedStatus: 'composed_validated',
+  },
+};
+
+const hierarchyLevelSchema = z.enum(['project', 'subsystem', 'component', 'subcomponent']);
+export type HierarchyLevel = z.infer<typeof hierarchyLevelSchema>;
 
 export type ExplodeStageFilter = 'all' | 1 | 2 | 3;
 
-export type RelationshipConnectionType =
-  | 'assembly_mount'
-  | 'rigid_fastener'
-  | 'axial_mount'
-  | 'electrical_bus'
-  | 'power_bus'
-  | 'revolute_joint';
+export const ASSEMBLY_ENCLOSURE_ROLES = ['shell', 'internal'] as const;
+export type AssemblyEnclosureRole = (typeof ASSEMBLY_ENCLOSURE_ROLES)[number];
+export const assemblyEnclosureRoleSchema = z.enum(ASSEMBLY_ENCLOSURE_ROLES);
+
+export const SHELL_PEEL_END_EXPLODE_FACTOR = 0.4;
+
+const relationshipConnectionTypeSchema = z.enum([
+  'assembly_mount',
+  'rigid_fastener',
+  'axial_mount',
+  'electrical_bus',
+  'power_bus',
+  'revolute_joint',
+]);
+export type RelationshipConnectionType = z.infer<typeof relationshipConnectionTypeSchema>;
+
+const electricalBusKindSchema = z.enum([
+  'dc_power',
+  'brushless_phase',
+  'ttl_serial',
+  'usb_data',
+  'pwm_signal',
+  'i2c_spi_uart',
+  'can_bus',
+  'analog_audio',
+  'pdm_audio',
+  'mipi_csi2',
+]);
+export type ElectricalBusKind = z.infer<typeof electricalBusKindSchema>;
+
+const connectorPortRoleSchema = z.enum(['source', 'sink', 'bidirectional']);
+export type ConnectorPortRole = z.infer<typeof connectorPortRoleSchema>;
+
+export type ConnectorPort = {
+  readonly portId: PortId;
+  readonly label: string;
+  readonly connectorType: string;
+  readonly busKind: ElectricalBusKind;
+  readonly localPositionMeters: Vector3Tuple;
+  readonly exitDirection: Vector3Tuple;
+  readonly wireGaugeAwg?: number;
+  readonly wireColorsHex?: readonly string[];
+  readonly nominalVoltageV?: number;
+  readonly role?: ConnectorPortRole;
+  readonly minVoltageV?: number;
+  readonly maxVoltageV?: number;
+  readonly maxCurrentA?: number;
+  readonly compatibleBusKinds?: readonly ElectricalBusKind[];
+};
+
+const mountingInterfaceKindSchema = z.enum([
+  'm2_standoff',
+  'm2_5_standoff',
+  'm3_standoff',
+  'slot',
+  'flange',
+  'clamp',
+]);
+export type MountingInterfaceKind = z.infer<typeof mountingInterfaceKindSchema>;
+
+export type MountingInterface = {
+  readonly interfaceId: MountingInterfaceId;
+  readonly label: string;
+  readonly kind: MountingInterfaceKind;
+  readonly holeDiameterMm: number;
+  readonly boltPitchMm?: readonly [number, number];
+  readonly localPositionMeters: Vector3Tuple;
+  readonly normalDirection: Vector3Tuple;
+};
+
+const parameterUnitSchema = z.enum(['mm', 'deg', 'count']);
+export type ParameterUnit = z.infer<typeof parameterUnitSchema>;
+export type AssemblyParameter = Readonly<z.infer<typeof assemblyParameterSchema>>;
 
 export type AssetFileFormat = 'step' | 'glb' | 'usdz';
 
@@ -65,10 +174,14 @@ export type AssemblyNode = {
   readonly colorHex: string;
   readonly dimensionsMm: Vector3Tuple;
   readonly restPositionMeters: Vector3Tuple;
+  readonly restRotationDeg?: Vector3Tuple;
   readonly explodeDirection: Vector3Tuple;
   readonly explodeDistanceMeters: number;
   readonly materialHint: string;
   readonly specifications: Readonly<Record<string, string | number | boolean>>;
+  readonly ports?: readonly ConnectorPort[];
+  readonly mountingInterfaces?: readonly MountingInterface[];
+  readonly enclosureRole?: AssemblyEnclosureRole;
   readonly provenance: CadProvenance;
   readonly glbNodeName: string;
   readonly usdzPrimPath: string;
@@ -81,6 +194,11 @@ export type ComponentRelationship = {
   readonly connectionType: RelationshipConnectionType;
   readonly howConnected: string;
   readonly whyConnected: string;
+  readonly fromPortId?: PortId;
+  readonly toPortId?: PortId;
+  readonly routingStyle?: 'filleted_polyline';
+  readonly routingWaypointsMeters?: readonly Vector3Tuple[];
+  readonly wireBundleDiameterMm?: number;
 };
 
 export type AssemblyInstructionStep = {
@@ -166,6 +284,16 @@ export type ValidationReport = {
   readonly unitSystem: 'meters_y_up';
   readonly checkedAtIso: string;
   readonly failures: readonly string[];
+  readonly connectivityValid?: boolean;
+  readonly floatingComponentIds?: readonly ComponentId[];
+  readonly electricalValid?: boolean;
+  readonly electricalFailures?: readonly string[];
+  readonly repairAttempts?: number;
+  readonly visualRenderPaths?: readonly string[];
+  readonly buildTimingMs?: {
+    readonly totalMs: number;
+    readonly cacheMode: 'cold_step' | 'xbf_disk' | 'warm_ram';
+  };
 };
 
 export type AssetFileRecord = {
@@ -205,9 +333,12 @@ export type VerifiedProjectAssembly = {
   readonly manifest: AssemblyAssetManifest;
   readonly validation: ValidationReport;
   readonly orchestration: AiOrchestrationMetadata;
+  readonly parameters?: readonly AssemblyParameter[];
+  readonly parameterValues?: Readonly<Record<string, number>>;
 };
 
 const SAFE_SLUG_PATTERN = /^[a-z0-9][a-z0-9_-]{1,79}$/;
+const PARAMETER_NAME_PATTERN = /^[a-z][a-z0-9_]{0,47}$/;
 const SHA256_HEX_PATTERN = /^[a-f0-9]{64}$/;
 
 export function isProjectId(value: unknown): value is ProjectId {
@@ -230,6 +361,39 @@ export function toComponentId(value: string): ComponentId {
     return value;
   }
   throw new Error(`Invalid ComponentId: ${value}`);
+}
+
+export function isPortId(value: unknown): value is PortId {
+  return typeof value === 'string' && SAFE_SLUG_PATTERN.test(value);
+}
+
+export function toPortId(value: string): PortId {
+  if (isPortId(value)) {
+    return value;
+  }
+  throw new Error(`Invalid PortId: ${value}`);
+}
+
+export function isMountingInterfaceId(value: unknown): value is MountingInterfaceId {
+  return typeof value === 'string' && SAFE_SLUG_PATTERN.test(value);
+}
+
+export function toMountingInterfaceId(value: string): MountingInterfaceId {
+  if (isMountingInterfaceId(value)) {
+    return value;
+  }
+  throw new Error(`Invalid MountingInterfaceId: ${value}`);
+}
+
+export function isParameterName(value: unknown): value is ParameterName {
+  return typeof value === 'string' && PARAMETER_NAME_PATTERN.test(value);
+}
+
+export function toParameterName(value: string): ParameterName {
+  if (isParameterName(value)) {
+    return value;
+  }
+  throw new Error(`Invalid ParameterName: ${value}`);
 }
 
 export function isRelationshipId(value: unknown): value is RelationshipId {
@@ -277,14 +441,31 @@ export function toCatalogArchetypeId(value: string): CatalogArchetypeId {
 }
 
 export function isVerificationStatus(value: unknown): value is VerificationStatus {
-  return value === 'sourced_verified' || value === 'unverified';
+  return isVerifiedStatus(value) || value === 'unverified';
+}
+
+export function isVerifiedStatus(
+  value: unknown,
+): value is Exclude<VerificationStatus, 'unverified'> {
+  return value === 'sourced_verified' || value === 'composed_validated';
+}
+
+export function isGeometryOrigin(value: unknown): value is GeometryOrigin {
+  return GEOMETRY_ORIGINS.some((origin) => origin === value);
+}
+
+export function parseGeometryOrigin(value: unknown): GeometryOrigin {
+  if (isGeometryOrigin(value)) {
+    return value;
+  }
+  throw new Error(`Invalid GeometryOrigin: ${String(value)}`);
 }
 
 export function canClassifyAsVerified(
   report: ValidationReport,
   status: VerificationStatus,
 ): boolean {
-  if (status === 'unverified') {
+  if (!isVerifiedStatus(status)) {
     return false;
   }
   return (
@@ -293,22 +474,57 @@ export function canClassifyAsVerified(
     report.interferenceCount === 0 &&
     report.maxDimensionalErrorMm <= 0.1 &&
     report.nodeMappingComplete &&
-    report.failures.length === 0
+    report.failures.length === 0 &&
+    report.connectivityValid !== false &&
+    (report.floatingComponentIds?.length ?? 0) === 0 &&
+    report.electricalValid !== false &&
+    (report.electricalFailures?.length ?? 0) === 0
   );
 }
 
-export function hasVerifiedUpstreamProvenance(nodes: readonly AssemblyNode[]): boolean {
+export function hasVerifiedUpstreamProvenance(
+  nodes: readonly AssemblyNode[],
+  projectStatus?: VerificationStatus,
+): boolean {
   if (nodes.length === 0) {
     return false;
   }
-  return nodes.every(
-    (node) =>
-      node.provenance.origin === 'open_step_catalog' &&
-      node.provenance.verificationStatus === 'sourced_verified' &&
-      node.provenance.sourceUrl.startsWith('https://') &&
-      node.provenance.spdxLicense.trim().length > 0 &&
-      isAssetChecksum(node.provenance.stepSha256),
-  );
+  let hasComposedNode = false;
+  for (const node of nodes) {
+    const { provenance, geometry } = node;
+    if (geometry !== undefined) {
+      const hasUnverifiableGeometry =
+        geometry.kind === 'unavailable' ||
+        geometry.kind === 'visual_only' ||
+        (geometry.kind === 'available' && geometry.role === 'surface');
+      const hasNonSolidLeafGeometry =
+        (node.level === 'component' || node.level === 'subcomponent') &&
+        (geometry.kind !== 'available' || geometry.role !== 'solid');
+      if (hasUnverifiableGeometry || hasNonSolidLeafGeometry) {
+        return false;
+      }
+    }
+    if (!isGeometryOrigin(provenance.origin)) {
+      return false;
+    }
+    const policy = GEOMETRY_ORIGIN_POLICY[provenance.origin];
+    if (
+      provenance.verificationStatus !== policy.targetVerifiedStatus ||
+      !policy.allowedUriPrefixes.some((prefix) => provenance.sourceUrl.startsWith(prefix)) ||
+      provenance.spdxLicense.trim().length === 0 ||
+      !isAssetChecksum(provenance.stepSha256)
+    ) {
+      return false;
+    }
+    if (policy.targetVerifiedStatus === 'composed_validated') {
+      hasComposedNode = true;
+    }
+  }
+  if (projectStatus !== undefined) {
+    const expectedProjectStatus = hasComposedNode ? 'composed_validated' : 'sourced_verified';
+    return projectStatus === expectedProjectStatus;
+  }
+  return true;
 }
 
 export function clampExplodeFactor(value: number): number {
@@ -322,6 +538,24 @@ export function clampExplodeFactor(value: number): number {
     return 1;
   }
   return value;
+}
+
+export function clampAssemblyParameterValues(
+  parameters: readonly AssemblyParameter[],
+  overrides: Readonly<Record<string, unknown>>,
+): Readonly<Record<string, number>> {
+  return Object.fromEntries(
+    parameters.map(({ name, kind, value, min, max, step }) => {
+      const override = Object.hasOwn(overrides, name) ? overrides[name] : undefined;
+      if (typeof override !== 'number' || !Number.isFinite(override)) {
+        return [name, value];
+      }
+      const bounded = Math.min(max, Math.max(min, override));
+      const snapped = min + Math.round((bounded - min) / step) * step;
+      const clamped = Math.min(max, snapped);
+      return [name, kind === 'int' ? Math.round(clamped) : clamped];
+    }),
+  );
 }
 
 export function computeExplodeStageWeight(
@@ -348,6 +582,42 @@ export function computeExplodeStageWeight(
   return Math.max(0, Math.min(1, (clamped - 0.4) / 0.6));
 }
 
+export function isShellNode(node: Pick<AssemblyNode, 'enclosureRole'>): boolean {
+  return node.enclosureRole === 'shell';
+}
+
+export function assemblyHasShellNodes(
+  nodes: readonly Pick<AssemblyNode, 'enclosureRole'>[],
+): boolean {
+  return nodes.some(isShellNode);
+}
+
+export function computeNodeExplodeWeight(
+  node: Pick<AssemblyNode, 'depth' | 'enclosureRole'>,
+  explodeFactor: number,
+  activeExplodeStage: ExplodeStageFilter,
+  hasShellNodes: boolean,
+): number {
+  const { depth } = node;
+  if (!hasShellNodes) {
+    return computeExplodeStageWeight(depth, explodeFactor, activeExplodeStage);
+  }
+
+  const clamped = clampExplodeFactor(explodeFactor);
+  if (clamped === 0 || depth <= 0) return 0;
+  if (activeExplodeStage === 1 && depth > 1) return 0;
+  if (activeExplodeStage === 2 && depth > 2) return 0;
+  if (isShellNode(node)) {
+    return Math.min(1, clamped / SHELL_PEEL_END_EXPLODE_FACTOR);
+  }
+  if (clamped <= SHELL_PEEL_END_EXPLODE_FACTOR) return 0;
+
+  const internalFactor = clamped - SHELL_PEEL_END_EXPLODE_FACTOR;
+  if (depth === 1) return Math.min(1, internalFactor / 0.35);
+  if (depth === 2) return Math.min(1, internalFactor / 0.5);
+  return Math.max(0, Math.min(1, (clamped - 0.55) / 0.45));
+}
+
 export function computeNodeWorldPositionMeters(
   node: AssemblyNode,
   nodesById: Readonly<Record<string, AssemblyNode>>,
@@ -355,6 +625,7 @@ export function computeNodeWorldPositionMeters(
   separatedOffsets: Readonly<Record<string, Vector3Tuple>>,
   activeExplodeStage: ExplodeStageFilter = 'all',
 ): Vector3Tuple {
+  const hasShellNodes = assemblyHasShellNodes(Object.values(nodesById));
   let x = node.restPositionMeters[0];
   let y = node.restPositionMeters[1];
   let z = node.restPositionMeters[2];
@@ -373,7 +644,12 @@ export function computeNodeWorldPositionMeters(
     if (ancestor === undefined) {
       continue;
     }
-    const weight = computeExplodeStageWeight(ancestor.depth, explodeFactor, activeExplodeStage);
+    const weight = computeNodeExplodeWeight(
+      ancestor,
+      explodeFactor,
+      activeExplodeStage,
+      hasShellNodes,
+    );
     if (weight > 0 && ancestor.explodeDistanceMeters !== 0) {
       const distance = ancestor.explodeDistanceMeters * weight;
       x += ancestor.explodeDirection[0] * distance;
@@ -395,11 +671,13 @@ export function verifyOneToOneNodeMapping(
   nodes: readonly AssemblyNode[],
   glbNodeIds: readonly string[],
   usdzPrimPaths: readonly string[],
+  options?: { readonly allowUnavailableNodes?: boolean },
 ): boolean {
+  const allowUnavailableNodes = options?.allowUnavailableNodes === true;
   const leafNodes = nodes.filter(
     (node) =>
       (node.level === 'component' || node.level === 'subcomponent') &&
-      node.geometry?.kind !== 'unavailable',
+      (!allowUnavailableNodes || node.geometry?.kind !== 'unavailable'),
   );
   if (leafNodes.length === 0) {
     return false;
@@ -434,41 +712,12 @@ function readRequiredString(record: Record<string, unknown>, key: string): strin
   return value;
 }
 
-function readRequiredBoolean(record: Record<string, unknown>, key: string): boolean {
-  const value = record[key];
-  if (typeof value !== 'boolean') {
-    throw new Error(`Expected boolean field "${key}"`);
-  }
-  return value;
-}
-
 function readRequiredNumber(record: Record<string, unknown>, key: string): number {
   const value = record[key];
   if (typeof value !== 'number' || !Number.isFinite(value)) {
     throw new Error(`Expected finite number field "${key}"`);
   }
   return value;
-}
-
-function readVector3Tuple(record: Record<string, unknown>, key: string): Vector3Tuple {
-  const value = record[key];
-  if (!isUnknownArray(value) || value.length !== 3) {
-    throw new Error(`Expected 3-element vector array "${key}"`);
-  }
-  const x = value[0];
-  const y = value[1];
-  const z = value[2];
-  if (
-    typeof x !== 'number' ||
-    typeof y !== 'number' ||
-    typeof z !== 'number' ||
-    !Number.isFinite(x) ||
-    !Number.isFinite(y) ||
-    !Number.isFinite(z)
-  ) {
-    throw new Error(`Expected finite numbers in vector "${key}"`);
-  }
-  return [x, y, z];
 }
 
 function readStringArray(record: Record<string, unknown>, key: string): readonly string[] {
@@ -486,37 +735,8 @@ function readStringArray(record: Record<string, unknown>, key: string): readonly
   return result;
 }
 
-function parseHierarchyLevel(value: unknown): HierarchyLevel {
-  if (
-    value === 'project' ||
-    value === 'subsystem' ||
-    value === 'component' ||
-    value === 'subcomponent'
-  ) {
-    return value;
-  }
-  throw new Error(`Invalid HierarchyLevel: ${String(value)}`);
-}
-
-function parseGeometryOrigin(value: unknown): GeometryOrigin {
-  if (value === 'open_step_catalog') {
-    return value;
-  }
-  throw new Error(`Invalid GeometryOrigin: ${String(value)}`);
-}
-
 export function parseConnectionType(value: unknown): RelationshipConnectionType {
-  if (
-    value === 'assembly_mount' ||
-    value === 'rigid_fastener' ||
-    value === 'axial_mount' ||
-    value === 'electrical_bus' ||
-    value === 'power_bus' ||
-    value === 'revolute_joint'
-  ) {
-    return value;
-  }
-  throw new Error(`Invalid RelationshipConnectionType: ${String(value)}`);
+  return relationshipConnectionTypeSchema.parse(value);
 }
 
 function parseProvenance(raw: unknown): CadProvenance {
@@ -537,51 +757,112 @@ function parseProvenance(raw: unknown): CadProvenance {
   };
 }
 
-function parseSpecifications(raw: unknown): Readonly<Record<string, string | number | boolean>> {
-  if (!isObjectRecord(raw)) {
-    throw new Error('Expected specifications object');
-  }
-  const parsed: Record<string, string | number | boolean> = {};
-  for (const [key, value] of Object.entries(raw)) {
-    if (
-      typeof value === 'string' ||
-      (typeof value === 'number' && Number.isFinite(value)) ||
-      typeof value === 'boolean'
-    ) {
-      parsed[key] = value;
-    } else {
-      throw new Error(`Invalid specification value for "${key}"`);
-    }
-  }
-  return parsed;
+const nonEmptyString = z.string().min(1);
+const vector3TupleSchema = z.tuple([z.number(), z.number(), z.number()]);
+const nonZeroVector3TupleSchema = vector3TupleSchema.refine(
+  (vector) => vector.some((coordinate) => coordinate !== 0),
+  'Expected non-zero direction',
+);
+const componentIdSchema = z.custom<ComponentId>(isComponentId);
+const relationshipIdSchema = z.custom<RelationshipId>(isRelationshipId);
+const portIdSchema = z.custom<PortId>(isPortId);
+const parameterNameSchema = z.custom<ParameterName>(isParameterName);
+const positiveNumber = z.number().positive();
+
+export const connectorPortSchema = z
+  .strictObject({
+    portId: portIdSchema,
+    label: z.string().refine((value) => value.trim().length > 0),
+    connectorType: z.string().refine((value) => value.trim().length > 0),
+    busKind: electricalBusKindSchema,
+    localPositionMeters: vector3TupleSchema,
+    exitDirection: nonZeroVector3TupleSchema,
+    wireGaugeAwg: z.number().optional(),
+    wireColorsHex: z.array(z.string().regex(/^#[a-f0-9]{6}$/i)).optional(),
+    nominalVoltageV: z.number().optional(),
+    role: connectorPortRoleSchema.optional(),
+    minVoltageV: z.number().nonnegative().optional(),
+    maxVoltageV: z.number().nonnegative().optional(),
+    maxCurrentA: positiveNumber.optional(),
+    compatibleBusKinds: z.array(electricalBusKindSchema).optional(),
+  })
+  .refine(
+    ({ minVoltageV, maxVoltageV }) =>
+      minVoltageV === undefined || maxVoltageV === undefined || minVoltageV <= maxVoltageV,
+    { path: ['maxVoltageV'], message: 'Expected maxVoltageV to be at least minVoltageV' },
+  );
+
+export function parseConnectorPort(raw: unknown): ConnectorPort {
+  return connectorPortSchema.parse(raw);
 }
 
-function parseComponentGeometry(raw: unknown): ComponentGeometry | undefined {
-  if (raw === undefined) return undefined;
-  if (!isObjectRecord(raw)) throw new Error('Invalid component geometry');
-  if (raw.kind === 'assembly') return { kind: 'assembly' };
-  if (raw.kind === 'available' && (raw.role === 'solid' || raw.role === 'surface')) {
-    return { kind: 'available', role: raw.role };
-  }
-  if (raw.kind === 'unavailable')
-    return { kind: 'unavailable', reason: readRequiredString(raw, 'reason') };
-  if (raw.kind === 'visual_only' && raw.sourceCoordinateFrame === 'assembly_y_up_millimeters') {
-    const sourceUrl = readRequiredString(raw, 'sourceUrl');
-    if (!sourceUrl.startsWith('https://')) throw new Error('Invalid visual source URL');
-    return {
-      kind: 'visual_only',
-      cadRejectionReason: readRequiredString(raw, 'cadRejectionReason'),
-      sourceUrl,
-      archiveSha256: toAssetChecksum(readRequiredString(raw, 'archiveSha256')),
-      memberPath: readRequiredString(raw, 'memberPath'),
-      sha256: toAssetChecksum(readRequiredString(raw, 'sha256')),
-      spdxLicense: readRequiredString(raw, 'spdxLicense'),
-      sourceOccurrencePath: readRequiredString(raw, 'sourceOccurrencePath'),
-      sourceCoordinateFrame: 'assembly_y_up_millimeters',
-    };
-  }
-  throw new Error('Invalid component geometry state');
+export const mountingInterfaceSchema = z.strictObject({
+  interfaceId: z.custom<MountingInterfaceId>(isMountingInterfaceId),
+  label: nonEmptyString,
+  kind: mountingInterfaceKindSchema,
+  holeDiameterMm: positiveNumber,
+  boltPitchMm: z.tuple([positiveNumber, positiveNumber]).optional(),
+  localPositionMeters: vector3TupleSchema,
+  normalDirection: nonZeroVector3TupleSchema,
+});
+
+export function parseMountingInterface(raw: unknown): MountingInterface {
+  return mountingInterfaceSchema.parse(raw);
 }
+
+export const assemblyParameterSchema = z
+  .strictObject({
+    name: parameterNameSchema,
+    label: z.string().trim().min(1),
+    kind: z.enum(['int', 'float']),
+    defaultValue: z.number(),
+    value: z.number(),
+    min: z.number(),
+    max: z.number(),
+    step: positiveNumber,
+    unit: parameterUnitSchema.optional(),
+  })
+  .refine(({ min, max }) => min < max, {
+    path: ['max'],
+    message: 'Expected max to be greater than min',
+  })
+  .refine(({ defaultValue, min, max }) => defaultValue >= min && defaultValue <= max, {
+    path: ['defaultValue'],
+    message: 'Expected defaultValue within the parameter range',
+  })
+  .refine(({ value, min, max }) => value >= min && value <= max, {
+    path: ['value'],
+    message: 'Expected value within the parameter range',
+  })
+  .refine(
+    ({ kind, defaultValue, value, min, max, step }) =>
+      kind === 'float' || [defaultValue, value, min, max, step].every(Number.isInteger),
+    'Expected integer bounds, values, and step for an int parameter',
+  );
+
+export function parseAssemblyParameter(raw: unknown): AssemblyParameter {
+  return assemblyParameterSchema.parse(raw);
+}
+
+const componentGeometrySchema: z.ZodType<ComponentGeometry> = z.discriminatedUnion('kind', [
+  z.strictObject({ kind: z.literal('assembly') }),
+  z.strictObject({ kind: z.literal('available'), role: z.enum(['solid', 'surface']) }),
+  z.strictObject({ kind: z.literal('unavailable'), reason: nonEmptyString }),
+  z.strictObject({
+    kind: z.literal('visual_only'),
+    cadRejectionReason: nonEmptyString,
+    sourceUrl: nonEmptyString.refine(
+      (value) => value.startsWith('https://'),
+      'Invalid visual source URL',
+    ),
+    archiveSha256: z.custom<AssetChecksum>(isAssetChecksum),
+    memberPath: nonEmptyString,
+    sha256: z.custom<AssetChecksum>(isAssetChecksum),
+    spdxLicense: nonEmptyString,
+    sourceOccurrencePath: nonEmptyString,
+    sourceCoordinateFrame: z.literal('assembly_y_up_millimeters'),
+  }),
+]);
 
 export function canInspectSourceAssembly(assembly: {
   readonly nodes: readonly AssemblyNode[];
@@ -592,101 +873,115 @@ export function canInspectSourceAssembly(assembly: {
     assembly.verificationStatus === 'unverified' &&
     assembly.validation.brepValid &&
     assembly.validation.nodeMappingComplete &&
+    assembly.validation.sourceInterferenceReport !== undefined &&
+    assembly.validation.engineeringReport !== undefined &&
     assembly.nodes.some((node) => node.geometry?.kind === 'available') &&
     assembly.nodes.every(
-      (node) =>
-        node.geometry !== undefined &&
-        node.provenance.origin === 'open_step_catalog' &&
-        node.provenance.sourceUrl.startsWith('https://') &&
-        isAssetChecksum(node.specifications.sourceSha256) &&
-        isAssetChecksum(node.provenance.stepSha256),
+      ({ geometry, provenance, specifications }) =>
+        geometry !== undefined &&
+        provenance.verificationStatus === 'unverified' &&
+        isGeometryOrigin(provenance.origin) &&
+        GEOMETRY_ORIGIN_POLICY[provenance.origin].allowedUriPrefixes.some((prefix) =>
+          provenance.sourceUrl.startsWith(prefix),
+        ) &&
+        provenance.spdxLicense.trim().length > 0 &&
+        isAssetChecksum(provenance.stepSha256) &&
+        (provenance.origin !== 'open_step_catalog' || isAssetChecksum(specifications.sourceSha256)),
     )
   );
 }
 
+export const assemblyNodeFieldsSchema = z.object({
+  id: componentIdSchema,
+  parentId: componentIdSchema.nullable(),
+  name: nonEmptyString,
+  level: hierarchyLevelSchema,
+  depth: z.number(),
+  category: nonEmptyString,
+  colorHex: nonEmptyString,
+  dimensionsMm: vector3TupleSchema,
+  restPositionMeters: vector3TupleSchema,
+  restRotationDeg: vector3TupleSchema.optional(),
+  explodeDirection: vector3TupleSchema,
+  explodeDistanceMeters: z.number(),
+  materialHint: nonEmptyString,
+  specifications: z.record(z.string(), z.union([z.string(), z.number(), z.boolean()])),
+  ports: z.array(connectorPortSchema).optional(),
+  mountingInterfaces: z.array(mountingInterfaceSchema).optional(),
+  enclosureRole: assemblyEnclosureRoleSchema.optional(),
+  geometry: componentGeometrySchema.optional(),
+});
+
+const assemblyNodeSchema = assemblyNodeFieldsSchema.extend({
+  provenance: z.unknown().transform(parseProvenance),
+  glbNodeName: nonEmptyString,
+  usdzPrimPath: nonEmptyString,
+});
+
 export function parseAssemblyNode(raw: unknown): AssemblyNode {
-  if (!isObjectRecord(raw)) {
-    throw new Error('Expected AssemblyNode object');
-  }
-  const parentId =
-    raw.parentId === null ? null : toComponentId(readRequiredString(raw, 'parentId'));
-  return {
-    geometry: parseComponentGeometry(raw.geometry),
-    id: toComponentId(readRequiredString(raw, 'id')),
-    parentId,
-    name: readRequiredString(raw, 'name'),
-    level: parseHierarchyLevel(raw.level),
-    depth: readRequiredNumber(raw, 'depth'),
-    category: readRequiredString(raw, 'category'),
-    colorHex: readRequiredString(raw, 'colorHex'),
-    dimensionsMm: readVector3Tuple(raw, 'dimensionsMm'),
-    restPositionMeters: readVector3Tuple(raw, 'restPositionMeters'),
-    explodeDirection: readVector3Tuple(raw, 'explodeDirection'),
-    explodeDistanceMeters: readRequiredNumber(raw, 'explodeDistanceMeters'),
-    materialHint: readRequiredString(raw, 'materialHint'),
-    specifications: parseSpecifications(raw.specifications),
-    provenance: parseProvenance(raw.provenance),
-    glbNodeName: readRequiredString(raw, 'glbNodeName'),
-    usdzPrimPath: readRequiredString(raw, 'usdzPrimPath'),
-  };
+  return assemblyNodeSchema.parse(raw);
 }
+
+export const componentRelationshipSchema = z
+  .object({
+    id: relationshipIdSchema,
+    fromComponentId: componentIdSchema,
+    toComponentId: componentIdSchema,
+    connectionType: relationshipConnectionTypeSchema,
+    howConnected: nonEmptyString,
+    whyConnected: nonEmptyString,
+    fromPortId: portIdSchema.optional(),
+    toPortId: portIdSchema.optional(),
+    routingStyle: z.literal('filleted_polyline').optional(),
+    routingWaypointsMeters: z.array(vector3TupleSchema).optional(),
+    wireBundleDiameterMm: z.number().positive().optional(),
+  })
+  .refine(
+    ({ fromPortId, toPortId }) => (fromPortId === undefined) === (toPortId === undefined),
+    'Expected fromPortId and toPortId together',
+  );
 
 export function parseRelationship(raw: unknown): ComponentRelationship {
-  if (!isObjectRecord(raw)) {
-    throw new Error('Expected ComponentRelationship object');
-  }
-  return {
-    id: toRelationshipId(readRequiredString(raw, 'id')),
-    fromComponentId: toComponentId(readRequiredString(raw, 'fromComponentId')),
-    toComponentId: toComponentId(readRequiredString(raw, 'toComponentId')),
-    connectionType: parseConnectionType(raw.connectionType),
-    howConnected: readRequiredString(raw, 'howConnected'),
-    whyConnected: readRequiredString(raw, 'whyConnected'),
-  };
+  return componentRelationshipSchema.parse(raw);
 }
+
+export const assemblyInstructionStepSchema = z.object({
+  id: z.custom<AssemblyStepId>(isAssemblyStepId),
+  order: z.number(),
+  title: nonEmptyString,
+  summary: nonEmptyString,
+  componentIds: z.array(componentIdSchema),
+  relationshipIds: z.array(relationshipIdSchema),
+});
 
 export function parseInstructionStep(raw: unknown): AssemblyInstructionStep {
-  if (!isObjectRecord(raw)) {
-    throw new Error('Expected AssemblyInstructionStep object');
-  }
-  const componentIds = readStringArray(raw, 'componentIds').map(toComponentId);
-  const relationshipIds = readStringArray(raw, 'relationshipIds').map(toRelationshipId);
-  return {
-    id: toAssemblyStepId(readRequiredString(raw, 'id')),
-    order: readRequiredNumber(raw, 'order'),
-    title: readRequiredString(raw, 'title'),
-    summary: readRequiredString(raw, 'summary'),
-    componentIds,
-    relationshipIds,
-  };
+  return assemblyInstructionStepSchema.parse(raw);
 }
 
-function parseValidationReport(raw: unknown): ValidationReport {
-  if (!isObjectRecord(raw)) {
-    throw new Error('Expected ValidationReport object');
-  }
-  if (raw.unitSystem !== 'meters_y_up') {
-    throw new Error(`Invalid unitSystem: ${String(raw.unitSystem)}`);
-  }
-  return {
-    sourceInterferenceReport:
-      raw.sourceInterferenceReport === undefined
-        ? undefined
-        : sourceInterferenceSchema.parse(raw.sourceInterferenceReport),
-    engineeringReport:
-      raw.engineeringReport === undefined
-        ? undefined
-        : engineeringReportSchema.parse(raw.engineeringReport),
-    valid: readRequiredBoolean(raw, 'valid'),
-    brepValid: readRequiredBoolean(raw, 'brepValid'),
-    interferenceCount: readRequiredNumber(raw, 'interferenceCount'),
-    maxDimensionalErrorMm: readRequiredNumber(raw, 'maxDimensionalErrorMm'),
-    nodeMappingComplete: readRequiredBoolean(raw, 'nodeMappingComplete'),
-    unitSystem: 'meters_y_up',
-    checkedAtIso: readRequiredString(raw, 'checkedAtIso'),
-    failures: readStringArray(raw, 'failures'),
-  };
-}
+const validationReportSchema = z.object({
+  sourceInterferenceReport: sourceInterferenceSchema.optional(),
+  engineeringReport: engineeringReportSchema.optional(),
+  valid: z.boolean(),
+  brepValid: z.boolean(),
+  interferenceCount: z.number(),
+  maxDimensionalErrorMm: z.number(),
+  nodeMappingComplete: z.boolean(),
+  unitSystem: z.literal('meters_y_up'),
+  checkedAtIso: nonEmptyString,
+  failures: z.array(z.string()),
+  connectivityValid: z.boolean().optional(),
+  floatingComponentIds: z.array(componentIdSchema).optional(),
+  electricalValid: z.boolean().optional(),
+  electricalFailures: z.array(z.string()).optional(),
+  repairAttempts: z.int().nonnegative().optional(),
+  visualRenderPaths: z.array(nonEmptyString).optional(),
+  buildTimingMs: z
+    .strictObject({
+      totalMs: z.number().nonnegative(),
+      cacheMode: z.enum(['cold_step', 'xbf_disk', 'warm_ram']),
+    })
+    .optional(),
+});
 
 function parseAssetFileRecord(raw: unknown, expectedFormat: AssetFileFormat): AssetFileRecord {
   if (!isObjectRecord(raw)) {
@@ -724,7 +1019,7 @@ function parseAssetManifest(raw: unknown): AssemblyAssetManifest {
   };
 }
 
-function parseOrchestrationMetadata(raw: unknown): AiOrchestrationMetadata {
+export function parseOrchestrationMetadata(raw: unknown): AiOrchestrationMetadata {
   if (!isObjectRecord(raw)) {
     throw new Error('Expected AiOrchestrationMetadata object');
   }
@@ -748,6 +1043,23 @@ function parseOrchestrationMetadata(raw: unknown): AiOrchestrationMetadata {
     executionMode,
     plannedSubsystems: readStringArray(raw, 'plannedSubsystems'),
   };
+}
+
+const assemblyParametersSchema = z.object({
+  parameters: z.array(assemblyParameterSchema).optional(),
+  parameterValues: z.record(parameterNameSchema, z.number()).optional(),
+});
+
+export function canRenderAssembly({
+  nodes,
+  validation,
+  verificationStatus,
+}: Pick<VerifiedProjectAssembly, 'nodes' | 'validation' | 'verificationStatus'>): boolean {
+  return (
+    verificationStatus === 'unverified' ||
+    (canClassifyAsVerified(validation, verificationStatus) &&
+      hasVerifiedUpstreamProvenance(nodes, verificationStatus))
+  );
 }
 
 export function parseVerifiedProjectAssembly(raw: unknown): VerifiedProjectAssembly {
@@ -775,7 +1087,8 @@ export function parseVerifiedProjectAssembly(raw: unknown): VerifiedProjectAssem
     relationships: rawRelationships.map(parseRelationship),
     assemblySteps: rawSteps.map(parseInstructionStep),
     manifest: parseAssetManifest(raw.manifest),
-    validation: parseValidationReport(raw.validation),
+    validation: validationReportSchema.parse(raw.validation),
     orchestration: parseOrchestrationMetadata(raw.orchestration),
+    ...assemblyParametersSchema.parse(raw),
   };
 }

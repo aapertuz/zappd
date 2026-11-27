@@ -21,32 +21,72 @@ The local Onshape re-export has digest
 investigated separately; its foot topology regression is not published.
 
 The project and component provenance remain `unverified`.
-The current tessellation also fails the 0.1 mm dimensional bound check on five
-components: `poppy_1_10` and `poppy_1_11` at about 19.5609 mm,
-`poppy_1_21_2` and `poppy_1_25_2` at 0.3500 mm, and `poppy_1_28_7` at
-0.1526 mm. These failures are preserved in the export report and exposed in the
-inspection UI. The displayed meshes are inspection approximations; they do not
-establish dimensionally validated geometry. Successful topology and
+All 201 available source CAD components pass the unchanged 0.1 mm CAD-to-render
+trimmed-bounds comparison (recorded in `engineering.json`). The displayed meshes
+remain inspection approximations; they do not establish manufacturing tolerances
+or dimensionally certified production geometry. Successful topology and
 mesh mapping checks establish inspection availability, not manufacturing validity.
-Source-placement volumetric interference analysis is reported separately with explicit
-exclusions and unresolved pairs. It cannot establish engineering verification.
-Open surface bodies are never treated as solids for volumetric checks.
-No assembly instructions or connection claims are inferred. Explode offsets remain
-zero and the explode controls are disabled; selection, camera controls, hierarchy
-navigation, and part focus work through the existing renderer.
+Source-placement volumetric interference analysis is reported separately in
+`interference.json`. The current report has 235 solids, 801 candidate pairs,
+102 intersections between original source parts, and zero unresolved pairs.
+All 206 candidate pairs involving an added PCB or cable have zero measured overlap.
+Open surface bodies are excluded from volumetric checks.
+The catalog has no mechanical assembly instructions. Deterministic
+inspection explode offsets are computed from source component centers for
+visualization; selection, camera controls, hierarchy navigation, part focus,
+and inspection explode/reset work through the existing renderer.
 
 Reproduce source extraction and generate the real normalized assets:
 
 ```sh
+backend/.venv/bin/python backend/cad_worker/build_cots_library.py
 backend/.venv/bin/python backend/cad_worker/ingest_upstream_catalog.py --poppy
-python scripts/generate-poppy-catalog.py
 backend/.venv/bin/python backend/cad_worker/cli.py --archetype poppy_humanoid_v1 --public-dir public/assemblies
 ```
 
-The catalog generator emits source metadata into the shared catalog. Generated
+The importer writes source metadata directly into `src/shared/domain/catalog/assemblies/poppy_humanoid_v1.json`, which both the TypeScript app and Python CAD worker load. Generated
 binary files follow the repository's existing ignored cache/export conventions.
-The CLI fetches and verifies the pinned upstream source when no candidate exists.
 The source URL, SHA-256, occurrence path, attribution, and license are preserved.
+
+## Electronics and reference wiring
+
+The inspection overlay adds connector datums to the pinned Odroid XU4, two
+SMPS2Dynamixel injectors, lower Bioloid 3P hub, camera connector, Razor IMU,
+and 25 Dynamixel motors. Motor names, IDs, and controller membership follow
+the upstream configuration. [Poppy motor configuration](https://github.com/poppy-project/poppy-humanoid/blob/master/software/poppy_humanoid/configuration/poppy_humanoid.json)
+
+Poppy has two isolated TTL buses. Each has a USB2AX, a 3P hub, and a 12 V injector.
+The head computer and peripherals reflect the pinned 1.0.2 STEP.
+[Bill of materials](https://github.com/poppy-project/poppy-docs/blob/master/en/assembly-guides/poppy-humanoid/bom.md),
+[wiring guide](https://github.com/poppy-project/poppy-docs/blob/master/en/assembly-guides/poppy-humanoid/wiring_arrangement.md),
+[archived XU4 head guide](https://github.com/poppy-project/Poppy-minimal-head-design/blob/odroid-xu4-integration/doc/head_back_xu4.md)
+
+Two USB2AX reference boards and one upper 3P hub add the missing PCB geometry.
+The USB2AX reference uses the repository's USB-C and JST-PH KiCad models.
+KiCad checks the layouts and exports their colored STEP fixtures. The modeled
+ports, branch order, and paths are inspection datums. Connector mating, pinouts,
+cable lengths, and production PCB routing remain unverified.
+
+The upper bus has 18 cable segments for the head, torso, and arms. The lower
+bus has 13 for the pelvis and legs. Two additional cables link the head
+computer to the camera and IMU. The USB2AX-to-hub leads carry data and ground.
+Each injector supplies only its own bus. Cable endpoints come from the typed
+ports in `poppy_humanoid_electronics.json`. The worker sweeps colored solid
+conductors and preserves cable and board identities in STEP, GLB, and USDZ.
+
+To regenerate the overlay and refresh the exact OpenCascade check:
+
+```sh
+backend/.venv/bin/python backend/cad_worker/poppy_electronics.py --verify-clear
+```
+
+The check rebuilds the candidate set from placed STEP fixtures and measures
+every candidate involving an added PCB or cable. It can reuse prior
+source-to-source results when both fixture digests and placements match.
+The USB2AX boards clear the head shell and Odroid XU4 by at least 2.5 mm.
+The upper hub clears the chest and its SMPS2Dynamixel by at least 2.5 mm.
+The front shell remains visual only. Manufacturing readiness, materials,
+tolerances, loads, and assembly constraints remain unverified.
 
 ## Import
 
@@ -58,9 +98,9 @@ backend/.venv/bin/python backend/cad_worker/ingest_upstream_catalog.py --poppy
 
 The importer rejects changed downloads and Git LFS pointers before OpenCascade reads them. It retains STEP product names, occurrence hierarchy, and composed source placements. IDs use occurrence paths within this pinned release, so repeated motor instances have different identities. IDs are not guaranteed across upstream releases.
 
-Geometry uses the existing catalog centering and topology validation helper. Materials remain unspecified. Explode offsets remain zero until an authoritative assembly sequence supports them. No fastener relationships or build instructions are inferred from CAD product names.
+Geometry uses the existing catalog centering and topology validation helper. Materials remain unspecified. Deterministic inspection explode offsets are computed from source component centers for visualization without implying an authoritative assembly sequence. No fastener relationships or build instructions are inferred from CAD product names.
 
-A successful import writes a candidate catalog to `backend/data/poppy-catalog.json` and STEP fixtures to the existing cache. It does not register the candidate in the verified backend or frontend catalog.
+A successful import writes the shared source-inspection catalog to `src/shared/domain/catalog/assemblies/poppy_humanoid_v1.json` and STEP fixtures to the existing cache. It does not classify the assembly as engineering-verified.
 
 ## Historical rejected full-assembly import
 
@@ -232,8 +272,9 @@ a known interior maximum checks the CAD calculation without a mesh reference.
 A shifted render mesh still fails the pipeline dimensional check.
 All 201 available source components pass the unchanged 0.1 mm dimensional check.
 The complete-catalog maximum is 0.0563 mm. Export metadata has been refreshed.
-The head remains unavailable, engineering validation remains unverified, and
-interference analysis remains unperformed.
+At that milestone, the head remained unavailable, engineering validation remained
+unverified, and interference analysis had not yet been run (the visual-only head
+shell and reproducible interference report were added in the sections below).
 
 ## Visual-only front head shell
 
@@ -269,7 +310,7 @@ The source mesh remains explicitly visual-only even though its bounds align.
 
 ## Reproducible source interference report
 
-Run `backend/.venv/bin/python backend/cad_worker/poppy_interference.py backend/data/poppy-catalog.json backend/data/open_step_cache /tmp/poppy-interference.json`.
+Run `backend/.venv/bin/python backend/cad_worker/poppy_interference.py src/shared/domain/catalog/assemblies/poppy_humanoid_v1.json backend/data/open_step_cache /tmp/poppy-interference.json`.
 The Poppy export pipeline also writes `interference.json` and includes the report in its validation record.
 The analyzer restores source placements from the centered, digest-checked STEP fixtures.
 It caches conservative CAD bounds once, filters separated pairs, then computes OCCT common volumes for candidate pairs.

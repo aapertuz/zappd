@@ -1,12 +1,16 @@
-import type {
-  AssemblyNode,
-  ComponentId,
-  ExplodeStageFilter,
-  Vector3Tuple,
-  VerifiedProjectAssembly,
+import {
+  SHELL_PEEL_END_EXPLODE_FACTOR,
+  type AssemblyNode,
+  type ComponentId,
+  type ExplodeStageFilter,
+  type Vector3Tuple,
+  type VerifiedProjectAssembly,
+  assemblyHasShellNodes,
+  isShellNode,
 } from '@/shared/domain';
 
-import type { ExplorerCameraState } from '../types';
+import type { ExplorerCameraState, ShellVisibilityMode, WiringVisibilityMode } from '../types';
+import { extrinsicXyzRotationRows, inverseRotate } from './restRotation';
 
 export type SpringConfig = {
   readonly stiffness: number;
@@ -20,6 +24,16 @@ export type SpringScalarState = { readonly value: number; readonly velocity: num
 export type AssemblyPlaybackPhase =
   | { readonly kind: 'assembling'; readonly elapsedSec: number; readonly totalDurationSec: number }
   | { readonly kind: 'settled' };
+
+type CameraTransition =
+  | { readonly kind: 'interactive' }
+  | {
+      readonly kind: 'glide';
+      readonly direction: 'focus_in' | 'focus_out';
+      readonly elapsedSec: number;
+      readonly durationSec: number;
+      readonly from: ExplorerCameraState;
+    };
 
 export type NodeAssemblyWindow = {
   readonly nodeId: ComponentId;
@@ -35,6 +49,9 @@ export type AssemblyAnimationTargets = {
   readonly camera: ExplorerCameraState;
   readonly isolatedComponentId: ComponentId | null;
   readonly focusedComponentId?: ComponentId | null;
+  readonly wiringVisibility?: WiringVisibilityMode;
+  readonly shellVisibility?: ShellVisibilityMode;
+  readonly circuitHighlightIds?: ReadonlySet<ComponentId>;
   readonly separatedOffsets: Readonly<Record<string, Vector3Tuple>>;
 };
 
@@ -45,6 +62,7 @@ export type AnimatedNodePose = {
   readonly scale: number;
   readonly visible: boolean;
   readonly isAnimatingOpacity: boolean;
+  readonly isShellXRay: boolean;
 };
 
 export type AssemblyFrameSnapshot = {
@@ -71,9 +89,13 @@ type AnimationNode = Pick<
   | 'depth'
   | 'level'
   | 'restPositionMeters'
+  | 'restRotationDeg'
   | 'explodeDirection'
   | 'explodeDistanceMeters'
->;
+> & {
+  readonly category?: AssemblyNode['category'];
+  readonly enclosureRole?: AssemblyNode['enclosureRole'];
+};
 
 type AnimationAssembly = {
   readonly nodes: readonly AnimationNode[];
@@ -90,9 +112,12 @@ const ZERO: Vector3Tuple = [0, 0, 0];
 const POSITION_EPSILON_METERS = 0.00001;
 const ANGLE_EPSILON_DEG = 0.01;
 const DAMPING_RATE = 14;
-const FOCUS_CAMERA_DAMPING_RATE = 3.2;
-const ISOLATION_FADE_RATE = 6.5;
-const ISOLATION_OPACITY_EPSILON = 0.005;
+export const FOCUS_IN_DURATION_SEC = 1.1;
+export const FOCUS_OUT_DURATION_SEC = 0.65;
+export const SHELL_XRAY_OPACITY = 0.14;
+const VISIBILITY_FADE_OUT_RATE = 4.2;
+const VISIBILITY_FADE_IN_RATE = 6.5;
+const VISIBILITY_OPACITY_EPSILON = 0.02;
 
 function clamp01(value: number): number {
   return Math.min(1, Math.max(0, value));
@@ -101,6 +126,42 @@ function clamp01(value: number): number {
 function smoothstep(value: number): number {
   const u = clamp01(value);
   return u * u * (3 - 2 * u);
+}
+
+function autoWiringOpacity(explodeFactor: number, hasShell: boolean): number {
+  if (hasShell) return 1 - smoothstep((explodeFactor - 0.48) / 0.24);
+  return 1 - smoothstep((explodeFactor - 0.25) / 0.3);
+}
+
+function nodeVisibilityTarget(
+  node: AnimationNode,
+  {
+    isolatedComponentId,
+    circuitHighlightIds,
+    wiringVisibility,
+    shellVisibility,
+  }: AssemblyAnimationTargets,
+  autoOpacity: number,
+): number {
+  if (node.id === isolatedComponentId) return 1;
+  const inCircuit = circuitHighlightIds?.has(node.id) === true;
+  if (isShellNode(node)) {
+    if (isolatedComponentId !== null) return inCircuit ? 0.38 : 0;
+    if (shellVisibility === 'hidden') return 0;
+    if (shellVisibility === 'xray') return SHELL_XRAY_OPACITY;
+    return 1;
+  }
+  if (node.category !== 'wiring') {
+    return isolatedComponentId === null ? 1 : inCircuit ? 0.38 : 0;
+  }
+  if (wiringVisibility === 'hide') return 0;
+  if (isolatedComponentId !== null) return inCircuit ? 0.85 : 0;
+  if (inCircuit || wiringVisibility === 'show') return 1;
+  return autoOpacity;
+}
+
+function smootherstep(u: number): number {
+  return u * u * u * (u * (u * 6 - 15) + 10);
 }
 
 function elapsedSeconds(dtSec: number): number {
@@ -215,14 +276,35 @@ function dampVector(value: Vector3Tuple, target: Vector3Tuple, alpha: number): V
   return x === value[0] && y === value[1] && z === value[2] ? value : [x, y, z];
 }
 
+function shortestAngleDelta(from: number, to: number): number {
+  return ((((to - from + 180) % 360) + 360) % 360) - 180;
+}
+
+function interpolateCamera(
+  from: ExplorerCameraState,
+  to: ExplorerCameraState,
+  weight: number,
+): ExplorerCameraState {
+  const lerp = (start: number, end: number) => start + (end - start) * weight;
+  return {
+    azimuthDeg: from.azimuthDeg + shortestAngleDelta(from.azimuthDeg, to.azimuthDeg) * weight,
+    elevationDeg: lerp(from.elevationDeg, to.elevationDeg),
+    distanceMeters: lerp(from.distanceMeters, to.distanceMeters),
+    targetMeters: [
+      lerp(from.targetMeters[0], to.targetMeters[0]),
+      lerp(from.targetMeters[1], to.targetMeters[1]),
+      lerp(from.targetMeters[2], to.targetMeters[2]),
+    ],
+  };
+}
+
 function dampCamera(
   camera: ExplorerCameraState,
   target: ExplorerCameraState,
   alpha: number,
 ): ExplorerCameraState {
-  const shortestAzimuthDelta =
-    ((((target.azimuthDeg - camera.azimuthDeg + 180) % 360) + 360) % 360) - 180;
-  const wrappedTarget = camera.azimuthDeg + shortestAzimuthDelta;
+  const wrappedTarget =
+    camera.azimuthDeg + shortestAngleDelta(camera.azimuthDeg, target.azimuthDeg);
   const azimuth = damp(camera.azimuthDeg, wrappedTarget, alpha, ANGLE_EPSILON_DEG);
   return {
     azimuthDeg: azimuth === wrappedTarget ? target.azimuthDeg : azimuth,
@@ -263,6 +345,19 @@ function explodeWeights(factor: number, multipliers: Vector3Tuple): Vector3Tuple
   ];
 }
 
+function internalExplodeWeights(
+  factor: number,
+  multipliers: Vector3Tuple,
+  overshoot: number,
+): Vector3Tuple {
+  const internalFactor = factor - SHELL_PEEL_END_EXPLODE_FACTOR;
+  return [
+    (smoothstep(internalFactor / 0.35) + overshoot) * multipliers[0],
+    (smoothstep(internalFactor / 0.5) + overshoot) * multipliers[1],
+    (smoothstep((factor - 0.55) / 0.45) + overshoot) * multipliers[2],
+  ];
+}
+
 function getAncestorChain(node: AnimationNode, nodesById: ReadonlyMap<ComponentId, AnimationNode>) {
   const chain: AnimationNode[] = [];
   const visited = new Set<ComponentId>();
@@ -279,19 +374,21 @@ function computeWorldPosition(
   node: AnimationNode,
   chain: readonly AnimationNode[],
   weights: Vector3Tuple,
+  shellWeights: Vector3Tuple,
   offsets: ReadonlyMap<ComponentId, Vector3Tuple>,
   approach: Vector3Tuple,
 ): Vector3Tuple {
   let [x, y, z] = node.restPositionMeters;
   for (const ancestor of chain) {
+    const ancestorWeights = isShellNode(ancestor) ? shellWeights : weights;
     const weight =
       ancestor.depth <= 0
         ? 0
         : ancestor.depth === 1
-          ? weights[0]
+          ? ancestorWeights[0]
           : ancestor.depth === 2
-            ? weights[1]
-            : weights[2];
+            ? ancestorWeights[1]
+            : ancestorWeights[2];
     const distance = weight * ancestor.explodeDistanceMeters;
     const [dx, dy, dz] = ancestor.explodeDirection;
     const [sx, sy, sz] = offsets.get(ancestor.id) ?? ZERO;
@@ -328,14 +425,19 @@ export function createAssemblyAnimationController({
   const schedule = buildAssemblySchedule(assembly);
   const windowsById = new Map(schedule.map((window) => [window.nodeId, window]));
   const nodesById = new Map(assembly.nodes.map((node) => [node.id, node]));
-  const nodes = assembly.nodes.map((node) => ({
-    node,
-    chain: getAncestorChain(node, nodesById),
-    isolationVisibility:
-      initialTargets.isolatedComponentId === null || initialTargets.isolatedComponentId === node.id
-        ? 1
-        : 0,
-  }));
+  const hasShell = assemblyHasShellNodes(assembly.nodes);
+  let previousAutoOpacity = autoWiringOpacity(initialTargets.explodeFactor, hasShell);
+  const nodes = assembly.nodes.map((node) => {
+    const parentRotation =
+      node.parentId === null ? undefined : nodesById.get(node.parentId)?.restRotationDeg;
+    return {
+      node,
+      chain: getAncestorChain(node, nodesById),
+      parentRotationRows:
+        parentRotation === undefined ? undefined : extrinsicXyzRotationRows(parentRotation),
+      visibility: nodeVisibilityTarget(node, initialTargets, previousAutoOpacity),
+    };
+  });
   const totalDurationSec = schedule.at(-1)?.endSec ?? 0;
   let phase: AssemblyPlaybackPhase =
     prefersReducedMotion || totalDurationSec === 0
@@ -345,13 +447,14 @@ export function createAssemblyAnimationController({
   let spring: SpringScalarState = { value: initialTargets.explodeFactor, velocity: 0 };
   let multipliers = stageMultipliers(initialTargets.activeExplodeStage);
   let previousWeights: Vector3Tuple = ZERO;
-  let previousIsolation = initialTargets.isolatedComponentId;
-  let isolationFading = false;
+  let previousShellWeights: Vector3Tuple = ZERO;
+  let previousTargets = initialTargets;
+  let visibilityFading = false;
   const liveOffsets = new Map<ComponentId, Vector3Tuple>();
   let camera = initialTargets.camera;
   let previousFocusedId = initialTargets.focusedComponentId ?? null;
   let previousTargetCamera = initialTargets.camera;
-  let cameraTransitionMode: 'interactive' | 'focus_glide' = 'interactive';
+  let cameraTransition: CameraTransition = { kind: 'interactive' };
   let nodePoses: AssemblyFrameSnapshot['nodePoses'] = {};
 
   return {
@@ -374,7 +477,15 @@ export function createAssemblyAnimationController({
         : stepSpringScalar(spring, targets.explodeFactor, elapsedDelta);
       const targetMultipliers = stageMultipliers(targets.activeExplodeStage);
       multipliers = dampVector(multipliers, targetMultipliers, alpha);
-      const weights = explodeWeights(spring.value, multipliers);
+      const factor = spring.value;
+      const overshoot = hasShell ? 0.02 * smoothstep((factor - 1) / 0.03) : 0;
+      const weights = hasShell
+        ? internalExplodeWeights(factor, multipliers, overshoot)
+        : explodeWeights(factor, multipliers);
+      const shellWeights = hasShell
+        ? scaleVector(multipliers, smoothstep(factor / SHELL_PEEL_END_EXPLODE_FACTOR) + overshoot)
+        : ZERO;
+      const autoOpacity = autoWiringOpacity(factor, hasShell);
       let offsetsChanged = false;
       let offsetsMoving = false;
       for (const { node } of nodes) {
@@ -392,42 +503,65 @@ export function createAssemblyAnimationController({
       if (
         phase !== previousPhase ||
         !vectorsEqual(weights, previousWeights) ||
+        !vectorsEqual(shellWeights, previousShellWeights) ||
         offsetsChanged ||
-        isolationFading ||
-        targets.isolatedComponentId !== previousIsolation
+        visibilityFading ||
+        targets.isolatedComponentId !== previousTargets.isolatedComponentId ||
+        targets.wiringVisibility !== previousTargets.wiringVisibility ||
+        targets.shellVisibility !== previousTargets.shellVisibility ||
+        targets.circuitHighlightIds !== previousTargets.circuitHighlightIds ||
+        autoOpacity !== previousAutoOpacity
       ) {
-        const fadeAlpha = prefersReducedMotion
+        const fadeInAlpha = prefersReducedMotion
           ? 1
-          : 1 - Math.exp(-ISOLATION_FADE_RATE * dampingDelta);
-        isolationFading = false;
+          : 1 - Math.exp(-VISIBILITY_FADE_IN_RATE * dampingDelta);
+        const fadeOutAlpha = prefersReducedMotion
+          ? 1
+          : 1 - Math.exp(-VISIBILITY_FADE_OUT_RATE * dampingDelta);
+        visibilityFading = false;
         const worldPoses: Record<string, Omit<AnimatedNodePose, 'localPositionMeters'>> = {};
         for (const part of nodes) {
           const { node, chain } = part;
-          const isolationTarget =
-            targets.isolatedComponentId === null || targets.isolatedComponentId === node.id ? 1 : 0;
-          part.isolationVisibility = damp(
-            part.isolationVisibility,
-            isolationTarget,
-            fadeAlpha,
-            ISOLATION_OPACITY_EPSILON,
+          const visibilityTarget = nodeVisibilityTarget(node, targets, autoOpacity);
+          part.visibility = damp(
+            part.visibility,
+            visibilityTarget,
+            node.category === 'wiring'
+              ? alpha
+              : visibilityTarget < part.visibility
+                ? fadeOutAlpha
+                : fadeInAlpha,
+            VISIBILITY_OPACITY_EPSILON,
           );
-          isolationFading ||= part.isolationVisibility !== isolationTarget;
+          visibilityFading ||= part.visibility !== visibilityTarget;
           const {
             approach,
             opacity: arrivalOpacity,
             scale,
           } = partArrival(windowsById.get(node.id), phase);
-          const opacity = arrivalOpacity * part.isolationVisibility;
+          const opacity = arrivalOpacity * part.visibility;
           worldPoses[node.id] = {
-            worldPositionMeters: computeWorldPosition(node, chain, weights, liveOffsets, approach),
+            worldPositionMeters: computeWorldPosition(
+              node,
+              chain,
+              weights,
+              shellWeights,
+              liveOffsets,
+              approach,
+            ),
             opacity,
             scale,
             visible: opacity > 0,
             isAnimatingOpacity: opacity < 0.999,
+            isShellXRay:
+              isShellNode(node) &&
+              targets.shellVisibility === 'xray' &&
+              targets.isolatedComponentId === null &&
+              opacity > 0,
           };
         }
         const nextPoses: Record<string, AnimatedNodePose> = {};
-        for (const { node } of nodes) {
+        for (const { node, parentRotationRows } of nodes) {
           const pose = worldPoses[node.id];
           if (pose === undefined) continue;
           const [x, y, z] = pose.worldPositionMeters;
@@ -438,40 +572,69 @@ export function createAssemblyAnimationController({
           const previous = nodePoses[node.id];
           geometryChanged ||=
             previous?.visible !== pose.visible ||
+            previous.isShellXRay !== pose.isShellXRay ||
             (pose.visible &&
               (previous.opacity !== pose.opacity ||
                 previous.scale !== pose.scale ||
                 !vectorsEqual(previous.worldPositionMeters, pose.worldPositionMeters)));
-          nextPoses[node.id] = { ...pose, localPositionMeters: [x - px, y - py, z - pz] };
+          const delta: Vector3Tuple = [x - px, y - py, z - pz];
+          nextPoses[node.id] = {
+            ...pose,
+            localPositionMeters:
+              parentRotationRows === undefined ? delta : inverseRotate(parentRotationRows, delta),
+          };
         }
         nodePoses = nextPoses;
         previousPhase = phase;
         previousWeights = weights;
-        previousIsolation = targets.isolatedComponentId;
+        previousShellWeights = shellWeights;
+        previousTargets = targets;
+        previousAutoOpacity = autoOpacity;
       }
 
       const focusedId = targets.focusedComponentId ?? null;
-      if (focusedId !== previousFocusedId) {
-        cameraTransitionMode = 'focus_glide';
-        previousFocusedId = focusedId;
-        previousTargetCamera = targets.camera;
+      if (prefersReducedMotion) {
+        cameraTransition = { kind: 'interactive' };
+      } else if (focusedId !== previousFocusedId) {
+        cameraTransition = {
+          kind: 'glide',
+          direction: focusedId === null ? 'focus_out' : 'focus_in',
+          elapsedSec: 0,
+          durationSec: focusedId === null ? FOCUS_OUT_DURATION_SEC : FOCUS_IN_DURATION_SEC,
+          from: camera,
+        };
       } else if (!camerasEqual(targets.camera, previousTargetCamera)) {
-        cameraTransitionMode = 'interactive';
-        previousTargetCamera = targets.camera;
+        cameraTransition = { kind: 'interactive' };
       }
+      previousFocusedId = focusedId;
+      previousTargetCamera = targets.camera;
       const trackedId = targets.isolatedComponentId ?? focusedId;
       const tracked = trackedId === null ? undefined : nodePoses[trackedId];
       const cameraTarget =
         tracked === undefined
           ? targets.camera
           : { ...targets.camera, targetMeters: tracked.worldPositionMeters };
-      const cameraRate =
-        cameraTransitionMode === 'focus_glide' ? FOCUS_CAMERA_DAMPING_RATE : DAMPING_RATE;
-      const cameraAlpha = prefersReducedMotion ? 1 : 1 - Math.exp(-cameraRate * dampingDelta);
-      const nextCamera = dampCamera(camera, cameraTarget, cameraAlpha);
+      let nextCamera: ExplorerCameraState;
+      if (cameraTransition.kind === 'glide') {
+        const { elapsedSec, durationSec, from } = cameraTransition;
+        const elapsed = elapsedSec + dampingDelta;
+        if (elapsed >= durationSec - 1e-12) {
+          nextCamera = cameraTarget;
+          cameraTransition = { kind: 'interactive' };
+        } else {
+          nextCamera = interpolateCamera(
+            from,
+            cameraTarget,
+            smootherstep(clamp01(elapsed / durationSec)),
+          );
+          cameraTransition = { ...cameraTransition, elapsedSec: elapsed };
+        }
+      } else {
+        nextCamera = prefersReducedMotion ? cameraTarget : dampCamera(camera, cameraTarget, alpha);
+      }
       const cameraChanged = !camerasEqual(camera, nextCamera);
-      const cameraSettled = camerasEqual(nextCamera, cameraTarget);
-      if (cameraSettled) cameraTransitionMode = 'interactive';
+      const cameraSettled =
+        cameraTransition.kind === 'interactive' && camerasEqual(nextCamera, cameraTarget);
       camera = nextCamera;
 
       return {
@@ -481,7 +644,7 @@ export function createAssemblyAnimationController({
           spring.velocity !== 0 ||
           !vectorsEqual(multipliers, targetMultipliers) ||
           offsetsMoving ||
-          isolationFading ||
+          visibilityFading ||
           !cameraSettled,
         geometryChanged,
         cameraChanged,

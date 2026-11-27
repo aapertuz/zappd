@@ -9,23 +9,33 @@ import {
   useState,
 } from 'react';
 import * as THREE from 'three';
-import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 
 import {
+  SHELL_PEEL_END_EXPLODE_FACTOR,
   type ComponentId,
   type ExplodeStageFilter,
   type Vector3Tuple,
   isComponentId,
+  isShellNode,
 } from '@/shared/domain';
+import {
+  addCadStudioLights,
+  configureCadStudioRenderer,
+  createCadStudioEnvironment,
+  disposeObjectSubtree,
+  materialTextures,
+  positionCadStudioLights,
+} from '@/shared/ui/cadStudio';
 
 import {
   LearningCallouts,
+  type CalloutRect,
   type LearningCalloutsHandle,
-  type LearningCalloutPlacement,
   type PartAnchors,
 } from '@/features/learning';
 
+import { AssemblyParameters } from './AssemblyParameters';
 import classes from './AssemblyScene.web.module.css';
 import { resolveAmazingHandDisplayStyles } from '../model/amazingHandDisplayStyle';
 import { AMAZING_HAND_SOURCE_PRESENTATION } from '../model/amazingHandSourcePresentation';
@@ -38,18 +48,31 @@ import {
   createAssemblyAnimationController,
   settleAssemblyPlayback,
 } from '../model/assemblyAnimation';
+import { type CalloutAnchor, computePartCalloutRect } from '../model/calloutPlacement';
 import {
   resolveDualScorpionDisplayStyles,
   type CadDisplayStyle,
 } from '../model/dualScorpionDisplayStyle';
 import {
+  type AssemblyBoundingBoxMeters,
+  computeAssemblyBoundingBoxMeters,
+  computeCameraZoomLimits,
+  computeCircuitComponentIds,
+  computeFramedCameraForBoundingBox,
+  DEFAULT_EXPLORER_CAMERA,
   orbitExplorerCamera,
   reconcileCameraTarget,
   zoomExplorerCamera,
 } from '../model/explorerState';
-import type { AssemblySceneProps, ExplorerCameraState } from '../types';
+import { getAssemblyValidationFailures } from '../model/parameterControls';
+import type {
+  AssemblySceneProps,
+  ExplorerCameraState,
+  ShellVisibilityMode,
+  WiringVisibilityMode,
+} from '../types';
 
-type ScreenPoint = readonly [number, number];
+type ScreenPoint = CalloutAnchor;
 
 type FocusedPartCallout = {
   readonly componentId: ComponentId;
@@ -67,17 +90,30 @@ declare global {
       readonly provider: string;
       readonly apiFormat: string;
       readonly verificationStatus: string;
+      readonly manifestHash: string;
+      readonly parameterValues: AssemblySceneProps['assembly']['parameterValues'] | null;
+      readonly isRebuildingParameters: boolean;
+      readonly unverifiedFailures: readonly string[];
+      readonly buildCacheMode:
+        | NonNullable<AssemblySceneProps['assembly']['validation']['buildTimingMs']>['cacheMode']
+        | null;
       readonly validationPassed: boolean;
       readonly interferenceCount: number;
       readonly nodeCount: number;
       readonly glbNodeIds: readonly string[];
       readonly viewMode: AssemblySceneProps['state']['viewMode']['kind'];
       readonly focusedPartCallout: FocusedPartCallout | null;
+      readonly hoveredComponentId: ComponentId | null;
+      readonly hoveredPartCallout: FocusedPartCallout | null;
       readonly nodeScreenPositions: Readonly<Record<string, ScreenPoint>>;
       readonly selectedComponentId: string | null;
       readonly isolatedComponentId: string | null;
       readonly explodeFactor: number;
       readonly activeExplodeStage: ExplodeStageFilter;
+      readonly wiringVisibility: WiringVisibilityMode;
+      readonly hasShell: boolean;
+      readonly shellVisibility: ShellVisibilityMode;
+      readonly circuitHighlightIds: readonly ComponentId[];
       readonly camera: AssemblySceneProps['state']['camera'];
       readonly separatedOffsets: Readonly<Record<string, Vector3Tuple>>;
       readonly nodePositionsMeters: Readonly<Record<string, Vector3Tuple>>;
@@ -98,47 +134,67 @@ type PhysicalSurfaceProfile = {
   readonly ior: number;
 };
 
-const SURFACE_PROFILES: Readonly<Record<string, PhysicalSurfaceProfile>> = {
-  carbon_fiber: { clearcoat: 0.45, clearcoatRoughness: 0.25, envMapIntensity: 1.15, ior: 1.5 },
-  carbon_fiber_composite: {
-    clearcoat: 0.45,
-    clearcoatRoughness: 0.25,
-    envMapIntensity: 1.15,
-    ior: 1.5,
-  },
-  anodized_aluminum: {
-    clearcoat: 0.15,
-    clearcoatRoughness: 0.22,
-    envMapIntensity: 1.35,
-    ior: 1.5,
-  },
-  machined_aluminum: {
-    clearcoat: 0.1,
-    clearcoatRoughness: 0.18,
-    envMapIntensity: 1.4,
-    ior: 1.5,
-  },
-  brass: { clearcoat: 0.12, clearcoatRoughness: 0.16, envMapIntensity: 1.45, ior: 1.5 },
-  polycarbonate: { clearcoat: 0.65, clearcoatRoughness: 0.14, envMapIntensity: 1.15, ior: 1.58 },
-  fr4_pcb: { clearcoat: 0.28, clearcoatRoughness: 0.35, envMapIntensity: 0.95, ior: 1.5 },
-  pla_3d_printed: { clearcoat: 0.14, clearcoatRoughness: 0.42, envMapIntensity: 0.9, ior: 1.46 },
-  abs_3d_printed: { clearcoat: 0.16, clearcoatRoughness: 0.4, envMapIntensity: 0.95, ior: 1.52 },
-  servo_housing: { clearcoat: 0.2, clearcoatRoughness: 0.36, envMapIntensity: 1.0, ior: 1.5 },
-};
-
 const DEFAULT_SURFACE_PROFILE: PhysicalSurfaceProfile = {
-  clearcoat: 0.15,
-  clearcoatRoughness: 0.35,
+  clearcoat: 0.12,
+  clearcoatRoughness: 0.38,
   envMapIntensity: 1.0,
   ior: 1.5,
 };
+const CARBON_SURFACE_PROFILE: PhysicalSurfaceProfile = {
+  clearcoat: 0.35,
+  clearcoatRoughness: 0.28,
+  envMapIntensity: 1.25,
+  ior: 1.5,
+};
+const ANODIZED_SURFACE_PROFILE: PhysicalSurfaceProfile = {
+  clearcoat: 0.14,
+  clearcoatRoughness: 0.24,
+  envMapIntensity: 1.35,
+  ior: 1.5,
+};
+const PRINTED_SURFACE_PROFILE: PhysicalSurfaceProfile = {
+  clearcoat: 0.08,
+  clearcoatRoughness: 0.45,
+  envMapIntensity: 0.95,
+  ior: 1.5,
+};
+const SURFACE_PROFILES: Readonly<Partial<Record<string, PhysicalSurfaceProfile>>> = {
+  carbon_fiber: CARBON_SURFACE_PROFILE,
+  carbon_fiber_composite: CARBON_SURFACE_PROFILE,
+  anodized_aluminum: ANODIZED_SURFACE_PROFILE,
+  extruded_aluminum: ANODIZED_SURFACE_PROFILE,
+  anodized_steel: ANODIZED_SURFACE_PROFILE,
+  stainless_steel: ANODIZED_SURFACE_PROFILE,
+  copper_winding: ANODIZED_SURFACE_PROFILE,
+  machined_aluminum: {
+    clearcoat: 0.1,
+    clearcoatRoughness: 0.22,
+    envMapIntensity: 1.45,
+    ior: 1.5,
+  },
+  brass: { clearcoat: 0.14, clearcoatRoughness: 0.22, envMapIntensity: 1.45, ior: 1.5 },
+  polycarbonate: { clearcoat: 0.25, clearcoatRoughness: 0.32, envMapIntensity: 1.1, ior: 1.58 },
+  fr4_pcb: { clearcoat: 0.32, clearcoatRoughness: 0.28, envMapIntensity: 1.15, ior: 1.5 },
+  silicone_wire: { clearcoat: 0.1, clearcoatRoughness: 0.4, envMapIntensity: 0.95, ior: 1.43 },
+  braided_sleeve: { clearcoat: 0.04, clearcoatRoughness: 0.62, envMapIntensity: 0.85, ior: 1.5 },
+  li_ion_battery: { clearcoat: 0.06, clearcoatRoughness: 0.52, envMapIntensity: 0.95, ior: 1.5 },
+  pla_3d_printed: PRINTED_SURFACE_PROFILE,
+  abs_3d_printed: PRINTED_SURFACE_PROFILE,
+  acetal_polymer: DEFAULT_SURFACE_PROFILE,
+  nylon_glass_filled: DEFAULT_SURFACE_PROFILE,
+  servo_housing: { ...DEFAULT_SURFACE_PROFILE, envMapIntensity: 1.05 },
+  optical_glass: { clearcoat: 0.45, clearcoatRoughness: 0.08, envMapIntensity: 1.15, ior: 1.5 },
+};
+
+const CAD_EDGE_COLOR = '#cbd5e1';
+const CAD_EDGE_OPACITY = 0.11;
+const HOVER_COLOR = '#f5c451';
+const CIRCUIT_HIGHLIGHT_COLOR = '#38bdf8';
+const EMPTY_CIRCUIT_IDS: ReadonlySet<ComponentId> = new Set();
+const HSL_SCRATCH = { h: 0, s: 0, l: 0 };
 
 function isThreeMesh(obj: THREE.Object3D): obj is THREE.Mesh {
   return 'isMesh' in obj && obj.isMesh === true;
-}
-
-function isThreeLine(obj: THREE.Object3D): obj is THREE.Line {
-  return 'isLine' in obj && obj.isLine === true;
 }
 
 function readUserDataString(userData: unknown, key: string): string | null {
@@ -339,7 +395,7 @@ function projectPartAnchors(
   };
 }
 
-function updateFocusedCallout({
+function updatePartCallout({
   overlay,
   label,
   leader,
@@ -347,6 +403,7 @@ function updateFocusedCallout({
   reticle,
   anchor,
   viewport,
+  obstacles,
 }: {
   readonly overlay: HTMLDivElement | null;
   readonly label: HTMLDivElement | null;
@@ -355,34 +412,44 @@ function updateFocusedCallout({
   readonly reticle: SVGGElement | null;
   readonly anchor: ScreenPoint | null;
   readonly viewport: DOMRectReadOnly;
-}): LearningCalloutPlacement['rect'] | null {
+  readonly obstacles: readonly CalloutRect[];
+}): CalloutRect | null {
   if (overlay === null || label === null || leader === null || arrow === null || reticle === null) {
     return null;
   }
-  if (anchor === null) {
+  const rect =
+    anchor === null
+      ? null
+      : computePartCalloutRect({
+          anchor,
+          labelSize: { width: label.offsetWidth, height: label.offsetHeight },
+          viewport,
+          obstacles,
+        });
+  if (anchor === null || rect === null) {
     overlay.style.visibility = 'hidden';
     return null;
   }
 
   const [anchorX, anchorY] = anchor;
-  const labelWidth = label.offsetWidth;
-  const labelHeight = label.offsetHeight;
-  const placeOnRight = anchorX <= viewport.width / 2 + 4;
-  const labelX = THREE.MathUtils.clamp(
-    placeOnRight ? anchorX + 76 : anchorX - 76 - labelWidth,
-    16,
-    viewport.width - 16 - labelWidth,
-  );
-  const topSafeInset = viewport.width <= 800 ? 122 : 84;
-  const bottomSafeY = Math.max(topSafeInset, viewport.height - 194 - labelHeight);
-  const labelY = THREE.MathUtils.clamp(anchorY - 128, topSafeInset, bottomSafeY);
-
-  const startX = placeOnRight ? labelX : labelX + labelWidth;
-  const startY = labelY + labelHeight / 2;
-  const directionX = anchorX - startX;
-  const elbowX = startX + Math.sign(directionX) * Math.min(22, Math.abs(directionX) / 3);
+  const { x: labelX, y: labelY, width: labelWidth, height: labelHeight } = rect;
+  const horizontal = anchorX < labelX || anchorX > labelX + labelWidth;
+  const startX = horizontal
+    ? anchorX < labelX
+      ? labelX
+      : labelX + labelWidth
+    : labelX + labelWidth / 2;
+  const startY = horizontal
+    ? labelY + labelHeight / 2
+    : anchorY < labelY
+      ? labelY
+      : labelY + labelHeight;
+  const elbow = (start: number, end: number) =>
+    start + Math.sign(end - start) * Math.min(22, Math.abs(end - start) / 3);
+  const elbowX = horizontal ? elbow(startX, anchorX) : startX;
+  const elbowY = horizontal ? startY : elbow(startY, anchorY);
   const remainingX = anchorX - elbowX;
-  const remainingY = anchorY - startY;
+  const remainingY = anchorY - elbowY;
   const remainingLength = Math.hypot(remainingX, remainingY);
   if (remainingLength < 18) {
     leader.setAttribute('d', '');
@@ -394,7 +461,7 @@ function updateFocusedCallout({
     const tipY = anchorY - 10 * unitY;
     const baseX = tipX - 7 * unitX;
     const baseY = tipY - 7 * unitY;
-    leader.setAttribute('d', `M ${startX} ${startY} H ${elbowX} L ${baseX} ${baseY}`);
+    leader.setAttribute('d', `M ${startX} ${startY} L ${elbowX} ${elbowY} L ${baseX} ${baseY}`);
     arrow.setAttribute(
       'd',
       `M ${tipX} ${tipY} L ${baseX - 3 * unitY} ${baseY + 3 * unitX} L ${baseX + 3 * unitY} ${baseY - 3 * unitX} Z`,
@@ -403,15 +470,29 @@ function updateFocusedCallout({
   reticle.setAttribute('transform', `translate(${anchorX} ${anchorY})`);
   label.style.transform = `translate(${labelX}px, ${labelY}px)`;
   overlay.style.visibility = 'visible';
-  return { x: labelX, y: labelY, width: labelWidth, height: labelHeight };
+  return rect;
 }
 
 const HUD_ICON_PATHS = {
   back: 'm13 4-6 6 6 6M7 10h10',
   explode: 'M7.5 3.5h-4v4m9-4h4v4m0 5v4h-4m-5 0h-4v-4m0-9 4 4m9-4-4 4m4 9-4-4m-9 4 4-4',
+  wiring: 'M6 14h3l2-8h3M6 14a2 2 0 1 1-4 0 2 2 0 0 1 4 0ZM18 6a2 2 0 1 1-4 0 2 2 0 0 1 4 0Z',
+  shell: 'M3 10a7 7 0 0 1 14 0H3Zm0 3h14l-2 4H5l-2-4Z',
   zoomIn: 'M14.5 14.5 18 18M6.5 9.5h6m-3-3v6M15.5 9.5a6 6 0 1 1-12 0 6 6 0 0 1 12 0Z',
   zoomOut: 'M14.5 14.5 18 18M6.5 9.5h6m3 0a6 6 0 1 1-12 0 6 6 0 0 1 12 0Z',
 };
+
+const WIRING_HUD_LABELS = {
+  auto: { text: 'Wiring', label: 'Wiring visibility: Auto' },
+  show: { text: 'Wiring on', label: 'Wiring visibility: Shown' },
+  hide: { text: 'Wiring off', label: 'Wiring visibility: Hidden' },
+} satisfies Record<WiringVisibilityMode, { readonly text: string; readonly label: string }>;
+
+const SHELL_HUD_LABELS = {
+  solid: { text: 'Shell', label: 'Shell visibility: Solid' },
+  xray: { text: 'Shell x-ray', label: 'Shell visibility: X-ray' },
+  hidden: { text: 'Shell off', label: 'Shell visibility: Hidden' },
+} satisfies Record<ShellVisibilityMode, { readonly text: string; readonly label: string }>;
 
 function HudIcon({ kind }: { readonly kind: keyof typeof HUD_ICON_PATHS }) {
   return (
@@ -429,79 +510,89 @@ function HudIcon({ kind }: { readonly kind: keyof typeof HUD_ICON_PATHS }) {
   );
 }
 
-function resolveStudioFloorY(archetypeId: string): number {
-  switch (archetypeId) {
-    case 'dual_scorpion_v1':
-      return -0.025;
-    case 'robotic_arm_3dof_v1':
-      return -0.002;
-    case 'open_source_rover_v1':
-      return -0.036;
-    default:
-      return -0.016;
-  }
-}
-
-function disposeMeshOrLine(
-  geometry: THREE.BufferGeometry,
-  material: THREE.Material | THREE.Material[],
-): void {
-  geometry.dispose();
-  if (Array.isArray(material)) {
-    for (const mat of material) {
-      mat.dispose();
-    }
-  } else {
-    material.dispose();
-  }
-}
-
-function disposeObjectSubtree(root: THREE.Object3D): void {
-  root.traverse((obj) => {
-    if (isThreeMesh(obj)) {
-      disposeMeshOrLine(obj.geometry, obj.material);
-      return;
-    }
-    if (isThreeLine(obj)) {
-      disposeMeshOrLine(obj.geometry, obj.material);
-    }
-  });
-}
-
 function buildPhysicalCadMaterial(
   baseMaterial: THREE.Material,
   materialHint: string,
+  maxAnisotropy: number,
   displayStyle?: CadDisplayStyle,
 ): THREE.MeshPhysicalMaterial {
   const profile = SURFACE_PROFILES[materialHint] ?? DEFAULT_SURFACE_PROFILE;
-  if (baseMaterial instanceof THREE.MeshStandardMaterial) {
-    const upgraded = new THREE.MeshPhysicalMaterial({
-      color: displayStyle?.colorHex ?? baseMaterial.color.clone(),
-      metalness: displayStyle?.metalness ?? baseMaterial.metalness,
-      roughness: displayStyle?.roughness ?? baseMaterial.roughness,
-      clearcoat: displayStyle?.clearcoat ?? profile.clearcoat,
-      clearcoatRoughness: displayStyle?.clearcoatRoughness ?? profile.clearcoatRoughness,
-      envMapIntensity: displayStyle?.envMapIntensity ?? profile.envMapIntensity,
-      ior: displayStyle?.ior ?? profile.ior,
+  const upgraded =
+    baseMaterial instanceof THREE.MeshPhysicalMaterial
+      ? baseMaterial.clone()
+      : new THREE.MeshPhysicalMaterial({
+          color: new THREE.Color('#71717a'),
+          metalness: 0.35,
+          roughness: 0.45,
+          clearcoat: profile.clearcoat,
+          clearcoatRoughness: profile.clearcoatRoughness,
+        });
+
+  if (
+    baseMaterial instanceof THREE.MeshStandardMaterial &&
+    !(baseMaterial instanceof THREE.MeshPhysicalMaterial)
+  ) {
+    upgraded.setValues({
+      color: baseMaterial.color,
+      metalness: baseMaterial.metalness,
+      roughness: baseMaterial.roughness,
+      map: baseMaterial.map,
+      normalMap: baseMaterial.normalMap,
+      normalMapType: baseMaterial.normalMapType,
+      normalScale: baseMaterial.normalScale,
+      roughnessMap: baseMaterial.roughnessMap,
+      metalnessMap: baseMaterial.metalnessMap,
+      aoMap: baseMaterial.aoMap,
+      aoMapIntensity: baseMaterial.aoMapIntensity,
+      emissiveMap: baseMaterial.emissiveMap,
+      emissive: baseMaterial.emissive,
+      emissiveIntensity: baseMaterial.emissiveIntensity,
+      lightMap: baseMaterial.lightMap,
+      lightMapIntensity: baseMaterial.lightMapIntensity,
+      bumpMap: baseMaterial.bumpMap,
+      bumpScale: baseMaterial.bumpScale,
+      displacementMap: baseMaterial.displacementMap,
+      displacementScale: baseMaterial.displacementScale,
+      displacementBias: baseMaterial.displacementBias,
+      alphaMap: baseMaterial.alphaMap,
+      envMap: baseMaterial.envMap,
+      envMapRotation: baseMaterial.envMapRotation,
+      side: baseMaterial.side,
+      vertexColors: baseMaterial.vertexColors,
+      flatShading: baseMaterial.flatShading,
     });
-    baseMaterial.dispose();
-    return upgraded;
   }
-  return new THREE.MeshPhysicalMaterial({
-    color: displayStyle?.colorHex ?? '#71717a',
-    metalness: displayStyle?.metalness ?? 0.35,
-    roughness: displayStyle?.roughness ?? 0.45,
+
+  upgraded.setValues({
+    color: displayStyle?.colorHex,
+    metalness: displayStyle?.metalness,
+    roughness: displayStyle?.roughness,
     clearcoat: displayStyle?.clearcoat ?? profile.clearcoat,
     clearcoatRoughness: displayStyle?.clearcoatRoughness ?? profile.clearcoatRoughness,
-    envMapIntensity: displayStyle?.envMapIntensity ?? profile.envMapIntensity,
-    ior: displayStyle?.ior ?? profile.ior,
   });
+  upgraded.envMapIntensity = displayStyle?.envMapIntensity ?? profile.envMapIntensity;
+  upgraded.ior = displayStyle?.ior ?? profile.ior;
+  for (const texture of materialTextures(upgraded)) {
+    if (texture.anisotropy === maxAnisotropy) continue;
+    texture.anisotropy = maxAnisotropy;
+    texture.needsUpdate = true;
+  }
+  return upgraded;
 }
+
+type CadMaterialBinding = {
+  readonly material: THREE.MeshPhysicalMaterial;
+  readonly color: THREE.Color;
+  readonly envMapIntensity: number;
+  readonly emissive: THREE.Color;
+  readonly emissiveIntensity: number;
+};
 
 type MeshBinding = {
   readonly mesh: THREE.Mesh;
   readonly ownerId: ComponentId;
   readonly restScale: THREE.Vector3;
+  readonly materials: readonly CadMaterialBinding[];
   readonly displayStyle?: CadDisplayStyle;
   edgeMaterial?: THREE.LineBasicMaterial;
 };
@@ -515,16 +606,23 @@ type WebAssemblyModel = {
   hasPainted: boolean;
   lastPoses: AssemblyFrameSnapshot['nodePoses'] | undefined;
   selectedComponentId: ComponentId | null;
+  hoveredComponentId: ComponentId | null;
+  circuitHighlightIds: ReadonlySet<ComponentId>;
 };
 
 type SceneRuntime = {
   readonly camera: THREE.PerspectiveCamera;
   readonly rootGroup: THREE.Group;
-  readonly gridHelper: THREE.GridHelper;
-  readonly shadowFloor: THREE.Mesh;
+  readonly raycaster: THREE.Raycaster;
+  readonly pointerNdc: THREE.Vector2;
+  readonly pointerHits: THREE.Intersection[];
+  readonly environmentMap: THREE.Texture | undefined;
   readonly renderer: THREE.WebGLRenderer | null;
   readonly webglActive: boolean;
+  readonly maxAnisotropy: number;
   readonly requestRender: () => void;
+  readonly configureStudio: (bounds: AssemblyBoundingBoxMeters) => void;
+  readonly positionStudioFloor: (floorY: number) => void;
   model: WebAssemblyModel | null;
   shadowDirty: boolean;
 };
@@ -537,6 +635,30 @@ type PointerDrag = {
   lastY: number;
   moved: boolean;
 };
+
+function pickComponent(
+  runtime: SceneRuntime | null,
+  { clientX, clientY, currentTarget }: PointerEvent<HTMLDivElement>,
+  skipComponentIds?: ReadonlySet<ComponentId>,
+): ComponentId | null {
+  if (runtime?.model == null || !runtime.webglActive) return null;
+  const { camera, rootGroup, raycaster, pointerNdc, pointerHits } = runtime;
+  const { left, top, width, height } = currentTarget.getBoundingClientRect();
+  if (width <= 0 || height <= 0) return null;
+  pointerNdc.set(((clientX - left) / width) * 2 - 1, 1 - ((clientY - top) / height) * 2);
+  raycaster.setFromCamera(pointerNdc, camera);
+  raycaster.intersectObjects(rootGroup.children, true, pointerHits);
+  let pickedId: ComponentId | null = null;
+  for (const { object } of pointerHits) {
+    if (!object.visible || !isThreeMesh(object)) continue;
+    const componentId = findAncestorComponentId(object);
+    if (componentId === null || skipComponentIds?.has(componentId)) continue;
+    pickedId = componentId;
+    break;
+  }
+  pointerHits.length = 0;
+  return pickedId;
+}
 
 function separateMeshFromPartAnchor(mesh: THREE.Mesh): THREE.Group {
   const anchor = new THREE.Group();
@@ -559,6 +681,8 @@ function bindAssemblyModel(
   root: THREE.Group,
   schedule: readonly NodeAssemblyWindow[],
   buildEdges: boolean,
+  maxAnisotropy: number,
+  environmentMap: THREE.Texture | undefined,
   displayStyles: ReadonlyMap<ComponentId, CadDisplayStyle>,
 ): WebAssemblyModel {
   const objectsById = new Map<ComponentId, THREE.Object3D>();
@@ -579,13 +703,25 @@ function bindAssemblyModel(
       objectsById.set(ownerId, anchor);
     }
     mesh.userData.componentId = ownerId;
-    mesh.material = Array.isArray(mesh.material)
-      ? mesh.material.map((material) =>
-          buildPhysicalCadMaterial(material, materialHint, displayStyle),
-        )
-      : buildPhysicalCadMaterial(mesh.material, materialHint, displayStyle);
+    const hasMaterialGroups = Array.isArray(mesh.material);
+    const upgraded = [mesh.material]
+      .flat()
+      .map((material) =>
+        buildPhysicalCadMaterial(material, materialHint, maxAnisotropy, displayStyle),
+      );
+    if (environmentMap !== undefined) {
+      for (const material of upgraded) material.envMap ??= environmentMap;
+    }
+    mesh.material = hasMaterialGroups ? upgraded : (upgraded[0] ?? mesh.material);
     mesh.receiveShadow = true;
-    return { mesh, ownerId, restScale: mesh.scale.clone(), displayStyle };
+    const materials = upgraded.map((material) => ({
+      material,
+      color: material.color.clone(),
+      envMapIntensity: material.envMapIntensity,
+      emissive: material.emissive.clone(),
+      emissiveIntensity: material.emissiveIntensity,
+    }));
+    return { mesh, ownerId, restScale: mesh.scale.clone(), materials, displayStyle };
   });
 
   const startTimes = new Map(schedule.map(({ nodeId, startSec }) => [nodeId, startSec]));
@@ -603,7 +739,30 @@ function bindAssemblyModel(
     hasPainted: false,
     lastPoses: undefined,
     selectedComponentId: null,
+    hoveredComponentId: null,
+    circuitHighlightIds: EMPTY_CIRCUIT_IDS,
   };
+}
+
+const EDGE_HIGHLIGHTS = {
+  selected: { color: HOVER_COLOR, opacity: 0.8 },
+  hovered: { color: HOVER_COLOR, opacity: 0.85 },
+  circuit: { color: CIRCUIT_HIGHLIGHT_COLOR, opacity: 0.62 },
+  dimmed: { color: CAD_EDGE_COLOR, opacity: CAD_EDGE_OPACITY * 0.55 },
+  normal: { color: CAD_EDGE_COLOR, opacity: CAD_EDGE_OPACITY },
+};
+const SHELL_XRAY_EDGE = { color: '#e6dfd1', opacity: 0.28 };
+
+function getMeshHighlight(
+  ownerId: ComponentId,
+  selectedComponentId: ComponentId | null,
+  hoveredComponentId: ComponentId | null,
+  circuitHighlightIds: ReadonlySet<ComponentId>,
+): keyof typeof EDGE_HIGHLIGHTS {
+  if (selectedComponentId === ownerId) return 'selected';
+  if (hoveredComponentId === ownerId) return 'hovered';
+  if (circuitHighlightIds.has(ownerId)) return 'circuit';
+  return hoveredComponentId !== null || circuitHighlightIds.size > 0 ? 'dimmed' : 'normal';
 }
 
 function buildQueuedEdges(model: WebAssemblyModel): void {
@@ -613,14 +772,22 @@ function buildQueuedEdges(model: WebAssemblyModel): void {
     if (binding === undefined) return;
     model.nextEdgeIndex += 1;
     const geometry = new THREE.EdgesGeometry(binding.mesh.geometry, 32);
-    const selected = model.selectedComponentId === binding.ownerId;
+    const highlight = getMeshHighlight(
+      binding.ownerId,
+      model.selectedComponentId,
+      model.hoveredComponentId,
+      model.circuitHighlightIds,
+    );
+    const pose = model.lastPoses?.[binding.ownerId];
+    const { color, opacity } = pose?.isShellXRay ? SHELL_XRAY_EDGE : EDGE_HIGHLIGHTS[highlight];
     const material = new THREE.LineBasicMaterial({
-      color: selected ? '#f5c451' : (binding.displayStyle?.edgeColorHex ?? '#a8a29e'),
+      color: highlight === 'normal' ? (binding.displayStyle?.edgeColorHex ?? color) : color,
       transparent: true,
       depthWrite: false,
-      opacity:
-        (selected ? 0.8 : (binding.displayStyle?.edgeOpacity ?? 0.18)) *
-        (model.lastPoses?.[binding.ownerId]?.opacity ?? 1),
+      opacity: pose?.isShellXRay
+        ? opacity
+        : (highlight === 'normal' ? (binding.displayStyle?.edgeOpacity ?? opacity) : opacity) *
+          (pose?.opacity ?? 1),
     });
     const lines = new THREE.LineSegments(geometry, material);
     lines.raycast = () => {};
@@ -629,28 +796,60 @@ function buildQueuedEdges(model: WebAssemblyModel): void {
   } while (performance.now() < deadline);
 }
 
-function applyMeshPose(binding: MeshBinding, pose: AnimatedNodePose, isSelected: boolean): void {
-  const { mesh, restScale, edgeMaterial, displayStyle } = binding;
+function applyMeshPose(
+  binding: MeshBinding,
+  pose: AnimatedNodePose,
+  selectedComponentId: ComponentId | null,
+  hoveredComponentId: ComponentId | null,
+  circuitHighlightIds: ReadonlySet<ComponentId>,
+): void {
+  const { mesh, ownerId, restScale, materials, displayStyle, edgeMaterial } = binding;
+  const highlight = getMeshHighlight(
+    ownerId,
+    selectedComponentId,
+    hoveredComponentId,
+    circuitHighlightIds,
+  );
+  const transparent = pose.isShellXRay || pose.isAnimatingOpacity;
   mesh.visible = pose.visible;
-  mesh.castShadow = pose.visible && !pose.isAnimatingOpacity;
+  mesh.castShadow = pose.visible && !transparent;
   mesh.scale.copy(restScale).multiplyScalar(pose.scale);
-  const materials = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
-  for (const material of materials) {
-    if (material.transparent !== pose.isAnimatingOpacity) {
-      material.transparent = pose.isAnimatingOpacity;
-      material.depthWrite = !pose.isAnimatingOpacity;
+  for (const { material, color, envMapIntensity, emissive, emissiveIntensity } of materials) {
+    if (material.transparent !== transparent) {
+      material.transparent = transparent;
       material.needsUpdate = true;
     }
-    const opacity = pose.isAnimatingOpacity ? pose.opacity : 1;
+    material.depthWrite = !transparent;
+    const opacity = transparent ? pose.opacity : 1;
     if (material.opacity !== opacity) material.opacity = opacity;
-    if (material instanceof THREE.MeshStandardMaterial) {
-      material.emissive.setHex(isSelected ? 0xeab308 : 0x000000);
-      material.emissiveIntensity = isSelected ? 0.26 : 0;
+    if (highlight === 'dimmed') {
+      const { h, s, l } = color.getHSL(HSL_SCRATCH);
+      material.color.setHSL(h, s * 0.82, l * 0.8);
+      material.envMapIntensity = envMapIntensity * 0.78;
+    } else {
+      material.color.copy(color);
+      material.envMapIntensity = envMapIntensity;
+    }
+    if (highlight === 'hovered' || highlight === 'selected') {
+      material.emissive.set(HOVER_COLOR);
+      material.emissiveIntensity = 0.24;
+    } else if (highlight === 'circuit') {
+      material.emissive.set(CIRCUIT_HIGHLIGHT_COLOR);
+      material.emissiveIntensity = 0.18;
+    } else {
+      material.emissive.copy(emissive);
+      material.emissiveIntensity = emissiveIntensity;
     }
   }
   if (edgeMaterial !== undefined) {
-    edgeMaterial.color.set(isSelected ? '#f5c451' : (displayStyle?.edgeColorHex ?? '#a8a29e'));
-    edgeMaterial.opacity = (isSelected ? 0.8 : (displayStyle?.edgeOpacity ?? 0.18)) * pose.opacity;
+    const { color, opacity } = pose.isShellXRay ? SHELL_XRAY_EDGE : EDGE_HIGHLIGHTS[highlight];
+    edgeMaterial.color.set(
+      !pose.isShellXRay && highlight === 'normal' ? (displayStyle?.edgeColorHex ?? color) : color,
+    );
+    edgeMaterial.opacity =
+      pose.isShellXRay || highlight !== 'normal'
+        ? opacity * pose.opacity
+        : (displayStyle?.edgeOpacity ?? opacity) * pose.opacity;
   }
 }
 
@@ -658,6 +857,8 @@ function applyModelPoses(
   model: WebAssemblyModel,
   poses: AssemblyFrameSnapshot['nodePoses'],
   selectedComponentId: ComponentId | null,
+  hoveredComponentId: ComponentId | null,
+  circuitHighlightIds: ReadonlySet<ComponentId>,
 ): void {
   if (model.lastPoses !== poses) {
     for (const [id, object] of model.objectsById) {
@@ -665,14 +866,23 @@ function applyModelPoses(
       if (pose !== undefined) object.position.set(...pose.localPositionMeters);
     }
   }
-  if (model.lastPoses !== poses || model.selectedComponentId !== selectedComponentId) {
+  if (
+    model.lastPoses !== poses ||
+    model.selectedComponentId !== selectedComponentId ||
+    model.hoveredComponentId !== hoveredComponentId ||
+    model.circuitHighlightIds !== circuitHighlightIds
+  ) {
     for (const binding of model.meshes) {
       const pose = poses[binding.ownerId];
-      if (pose !== undefined) applyMeshPose(binding, pose, selectedComponentId === binding.ownerId);
+      if (pose !== undefined) {
+        applyMeshPose(binding, pose, selectedComponentId, hoveredComponentId, circuitHighlightIds);
+      }
     }
   }
   model.lastPoses = poses;
   model.selectedComponentId = selectedComponentId;
+  model.hoveredComponentId = hoveredComponentId;
+  model.circuitHighlightIds = circuitHighlightIds;
 }
 
 export function AssemblyScene({
@@ -680,8 +890,11 @@ export function AssemblyScene({
   glbArrayBuffer,
   state,
   onSetCamera,
+  onApplyParameters,
   onSetExplodeFactor,
   onToggleExplodePreset,
+  onCycleWiringVisibility,
+  onCycleShellVisibility,
   onFocusComponent,
   onSelectComponent,
   onExitPartFocus,
@@ -690,6 +903,10 @@ export function AssemblyScene({
 }: AssemblySceneProps) {
   const learningCalloutsRef = useRef<LearningCalloutsHandle>(null);
   const mountRef = useRef<HTMLDivElement>(null);
+  const hudBarRef = useRef<HTMLDivElement>(null);
+  const inspectionControlsRef = useRef<HTMLDivElement>(null);
+  const inspectionStatusRef = useRef<HTMLDivElement>(null);
+  const backButtonRef = useRef<HTMLButtonElement>(null);
   const calloutRef = useRef<HTMLDivElement>(null);
   const labelRef = useRef<HTMLDivElement>(null);
   const leaderRef = useRef<SVGPathElement>(null);
@@ -698,7 +915,17 @@ export function AssemblyScene({
   const runtimeRef = useRef<SceneRuntime | null>(null);
   const animationRef = useRef<AssemblyAnimationController | null>(null);
   const playbackInterruptedRef = useRef(false);
+  const hoveredComponentIdRef = useRef<ComponentId | null>(null);
+  const [hoveredComponentId, setHoveredComponentId] = useState<ComponentId | null>(null);
   const targetsRef = useRef<AssemblyAnimationTargets>(state);
+  const cameraGeometry = useMemo(() => {
+    const bounds = computeAssemblyBoundingBoxMeters(assembly);
+    return {
+      bounds,
+      defaultDistance: computeFramedCameraForBoundingBox(bounds).distanceMeters,
+      zoomLimits: computeCameraZoomLimits(assembly),
+    };
+  }, [assembly]);
   const leafPartIds = useMemo(() => {
     const parents = new Set(assembly.nodes.map(({ parentId }) => parentId));
     return assembly.nodes
@@ -707,48 +934,99 @@ export function AssemblyScene({
       )
       .map(({ id }) => id);
   }, [assembly.nodes]);
+  const hasWiring = useMemo(
+    () => assembly.nodes.some(({ category }) => category === 'wiring'),
+    [assembly.nodes],
+  );
+  const shellNodeIds = useMemo(
+    () => new Set(assembly.nodes.filter(isShellNode).map(({ id }) => id)),
+    [assembly.nodes],
+  );
+  const hasShell = shellNodeIds.size > 0;
+  const skipComponentIds =
+    state.shellVisibility === 'xray' && state.isolatedComponentId === null
+      ? shellNodeIds
+      : undefined;
   const focusedId = state.viewMode.kind === 'part_focus' ? state.viewMode.componentId : null;
+  const activeCircuitId = focusedId ?? hoveredComponentId;
+  const circuitHighlightIds = useMemo(() => {
+    const ids = computeCircuitComponentIds(assembly, activeCircuitId);
+    return ids.size === 0 ? EMPTY_CIRCUIT_IDS : ids;
+  }, [assembly, activeCircuitId]);
   const focusedNode =
     focusedId === null ? null : (assembly.nodes.find(({ id }) => id === focusedId) ?? null);
-  const visualOnlyAssets = new Map<
-    string,
-    { readonly name: string; readonly sourceUrl: string; readonly spdxLicense: string }
-  >();
-  let visualOnlyOccurrenceCount = 0;
-  for (const node of assembly.nodes) {
-    const geometry = node.geometry;
-    if (geometry?.kind !== 'visual_only') continue;
-    visualOnlyOccurrenceCount += 1;
-    if (visualOnlyAssets.has(geometry.sourceUrl)) continue;
-    visualOnlyAssets.set(geometry.sourceUrl, {
-      name: node.name,
-      sourceUrl: geometry.sourceUrl,
-      spdxLicense: geometry.spdxLicense,
-    });
-  }
+  const hoveredNode =
+    focusedId === null && hoveredComponentId !== null
+      ? (assembly.nodes.find(({ id }) => id === hoveredComponentId) ?? null)
+      : null;
+  const calloutNode = focusedNode ?? hoveredNode;
   const propsRef = useRef({
     assembly,
     glbArrayBuffer,
     state,
+    hasShell,
     leafPartIds,
     focusedNode,
+    calloutNode,
     learningState,
+    cameraGeometry,
   });
   const lastCommittedCameraRef = useRef<ExplorerCameraState | null>(null);
   const dragRef = useRef<PointerDrag | null>(null);
   const wheelCommitRef = useRef<number | null>(null);
   const reactRenderCount = useRef(0);
   const [webglActive, setWebglActive] = useState(true);
+  const updateHoveredComponent = useCallback((id: ComponentId | null) => {
+    if (hoveredComponentIdRef.current === id) return;
+    hoveredComponentIdRef.current = id;
+    setHoveredComponentId(id);
+    mountRef.current?.setAttribute('data-hovering', id === null ? 'false' : 'true');
+    runtimeRef.current?.requestRender();
+  }, []);
   const syncCamera = useCallback(() => {
     const { camera } = targetsRef.current;
     lastCommittedCameraRef.current = camera;
     onSetCamera(camera);
   }, [onSetCamera]);
 
+  const zoomLiveCamera = useCallback((distanceFraction: number) => {
+    const { cameraGeometry, focusedNode } = propsRef.current;
+    const { camera } = targetsRef.current;
+    const defaultDistance =
+      focusedNode === null
+        ? cameraGeometry.defaultDistance
+        : Math.min(cameraGeometry.defaultDistance, camera.distanceMeters);
+    const limits =
+      focusedNode === null
+        ? cameraGeometry.zoomLimits
+        : {
+            ...cameraGeometry.zoomLimits,
+            minDistanceMeters: Math.min(
+              cameraGeometry.zoomLimits.minDistanceMeters,
+              (Math.max(1, ...focusedNode.dimensionsMm) * 0.15) / 1000,
+            ),
+          };
+    targetsRef.current = {
+      ...targetsRef.current,
+      camera: zoomExplorerCamera(camera, defaultDistance * distanceFraction, limits),
+    };
+    runtimeRef.current?.requestRender();
+  }, []);
+
   useLayoutEffect(() => {
     reactRenderCount.current += 1;
     const previous = propsRef.current;
-    propsRef.current = { assembly, glbArrayBuffer, state, leafPartIds, focusedNode, learningState };
+    propsRef.current = {
+      assembly,
+      glbArrayBuffer,
+      state,
+      hasShell,
+      leafPartIds,
+      focusedNode,
+      calloutNode,
+      learningState,
+      cameraGeometry,
+    };
     const modelChanged =
       previous.assembly !== assembly || previous.glbArrayBuffer !== glbArrayBuffer;
     const { nextCamera, nextLastCommittedCamera, externalCameraChanged } = reconcileCameraTarget({
@@ -760,13 +1038,23 @@ export function AssemblyScene({
     });
     lastCommittedCameraRef.current = nextLastCommittedCamera;
     if (modelChanged) {
-      playbackInterruptedRef.current = false;
+      playbackInterruptedRef.current = previous.state.isRebuildingParameters;
       if (wheelCommitRef.current !== null) {
         window.clearTimeout(wheelCommitRef.current);
         wheelCommitRef.current = null;
       }
       dragRef.current = null;
     }
+    const shellVisibilityChanged = previous.state.shellVisibility !== state.shellVisibility;
+    if (
+      modelChanged ||
+      shellVisibilityChanged ||
+      focusedId !== null ||
+      state.selectedComponentId !== null
+    ) {
+      updateHoveredComponent(null);
+    }
+    const circuitChanged = targetsRef.current.circuitHighlightIds !== circuitHighlightIds;
     targetsRef.current = {
       camera: nextCamera,
       explodeFactor: state.explodeFactor,
@@ -774,18 +1062,26 @@ export function AssemblyScene({
       isolatedComponentId: state.isolatedComponentId,
       focusedComponentId: focusedId,
       separatedOffsets: state.separatedOffsets,
+      wiringVisibility: state.wiringVisibility,
+      shellVisibility: state.shellVisibility,
+      circuitHighlightIds,
     };
 
     if (
       modelChanged ||
       externalCameraChanged ||
+      circuitChanged ||
       previous.state.explodeFactor !== state.explodeFactor ||
       previous.state.activeExplodeStage !== state.activeExplodeStage ||
+      previous.state.wiringVisibility !== state.wiringVisibility ||
+      shellVisibilityChanged ||
       previous.state.selectedComponentId !== state.selectedComponentId ||
       previous.state.viewMode !== state.viewMode ||
       previous.state.isolatedComponentId !== state.isolatedComponentId ||
       previous.state.separatedOffsets !== state.separatedOffsets ||
       previous.state.selectedProvider !== state.selectedProvider ||
+      previous.state.isRebuildingParameters !== state.isRebuildingParameters ||
+      previous.calloutNode !== calloutNode ||
       previous.learningState !== learningState
     ) {
       runtimeRef.current?.requestRender();
@@ -827,6 +1123,8 @@ export function AssemblyScene({
 
     const width = Math.max(mount.clientWidth, 1);
     const height = Math.max(mount.clientHeight, 1);
+    const composer = mount.closest('main')?.querySelector('textarea[aria-label="Prompt input"]');
+    const composerForm = composer instanceof HTMLTextAreaElement ? composer.form : null;
     const scene = new THREE.Scene();
     scene.background = null;
 
@@ -834,24 +1132,12 @@ export function AssemblyScene({
     configureCameraViewport(camera, width, height);
     updateCameraFromSpherical(camera, targetsRef.current.camera);
 
-    const hemiLight = new THREE.HemisphereLight('#fff8e7', '#1c1917', 0.88);
-    const keyLight = new THREE.DirectionalLight('#fffcf5', 1.95);
-    keyLight.position.set(0.8, 1.6, 1.1);
+    const studioLights = addCadStudioLights(scene);
+    const { keyLight } = studioLights;
     keyLight.castShadow = true;
-    keyLight.shadow.mapSize.set(1024, 1024);
-    keyLight.shadow.camera.near = 0.2;
-    keyLight.shadow.camera.far = 5.0;
-    keyLight.shadow.camera.left = -0.35;
-    keyLight.shadow.camera.right = 0.35;
-    keyLight.shadow.camera.top = 0.35;
-    keyLight.shadow.camera.bottom = -0.35;
-    keyLight.shadow.bias = -0.0003;
-
-    const fillLight = new THREE.DirectionalLight('#fef3c7', 0.55);
-    fillLight.position.set(0.9, -0.4, -0.9);
-
-    const rimLight = new THREE.DirectionalLight('#f5c451', 1.05);
-    rimLight.position.set(-1, 0.85, -0.95);
+    keyLight.shadow.mapSize.set(2048, 2048);
+    keyLight.shadow.bias = -0.00015;
+    keyLight.shadow.radius = 3;
 
     const gridHelper = new THREE.GridHelper(0.8, 16, '#5c4b27', '#262118');
     for (const material of [gridHelper.material].flat()) {
@@ -867,29 +1153,58 @@ export function AssemblyScene({
     shadowFloor.receiveShadow = true;
 
     const rootGroup = new THREE.Group();
-    scene.add(hemiLight, keyLight, fillLight, rimLight, gridHelper, shadowFloor, rootGroup);
+    scene.add(gridHelper, shadowFloor, rootGroup);
+
+    function positionStudioFloor(floorY: number) {
+      gridHelper.position.y = floorY;
+      shadowFloor.position.y = floorY + 0.0005 * gridHelper.scale.y;
+    }
+
+    function configureStudio(bounds: AssemblyBoundingBoxMeters) {
+      const [x, , z] = bounds.center;
+      const extent = Math.max(...bounds.size);
+      const scale = extent / 0.3;
+      gridHelper.scale.setScalar(scale);
+      gridHelper.position.set(x, bounds.min[1], z);
+      shadowFloor.scale.set(scale, scale, 1);
+      shadowFloor.position.set(x, bounds.min[1], z);
+      positionStudioFloor(bounds.min[1]);
+
+      positionCadStudioLights(studioLights, bounds.center, scale);
+      const shadowCamera = keyLight.shadow.camera;
+      const shadowRadius = 0.35 * scale;
+      shadowCamera.left = -shadowRadius;
+      shadowCamera.right = shadowRadius;
+      shadowCamera.top = shadowRadius;
+      shadowCamera.bottom = -shadowRadius;
+      shadowCamera.near = 0.2 * scale;
+      shadowCamera.far = 5 * scale;
+      shadowCamera.updateProjectionMatrix();
+      keyLight.shadow.normalBias = 0.00075 * scale;
+
+      camera.near = Math.min(0.001, extent * 0.025);
+      camera.far = propsRef.current.cameraGeometry.zoomLimits.maxDistanceMeters + extent * 4;
+      camera.updateProjectionMatrix();
+    }
 
     let renderer: THREE.WebGLRenderer | null = null;
-    let pmremGenerator: THREE.PMREMGenerator | null = null;
-    let roomEnvironment: RoomEnvironment | null = null;
     let envRenderTarget: THREE.WebGLRenderTarget | null = null;
     try {
       renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
       renderer.setSize(width, height);
-      renderer.outputColorSpace = THREE.SRGBColorSpace;
-      renderer.toneMapping = THREE.ACESFilmicToneMapping;
-      renderer.toneMappingExposure = 1.18;
+      configureCadStudioRenderer(renderer);
       renderer.shadowMap.enabled = true;
       renderer.shadowMap.type = THREE.PCFShadowMap;
       renderer.shadowMap.autoUpdate = false;
-      pmremGenerator = new THREE.PMREMGenerator(renderer);
-      roomEnvironment = new RoomEnvironment();
-      envRenderTarget = pmremGenerator.fromScene(roomEnvironment, 0.04);
+      envRenderTarget = createCadStudioEnvironment(renderer);
       scene.environment = envRenderTarget.texture;
       mount.replaceChildren(renderer.domElement);
     } catch {
+      envRenderTarget?.dispose();
+      envRenderTarget = null;
       renderer?.dispose();
+      renderer?.forceContextLoss();
       renderer = null;
       queueMicrotask(() => {
         if (!disposed) setWebglActive(false);
@@ -906,11 +1221,16 @@ export function AssemblyScene({
     const runtime: SceneRuntime = {
       camera,
       rootGroup,
-      gridHelper,
-      shadowFloor,
+      raycaster: new THREE.Raycaster(),
+      pointerNdc: new THREE.Vector2(),
+      pointerHits: [],
+      environmentMap: envRenderTarget?.texture,
       renderer,
       webglActive: renderer !== null,
+      maxAnisotropy: renderer?.capabilities.getMaxAnisotropy() ?? 1,
       requestRender,
+      configureStudio,
+      positionStudioFloor,
       model: null,
       shadowDirty: true,
     };
@@ -926,14 +1246,26 @@ export function AssemblyScene({
       frameId = null;
       const dtSec = lastFrameTime === null ? 0 : (now - lastFrameTime) / 1000;
       lastFrameTime = now;
-      const { assembly, state, leafPartIds, focusedNode, learningState } = propsRef.current;
+      const { assembly, state, hasShell, leafPartIds, focusedNode, calloutNode, learningState } =
+        propsRef.current;
       const targets = targetsRef.current;
+      const circuitHighlightIds = targets.circuitHighlightIds ?? EMPTY_CIRCUIT_IDS;
       const model = runtime.model;
+      const hoveredComponentId =
+        state.viewMode.kind === 'overview' && state.selectedComponentId === null
+          ? hoveredComponentIdRef.current
+          : null;
       const snapshot = animationRef.current?.step(model?.hasPainted ? dtSec : 0, targets);
       if (model !== null && snapshot !== undefined) {
+        applyModelPoses(
+          model,
+          snapshot.nodePoses,
+          state.selectedComponentId,
+          hoveredComponentId,
+          circuitHighlightIds,
+        );
         if (model.hasPainted && model.nextEdgeIndex < model.edgeQueue.length)
           buildQueuedEdges(model);
-        applyModelPoses(model, snapshot.nodePoses, state.selectedComponentId);
         if (!model.hasPainted || snapshot.cameraChanged) {
           updateCameraFromSpherical(camera, snapshot.animatedCamera);
         }
@@ -958,6 +1290,32 @@ export function AssemblyScene({
         }
       }
       const viewport = mount.getBoundingClientRect();
+      const overlayObstacles = [
+        hudBarRef.current,
+        inspectionStatusRef.current,
+        backButtonRef.current,
+        ...Array.from(inspectionControlsRef.current?.children ?? []),
+      ].flatMap((element) => {
+        if (element === null) return [];
+        const bounds = element.getBoundingClientRect();
+        return [
+          {
+            x: bounds.left - viewport.left,
+            y: bounds.top - viewport.top,
+            width: bounds.width,
+            height: bounds.height,
+          },
+        ];
+      });
+      const composerTop = composerForm?.getBoundingClientRect().top ?? viewport.bottom;
+      const composerInsetY = Math.min(composerTop - viewport.top, viewport.height - 112);
+      const composerInset = {
+        x: 0,
+        y: composerInsetY,
+        width: viewport.width,
+        height: viewport.height - composerInsetY,
+      };
+      const obstacles = [...overlayObstacles, composerInset];
       const nodeScreenPositions: Record<string, ScreenPoint> = {};
       if (renderer !== null && model !== null && snapshot !== undefined) {
         for (const id of leafPartIds) {
@@ -974,11 +1332,16 @@ export function AssemblyScene({
         focusedNode !== null && snapshot?.nodePoses[focusedNode.id]?.visible
           ? model?.objectsById.get(focusedNode.id)
           : undefined;
+      const calloutId = focusedNode?.id ?? hoveredComponentId;
+      const calloutPart =
+        calloutId === null || !snapshot?.nodePoses[calloutId]?.visible
+          ? undefined
+          : model?.objectsById.get(calloutId);
       const anchor =
-        renderer !== null && focusedPart !== undefined
-          ? projectPart(focusedPart, camera, viewport, partBounds, projectedPoint)
+        renderer !== null && calloutPart !== undefined && calloutNode?.id === calloutId
+          ? projectPart(calloutPart, camera, viewport, partBounds, projectedPoint)
           : null;
-      const partLabelRect = updateFocusedCallout({
+      const calloutElements = {
         overlay: calloutRef.current,
         label: labelRef.current,
         leader: leaderRef.current,
@@ -986,13 +1349,23 @@ export function AssemblyScene({
         reticle: reticleRef.current,
         anchor,
         viewport,
-      });
+      };
+      const partLabelRect =
+        focusedNode === null ? null : updatePartCallout({ ...calloutElements, obstacles });
+      const explanation = learningState.explanation;
+      const explanationPart =
+        explanation.kind === 'idle'
+          ? undefined
+          : explanation.componentId === focusedNode?.id
+            ? focusedPart
+            : state.viewMode.kind === 'overview' &&
+                explanation.componentId === assembly.rootNodeId &&
+                snapshot?.assemblyStatus === 'settled'
+              ? rootGroup
+              : undefined;
       const explanationAnchors =
-        renderer !== null &&
-        focusedPart !== undefined &&
-        learningState.explanation.kind !== 'idle' &&
-        learningState.explanation.componentId === focusedNode?.id
-          ? projectPartAnchors(focusedPart, camera, viewport, partBounds, projectedPoint)
+        renderer !== null && explanationPart !== undefined
+          ? projectPartAnchors(explanationPart, camera, viewport, partBounds, projectedPoint)
           : null;
       const answerId =
         learningState.answer.kind === 'idle' ? null : learningState.answer.componentId;
@@ -1007,25 +1380,30 @@ export function AssemblyScene({
       const answerAnchors =
         answerPart === undefined
           ? null
-          : answerPart === focusedPart && explanationAnchors !== null
+          : answerPart === explanationPart && explanationAnchors !== null
             ? explanationAnchors
             : projectPartAnchors(answerPart, camera, viewport, partBounds, projectedPoint);
 
-      learningCalloutsRef.current?.syncGeometry({
+      const learningRects = learningCalloutsRef.current?.syncGeometry({
         viewportWidth: viewport.width,
         viewportHeight: viewport.height,
         partLabelRect,
         anchors: explanationAnchors,
         answerAnchors,
+        obstacles: overlayObstacles,
       });
 
-      const focusedPartCallout =
-        focusedNode !== null && anchor !== null && partLabelRect !== null
+      if (learningRects?.explanationRect != null) obstacles.push(learningRects.explanationRect);
+      if (learningRects?.answerRect != null) obstacles.push(learningRects.answerRect);
+      const calloutRect =
+        focusedNode === null ? updatePartCallout({ ...calloutElements, obstacles }) : partLabelRect;
+      const callout =
+        calloutNode !== null && anchor !== null && calloutRect !== null
           ? {
-              componentId: focusedNode.id,
-              name: focusedNode.name,
+              componentId: calloutNode.id,
+              name: calloutNode.name,
               anchorPx: anchor,
-              labelPx: [partLabelRect.x, partLabelRect.y] as const,
+              labelPx: [calloutRect.x, calloutRect.y] as const,
             }
           : null;
 
@@ -1036,17 +1414,29 @@ export function AssemblyScene({
         provider: state.selectedProvider,
         apiFormat: assembly.orchestration.apiFormat,
         verificationStatus: assembly.verificationStatus,
+        manifestHash: assembly.manifest.manifestHash,
+        parameterValues: assembly.parameterValues ?? null,
+        isRebuildingParameters: state.isRebuildingParameters,
+        unverifiedFailures:
+          assembly.verificationStatus === 'unverified' ? assembly.validation.failures : [],
+        buildCacheMode: assembly.validation.buildTimingMs?.cacheMode ?? null,
         validationPassed: assembly.validation.valid,
         interferenceCount: assembly.validation.interferenceCount,
         nodeCount: assembly.nodes.length,
         glbNodeIds: model?.glbNodeIds ?? [],
         viewMode: state.viewMode.kind,
-        focusedPartCallout,
+        focusedPartCallout: focusedNode === null ? null : callout,
+        hoveredComponentId,
+        hoveredPartCallout: focusedNode === null ? callout : null,
         nodeScreenPositions,
         selectedComponentId: state.selectedComponentId,
         isolatedComponentId: targets.isolatedComponentId,
         explodeFactor: targets.explodeFactor,
         activeExplodeStage: targets.activeExplodeStage,
+        wiringVisibility: state.wiringVisibility,
+        hasShell,
+        shellVisibility: state.shellVisibility,
+        circuitHighlightIds: [...circuitHighlightIds],
         camera: targets.camera,
         separatedOffsets: targets.separatedOffsets,
         nodePositionsMeters,
@@ -1074,22 +1464,24 @@ export function AssemblyScene({
       requestRender();
     });
     resizeObserver.observe(mount);
+    if (hudBarRef.current !== null) resizeObserver.observe(hudBarRef.current);
+    if (inspectionStatusRef.current !== null) resizeObserver.observe(inspectionStatusRef.current);
+    if (composerForm !== null) resizeObserver.observe(composerForm);
     requestRender();
 
     return () => {
       disposed = true;
       if (frameId !== null) window.cancelAnimationFrame(frameId);
       resizeObserver.disconnect();
-      disposeObjectSubtree(rootGroup);
+      disposeObjectSubtree(rootGroup, runtime.environmentMap);
       rootGroup.clear();
       shadowPlaneGeo.dispose();
       shadowPlaneMat.dispose();
       gridHelper.dispose();
       keyLight.shadow.dispose();
       envRenderTarget?.dispose();
-      roomEnvironment?.dispose();
-      pmremGenerator?.dispose();
       renderer?.dispose();
+      renderer?.forceContextLoss();
       mount.replaceChildren();
       runtimeRef.current = null;
       if (window.__zappdAssemblyDiagnostics === publishedDiagnostics) {
@@ -1101,13 +1493,12 @@ export function AssemblyScene({
   useEffect(() => {
     const runtime = runtimeRef.current;
     if (runtime === null) return;
-    const { rootGroup, gridHelper, shadowFloor, renderer } = runtime;
-    if (renderer !== null) {
-      renderer.toneMappingExposure = assembly.archetypeId === 'dual_scorpion_v1' ? 0.55 : 1.18;
+    const { rootGroup } = runtime;
+    if (runtime.renderer !== null) {
+      runtime.renderer.toneMappingExposure =
+        assembly.archetypeId === 'dual_scorpion_v1' ? 0.55 : 1.18;
     }
-    const floorY = resolveStudioFloorY(assembly.archetypeId);
-    gridHelper.position.y = floorY;
-    shadowFloor.position.y = floorY + 0.0005;
+    runtime.configureStudio(propsRef.current.cameraGeometry.bounds);
     runtime.shadowDirty = true;
     runtime.requestRender();
     if (glbArrayBuffer === null) return;
@@ -1134,12 +1525,16 @@ export function AssemblyScene({
           gltf.scene,
           animation.schedule,
           runtime.webglActive,
+          runtime.maxAnisotropy,
+          runtime.environmentMap,
           new Map([
             ...resolveDualScorpionDisplayStyles(assembly),
             ...resolveAmazingHandDisplayStyles(assembly),
           ]),
         );
         rootGroup.add(gltf.scene);
+        const glbBounds = new THREE.Box3().setFromObject(rootGroup, true);
+        if (!glbBounds.isEmpty()) runtime.positionStudioFloor(glbBounds.min.y - 0.002);
         runtime.shadowDirty = true;
         runtime.requestRender();
       },
@@ -1150,10 +1545,39 @@ export function AssemblyScene({
       cancelled = true;
       animationRef.current = null;
       runtime.model = null;
-      disposeObjectSubtree(rootGroup);
+      disposeObjectSubtree(rootGroup, runtime.environmentMap);
       rootGroup.clear();
     };
   }, [assembly, glbArrayBuffer]);
+
+  const unverified = assembly.verificationStatus === 'unverified';
+  const parameters = assembly.parameters;
+  const hasParameters = parameters !== undefined && parameters.length > 0;
+  const hasInspectionControls = unverified || hasParameters;
+
+  useEffect(() => {
+    const controls = inspectionControlsRef.current;
+    if (controls === null) return;
+    const observer = new ResizeObserver(() => runtimeRef.current?.requestRender());
+    observer.observe(controls);
+    return () => observer.disconnect();
+  }, [hasInspectionControls]);
+
+  const hasExplanation = learningState.explanation.kind !== 'idle';
+  const hasAnswer = learningState.answer.kind !== 'idle';
+  useEffect(() => {
+    const explorer = mountRef.current?.parentElement;
+    if (explorer === null || explorer === undefined) return;
+    const observer = new ResizeObserver(() => {
+      if (hoveredComponentIdRef.current !== null) runtimeRef.current?.requestRender();
+    });
+    for (const card of explorer.querySelectorAll(
+      '[aria-label="Component explanation"], [aria-label="Learning answer"]',
+    )) {
+      observer.observe(card);
+    }
+    return () => observer.disconnect();
+  }, [hasExplanation, hasAnswer]);
 
   useEffect(() => {
     const mount = mountRef.current;
@@ -1161,11 +1585,7 @@ export function AssemblyScene({
 
     function handleWheel(event: WheelEvent) {
       event.preventDefault();
-      targetsRef.current = {
-        ...targetsRef.current,
-        camera: zoomExplorerCamera(targetsRef.current.camera, event.deltaY * 0.0005),
-      };
-      runtimeRef.current?.requestRender();
+      zoomLiveCamera((event.deltaY * 0.0005) / DEFAULT_EXPLORER_CAMERA.distanceMeters);
       if (wheelCommitRef.current !== null) window.clearTimeout(wheelCommitRef.current);
       wheelCommitRef.current = window.setTimeout(() => {
         wheelCommitRef.current = null;
@@ -1181,15 +1601,15 @@ export function AssemblyScene({
         wheelCommitRef.current = null;
       }
     };
-  }, [syncCamera]);
+  }, [syncCamera, zoomLiveCamera]);
 
   function setLiveCamera(camera: ExplorerCameraState) {
     targetsRef.current = { ...targetsRef.current, camera };
     runtimeRef.current?.requestRender();
   }
 
-  function commitCamera(camera: ExplorerCameraState) {
-    setLiveCamera(camera);
+  function stepZoom(direction: 1 | -1) {
+    zoomLiveCamera(0.14 * direction);
     syncCamera();
   }
 
@@ -1201,6 +1621,7 @@ export function AssemblyScene({
 
   function handlePointerDown(event: PointerEvent<HTMLDivElement>) {
     if (!event.isPrimary || event.button !== 0) return;
+    updateHoveredComponent(null);
     const { clientX, clientY, pointerId } = event;
     dragRef.current = {
       id: pointerId,
@@ -1215,7 +1636,18 @@ export function AssemblyScene({
 
   function handlePointerMove(event: PointerEvent<HTMLDivElement>) {
     const drag = dragRef.current;
-    if (drag?.id !== event.pointerId) return;
+    if (drag === null) {
+      if (
+        event.pointerType !== 'touch' &&
+        state.viewMode.kind === 'overview' &&
+        state.selectedComponentId === null
+      ) {
+        updateHoveredComponent(pickComponent(runtimeRef.current, event, skipComponentIds));
+      }
+      return;
+    }
+    updateHoveredComponent(null);
+    if (drag.id !== event.pointerId) return;
     const { clientX, clientY } = event;
     drag.moved ||= Math.hypot(clientX - drag.startX, clientY - drag.startY) > 2;
     if (!drag.moved) return;
@@ -1240,18 +1672,8 @@ export function AssemblyScene({
 
   function handlePointerUp(event: PointerEvent<HTMLDivElement>) {
     const drag = finishPointerDrag(event);
-    if (drag === null || drag.moved || runtimeRef.current === null) return;
-
-    const { camera, rootGroup } = runtimeRef.current;
-    const rect = event.currentTarget.getBoundingClientRect();
-    if (rect.width <= 0 || rect.height <= 0) return;
-    const ndcX = ((event.clientX - rect.left) / rect.width) * 2 - 1;
-    const ndcY = -((event.clientY - rect.top) / rect.height) * 2 + 1;
-    const raycaster = new THREE.Raycaster();
-    raycaster.setFromCamera(new THREE.Vector2(ndcX, ndcY), camera);
-    const hits = raycaster.intersectObjects(rootGroup.children, true);
-    const hit = hits.find(({ object }) => object.visible && isThreeMesh(object));
-    const componentId = hit === undefined ? null : findAncestorComponentId(hit.object);
+    if (drag === null || drag.moved) return;
+    const componentId = pickComponent(runtimeRef.current, event, skipComponentIds);
     if (componentId === null) return;
 
     if (wheelCommitRef.current !== null) {
@@ -1263,41 +1685,50 @@ export function AssemblyScene({
     onFocusComponent(componentId);
   }
 
+  const visualOnlyAssets = new Map<
+    string,
+    { readonly name: string; readonly sourceUrl: string; readonly spdxLicense: string }
+  >();
+  let visualOnlyOccurrenceCount = 0;
+  for (const node of assembly.nodes) {
+    const geometry = node.geometry;
+    if (geometry?.kind !== 'visual_only') continue;
+    visualOnlyOccurrenceCount += 1;
+    if (visualOnlyAssets.has(geometry.sourceUrl)) continue;
+    visualOnlyAssets.set(geometry.sourceUrl, {
+      name: node.name,
+      sourceUrl: geometry.sourceUrl,
+      spdxLicense: geometry.spdxLicense,
+    });
+  }
   const supportsExplode = assembly.nodes.some((node) => node.explodeDistanceMeters > 0);
   const explodePercent = Math.round(state.explodeFactor * 100);
-  const sliderStyle: CSSProperties & { readonly '--explode-progress': string } = {
+  const wiringLabels = WIRING_HUD_LABELS[state.wiringVisibility];
+  const shellLabels = SHELL_HUD_LABELS[state.shellVisibility];
+  const sliderStyle: CSSProperties & {
+    readonly '--explode-progress': string;
+    readonly '--peel-stage': string;
+  } = {
     '--explode-progress': `${state.explodeFactor * 100}%`,
+    '--peel-stage': `${SHELL_PEEL_END_EXPLODE_FACTOR * 100}%`,
   };
 
   return (
     <section className={classes.explorerRoot} aria-label="3D Assembly Explorer">
-      {assembly.archetypeId === 'amazinghand_v1' ||
-      assembly.nodes.some(
+      {assembly.nodes.some(
         (node) => node.geometry?.kind === 'unavailable' || node.geometry?.kind === 'visual_only',
       ) ? (
-        <div
-          className={
-            assembly.archetypeId === 'amazinghand_v1' ? classes.amazingHandNotice : undefined
-          }
-          role="status"
-          style={{
-            position: 'absolute',
-            top: 12,
-            left: 12,
-            zIndex: 10,
-            maxWidth: 'min(420px, calc(100% - 48px))',
-            padding: 12,
-            background: '#fff3cd',
-            color: '#533f03',
-            borderRadius: 8,
-          }}>
-          {assembly.archetypeId === 'amazinghand_v1'
-            ? AMAZING_HAND_SOURCE_PRESENTATION.description
-            : assembly.archetypeId === 'dual_scorpion_v1'
-              ? 'Source CAD inspection · engineering unverified. Thirteen motor-case STEP files are unavailable because their source topology is invalid.'
-              : 'Partial CAD inspection · engineering unverified. Head shell is visual only; two thighs are surfaces.'}
-          <div>
+        <div ref={inspectionStatusRef} role="status" className={classes.inspectionStatus}>
+          <p className={classes.inspectionHeadline}>
+            {assembly.archetypeId === 'amazinghand_v1'
+              ? AMAZING_HAND_SOURCE_PRESENTATION.description
+              : assembly.archetypeId === 'dual_scorpion_v1'
+                ? 'Source CAD inspection · engineering unverified. Thirteen motor-case STEP files are unavailable because their source topology is invalid.'
+                : 'Partial CAD inspection · engineering unverified. Head shell is visual only; two thighs are surfaces.'}
+          </p>
+          <div className={classes.inspectionLinks}>
             <a
+              className={classes.inspectionLink}
               href={
                 assembly.archetypeId === 'amazinghand_v1'
                   ? AMAZING_HAND_SOURCE_PRESENTATION.assemblyGuideUrl
@@ -1307,41 +1738,40 @@ export function AssemblyScene({
               {assembly.archetypeId === 'amazinghand_v1'
                 ? AMAZING_HAND_SOURCE_PRESENTATION.attribution
                 : assembly.archetypeId === 'dual_scorpion_v1'
-                  ? 'Dual Scorpion upstream · Apache-2.0 · Official source STEP'
+                  ? 'Momoi Open Source Organization · Apache-2.0 · Official source URDF'
                   : 'Poppy project and authors · CC-BY-SA-4.0 · Official source STEP'}
             </a>
-          </div>
-          {assembly.archetypeId === 'amazinghand_v1' ? (
-            <div>
+            {assembly.archetypeId === 'amazinghand_v1' ? (
               <a
+                className={classes.inspectionLink}
                 href={
                   assembly.nodes.find((node) => node.id === assembly.rootNodeId)?.provenance
                     .sourceUrl
                 }>
                 Pinned right-hand MJCF placements
               </a>
-            </div>
-          ) : null}
-          {visualOnlyAssets.size > 0 ? (
-            <details>
-              <summary>
-                {`Visual-only source meshes · ${visualOnlyOccurrenceCount} occurrences · ${visualOnlyAssets.size} files`}
-              </summary>
-              <div style={{ maxHeight: 160, overflowY: 'auto' }}>
-                {[...visualOnlyAssets.entries()].map(([sourceUrl, asset]) => (
-                  <p key={sourceUrl}>
-                    <a href={asset.sourceUrl}>
-                      Official {asset.name} STL · visual-only · {asset.spdxLicense}
-                    </a>
-                  </p>
-                ))}
-              </div>
-            </details>
-          ) : null}
-          <details>
-            <summary>Inspection validation limits</summary>
+            ) : null}
+            {visualOnlyAssets.size > 0 ? (
+              <details className={classes.inspectionDetails}>
+                <summary className={classes.inspectionSummary}>
+                  {`Visual-only source meshes · ${visualOnlyOccurrenceCount} occurrences · ${visualOnlyAssets.size} files`}
+                </summary>
+                <div className={classes.inspectionScrollList}>
+                  {[...visualOnlyAssets.entries()].map(([sourceUrl, asset]) => (
+                    <p key={sourceUrl}>
+                      <a className={classes.inspectionLink} href={asset.sourceUrl}>
+                        Official {asset.name} STL · visual only · {asset.spdxLicense}
+                      </a>
+                    </p>
+                  ))}
+                </div>
+              </details>
+            ) : null}
+          </div>
+          <details className={classes.inspectionDetails}>
+            <summary className={classes.inspectionSummary}>Inspection validation limits</summary>
             {assembly.validation.sourceInterferenceReport ? (
-              <div>
+              <div className={classes.inspectionBody}>
                 <p>
                   {assembly.validation.sourceInterferenceReport.solidCount} solids examined ·{' '}
                   {assembly.validation.sourceInterferenceReport.candidatePairCount} candidate pairs
@@ -1361,15 +1791,17 @@ export function AssemblyScene({
                   measurements do not establish intended fits or manufacturing readiness. Materials
                   and manufacturing tolerances remain unknown.
                 </p>
-                <details>
-                  <summary>Measured and unresolved pairs</summary>
+                <details className={classes.inspectionNestedDetails}>
+                  <summary className={classes.inspectionSummary}>
+                    Measured and unresolved pairs
+                  </summary>
                   <p>
                     Excluded CAD:{' '}
                     {assembly.validation.sourceInterferenceReport.excludedComponents
                       .map((component) => component.componentId)
                       .join(', ')}
                   </p>
-                  <div style={{ maxHeight: 180, overflowY: 'auto' }}>
+                  <div className={classes.inspectionScrollList}>
                     {assembly.validation.sourceInterferenceReport.pairs
                       .filter((pair) => pair.status !== 'contact_or_below_threshold')
                       .map((pair) => (
@@ -1384,7 +1816,7 @@ export function AssemblyScene({
                 </details>
               </div>
             ) : null}
-            <div style={{ maxHeight: 160, overflowY: 'auto' }}>
+            <div className={classes.inspectionScrollList}>
               {assembly.validation.engineeringReport ? (
                 <p>
                   Render bounds error{' '}
@@ -1405,13 +1837,14 @@ export function AssemblyScene({
               ))}
             </div>
           </details>
-          <details>
-            <summary>Source component hierarchy</summary>
-            <div style={{ maxHeight: 220, overflowY: 'auto' }}>
+          <details className={classes.inspectionDetails}>
+            <summary className={classes.inspectionSummary}>Source component hierarchy</summary>
+            <div className={classes.inspectionHierarchyList}>
               {assembly.nodes.map((node) => (
                 <button
                   key={node.id}
                   type="button"
+                  className={classes.inspectionNodeButton}
                   aria-label={`Select source component ${node.id}`}
                   aria-pressed={state.selectedComponentId === node.id}
                   onClick={() =>
@@ -1419,16 +1852,7 @@ export function AssemblyScene({
                       ? onFocusComponent(node.id)
                       : onSelectComponent(node.id)
                   }
-                  style={{
-                    display: 'block',
-                    marginLeft: node.depth * 8,
-                    background: 'transparent',
-                    border: 0,
-                    color: 'inherit',
-                    textAlign: 'left',
-                    cursor: 'pointer',
-                    padding: 4,
-                  }}>
+                  style={{ paddingInlineStart: 6 + node.depth * 8 }}>
                   {node.name} ·{' '}
                   {node.geometry?.kind === 'unavailable'
                     ? 'geometry unavailable: source validation failed'
@@ -1446,10 +1870,12 @@ export function AssemblyScene({
       <div
         ref={mountRef}
         className={classes.canvasMount}
+        data-hovering="false"
         role="region"
         aria-label="Interactive 3D CAD Canvas"
         onPointerDown={handlePointerDown}
         onPointerMove={handlePointerMove}
+        onPointerLeave={() => updateHoveredComponent(null)}
         onPointerUp={handlePointerUp}
         onPointerCancel={finishPointerDrag}
         onLostPointerCapture={finishPointerDrag}
@@ -1460,7 +1886,7 @@ export function AssemblyScene({
         </div>
       ) : null}
 
-      {focusedNode !== null ? (
+      {calloutNode !== null ? (
         <div ref={calloutRef} className={classes.calloutOverlay}>
           <svg className={classes.calloutDrawing} width="100%" height="100%" aria-hidden="true">
             <path ref={leaderRef} className={classes.calloutLeader} />
@@ -1475,9 +1901,9 @@ export function AssemblyScene({
             ref={labelRef}
             className={classes.calloutLabel}
             role="status"
-            aria-label="Focused component">
-            <span className={classes.calloutEyebrow}>Part</span>
-            <strong className={classes.calloutName}>{focusedNode.name}</strong>
+            aria-label={focusedNode === null ? 'Hovered component' : 'Focused component'}>
+            {focusedNode === null ? null : <span className={classes.calloutEyebrow}>Part</span>}
+            <strong className={classes.calloutName}>{calloutNode.name}</strong>
           </div>
         </div>
       ) : null}
@@ -1485,34 +1911,61 @@ export function AssemblyScene({
       <LearningCallouts
         ref={learningCalloutsRef}
         learningState={learningState}
+        explanationIsOverview={focusedId === null}
         answeringInOverview={focusedId === null}
         onDismissAnswer={onDismissLearningAnswer}
       />
 
+      {hasInspectionControls ? (
+        <div ref={inspectionControlsRef} className={classes.inspectionControls}>
+          {unverified ? (
+            <div
+              className={classes.unverifiedWarning}
+              role="alert"
+              aria-label="Unverified assembly warning">
+              <strong>Unverified assembly</strong>
+              <p>This assembly failed validation checks.</p>
+              <ul
+                className={classes.validationFailures}
+                tabIndex={0}
+                aria-label="Failed validation checks">
+                {getAssemblyValidationFailures(assembly.validation).map((failure) => (
+                  <li key={failure}>{failure}</li>
+                ))}
+              </ul>
+            </div>
+          ) : null}
+          {hasParameters ? (
+            <details className={classes.parameterPanel} aria-label="Assembly parameters" open>
+              <summary>Parameters</summary>
+              <AssemblyParameters
+                key={assembly.manifest.manifestHash}
+                parameters={parameters}
+                state={state}
+                onApplyParameters={onApplyParameters}
+              />
+            </details>
+          ) : null}
+        </div>
+      ) : null}
+
       {state.viewMode.kind === 'part_focus' ? (
-        <button type="button" className={classes.backButton} onClick={exitPartFocus}>
+        <button
+          ref={backButtonRef}
+          type="button"
+          className={classes.backButton}
+          onClick={exitPartFocus}>
           <HudIcon kind="back" />
           Back
         </button>
       ) : null}
 
-      <div
-        className={classes.hudBar}
-        role="group"
-        aria-label={
-          assembly.archetypeId === 'amazinghand_v1' ? 'Assembly controls' : 'Assembly controls'
-        }>
+      <div ref={hudBarRef} className={classes.hudBar} role="group" aria-label="Assembly controls">
         <button
           type="button"
           className={classes.explodeButton}
           disabled={!supportsExplode}
-          title={
-            supportsExplode
-              ? assembly.archetypeId === 'amazinghand_v1'
-                ? 'Explode for visual inspection'
-                : undefined
-              : 'Source assembly has no verified explode offsets'
-          }
+          title={supportsExplode ? undefined : 'Source assembly has no verified explode offsets'}
           aria-pressed={state.explodeFactor > 0.001}
           onClick={() => {
             interruptPlayback();
@@ -1530,17 +1983,42 @@ export function AssemblyScene({
           disabled={!supportsExplode}
           aria-valuetext={`${explodePercent}%`}
           className={classes.explodeSlider}
+          data-peel-staged={hasShell ? 'true' : undefined}
           style={sliderStyle}
           value={state.explodeFactor}
           onChange={(event) => changeExplodeFactor(event.currentTarget.valueAsNumber)}
         />
         <span className={classes.hudDivider} aria-hidden="true" />
+        {hasWiring ? (
+          <button
+            type="button"
+            className={classes.wiringButton}
+            aria-label={wiringLabels.label}
+            aria-pressed={state.wiringVisibility === 'show'}
+            data-wiring-mode={state.wiringVisibility}
+            onClick={onCycleWiringVisibility}>
+            <HudIcon kind="wiring" />
+            {wiringLabels.text}
+          </button>
+        ) : null}
+        {hasShell ? (
+          <button
+            type="button"
+            className={classes.shellButton}
+            aria-label={shellLabels.label}
+            aria-pressed={state.shellVisibility === 'xray'}
+            data-shell-mode={state.shellVisibility}
+            onClick={onCycleShellVisibility}>
+            <HudIcon kind="shell" />
+            {shellLabels.text}
+          </button>
+        ) : null}
         <button
           type="button"
           className={classes.zoomButton}
           aria-label="Zoom out"
           title="Zoom out"
-          onClick={() => commitCamera(zoomExplorerCamera(targetsRef.current.camera, 0.07))}>
+          onClick={() => stepZoom(1)}>
           <HudIcon kind="zoomOut" />
         </button>
         <button
@@ -1548,7 +2026,7 @@ export function AssemblyScene({
           className={classes.zoomButton}
           aria-label="Zoom in"
           title="Zoom in"
-          onClick={() => commitCamera(zoomExplorerCamera(targetsRef.current.camera, -0.07))}>
+          onClick={() => stepZoom(-1)}>
           <HudIcon kind="zoomIn" />
         </button>
       </div>
