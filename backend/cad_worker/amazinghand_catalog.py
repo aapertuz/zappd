@@ -252,6 +252,20 @@ def _body_slug(path: str) -> str:
     )
 
 
+def _stable_path_token(path: str) -> str:
+    slug = _body_slug(path)[:24]
+    digest = _sha256(path.encode("utf-8"))[:16]
+    return f"{slug}_{digest}"
+
+
+def _body_node_id(body_path: str) -> str:
+    return f"amazinghand_body_{_stable_path_token(body_path)}"
+
+
+def _occurrence_node_id(body_path: str, geom_index: int) -> str:
+    return f"amazinghand_occ_{_stable_path_token(body_path)}_geom_{geom_index}"
+
+
 def _bbox_from_points(points: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
     if points.ndim != 2 or points.shape[1] != 3 or len(points) == 0:
         raise ValueError("Expected nonempty three-dimensional mesh points")
@@ -336,10 +350,10 @@ def _build_catalog_from_archive(archive_path: Path) -> dict[str, Any]:
             body_path = f"{parent_path}/{body_name}" if parent_path else body_name
             body_matrix = parent_matrix @ _translation_matrix(body.get("pos")) @ _quaternion_matrix(body.get("quat"))
             app_body_matrix = APP_AXIS @ body_matrix
-            body_id = f"amazinghand_body_{_body_slug(body_path)}"
+            body_id = _body_node_id(body_path)
             body_node = _node(
                 body_id,
-                f"amazinghand_body_{_body_slug(parent_path)}" if parent_path else ROOT_ID,
+                _body_node_id(parent_path) if parent_path else ROOT_ID,
                 body_name,
                 "subsystem",
                 depth,
@@ -375,7 +389,7 @@ def _build_catalog_from_archive(archive_path: Path) -> dict[str, Any]:
                 dimensions = (high - low) * 1000
                 category = MESH_CATEGORY.get(mesh_name, "actuator")
                 source_path = f"{robot_path.removeprefix(prefix)}#/{body_path}/geom[{geom_index}]"
-                component_id = f"amazinghand_occ_{_body_slug(body_path)}_geom_{geom_index}_{_body_slug(mesh_name)}"
+                component_id = _occurrence_node_id(body_path, geom_index)
                 source_geometry = {"kind": "available", "role": "solid"}
                 specs: dict[str, Any] = {
                     "mjcfBodyPath": body_path,

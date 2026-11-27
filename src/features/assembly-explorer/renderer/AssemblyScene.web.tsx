@@ -710,6 +710,22 @@ export function AssemblyScene({
   const focusedId = state.viewMode.kind === 'part_focus' ? state.viewMode.componentId : null;
   const focusedNode =
     focusedId === null ? null : (assembly.nodes.find(({ id }) => id === focusedId) ?? null);
+  const visualOnlyAssets = new Map<
+    string,
+    { readonly name: string; readonly sourceUrl: string; readonly spdxLicense: string }
+  >();
+  let visualOnlyOccurrenceCount = 0;
+  for (const node of assembly.nodes) {
+    const geometry = node.geometry;
+    if (geometry?.kind !== 'visual_only') continue;
+    visualOnlyOccurrenceCount += 1;
+    if (visualOnlyAssets.has(geometry.sourceUrl)) continue;
+    visualOnlyAssets.set(geometry.sourceUrl, {
+      name: node.name,
+      sourceUrl: geometry.sourceUrl,
+      spdxLicense: geometry.spdxLicense,
+    });
+  }
   const propsRef = useRef({
     assembly,
     glbArrayBuffer,
@@ -1306,15 +1322,22 @@ export function AssemblyScene({
               </a>
             </div>
           ) : null}
-          {assembly.nodes.map((node) =>
-            node.geometry?.kind === 'visual_only' ? (
-              <div key={node.id}>
-                <a href={node.geometry.sourceUrl}>
-                  Official {node.name} STL · visual only · CC-BY-SA-4.0
-                </a>
+          {visualOnlyAssets.size > 0 ? (
+            <details>
+              <summary>
+                {`Visual-only source meshes · ${visualOnlyOccurrenceCount} occurrences · ${visualOnlyAssets.size} files`}
+              </summary>
+              <div style={{ maxHeight: 160, overflowY: 'auto' }}>
+                {[...visualOnlyAssets.entries()].map(([sourceUrl, asset]) => (
+                  <p key={sourceUrl}>
+                    <a href={asset.sourceUrl}>
+                      Official {asset.name} STL · visual-only · {asset.spdxLicense}
+                    </a>
+                  </p>
+                ))}
               </div>
-            ) : null,
-          )}
+            </details>
+          ) : null}
           <details>
             <summary>Inspection validation limits</summary>
             {assembly.validation.sourceInterferenceReport ? (

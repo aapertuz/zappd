@@ -8,11 +8,20 @@ import { resolveAmazingHandDisplayStyles } from '../model/amazingHandDisplayStyl
 it('styles AmazingHand parts with a muted matte palette', () => {
   const catalog = getCatalogArchetypeById('amazinghand_v1');
   const styles = resolveAmazingHandDisplayStyles(catalog);
+  const components = catalog.nodes.filter(({ level }) => level === 'component');
+  const styledComponents = components.filter(({ category }) => category !== 'actuator');
 
-  assert.equal(styles.get('amazinghand_part_amazing_hand_parts_r_hand_plate')?.colorHex, '#337994');
-  assert.equal(styles.get('amazinghand_part_amazing_hand_parts_r_palm_shell')?.roughness, 0.82);
-  assert.equal(styles.get('amazinghand_part_balljoint_rod_spacer')?.colorHex, '#a77a37');
-  assert.equal(styles.size, 20);
+  assert.equal(styles.size, styledComponents.length);
+  assert.ok(styledComponents.every(({ id }) => styles.has(id)));
+  assert.equal(
+    styles.get(styledComponents.find(({ category }) => category === 'hand_frame')?.id)?.colorHex,
+    '#337994',
+  );
+  assert.equal(
+    styles.get(styledComponents.find(({ category }) => category === 'linkage_parts')?.id)?.colorHex,
+    '#a77a37',
+  );
+  assert.equal(new Set(styles.keys()).size, styles.size);
 });
 
 it('does not change display styles for other archetypes', () => {

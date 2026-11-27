@@ -8694,14 +8694,19 @@ export function getCatalogArchetypeById(
 }
 
 export function matchProjectArchetypeFromPrompt(prompt: string): CatalogArchetypeDefinition {
-  const normalized = prompt.trim().toLowerCase();
+  const normalize = (value: string): string =>
+    value
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, ' ')
+      .trim();
+  const normalizedPrompt = ` ${normalize(prompt)} `;
   let bestArchetype = QUADCOPTER_ARCHETYPE;
   let bestScore = -1;
 
   for (const candidate of CATALOG_ARCHETYPES) {
     let score = 0;
     for (const keyword of candidate.keywords) {
-      if (normalized.includes(keyword)) {
+      if (normalizedPrompt.includes(` ${normalize(keyword)} `)) {
         score += 1;
       }
     }

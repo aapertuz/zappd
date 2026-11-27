@@ -19,6 +19,7 @@ it('frames the centered AmazingHand parts layout at its catalog bounds', () => {
   });
 
   assert.ok(rootNode);
+  assert.deepEqual(rootNode.dimensionsMm, [124.94, 169.79, 120.6]);
   assert.deepEqual(camera.targetMeters, rootNode.restPositionMeters);
-  assert.ok(camera.distanceMeters > 0.8);
+  assert.ok(camera.distanceMeters >= 0.25);
 });

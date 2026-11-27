@@ -46,7 +46,7 @@
       }
     },
     {
-      "id": "amazinghand_body_r_wrist_interface",
+      "id": "amazinghand_body_r_wrist_interface_a91ec14549ced6cb",
       "parentId": "amazinghand_right_hand",
       "name": "r_wrist_interface",
       "level": "subsystem",
@@ -76,8 +76,8 @@
       }
     },
     {
-      "id": "amazinghand_occ_r_wrist_interface_geom_0_scs0009",
-      "parentId": "amazinghand_body_r_wrist_interface",
+      "id": "amazinghand_occ_r_wrist_interface_a91ec14549ced6cb_geom_0",
+      "parentId": "amazinghand_body_r_wrist_interface_a91ec14549ced6cb",
       "name": "scs0009",
       "level": "component",
       "depth": 2,
@@ -121,8 +121,8 @@
       }
     },
     {
-      "id": "amazinghand_occ_r_wrist_interface_geom_1_finger_frame_1",
-      "parentId": "amazinghand_body_r_wrist_interface",
+      "id": "amazinghand_occ_r_wrist_interface_a91ec14549ced6cb_geom_1",
+      "parentId": "amazinghand_body_r_wrist_interface_a91ec14549ced6cb",
       "name": "finger frame 1",
       "level": "component",
       "depth": 2,
@@ -163,8 +163,8 @@
       }
     },
     {
-      "id": "amazinghand_occ_r_wrist_interface_geom_2_r_hand_plate",
-      "parentId": "amazinghand_body_r_wrist_interface",
+      "id": "amazinghand_occ_r_wrist_interface_a91ec14549ced6cb_geom_2",
+      "parentId": "amazinghand_body_r_wrist_interface_a91ec14549ced6cb",
       "name": "r hand plate",
       "level": "component",
       "depth": 2,
@@ -205,8 +205,8 @@
       }
     },
     {
-      "id": "amazinghand_occ_r_wrist_interface_geom_3_scs0009",
-      "parentId": "amazinghand_body_r_wrist_interface",
+      "id": "amazinghand_occ_r_wrist_interface_a91ec14549ced6cb_geom_3",
+      "parentId": "amazinghand_body_r_wrist_interface_a91ec14549ced6cb",
       "name": "scs0009",
       "level": "component",
       "depth": 2,
@@ -250,8 +250,8 @@
       }
     },
     {
-      "id": "amazinghand_occ_r_wrist_interface_geom_4_finger_frame_2",
-      "parentId": "amazinghand_body_r_wrist_interface",
+      "id": "amazinghand_occ_r_wrist_interface_a91ec14549ced6cb_geom_4",
+      "parentId": "amazinghand_body_r_wrist_interface_a91ec14549ced6cb",
       "name": "finger frame 2",
       "level": "component",
       "depth": 2,
@@ -292,8 +292,8 @@
       }
     },
     {
-      "id": "amazinghand_occ_r_wrist_interface_geom_5_finger_frame_2",
-      "parentId": "amazinghand_body_r_wrist_interface",
+      "id": "amazinghand_occ_r_wrist_interface_a91ec14549ced6cb_geom_5",
+      "parentId": "amazinghand_body_r_wrist_interface_a91ec14549ced6cb",
       "name": "finger frame 2",
       "level": "component",
       "depth": 2,
@@ -334,8 +334,8 @@
       }
     },
     {
-      "id": "amazinghand_occ_r_wrist_interface_geom_6_bushing_0608_04",
-      "parentId": "amazinghand_body_r_wrist_interface",
+      "id": "amazinghand_occ_r_wrist_interface_a91ec14549ced6cb_geom_6",
+      "parentId": "amazinghand_body_r_wrist_interface_a91ec14549ced6cb",
       "name": "bushing 0608 04",
       "level": "component",
       "depth": 2,
@@ -379,8 +379,8 @@
       }
     },
     {
-      "id": "amazinghand_occ_r_wrist_interface_geom_7_bushing_0608_04",
-      "parentId": "amazinghand_body_r_wrist_interface",
+      "id": "amazinghand_occ_r_wrist_interface_a91ec14549ced6cb_geom_7",
+      "parentId": "amazinghand_body_r_wrist_interface_a91ec14549ced6cb",
       "name": "bushing 0608 04",
       "level": "component",
       "depth": 2,
@@ -424,8 +424,8 @@
       }
     },
     {
-      "id": "amazinghand_occ_r_wrist_interface_geom_8_bushing_0608_04",
-      "parentId": "amazinghand_body_r_wrist_interface",
+      "id": "amazinghand_occ_r_wrist_interface_a91ec14549ced6cb_geom_8",
+      "parentId": "amazinghand_body_r_wrist_interface_a91ec14549ced6cb",
       "name": "bushing 0608 04",
       "level": "component",
       "depth": 2,
@@ -469,8 +469,8 @@
       }
     },
     {
-      "id": "amazinghand_occ_r_wrist_interface_geom_9_bushing_0608_04",
-      "parentId": "amazinghand_body_r_wrist_interface",
+      "id": "amazinghand_occ_r_wrist_interface_a91ec14549ced6cb_geom_9",
+      "parentId": "amazinghand_body_r_wrist_interface_a91ec14549ced6cb",
       "name": "bushing 0608 04",
       "level": "component",
       "depth": 2,
@@ -514,8 +514,8 @@
       }
     },
     {
-      "id": "amazinghand_occ_r_wrist_interface_geom_10_finger_frame_2",
-      "parentId": "amazinghand_body_r_wrist_interface",
+      "id": "amazinghand_occ_r_wrist_interface_a91ec14549ced6cb_geom_10",
+      "parentId": "amazinghand_body_r_wrist_interface_a91ec14549ced6cb",
       "name": "finger frame 2",
       "level": "component",
       "depth": 2,
@@ -556,8 +556,8 @@
       }
     },
     {
-      "id": "amazinghand_occ_r_wrist_interface_geom_11_scs0009",
-      "parentId": "amazinghand_body_r_wrist_interface",
+      "id": "amazinghand_occ_r_wrist_interface_a91ec14549ced6cb_geom_11",
+      "parentId": "amazinghand_body_r_wrist_interface_a91ec14549ced6cb",
       "name": "scs0009",
       "level": "component",
       "depth": 2,
@@ -601,8 +601,8 @@
       }
     },
     {
-      "id": "amazinghand_occ_r_wrist_interface_geom_12_scs0009",
-      "parentId": "amazinghand_body_r_wrist_interface",
+      "id": "amazinghand_occ_r_wrist_interface_a91ec14549ced6cb_geom_12",
+      "parentId": "amazinghand_body_r_wrist_interface_a91ec14549ced6cb",
       "name": "scs0009",
       "level": "component",
       "depth": 2,
@@ -646,8 +646,8 @@
       }
     },
     {
-      "id": "amazinghand_occ_r_wrist_interface_geom_13_finger_frame_2",
-      "parentId": "amazinghand_body_r_wrist_interface",
+      "id": "amazinghand_occ_r_wrist_interface_a91ec14549ced6cb_geom_13",
+      "parentId": "amazinghand_body_r_wrist_interface_a91ec14549ced6cb",
       "name": "finger frame 2",
       "level": "component",
       "depth": 2,
@@ -688,8 +688,8 @@
       }
     },
     {
-      "id": "amazinghand_occ_r_wrist_interface_geom_14_scs0009",
-      "parentId": "amazinghand_body_r_wrist_interface",
+      "id": "amazinghand_occ_r_wrist_interface_a91ec14549ced6cb_geom_14",
+      "parentId": "amazinghand_body_r_wrist_interface_a91ec14549ced6cb",
       "name": "scs0009",
       "level": "component",
       "depth": 2,
@@ -733,8 +733,8 @@
       }
     },
     {
-      "id": "amazinghand_occ_r_wrist_interface_geom_15_scs0009",
-      "parentId": "amazinghand_body_r_wrist_interface",
+      "id": "amazinghand_occ_r_wrist_interface_a91ec14549ced6cb_geom_15",
+      "parentId": "amazinghand_body_r_wrist_interface_a91ec14549ced6cb",
       "name": "scs0009",
       "level": "component",
       "depth": 2,
@@ -778,8 +778,8 @@
       }
     },
     {
-      "id": "amazinghand_occ_r_wrist_interface_geom_16_finger_frame_1",
-      "parentId": "amazinghand_body_r_wrist_interface",
+      "id": "amazinghand_occ_r_wrist_interface_a91ec14549ced6cb_geom_16",
+      "parentId": "amazinghand_body_r_wrist_interface_a91ec14549ced6cb",
       "name": "finger frame 1",
       "level": "component",
       "depth": 2,
@@ -820,8 +820,8 @@
       }
     },
     {
-      "id": "amazinghand_occ_r_wrist_interface_geom_17_bushing_0608_04",
-      "parentId": "amazinghand_body_r_wrist_interface",
+      "id": "amazinghand_occ_r_wrist_interface_a91ec14549ced6cb_geom_17",
+      "parentId": "amazinghand_body_r_wrist_interface_a91ec14549ced6cb",
       "name": "bushing 0608 04",
       "level": "component",
       "depth": 2,
@@ -865,8 +865,8 @@
       }
     },
     {
-      "id": "amazinghand_occ_r_wrist_interface_geom_18_scs0009",
-      "parentId": "amazinghand_body_r_wrist_interface",
+      "id": "amazinghand_occ_r_wrist_interface_a91ec14549ced6cb_geom_18",
+      "parentId": "amazinghand_body_r_wrist_interface_a91ec14549ced6cb",
       "name": "scs0009",
       "level": "component",
       "depth": 2,
@@ -910,8 +910,8 @@
       }
     },
     {
-      "id": "amazinghand_occ_r_wrist_interface_geom_19_r_wrist_interface",
-      "parentId": "amazinghand_body_r_wrist_interface",
+      "id": "amazinghand_occ_r_wrist_interface_a91ec14549ced6cb_geom_19",
+      "parentId": "amazinghand_body_r_wrist_interface_a91ec14549ced6cb",
       "name": "r wrist interface",
       "level": "component",
       "depth": 2,
@@ -952,8 +952,8 @@
       }
     },
     {
-      "id": "amazinghand_occ_r_wrist_interface_geom_20_scs0009",
-      "parentId": "amazinghand_body_r_wrist_interface",
+      "id": "amazinghand_occ_r_wrist_interface_a91ec14549ced6cb_geom_20",
+      "parentId": "amazinghand_body_r_wrist_interface_a91ec14549ced6cb",
       "name": "scs0009",
       "level": "component",
       "depth": 2,
@@ -997,8 +997,8 @@
       }
     },
     {
-      "id": "amazinghand_occ_r_wrist_interface_geom_21_bushing_0608_04",
-      "parentId": "amazinghand_body_r_wrist_interface",
+      "id": "amazinghand_occ_r_wrist_interface_a91ec14549ced6cb_geom_21",
+      "parentId": "amazinghand_body_r_wrist_interface_a91ec14549ced6cb",
       "name": "bushing 0608 04",
       "level": "component",
       "depth": 2,
@@ -1042,8 +1042,8 @@
       }
     },
     {
-      "id": "amazinghand_occ_r_wrist_interface_geom_22_bushing_0608_04",
-      "parentId": "amazinghand_body_r_wrist_interface",
+      "id": "amazinghand_occ_r_wrist_interface_a91ec14549ced6cb_geom_22",
+      "parentId": "amazinghand_body_r_wrist_interface_a91ec14549ced6cb",
       "name": "bushing 0608 04",
       "level": "component",
       "depth": 2,
@@ -1087,8 +1087,8 @@
       }
     },
     {
-      "id": "amazinghand_occ_r_wrist_interface_geom_23_bushing_0608_04",
-      "parentId": "amazinghand_body_r_wrist_interface",
+      "id": "amazinghand_occ_r_wrist_interface_a91ec14549ced6cb_geom_23",
+      "parentId": "amazinghand_body_r_wrist_interface_a91ec14549ced6cb",
       "name": "bushing 0608 04",
       "level": "component",
       "depth": 2,
@@ -1132,8 +1132,8 @@
       }
     },
     {
-      "id": "amazinghand_occ_r_wrist_interface_geom_24_finger_frame_1",
-      "parentId": "amazinghand_body_r_wrist_interface",
+      "id": "amazinghand_occ_r_wrist_interface_a91ec14549ced6cb_geom_24",
+      "parentId": "amazinghand_body_r_wrist_interface_a91ec14549ced6cb",
       "name": "finger frame 1",
       "level": "component",
       "depth": 2,
@@ -1174,8 +1174,8 @@
       }
     },
     {
-      "id": "amazinghand_occ_r_wrist_interface_geom_25_finger_frame_1",
-      "parentId": "amazinghand_body_r_wrist_interface",
+      "id": "amazinghand_occ_r_wrist_interface_a91ec14549ced6cb_geom_25",
+      "parentId": "amazinghand_body_r_wrist_interface_a91ec14549ced6cb",
       "name": "finger frame 1",
       "level": "component",
       "depth": 2,
@@ -1216,8 +1216,8 @@
       }
     },
     {
-      "id": "amazinghand_body_r_wrist_interface_custom_servo_horn",
-      "parentId": "amazinghand_body_r_wrist_interface",
+      "id": "amazinghand_body_r_wrist_interface_custom_7455a96c6cc3595b",
+      "parentId": "amazinghand_body_r_wrist_interface_a91ec14549ced6cb",
       "name": "custom_servo_horn",
       "level": "subsystem",
       "depth": 2,
@@ -1246,8 +1246,8 @@
       }
     },
     {
-      "id": "amazinghand_occ_r_wrist_interface_custom_servo_horn_geom_0_rotule_ball",
-      "parentId": "amazinghand_body_r_wrist_interface_custom_servo_horn",
+      "id": "amazinghand_occ_r_wrist_interface_custom_7455a96c6cc3595b_geom_0",
+      "parentId": "amazinghand_body_r_wrist_interface_custom_7455a96c6cc3595b",
       "name": "rotule ball",
       "level": "component",
       "depth": 3,
@@ -1291,8 +1291,8 @@
       }
     },
     {
-      "id": "amazinghand_occ_r_wrist_interface_custom_servo_horn_geom_1_ph_pan_head_screw_m2x0_40_x_10_2803432263e518bbd16bccbbef8784ed",
-      "parentId": "amazinghand_body_r_wrist_interface_custom_servo_horn",
+      "id": "amazinghand_occ_r_wrist_interface_custom_7455a96c6cc3595b_geom_1",
+      "parentId": "amazinghand_body_r_wrist_interface_custom_7455a96c6cc3595b",
       "name": "ph pan head screw m2x0 40 x 10  2803432263e518bbd16bccbbef8784ed",
       "level": "component",
       "depth": 3,
@@ -1336,8 +1336,8 @@
       }
     },
     {
-      "id": "amazinghand_occ_r_wrist_interface_custom_servo_horn_geom_2_custom_servo_horn",
-      "parentId": "amazinghand_body_r_wrist_interface_custom_servo_horn",
+      "id": "amazinghand_occ_r_wrist_interface_custom_7455a96c6cc3595b_geom_2",
+      "parentId": "amazinghand_body_r_wrist_interface_custom_7455a96c6cc3595b",
       "name": "custom servo horn",
       "level": "component",
       "depth": 3,
@@ -1381,8 +1381,8 @@
       }
     },
     {
-      "id": "amazinghand_body_r_wrist_interface_custom_servo_horn_ball_link",
-      "parentId": "amazinghand_body_r_wrist_interface_custom_servo_horn",
+      "id": "amazinghand_body_r_wrist_interface_custom_f5716cd8e6aa7ab0",
+      "parentId": "amazinghand_body_r_wrist_interface_custom_7455a96c6cc3595b",
       "name": "ball_link",
       "level": "subsystem",
       "depth": 3,
@@ -1411,8 +1411,8 @@
       }
     },
     {
-      "id": "amazinghand_occ_r_wrist_interface_custom_servo_horn_ball_link_geom_0_rotule_lever",
-      "parentId": "amazinghand_body_r_wrist_interface_custom_servo_horn_ball_link",
+      "id": "amazinghand_occ_r_wrist_interface_custom_f5716cd8e6aa7ab0_geom_0",
+      "parentId": "amazinghand_body_r_wrist_interface_custom_f5716cd8e6aa7ab0",
       "name": "rotule lever",
       "level": "component",
       "depth": 4,
@@ -1456,8 +1456,8 @@
       }
     },
     {
-      "id": "amazinghand_occ_r_wrist_interface_custom_servo_horn_ball_link_geom_1_rotule_lever",
-      "parentId": "amazinghand_body_r_wrist_interface_custom_servo_horn_ball_link",
+      "id": "amazinghand_occ_r_wrist_interface_custom_f5716cd8e6aa7ab0_geom_1",
+      "parentId": "amazinghand_body_r_wrist_interface_custom_f5716cd8e6aa7ab0",
       "name": "rotule lever",
       "level": "component",
       "depth": 4,
@@ -1501,8 +1501,8 @@
       }
     },
     {
-      "id": "amazinghand_occ_r_wrist_interface_custom_servo_horn_ball_link_geom_2_m2_rod_l18",
-      "parentId": "amazinghand_body_r_wrist_interface_custom_servo_horn_ball_link",
+      "id": "amazinghand_occ_r_wrist_interface_custom_f5716cd8e6aa7ab0_geom_2",
+      "parentId": "amazinghand_body_r_wrist_interface_custom_f5716cd8e6aa7ab0",
       "name": "m2 rod l18",
       "level": "component",
       "depth": 4,
@@ -1546,8 +1546,8 @@
       }
     },
     {
-      "id": "amazinghand_occ_r_wrist_interface_custom_servo_horn_ball_link_geom_3_spacer",
-      "parentId": "amazinghand_body_r_wrist_interface_custom_servo_horn_ball_link",
+      "id": "amazinghand_occ_r_wrist_interface_custom_f5716cd8e6aa7ab0_geom_3",
+      "parentId": "amazinghand_body_r_wrist_interface_custom_f5716cd8e6aa7ab0",
       "name": "spacer",
       "level": "component",
       "depth": 4,
@@ -1588,8 +1588,8 @@
       }
     },
     {
-      "id": "amazinghand_body_r_wrist_interface_custom_servo_horn_ball_link_rotule_ball",
-      "parentId": "amazinghand_body_r_wrist_interface_custom_servo_horn_ball_link",
+      "id": "amazinghand_body_r_wrist_interface_custom_424d2ad7eb23ac69",
+      "parentId": "amazinghand_body_r_wrist_interface_custom_f5716cd8e6aa7ab0",
       "name": "rotule_ball",
       "level": "subsystem",
       "depth": 4,
@@ -1618,8 +1618,8 @@
       }
     },
     {
-      "id": "amazinghand_occ_r_wrist_interface_custom_servo_horn_ball_link_rotule_ball_geom_0_link",
-      "parentId": "amazinghand_body_r_wrist_interface_custom_servo_horn_ball_link_rotule_ball",
+      "id": "amazinghand_occ_r_wrist_interface_custom_424d2ad7eb23ac69_geom_0",
+      "parentId": "amazinghand_body_r_wrist_interface_custom_424d2ad7eb23ac69",
       "name": "link",
       "level": "component",
       "depth": 5,
@@ -1660,8 +1660,8 @@
       }
     },
     {
-      "id": "amazinghand_occ_r_wrist_interface_custom_servo_horn_ball_link_rotule_ball_geom_1_ph_pan_head_screw_m2x0_40_x_10_2803432263e518bbd16bccbbef8784ed",
-      "parentId": "amazinghand_body_r_wrist_interface_custom_servo_horn_ball_link_rotule_ball",
+      "id": "amazinghand_occ_r_wrist_interface_custom_424d2ad7eb23ac69_geom_1",
+      "parentId": "amazinghand_body_r_wrist_interface_custom_424d2ad7eb23ac69",
       "name": "ph pan head screw m2x0 40 x 10  2803432263e518bbd16bccbbef8784ed",
       "level": "component",
       "depth": 5,
@@ -1705,8 +1705,8 @@
       }
     },
     {
-      "id": "amazinghand_occ_r_wrist_interface_custom_servo_horn_ball_link_rotule_ball_geom_2_rotule_ball",
-      "parentId": "amazinghand_body_r_wrist_interface_custom_servo_horn_ball_link_rotule_ball",
+      "id": "amazinghand_occ_r_wrist_interface_custom_424d2ad7eb23ac69_geom_2",
+      "parentId": "amazinghand_body_r_wrist_interface_custom_424d2ad7eb23ac69",
       "name": "rotule ball",
       "level": "component",
       "depth": 5,
@@ -1714,7 +1714,7 @@
       "colorHex": "#63697b",
       "dimensionsMm": [4.99, 4.99, 5.81],
       "restPositionMeters": [0.000685, 0.102603, -0.032202],
-      "explodeDirection": [-0.435030947, 0.330350425, -0.837625616],
+      "explodeDirection": [0.92184359, 0.330350425, -0.202664727],
       "explodeDistanceMeters": 0.018,
       "materialHint": "unspecified",
       "origin": "open_step_catalog",
@@ -1750,8 +1750,8 @@
       }
     },
     {
-      "id": "amazinghand_occ_r_wrist_interface_custom_servo_horn_ball_link_rotule_ball_geom_3_ph_pan_head_screw_m2x0_40_x_10_2803432263e518bbd16bccbbef8784ed",
-      "parentId": "amazinghand_body_r_wrist_interface_custom_servo_horn_ball_link_rotule_ball",
+      "id": "amazinghand_occ_r_wrist_interface_custom_424d2ad7eb23ac69_geom_3",
+      "parentId": "amazinghand_body_r_wrist_interface_custom_424d2ad7eb23ac69",
       "name": "ph pan head screw m2x0 40 x 10  2803432263e518bbd16bccbbef8784ed",
       "level": "component",
       "depth": 5,
@@ -1795,8 +1795,8 @@
       }
     },
     {
-      "id": "amazinghand_occ_r_wrist_interface_custom_servo_horn_ball_link_rotule_ball_geom_4_rotule_ball",
-      "parentId": "amazinghand_body_r_wrist_interface_custom_servo_horn_ball_link_rotule_ball",
+      "id": "amazinghand_occ_r_wrist_interface_custom_424d2ad7eb23ac69_geom_4",
+      "parentId": "amazinghand_body_r_wrist_interface_custom_424d2ad7eb23ac69",
       "name": "rotule ball",
       "level": "component",
       "depth": 5,
@@ -1840,8 +1840,8 @@
       }
     },
     {
-      "id": "amazinghand_body_r_wrist_interface_custom_servo_horn_ball_link_rotule_ball_std00333_plast_tcb_torx_2_5x8_configuration_copy_of_default",
-      "parentId": "amazinghand_body_r_wrist_interface_custom_servo_horn_ball_link_rotule_ball",
+      "id": "amazinghand_body_r_wrist_interface_custom_7bb7e9b726a785ce",
+      "parentId": "amazinghand_body_r_wrist_interface_custom_424d2ad7eb23ac69",
       "name": "std00333_plast_tcb_torx_2_5x8__configuration_copy_of_default",
       "level": "subsystem",
       "depth": 5,
@@ -1870,8 +1870,8 @@
       }
     },
     {
-      "id": "amazinghand_occ_r_wrist_interface_custom_servo_horn_ball_link_rotule_ball_std00333_plast_tcb_torx_2_5x8_configuration_copy_of_default_geom_0_std00333_plast_tcb_torx_2_5x8_configuration_copy_of_default",
-      "parentId": "amazinghand_body_r_wrist_interface_custom_servo_horn_ball_link_rotule_ball_std00333_plast_tcb_torx_2_5x8_configuration_copy_of_default",
+      "id": "amazinghand_occ_r_wrist_interface_custom_7bb7e9b726a785ce_geom_0",
+      "parentId": "amazinghand_body_r_wrist_interface_custom_7bb7e9b726a785ce",
       "name": "std00333 plast tcb torx 2 5x8  configuration copy of default",
       "level": "component",
       "depth": 6,
@@ -1915,8 +1915,8 @@
       }
     },
     {
-      "id": "amazinghand_occ_r_wrist_interface_custom_servo_horn_ball_link_rotule_ball_std00333_plast_tcb_torx_2_5x8_configuration_copy_of_default_geom_1_gimbal",
-      "parentId": "amazinghand_body_r_wrist_interface_custom_servo_horn_ball_link_rotule_ball_std00333_plast_tcb_torx_2_5x8_configuration_copy_of_default",
+      "id": "amazinghand_occ_r_wrist_interface_custom_7bb7e9b726a785ce_geom_1",
+      "parentId": "amazinghand_body_r_wrist_interface_custom_7bb7e9b726a785ce",
       "name": "gimbal",
       "level": "component",
       "depth": 6,
@@ -1957,8 +1957,8 @@
       }
     },
     {
-      "id": "amazinghand_occ_r_wrist_interface_custom_servo_horn_ball_link_rotule_ball_std00333_plast_tcb_torx_2_5x8_configuration_copy_of_default_geom_2_plain_washer_large_grade_a_m2_5_9a369f0dc77bf9c598cdf3fb468977e5",
-      "parentId": "amazinghand_body_r_wrist_interface_custom_servo_horn_ball_link_rotule_ball_std00333_plast_tcb_torx_2_5x8_configuration_copy_of_default",
+      "id": "amazinghand_occ_r_wrist_interface_custom_7bb7e9b726a785ce_geom_2",
+      "parentId": "amazinghand_body_r_wrist_interface_custom_7bb7e9b726a785ce",
       "name": "plain washer large grade a m2 5  9a369f0dc77bf9c598cdf3fb468977e5",
       "level": "component",
       "depth": 6,
@@ -2002,8 +2002,8 @@
       }
     },
     {
-      "id": "amazinghand_occ_r_wrist_interface_custom_servo_horn_ball_link_rotule_ball_std00333_plast_tcb_torx_2_5x8_configuration_copy_of_default_geom_3_parallel_pin_2_x_10_fee063fca0c8b40e46bbc4ffff61d999",
-      "parentId": "amazinghand_body_r_wrist_interface_custom_servo_horn_ball_link_rotule_ball_std00333_plast_tcb_torx_2_5x8_configuration_copy_of_default",
+      "id": "amazinghand_occ_r_wrist_interface_custom_7bb7e9b726a785ce_geom_3",
+      "parentId": "amazinghand_body_r_wrist_interface_custom_7bb7e9b726a785ce",
       "name": "parallel pin 2 x 10  fee063fca0c8b40e46bbc4ffff61d999",
       "level": "component",
       "depth": 6,
@@ -2047,8 +2047,8 @@
       }
     },
     {
-      "id": "amazinghand_body_r_wrist_interface_custom_servo_horn_ball_link_rotule_ball_parallel_pin_2_x_10_fee063fca0c8b40e46bbc4ffff61d999",
-      "parentId": "amazinghand_body_r_wrist_interface_custom_servo_horn_ball_link_rotule_ball",
+      "id": "amazinghand_body_r_wrist_interface_custom_09ab00650bdf7ce3",
+      "parentId": "amazinghand_body_r_wrist_interface_custom_424d2ad7eb23ac69",
       "name": "parallel_pin_2_x_10__fee063fca0c8b40e46bbc4ffff61d999",
       "level": "subsystem",
       "depth": 5,
@@ -2077,8 +2077,8 @@
       }
     },
     {
-      "id": "amazinghand_occ_r_wrist_interface_custom_servo_horn_ball_link_rotule_ball_parallel_pin_2_x_10_fee063fca0c8b40e46bbc4ffff61d999_geom_0_std00447_thermoplastique_m2_5x6_configuration_default",
-      "parentId": "amazinghand_body_r_wrist_interface_custom_servo_horn_ball_link_rotule_ball_parallel_pin_2_x_10_fee063fca0c8b40e46bbc4ffff61d999",
+      "id": "amazinghand_occ_r_wrist_interface_custom_09ab00650bdf7ce3_geom_0",
+      "parentId": "amazinghand_body_r_wrist_interface_custom_09ab00650bdf7ce3",
       "name": "std00447 thermoplastique m2 5x6  configuration default",
       "level": "component",
       "depth": 6,
@@ -2122,8 +2122,8 @@
       }
     },
     {
-      "id": "amazinghand_occ_r_wrist_interface_custom_servo_horn_ball_link_rotule_ball_parallel_pin_2_x_10_fee063fca0c8b40e46bbc4ffff61d999_geom_1_std00447_thermoplastique_m2_5x6_configuration_default",
-      "parentId": "amazinghand_body_r_wrist_interface_custom_servo_horn_ball_link_rotule_ball_parallel_pin_2_x_10_fee063fca0c8b40e46bbc4ffff61d999",
+      "id": "amazinghand_occ_r_wrist_interface_custom_09ab00650bdf7ce3_geom_1",
+      "parentId": "amazinghand_body_r_wrist_interface_custom_09ab00650bdf7ce3",
       "name": "std00447 thermoplastique m2 5x6  configuration default",
       "level": "component",
       "depth": 6,
@@ -2167,8 +2167,8 @@
       }
     },
     {
-      "id": "amazinghand_occ_r_wrist_interface_custom_servo_horn_ball_link_rotule_ball_parallel_pin_2_x_10_fee063fca0c8b40e46bbc4ffff61d999_geom_2_distal",
-      "parentId": "amazinghand_body_r_wrist_interface_custom_servo_horn_ball_link_rotule_ball_parallel_pin_2_x_10_fee063fca0c8b40e46bbc4ffff61d999",
+      "id": "amazinghand_occ_r_wrist_interface_custom_09ab00650bdf7ce3_geom_2",
+      "parentId": "amazinghand_body_r_wrist_interface_custom_09ab00650bdf7ce3",
       "name": "distal",
       "level": "component",
       "depth": 6,
@@ -2209,8 +2209,8 @@
       }
     },
     {
-      "id": "amazinghand_occ_r_wrist_interface_custom_servo_horn_ball_link_rotule_ball_parallel_pin_2_x_10_fee063fca0c8b40e46bbc4ffff61d999_geom_3_distal_shell",
-      "parentId": "amazinghand_body_r_wrist_interface_custom_servo_horn_ball_link_rotule_ball_parallel_pin_2_x_10_fee063fca0c8b40e46bbc4ffff61d999",
+      "id": "amazinghand_occ_r_wrist_interface_custom_09ab00650bdf7ce3_geom_3",
+      "parentId": "amazinghand_body_r_wrist_interface_custom_09ab00650bdf7ce3",
       "name": "distal shell",
       "level": "component",
       "depth": 6,
@@ -2251,8 +2251,8 @@
       }
     },
     {
-      "id": "amazinghand_occ_r_wrist_interface_custom_servo_horn_ball_link_rotule_ball_parallel_pin_2_x_10_fee063fca0c8b40e46bbc4ffff61d999_geom_4_parallel_pin_2_x_10_fee063fca0c8b40e46bbc4ffff61d999",
-      "parentId": "amazinghand_body_r_wrist_interface_custom_servo_horn_ball_link_rotule_ball_parallel_pin_2_x_10_fee063fca0c8b40e46bbc4ffff61d999",
+      "id": "amazinghand_occ_r_wrist_interface_custom_09ab00650bdf7ce3_geom_4",
+      "parentId": "amazinghand_body_r_wrist_interface_custom_09ab00650bdf7ce3",
       "name": "parallel pin 2 x 10  fee063fca0c8b40e46bbc4ffff61d999",
       "level": "component",
       "depth": 6,
@@ -2296,8 +2296,8 @@
       }
     },
     {
-      "id": "amazinghand_body_r_wrist_interface_custom_servo_horn_ball_link_rotule_ball_parallel_pin_2_x_10_fee063fca0c8b40e46bbc4ffff61d999_parallel_pin_2_x_16_da4b7ddbe9d803fe3fbc70f2e822b99b",
-      "parentId": "amazinghand_body_r_wrist_interface_custom_servo_horn_ball_link_rotule_ball_parallel_pin_2_x_10_fee063fca0c8b40e46bbc4ffff61d999",
+      "id": "amazinghand_body_r_wrist_interface_custom_d20e6ae09c426c8e",
+      "parentId": "amazinghand_body_r_wrist_interface_custom_09ab00650bdf7ce3",
       "name": "parallel_pin_2_x_16__da4b7ddbe9d803fe3fbc70f2e822b99b",
       "level": "subsystem",
       "depth": 6,
@@ -2326,8 +2326,8 @@
       }
     },
     {
-      "id": "amazinghand_occ_r_wrist_interface_custom_servo_horn_ball_link_rotule_ball_parallel_pin_2_x_10_fee063fca0c8b40e46bbc4ffff61d999_parallel_pin_2_x_16_da4b7ddbe9d803fe3fbc70f2e822b99b_geom_0_std00447_thermoplastique_m2_5x6_configuration_default",
-      "parentId": "amazinghand_body_r_wrist_interface_custom_servo_horn_ball_link_rotule_ball_parallel_pin_2_x_10_fee063fca0c8b40e46bbc4ffff61d999_parallel_pin_2_x_16_da4b7ddbe9d803fe3fbc70f2e822b99b",
+      "id": "amazinghand_occ_r_wrist_interface_custom_d20e6ae09c426c8e_geom_0",
+      "parentId": "amazinghand_body_r_wrist_interface_custom_d20e6ae09c426c8e",
       "name": "std00447 thermoplastique m2 5x6  configuration default",
       "level": "component",
       "depth": 7,
@@ -2371,8 +2371,8 @@
       }
     },
     {
-      "id": "amazinghand_occ_r_wrist_interface_custom_servo_horn_ball_link_rotule_ball_parallel_pin_2_x_10_fee063fca0c8b40e46bbc4ffff61d999_parallel_pin_2_x_16_da4b7ddbe9d803fe3fbc70f2e822b99b_geom_1_std00447_thermoplastique_m2_5x6_configuration_default",
-      "parentId": "amazinghand_body_r_wrist_interface_custom_servo_horn_ball_link_rotule_ball_parallel_pin_2_x_10_fee063fca0c8b40e46bbc4ffff61d999_parallel_pin_2_x_16_da4b7ddbe9d803fe3fbc70f2e822b99b",
+      "id": "amazinghand_occ_r_wrist_interface_custom_d20e6ae09c426c8e_geom_1",
+      "parentId": "amazinghand_body_r_wrist_interface_custom_d20e6ae09c426c8e",
       "name": "std00447 thermoplastique m2 5x6  configuration default",
       "level": "component",
       "depth": 7,
@@ -2416,8 +2416,8 @@
       }
     },
     {
-      "id": "amazinghand_occ_r_wrist_interface_custom_servo_horn_ball_link_rotule_ball_parallel_pin_2_x_10_fee063fca0c8b40e46bbc4ffff61d999_parallel_pin_2_x_16_da4b7ddbe9d803fe3fbc70f2e822b99b_geom_2_parallel_pin_2_x_16_da4b7ddbe9d803fe3fbc70f2e822b99b",
-      "parentId": "amazinghand_body_r_wrist_interface_custom_servo_horn_ball_link_rotule_ball_parallel_pin_2_x_10_fee063fca0c8b40e46bbc4ffff61d999_parallel_pin_2_x_16_da4b7ddbe9d803fe3fbc70f2e822b99b",
+      "id": "amazinghand_occ_r_wrist_interface_custom_d20e6ae09c426c8e_geom_2",
+      "parentId": "amazinghand_body_r_wrist_interface_custom_d20e6ae09c426c8e",
       "name": "parallel pin 2 x 16  da4b7ddbe9d803fe3fbc70f2e822b99b",
       "level": "component",
       "depth": 7,
@@ -2461,8 +2461,8 @@
       }
     },
     {
-      "id": "amazinghand_occ_r_wrist_interface_custom_servo_horn_ball_link_rotule_ball_parallel_pin_2_x_10_fee063fca0c8b40e46bbc4ffff61d999_parallel_pin_2_x_16_da4b7ddbe9d803fe3fbc70f2e822b99b_geom_3_parallel_pin_2_x_16_da4b7ddbe9d803fe3fbc70f2e822b99b",
-      "parentId": "amazinghand_body_r_wrist_interface_custom_servo_horn_ball_link_rotule_ball_parallel_pin_2_x_10_fee063fca0c8b40e46bbc4ffff61d999_parallel_pin_2_x_16_da4b7ddbe9d803fe3fbc70f2e822b99b",
+      "id": "amazinghand_occ_r_wrist_interface_custom_d20e6ae09c426c8e_geom_3",
+      "parentId": "amazinghand_body_r_wrist_interface_custom_d20e6ae09c426c8e",
       "name": "parallel pin 2 x 16  da4b7ddbe9d803fe3fbc70f2e822b99b",
       "level": "component",
       "depth": 7,
@@ -2506,8 +2506,8 @@
       }
     },
     {
-      "id": "amazinghand_occ_r_wrist_interface_custom_servo_horn_ball_link_rotule_ball_parallel_pin_2_x_10_fee063fca0c8b40e46bbc4ffff61d999_parallel_pin_2_x_16_da4b7ddbe9d803fe3fbc70f2e822b99b_geom_4_proximal_shell",
-      "parentId": "amazinghand_body_r_wrist_interface_custom_servo_horn_ball_link_rotule_ball_parallel_pin_2_x_10_fee063fca0c8b40e46bbc4ffff61d999_parallel_pin_2_x_16_da4b7ddbe9d803fe3fbc70f2e822b99b",
+      "id": "amazinghand_occ_r_wrist_interface_custom_d20e6ae09c426c8e_geom_4",
+      "parentId": "amazinghand_body_r_wrist_interface_custom_d20e6ae09c426c8e",
       "name": "proximal shell",
       "level": "component",
       "depth": 7,
@@ -2548,8 +2548,8 @@
       }
     },
     {
-      "id": "amazinghand_occ_r_wrist_interface_custom_servo_horn_ball_link_rotule_ball_parallel_pin_2_x_10_fee063fca0c8b40e46bbc4ffff61d999_parallel_pin_2_x_16_da4b7ddbe9d803fe3fbc70f2e822b99b_geom_5_proximal",
-      "parentId": "amazinghand_body_r_wrist_interface_custom_servo_horn_ball_link_rotule_ball_parallel_pin_2_x_10_fee063fca0c8b40e46bbc4ffff61d999_parallel_pin_2_x_16_da4b7ddbe9d803fe3fbc70f2e822b99b",
+      "id": "amazinghand_occ_r_wrist_interface_custom_d20e6ae09c426c8e_geom_5",
+      "parentId": "amazinghand_body_r_wrist_interface_custom_d20e6ae09c426c8e",
       "name": "proximal",
       "level": "component",
       "depth": 7,
@@ -2590,8 +2590,8 @@
       }
     },
     {
-      "id": "amazinghand_body_r_wrist_interface_rotule_ball_2",
-      "parentId": "amazinghand_body_r_wrist_interface",
+      "id": "amazinghand_body_r_wrist_interface_rotule_25f455b1020ab899",
+      "parentId": "amazinghand_body_r_wrist_interface_a91ec14549ced6cb",
       "name": "rotule_ball_2",
       "level": "subsystem",
       "depth": 2,
@@ -2620,8 +2620,8 @@
       }
     },
     {
-      "id": "amazinghand_occ_r_wrist_interface_rotule_ball_2_geom_0_custom_servo_horn",
-      "parentId": "amazinghand_body_r_wrist_interface_rotule_ball_2",
+      "id": "amazinghand_occ_r_wrist_interface_rotule_25f455b1020ab899_geom_0",
+      "parentId": "amazinghand_body_r_wrist_interface_rotule_25f455b1020ab899",
       "name": "custom servo horn",
       "level": "component",
       "depth": 3,
@@ -2665,8 +2665,8 @@
       }
     },
     {
-      "id": "amazinghand_occ_r_wrist_interface_rotule_ball_2_geom_1_rotule_ball",
-      "parentId": "amazinghand_body_r_wrist_interface_rotule_ball_2",
+      "id": "amazinghand_occ_r_wrist_interface_rotule_25f455b1020ab899_geom_1",
+      "parentId": "amazinghand_body_r_wrist_interface_rotule_25f455b1020ab899",
       "name": "rotule ball",
       "level": "component",
       "depth": 3,
@@ -2710,8 +2710,8 @@
       }
     },
     {
-      "id": "amazinghand_occ_r_wrist_interface_rotule_ball_2_geom_2_ph_pan_head_screw_m2x0_40_x_10_2803432263e518bbd16bccbbef8784ed",
-      "parentId": "amazinghand_body_r_wrist_interface_rotule_ball_2",
+      "id": "amazinghand_occ_r_wrist_interface_rotule_25f455b1020ab899_geom_2",
+      "parentId": "amazinghand_body_r_wrist_interface_rotule_25f455b1020ab899",
       "name": "ph pan head screw m2x0 40 x 10  2803432263e518bbd16bccbbef8784ed",
       "level": "component",
       "depth": 3,
@@ -2755,8 +2755,8 @@
       }
     },
     {
-      "id": "amazinghand_body_r_wrist_interface_rotule_ball_2_m2_rod_l18",
-      "parentId": "amazinghand_body_r_wrist_interface_rotule_ball_2",
+      "id": "amazinghand_body_r_wrist_interface_rotule_c3c6fe1aabe8d450",
+      "parentId": "amazinghand_body_r_wrist_interface_rotule_25f455b1020ab899",
       "name": "m2_rod_l18",
       "level": "subsystem",
       "depth": 3,
@@ -2785,8 +2785,8 @@
       }
     },
     {
-      "id": "amazinghand_occ_r_wrist_interface_rotule_ball_2_m2_rod_l18_geom_0_rotule_lever",
-      "parentId": "amazinghand_body_r_wrist_interface_rotule_ball_2_m2_rod_l18",
+      "id": "amazinghand_occ_r_wrist_interface_rotule_c3c6fe1aabe8d450_geom_0",
+      "parentId": "amazinghand_body_r_wrist_interface_rotule_c3c6fe1aabe8d450",
       "name": "rotule lever",
       "level": "component",
       "depth": 4,
@@ -2830,8 +2830,8 @@
       }
     },
     {
-      "id": "amazinghand_occ_r_wrist_interface_rotule_ball_2_m2_rod_l18_geom_1_spacer",
-      "parentId": "amazinghand_body_r_wrist_interface_rotule_ball_2_m2_rod_l18",
+      "id": "amazinghand_occ_r_wrist_interface_rotule_c3c6fe1aabe8d450_geom_1",
+      "parentId": "amazinghand_body_r_wrist_interface_rotule_c3c6fe1aabe8d450",
       "name": "spacer",
       "level": "component",
       "depth": 4,
@@ -2872,8 +2872,8 @@
       }
     },
     {
-      "id": "amazinghand_occ_r_wrist_interface_rotule_ball_2_m2_rod_l18_geom_2_m2_rod_l18",
-      "parentId": "amazinghand_body_r_wrist_interface_rotule_ball_2_m2_rod_l18",
+      "id": "amazinghand_occ_r_wrist_interface_rotule_c3c6fe1aabe8d450_geom_2",
+      "parentId": "amazinghand_body_r_wrist_interface_rotule_c3c6fe1aabe8d450",
       "name": "m2 rod l18",
       "level": "component",
       "depth": 4,
@@ -2917,8 +2917,8 @@
       }
     },
     {
-      "id": "amazinghand_occ_r_wrist_interface_rotule_ball_2_m2_rod_l18_geom_3_rotule_lever",
-      "parentId": "amazinghand_body_r_wrist_interface_rotule_ball_2_m2_rod_l18",
+      "id": "amazinghand_occ_r_wrist_interface_rotule_c3c6fe1aabe8d450_geom_3",
+      "parentId": "amazinghand_body_r_wrist_interface_rotule_c3c6fe1aabe8d450",
       "name": "rotule lever",
       "level": "component",
       "depth": 4,
@@ -2962,8 +2962,8 @@
       }
     },
     {
-      "id": "amazinghand_body_r_wrist_interface_custom_servo_horn_2",
-      "parentId": "amazinghand_body_r_wrist_interface",
+      "id": "amazinghand_body_r_wrist_interface_custom_ca0787ede688d128",
+      "parentId": "amazinghand_body_r_wrist_interface_a91ec14549ced6cb",
       "name": "custom_servo_horn_2",
       "level": "subsystem",
       "depth": 2,
@@ -2992,8 +2992,8 @@
       }
     },
     {
-      "id": "amazinghand_occ_r_wrist_interface_custom_servo_horn_2_geom_0_rotule_ball",
-      "parentId": "amazinghand_body_r_wrist_interface_custom_servo_horn_2",
+      "id": "amazinghand_occ_r_wrist_interface_custom_ca0787ede688d128_geom_0",
+      "parentId": "amazinghand_body_r_wrist_interface_custom_ca0787ede688d128",
       "name": "rotule ball",
       "level": "component",
       "depth": 3,
@@ -3037,8 +3037,8 @@
       }
     },
     {
-      "id": "amazinghand_occ_r_wrist_interface_custom_servo_horn_2_geom_1_ph_pan_head_screw_m2x0_40_x_10_2803432263e518bbd16bccbbef8784ed",
-      "parentId": "amazinghand_body_r_wrist_interface_custom_servo_horn_2",
+      "id": "amazinghand_occ_r_wrist_interface_custom_ca0787ede688d128_geom_1",
+      "parentId": "amazinghand_body_r_wrist_interface_custom_ca0787ede688d128",
       "name": "ph pan head screw m2x0 40 x 10  2803432263e518bbd16bccbbef8784ed",
       "level": "component",
       "depth": 3,
@@ -3082,8 +3082,8 @@
       }
     },
     {
-      "id": "amazinghand_occ_r_wrist_interface_custom_servo_horn_2_geom_2_custom_servo_horn",
-      "parentId": "amazinghand_body_r_wrist_interface_custom_servo_horn_2",
+      "id": "amazinghand_occ_r_wrist_interface_custom_ca0787ede688d128_geom_2",
+      "parentId": "amazinghand_body_r_wrist_interface_custom_ca0787ede688d128",
       "name": "custom servo horn",
       "level": "component",
       "depth": 3,
@@ -3127,8 +3127,8 @@
       }
     },
     {
-      "id": "amazinghand_body_r_wrist_interface_custom_servo_horn_2_ball_link_2",
-      "parentId": "amazinghand_body_r_wrist_interface_custom_servo_horn_2",
+      "id": "amazinghand_body_r_wrist_interface_custom_543d7c321218bf66",
+      "parentId": "amazinghand_body_r_wrist_interface_custom_ca0787ede688d128",
       "name": "ball_link_2",
       "level": "subsystem",
       "depth": 3,
@@ -3157,8 +3157,8 @@
       }
     },
     {
-      "id": "amazinghand_occ_r_wrist_interface_custom_servo_horn_2_ball_link_2_geom_0_rotule_lever",
-      "parentId": "amazinghand_body_r_wrist_interface_custom_servo_horn_2_ball_link_2",
+      "id": "amazinghand_occ_r_wrist_interface_custom_543d7c321218bf66_geom_0",
+      "parentId": "amazinghand_body_r_wrist_interface_custom_543d7c321218bf66",
       "name": "rotule lever",
       "level": "component",
       "depth": 4,
@@ -3202,8 +3202,8 @@
       }
     },
     {
-      "id": "amazinghand_occ_r_wrist_interface_custom_servo_horn_2_ball_link_2_geom_1_rotule_lever",
-      "parentId": "amazinghand_body_r_wrist_interface_custom_servo_horn_2_ball_link_2",
+      "id": "amazinghand_occ_r_wrist_interface_custom_543d7c321218bf66_geom_1",
+      "parentId": "amazinghand_body_r_wrist_interface_custom_543d7c321218bf66",
       "name": "rotule lever",
       "level": "component",
       "depth": 4,
@@ -3247,8 +3247,8 @@
       }
     },
     {
-      "id": "amazinghand_occ_r_wrist_interface_custom_servo_horn_2_ball_link_2_geom_2_m2_rod_l18",
-      "parentId": "amazinghand_body_r_wrist_interface_custom_servo_horn_2_ball_link_2",
+      "id": "amazinghand_occ_r_wrist_interface_custom_543d7c321218bf66_geom_2",
+      "parentId": "amazinghand_body_r_wrist_interface_custom_543d7c321218bf66",
       "name": "m2 rod l18",
       "level": "component",
       "depth": 4,
@@ -3292,8 +3292,8 @@
       }
     },
     {
-      "id": "amazinghand_occ_r_wrist_interface_custom_servo_horn_2_ball_link_2_geom_3_spacer",
-      "parentId": "amazinghand_body_r_wrist_interface_custom_servo_horn_2_ball_link_2",
+      "id": "amazinghand_occ_r_wrist_interface_custom_543d7c321218bf66_geom_3",
+      "parentId": "amazinghand_body_r_wrist_interface_custom_543d7c321218bf66",
       "name": "spacer",
       "level": "component",
       "depth": 4,
@@ -3334,8 +3334,8 @@
       }
     },
     {
-      "id": "amazinghand_body_r_wrist_interface_custom_servo_horn_2_ball_link_2_rotule_ball_3",
-      "parentId": "amazinghand_body_r_wrist_interface_custom_servo_horn_2_ball_link_2",
+      "id": "amazinghand_body_r_wrist_interface_custom_1732e9c6653c01e7",
+      "parentId": "amazinghand_body_r_wrist_interface_custom_543d7c321218bf66",
       "name": "rotule_ball_3",
       "level": "subsystem",
       "depth": 4,
@@ -3364,8 +3364,8 @@
       }
     },
     {
-      "id": "amazinghand_occ_r_wrist_interface_custom_servo_horn_2_ball_link_2_rotule_ball_3_geom_0_rotule_ball",
-      "parentId": "amazinghand_body_r_wrist_interface_custom_servo_horn_2_ball_link_2_rotule_ball_3",
+      "id": "amazinghand_occ_r_wrist_interface_custom_1732e9c6653c01e7_geom_0",
+      "parentId": "amazinghand_body_r_wrist_interface_custom_1732e9c6653c01e7",
       "name": "rotule ball",
       "level": "component",
       "depth": 5,
@@ -3409,8 +3409,8 @@
       }
     },
     {
-      "id": "amazinghand_occ_r_wrist_interface_custom_servo_horn_2_ball_link_2_rotule_ball_3_geom_1_ph_pan_head_screw_m2x0_40_x_10_2803432263e518bbd16bccbbef8784ed",
-      "parentId": "amazinghand_body_r_wrist_interface_custom_servo_horn_2_ball_link_2_rotule_ball_3",
+      "id": "amazinghand_occ_r_wrist_interface_custom_1732e9c6653c01e7_geom_1",
+      "parentId": "amazinghand_body_r_wrist_interface_custom_1732e9c6653c01e7",
       "name": "ph pan head screw m2x0 40 x 10  2803432263e518bbd16bccbbef8784ed",
       "level": "component",
       "depth": 5,
@@ -3454,8 +3454,8 @@
       }
     },
     {
-      "id": "amazinghand_occ_r_wrist_interface_custom_servo_horn_2_ball_link_2_rotule_ball_3_geom_2_link",
-      "parentId": "amazinghand_body_r_wrist_interface_custom_servo_horn_2_ball_link_2_rotule_ball_3",
+      "id": "amazinghand_occ_r_wrist_interface_custom_1732e9c6653c01e7_geom_2",
+      "parentId": "amazinghand_body_r_wrist_interface_custom_1732e9c6653c01e7",
       "name": "link",
       "level": "component",
       "depth": 5,
@@ -3496,8 +3496,8 @@
       }
     },
     {
-      "id": "amazinghand_occ_r_wrist_interface_custom_servo_horn_2_ball_link_2_rotule_ball_3_geom_3_ph_pan_head_screw_m2x0_40_x_10_2803432263e518bbd16bccbbef8784ed",
-      "parentId": "amazinghand_body_r_wrist_interface_custom_servo_horn_2_ball_link_2_rotule_ball_3",
+      "id": "amazinghand_occ_r_wrist_interface_custom_1732e9c6653c01e7_geom_3",
+      "parentId": "amazinghand_body_r_wrist_interface_custom_1732e9c6653c01e7",
       "name": "ph pan head screw m2x0 40 x 10  2803432263e518bbd16bccbbef8784ed",
       "level": "component",
       "depth": 5,
@@ -3541,8 +3541,8 @@
       }
     },
     {
-      "id": "amazinghand_occ_r_wrist_interface_custom_servo_horn_2_ball_link_2_rotule_ball_3_geom_4_rotule_ball",
-      "parentId": "amazinghand_body_r_wrist_interface_custom_servo_horn_2_ball_link_2_rotule_ball_3",
+      "id": "amazinghand_occ_r_wrist_interface_custom_1732e9c6653c01e7_geom_4",
+      "parentId": "amazinghand_body_r_wrist_interface_custom_1732e9c6653c01e7",
       "name": "rotule ball",
       "level": "component",
       "depth": 5,
@@ -3586,8 +3586,8 @@
       }
     },
     {
-      "id": "amazinghand_body_r_wrist_interface_custom_servo_horn_2_ball_link_2_rotule_ball_3_std00333_plast_tcb_torx_2_5x8_configuration_copy_of_default_2",
-      "parentId": "amazinghand_body_r_wrist_interface_custom_servo_horn_2_ball_link_2_rotule_ball_3",
+      "id": "amazinghand_body_r_wrist_interface_custom_c0e0de7af2c99895",
+      "parentId": "amazinghand_body_r_wrist_interface_custom_1732e9c6653c01e7",
       "name": "std00333_plast_tcb_torx_2_5x8__configuration_copy_of_default_2",
       "level": "subsystem",
       "depth": 5,
@@ -3616,8 +3616,8 @@
       }
     },
     {
-      "id": "amazinghand_occ_r_wrist_interface_custom_servo_horn_2_ball_link_2_rotule_ball_3_std00333_plast_tcb_torx_2_5x8_configuration_copy_of_default_2_geom_0_parallel_pin_2_x_10_fee063fca0c8b40e46bbc4ffff61d999",
-      "parentId": "amazinghand_body_r_wrist_interface_custom_servo_horn_2_ball_link_2_rotule_ball_3_std00333_plast_tcb_torx_2_5x8_configuration_copy_of_default_2",
+      "id": "amazinghand_occ_r_wrist_interface_custom_c0e0de7af2c99895_geom_0",
+      "parentId": "amazinghand_body_r_wrist_interface_custom_c0e0de7af2c99895",
       "name": "parallel pin 2 x 10  fee063fca0c8b40e46bbc4ffff61d999",
       "level": "component",
       "depth": 6,
@@ -3661,8 +3661,8 @@
       }
     },
     {
-      "id": "amazinghand_occ_r_wrist_interface_custom_servo_horn_2_ball_link_2_rotule_ball_3_std00333_plast_tcb_torx_2_5x8_configuration_copy_of_default_2_geom_1_std00333_plast_tcb_torx_2_5x8_configuration_copy_of_default",
-      "parentId": "amazinghand_body_r_wrist_interface_custom_servo_horn_2_ball_link_2_rotule_ball_3_std00333_plast_tcb_torx_2_5x8_configuration_copy_of_default_2",
+      "id": "amazinghand_occ_r_wrist_interface_custom_c0e0de7af2c99895_geom_1",
+      "parentId": "amazinghand_body_r_wrist_interface_custom_c0e0de7af2c99895",
       "name": "std00333 plast tcb torx 2 5x8  configuration copy of default",
       "level": "component",
       "depth": 6,
@@ -3706,8 +3706,8 @@
       }
     },
     {
-      "id": "amazinghand_occ_r_wrist_interface_custom_servo_horn_2_ball_link_2_rotule_ball_3_std00333_plast_tcb_torx_2_5x8_configuration_copy_of_default_2_geom_2_plain_washer_large_grade_a_m2_5_9a369f0dc77bf9c598cdf3fb468977e5",
-      "parentId": "amazinghand_body_r_wrist_interface_custom_servo_horn_2_ball_link_2_rotule_ball_3_std00333_plast_tcb_torx_2_5x8_configuration_copy_of_default_2",
+      "id": "amazinghand_occ_r_wrist_interface_custom_c0e0de7af2c99895_geom_2",
+      "parentId": "amazinghand_body_r_wrist_interface_custom_c0e0de7af2c99895",
       "name": "plain washer large grade a m2 5  9a369f0dc77bf9c598cdf3fb468977e5",
       "level": "component",
       "depth": 6,
@@ -3751,8 +3751,8 @@
       }
     },
     {
-      "id": "amazinghand_occ_r_wrist_interface_custom_servo_horn_2_ball_link_2_rotule_ball_3_std00333_plast_tcb_torx_2_5x8_configuration_copy_of_default_2_geom_3_gimbal",
-      "parentId": "amazinghand_body_r_wrist_interface_custom_servo_horn_2_ball_link_2_rotule_ball_3_std00333_plast_tcb_torx_2_5x8_configuration_copy_of_default_2",
+      "id": "amazinghand_occ_r_wrist_interface_custom_c0e0de7af2c99895_geom_3",
+      "parentId": "amazinghand_body_r_wrist_interface_custom_c0e0de7af2c99895",
       "name": "gimbal",
       "level": "component",
       "depth": 6,
@@ -3793,8 +3793,8 @@
       }
     },
     {
-      "id": "amazinghand_body_r_wrist_interface_custom_servo_horn_2_ball_link_2_rotule_ball_3_parallel_pin_2_x_10_fee063fca0c8b40e46bbc4ffff61d999_2",
-      "parentId": "amazinghand_body_r_wrist_interface_custom_servo_horn_2_ball_link_2_rotule_ball_3",
+      "id": "amazinghand_body_r_wrist_interface_custom_621068abd10c3b4a",
+      "parentId": "amazinghand_body_r_wrist_interface_custom_1732e9c6653c01e7",
       "name": "parallel_pin_2_x_10__fee063fca0c8b40e46bbc4ffff61d999_2",
       "level": "subsystem",
       "depth": 5,
@@ -3823,8 +3823,8 @@
       }
     },
     {
-      "id": "amazinghand_occ_r_wrist_interface_custom_servo_horn_2_ball_link_2_rotule_ball_3_parallel_pin_2_x_10_fee063fca0c8b40e46bbc4ffff61d999_2_geom_0_distal",
-      "parentId": "amazinghand_body_r_wrist_interface_custom_servo_horn_2_ball_link_2_rotule_ball_3_parallel_pin_2_x_10_fee063fca0c8b40e46bbc4ffff61d999_2",
+      "id": "amazinghand_occ_r_wrist_interface_custom_621068abd10c3b4a_geom_0",
+      "parentId": "amazinghand_body_r_wrist_interface_custom_621068abd10c3b4a",
       "name": "distal",
       "level": "component",
       "depth": 6,
@@ -3865,8 +3865,8 @@
       }
     },
     {
-      "id": "amazinghand_occ_r_wrist_interface_custom_servo_horn_2_ball_link_2_rotule_ball_3_parallel_pin_2_x_10_fee063fca0c8b40e46bbc4ffff61d999_2_geom_1_std00447_thermoplastique_m2_5x6_configuration_default",
-      "parentId": "amazinghand_body_r_wrist_interface_custom_servo_horn_2_ball_link_2_rotule_ball_3_parallel_pin_2_x_10_fee063fca0c8b40e46bbc4ffff61d999_2",
+      "id": "amazinghand_occ_r_wrist_interface_custom_621068abd10c3b4a_geom_1",
+      "parentId": "amazinghand_body_r_wrist_interface_custom_621068abd10c3b4a",
       "name": "std00447 thermoplastique m2 5x6  configuration default",
       "level": "component",
       "depth": 6,
@@ -3910,8 +3910,8 @@
       }
     },
     {
-      "id": "amazinghand_occ_r_wrist_interface_custom_servo_horn_2_ball_link_2_rotule_ball_3_parallel_pin_2_x_10_fee063fca0c8b40e46bbc4ffff61d999_2_geom_2_distal_shell",
-      "parentId": "amazinghand_body_r_wrist_interface_custom_servo_horn_2_ball_link_2_rotule_ball_3_parallel_pin_2_x_10_fee063fca0c8b40e46bbc4ffff61d999_2",
+      "id": "amazinghand_occ_r_wrist_interface_custom_621068abd10c3b4a_geom_2",
+      "parentId": "amazinghand_body_r_wrist_interface_custom_621068abd10c3b4a",
       "name": "distal shell",
       "level": "component",
       "depth": 6,
@@ -3952,8 +3952,8 @@
       }
     },
     {
-      "id": "amazinghand_occ_r_wrist_interface_custom_servo_horn_2_ball_link_2_rotule_ball_3_parallel_pin_2_x_10_fee063fca0c8b40e46bbc4ffff61d999_2_geom_3_std00447_thermoplastique_m2_5x6_configuration_default",
-      "parentId": "amazinghand_body_r_wrist_interface_custom_servo_horn_2_ball_link_2_rotule_ball_3_parallel_pin_2_x_10_fee063fca0c8b40e46bbc4ffff61d999_2",
+      "id": "amazinghand_occ_r_wrist_interface_custom_621068abd10c3b4a_geom_3",
+      "parentId": "amazinghand_body_r_wrist_interface_custom_621068abd10c3b4a",
       "name": "std00447 thermoplastique m2 5x6  configuration default",
       "level": "component",
       "depth": 6,
@@ -3997,8 +3997,8 @@
       }
     },
     {
-      "id": "amazinghand_occ_r_wrist_interface_custom_servo_horn_2_ball_link_2_rotule_ball_3_parallel_pin_2_x_10_fee063fca0c8b40e46bbc4ffff61d999_2_geom_4_parallel_pin_2_x_10_fee063fca0c8b40e46bbc4ffff61d999",
-      "parentId": "amazinghand_body_r_wrist_interface_custom_servo_horn_2_ball_link_2_rotule_ball_3_parallel_pin_2_x_10_fee063fca0c8b40e46bbc4ffff61d999_2",
+      "id": "amazinghand_occ_r_wrist_interface_custom_621068abd10c3b4a_geom_4",
+      "parentId": "amazinghand_body_r_wrist_interface_custom_621068abd10c3b4a",
       "name": "parallel pin 2 x 10  fee063fca0c8b40e46bbc4ffff61d999",
       "level": "component",
       "depth": 6,
@@ -4042,8 +4042,8 @@
       }
     },
     {
-      "id": "amazinghand_body_r_wrist_interface_custom_servo_horn_2_ball_link_2_rotule_ball_3_parallel_pin_2_x_10_fee063fca0c8b40e46bbc4ffff61d999_2_parallel_pin_2_x_16_da4b7ddbe9d803fe3fbc70f2e822b99b_2",
-      "parentId": "amazinghand_body_r_wrist_interface_custom_servo_horn_2_ball_link_2_rotule_ball_3_parallel_pin_2_x_10_fee063fca0c8b40e46bbc4ffff61d999_2",
+      "id": "amazinghand_body_r_wrist_interface_custom_1f44e3305c3fe494",
+      "parentId": "amazinghand_body_r_wrist_interface_custom_621068abd10c3b4a",
       "name": "parallel_pin_2_x_16__da4b7ddbe9d803fe3fbc70f2e822b99b_2",
       "level": "subsystem",
       "depth": 6,
@@ -4072,8 +4072,8 @@
       }
     },
     {
-      "id": "amazinghand_occ_r_wrist_interface_custom_servo_horn_2_ball_link_2_rotule_ball_3_parallel_pin_2_x_10_fee063fca0c8b40e46bbc4ffff61d999_2_parallel_pin_2_x_16_da4b7ddbe9d803fe3fbc70f2e822b99b_2_geom_0_parallel_pin_2_x_16_da4b7ddbe9d803fe3fbc70f2e822b99b",
-      "parentId": "amazinghand_body_r_wrist_interface_custom_servo_horn_2_ball_link_2_rotule_ball_3_parallel_pin_2_x_10_fee063fca0c8b40e46bbc4ffff61d999_2_parallel_pin_2_x_16_da4b7ddbe9d803fe3fbc70f2e822b99b_2",
+      "id": "amazinghand_occ_r_wrist_interface_custom_1f44e3305c3fe494_geom_0",
+      "parentId": "amazinghand_body_r_wrist_interface_custom_1f44e3305c3fe494",
       "name": "parallel pin 2 x 16  da4b7ddbe9d803fe3fbc70f2e822b99b",
       "level": "component",
       "depth": 7,
@@ -4117,8 +4117,8 @@
       }
     },
     {
-      "id": "amazinghand_occ_r_wrist_interface_custom_servo_horn_2_ball_link_2_rotule_ball_3_parallel_pin_2_x_10_fee063fca0c8b40e46bbc4ffff61d999_2_parallel_pin_2_x_16_da4b7ddbe9d803fe3fbc70f2e822b99b_2_geom_1_std00447_thermoplastique_m2_5x6_configuration_default",
-      "parentId": "amazinghand_body_r_wrist_interface_custom_servo_horn_2_ball_link_2_rotule_ball_3_parallel_pin_2_x_10_fee063fca0c8b40e46bbc4ffff61d999_2_parallel_pin_2_x_16_da4b7ddbe9d803fe3fbc70f2e822b99b_2",
+      "id": "amazinghand_occ_r_wrist_interface_custom_1f44e3305c3fe494_geom_1",
+      "parentId": "amazinghand_body_r_wrist_interface_custom_1f44e3305c3fe494",
       "name": "std00447 thermoplastique m2 5x6  configuration default",
       "level": "component",
       "depth": 7,
@@ -4162,8 +4162,8 @@
       }
     },
     {
-      "id": "amazinghand_occ_r_wrist_interface_custom_servo_horn_2_ball_link_2_rotule_ball_3_parallel_pin_2_x_10_fee063fca0c8b40e46bbc4ffff61d999_2_parallel_pin_2_x_16_da4b7ddbe9d803fe3fbc70f2e822b99b_2_geom_2_std00447_thermoplastique_m2_5x6_configuration_default",
-      "parentId": "amazinghand_body_r_wrist_interface_custom_servo_horn_2_ball_link_2_rotule_ball_3_parallel_pin_2_x_10_fee063fca0c8b40e46bbc4ffff61d999_2_parallel_pin_2_x_16_da4b7ddbe9d803fe3fbc70f2e822b99b_2",
+      "id": "amazinghand_occ_r_wrist_interface_custom_1f44e3305c3fe494_geom_2",
+      "parentId": "amazinghand_body_r_wrist_interface_custom_1f44e3305c3fe494",
       "name": "std00447 thermoplastique m2 5x6  configuration default",
       "level": "component",
       "depth": 7,
@@ -4207,8 +4207,8 @@
       }
     },
     {
-      "id": "amazinghand_occ_r_wrist_interface_custom_servo_horn_2_ball_link_2_rotule_ball_3_parallel_pin_2_x_10_fee063fca0c8b40e46bbc4ffff61d999_2_parallel_pin_2_x_16_da4b7ddbe9d803fe3fbc70f2e822b99b_2_geom_3_proximal",
-      "parentId": "amazinghand_body_r_wrist_interface_custom_servo_horn_2_ball_link_2_rotule_ball_3_parallel_pin_2_x_10_fee063fca0c8b40e46bbc4ffff61d999_2_parallel_pin_2_x_16_da4b7ddbe9d803fe3fbc70f2e822b99b_2",
+      "id": "amazinghand_occ_r_wrist_interface_custom_1f44e3305c3fe494_geom_3",
+      "parentId": "amazinghand_body_r_wrist_interface_custom_1f44e3305c3fe494",
       "name": "proximal",
       "level": "component",
       "depth": 7,
@@ -4249,8 +4249,8 @@
       }
     },
     {
-      "id": "amazinghand_occ_r_wrist_interface_custom_servo_horn_2_ball_link_2_rotule_ball_3_parallel_pin_2_x_10_fee063fca0c8b40e46bbc4ffff61d999_2_parallel_pin_2_x_16_da4b7ddbe9d803fe3fbc70f2e822b99b_2_geom_4_proximal_shell",
-      "parentId": "amazinghand_body_r_wrist_interface_custom_servo_horn_2_ball_link_2_rotule_ball_3_parallel_pin_2_x_10_fee063fca0c8b40e46bbc4ffff61d999_2_parallel_pin_2_x_16_da4b7ddbe9d803fe3fbc70f2e822b99b_2",
+      "id": "amazinghand_occ_r_wrist_interface_custom_1f44e3305c3fe494_geom_4",
+      "parentId": "amazinghand_body_r_wrist_interface_custom_1f44e3305c3fe494",
       "name": "proximal shell",
       "level": "component",
       "depth": 7,
@@ -4291,8 +4291,8 @@
       }
     },
     {
-      "id": "amazinghand_occ_r_wrist_interface_custom_servo_horn_2_ball_link_2_rotule_ball_3_parallel_pin_2_x_10_fee063fca0c8b40e46bbc4ffff61d999_2_parallel_pin_2_x_16_da4b7ddbe9d803fe3fbc70f2e822b99b_2_geom_5_parallel_pin_2_x_16_da4b7ddbe9d803fe3fbc70f2e822b99b",
-      "parentId": "amazinghand_body_r_wrist_interface_custom_servo_horn_2_ball_link_2_rotule_ball_3_parallel_pin_2_x_10_fee063fca0c8b40e46bbc4ffff61d999_2_parallel_pin_2_x_16_da4b7ddbe9d803fe3fbc70f2e822b99b_2",
+      "id": "amazinghand_occ_r_wrist_interface_custom_1f44e3305c3fe494_geom_5",
+      "parentId": "amazinghand_body_r_wrist_interface_custom_1f44e3305c3fe494",
       "name": "parallel pin 2 x 16  da4b7ddbe9d803fe3fbc70f2e822b99b",
       "level": "component",
       "depth": 7,
@@ -4336,8 +4336,8 @@
       }
     },
     {
-      "id": "amazinghand_body_r_wrist_interface_rotule_ball_4",
-      "parentId": "amazinghand_body_r_wrist_interface",
+      "id": "amazinghand_body_r_wrist_interface_rotule_e7842dd75544636f",
+      "parentId": "amazinghand_body_r_wrist_interface_a91ec14549ced6cb",
       "name": "rotule_ball_4",
       "level": "subsystem",
       "depth": 2,
@@ -4366,8 +4366,8 @@
       }
     },
     {
-      "id": "amazinghand_occ_r_wrist_interface_rotule_ball_4_geom_0_ph_pan_head_screw_m2x0_40_x_10_2803432263e518bbd16bccbbef8784ed",
-      "parentId": "amazinghand_body_r_wrist_interface_rotule_ball_4",
+      "id": "amazinghand_occ_r_wrist_interface_rotule_e7842dd75544636f_geom_0",
+      "parentId": "amazinghand_body_r_wrist_interface_rotule_e7842dd75544636f",
       "name": "ph pan head screw m2x0 40 x 10  2803432263e518bbd16bccbbef8784ed",
       "level": "component",
       "depth": 3,
@@ -4411,8 +4411,8 @@
       }
     },
     {
-      "id": "amazinghand_occ_r_wrist_interface_rotule_ball_4_geom_1_rotule_ball",
-      "parentId": "amazinghand_body_r_wrist_interface_rotule_ball_4",
+      "id": "amazinghand_occ_r_wrist_interface_rotule_e7842dd75544636f_geom_1",
+      "parentId": "amazinghand_body_r_wrist_interface_rotule_e7842dd75544636f",
       "name": "rotule ball",
       "level": "component",
       "depth": 3,
@@ -4456,8 +4456,8 @@
       }
     },
     {
-      "id": "amazinghand_occ_r_wrist_interface_rotule_ball_4_geom_2_custom_servo_horn",
-      "parentId": "amazinghand_body_r_wrist_interface_rotule_ball_4",
+      "id": "amazinghand_occ_r_wrist_interface_rotule_e7842dd75544636f_geom_2",
+      "parentId": "amazinghand_body_r_wrist_interface_rotule_e7842dd75544636f",
       "name": "custom servo horn",
       "level": "component",
       "depth": 3,
@@ -4501,8 +4501,8 @@
       }
     },
     {
-      "id": "amazinghand_body_r_wrist_interface_rotule_ball_4_ball_link_3",
-      "parentId": "amazinghand_body_r_wrist_interface_rotule_ball_4",
+      "id": "amazinghand_body_r_wrist_interface_rotule_3291b1d5937db406",
+      "parentId": "amazinghand_body_r_wrist_interface_rotule_e7842dd75544636f",
       "name": "ball_link_3",
       "level": "subsystem",
       "depth": 3,
@@ -4531,8 +4531,8 @@
       }
     },
     {
-      "id": "amazinghand_occ_r_wrist_interface_rotule_ball_4_ball_link_3_geom_0_rotule_lever",
-      "parentId": "amazinghand_body_r_wrist_interface_rotule_ball_4_ball_link_3",
+      "id": "amazinghand_occ_r_wrist_interface_rotule_3291b1d5937db406_geom_0",
+      "parentId": "amazinghand_body_r_wrist_interface_rotule_3291b1d5937db406",
       "name": "rotule lever",
       "level": "component",
       "depth": 4,
@@ -4576,8 +4576,8 @@
       }
     },
     {
-      "id": "amazinghand_occ_r_wrist_interface_rotule_ball_4_ball_link_3_geom_1_rotule_lever",
-      "parentId": "amazinghand_body_r_wrist_interface_rotule_ball_4_ball_link_3",
+      "id": "amazinghand_occ_r_wrist_interface_rotule_3291b1d5937db406_geom_1",
+      "parentId": "amazinghand_body_r_wrist_interface_rotule_3291b1d5937db406",
       "name": "rotule lever",
       "level": "component",
       "depth": 4,
@@ -4621,8 +4621,8 @@
       }
     },
     {
-      "id": "amazinghand_occ_r_wrist_interface_rotule_ball_4_ball_link_3_geom_2_m2_rod_l18",
-      "parentId": "amazinghand_body_r_wrist_interface_rotule_ball_4_ball_link_3",
+      "id": "amazinghand_occ_r_wrist_interface_rotule_3291b1d5937db406_geom_2",
+      "parentId": "amazinghand_body_r_wrist_interface_rotule_3291b1d5937db406",
       "name": "m2 rod l18",
       "level": "component",
       "depth": 4,
@@ -4666,8 +4666,8 @@
       }
     },
     {
-      "id": "amazinghand_occ_r_wrist_interface_rotule_ball_4_ball_link_3_geom_3_spacer",
-      "parentId": "amazinghand_body_r_wrist_interface_rotule_ball_4_ball_link_3",
+      "id": "amazinghand_occ_r_wrist_interface_rotule_3291b1d5937db406_geom_3",
+      "parentId": "amazinghand_body_r_wrist_interface_rotule_3291b1d5937db406",
       "name": "spacer",
       "level": "component",
       "depth": 4,
@@ -4708,8 +4708,8 @@
       }
     },
     {
-      "id": "amazinghand_body_r_wrist_interface_custom_servo_horn_3",
-      "parentId": "amazinghand_body_r_wrist_interface",
+      "id": "amazinghand_body_r_wrist_interface_custom_1233edd89d483c86",
+      "parentId": "amazinghand_body_r_wrist_interface_a91ec14549ced6cb",
       "name": "custom_servo_horn_3",
       "level": "subsystem",
       "depth": 2,
@@ -4738,8 +4738,8 @@
       }
     },
     {
-      "id": "amazinghand_occ_r_wrist_interface_custom_servo_horn_3_geom_0_rotule_ball",
-      "parentId": "amazinghand_body_r_wrist_interface_custom_servo_horn_3",
+      "id": "amazinghand_occ_r_wrist_interface_custom_1233edd89d483c86_geom_0",
+      "parentId": "amazinghand_body_r_wrist_interface_custom_1233edd89d483c86",
       "name": "rotule ball",
       "level": "component",
       "depth": 3,
@@ -4783,8 +4783,8 @@
       }
     },
     {
-      "id": "amazinghand_occ_r_wrist_interface_custom_servo_horn_3_geom_1_custom_servo_horn",
-      "parentId": "amazinghand_body_r_wrist_interface_custom_servo_horn_3",
+      "id": "amazinghand_occ_r_wrist_interface_custom_1233edd89d483c86_geom_1",
+      "parentId": "amazinghand_body_r_wrist_interface_custom_1233edd89d483c86",
       "name": "custom servo horn",
       "level": "component",
       "depth": 3,
@@ -4828,8 +4828,8 @@
       }
     },
     {
-      "id": "amazinghand_occ_r_wrist_interface_custom_servo_horn_3_geom_2_ph_pan_head_screw_m2x0_40_x_10_2803432263e518bbd16bccbbef8784ed",
-      "parentId": "amazinghand_body_r_wrist_interface_custom_servo_horn_3",
+      "id": "amazinghand_occ_r_wrist_interface_custom_1233edd89d483c86_geom_2",
+      "parentId": "amazinghand_body_r_wrist_interface_custom_1233edd89d483c86",
       "name": "ph pan head screw m2x0 40 x 10  2803432263e518bbd16bccbbef8784ed",
       "level": "component",
       "depth": 3,
@@ -4873,8 +4873,8 @@
       }
     },
     {
-      "id": "amazinghand_body_r_wrist_interface_custom_servo_horn_3_ball_link_4",
-      "parentId": "amazinghand_body_r_wrist_interface_custom_servo_horn_3",
+      "id": "amazinghand_body_r_wrist_interface_custom_922cfc868532b6dc",
+      "parentId": "amazinghand_body_r_wrist_interface_custom_1233edd89d483c86",
       "name": "ball_link_4",
       "level": "subsystem",
       "depth": 3,
@@ -4903,8 +4903,8 @@
       }
     },
     {
-      "id": "amazinghand_occ_r_wrist_interface_custom_servo_horn_3_ball_link_4_geom_0_rotule_lever",
-      "parentId": "amazinghand_body_r_wrist_interface_custom_servo_horn_3_ball_link_4",
+      "id": "amazinghand_occ_r_wrist_interface_custom_922cfc868532b6dc_geom_0",
+      "parentId": "amazinghand_body_r_wrist_interface_custom_922cfc868532b6dc",
       "name": "rotule lever",
       "level": "component",
       "depth": 4,
@@ -4948,8 +4948,8 @@
       }
     },
     {
-      "id": "amazinghand_occ_r_wrist_interface_custom_servo_horn_3_ball_link_4_geom_1_rotule_lever",
-      "parentId": "amazinghand_body_r_wrist_interface_custom_servo_horn_3_ball_link_4",
+      "id": "amazinghand_occ_r_wrist_interface_custom_922cfc868532b6dc_geom_1",
+      "parentId": "amazinghand_body_r_wrist_interface_custom_922cfc868532b6dc",
       "name": "rotule lever",
       "level": "component",
       "depth": 4,
@@ -4993,8 +4993,8 @@
       }
     },
     {
-      "id": "amazinghand_occ_r_wrist_interface_custom_servo_horn_3_ball_link_4_geom_2_m2_rod_l18",
-      "parentId": "amazinghand_body_r_wrist_interface_custom_servo_horn_3_ball_link_4",
+      "id": "amazinghand_occ_r_wrist_interface_custom_922cfc868532b6dc_geom_2",
+      "parentId": "amazinghand_body_r_wrist_interface_custom_922cfc868532b6dc",
       "name": "m2 rod l18",
       "level": "component",
       "depth": 4,
@@ -5038,8 +5038,8 @@
       }
     },
     {
-      "id": "amazinghand_occ_r_wrist_interface_custom_servo_horn_3_ball_link_4_geom_3_spacer",
-      "parentId": "amazinghand_body_r_wrist_interface_custom_servo_horn_3_ball_link_4",
+      "id": "amazinghand_occ_r_wrist_interface_custom_922cfc868532b6dc_geom_3",
+      "parentId": "amazinghand_body_r_wrist_interface_custom_922cfc868532b6dc",
       "name": "spacer",
       "level": "component",
       "depth": 4,
@@ -5080,8 +5080,8 @@
       }
     },
     {
-      "id": "amazinghand_body_r_wrist_interface_custom_servo_horn_3_ball_link_4_rotule_ball_5",
-      "parentId": "amazinghand_body_r_wrist_interface_custom_servo_horn_3_ball_link_4",
+      "id": "amazinghand_body_r_wrist_interface_custom_06ce1e86c8eb7f87",
+      "parentId": "amazinghand_body_r_wrist_interface_custom_922cfc868532b6dc",
       "name": "rotule_ball_5",
       "level": "subsystem",
       "depth": 4,
@@ -5110,8 +5110,8 @@
       }
     },
     {
-      "id": "amazinghand_occ_r_wrist_interface_custom_servo_horn_3_ball_link_4_rotule_ball_5_geom_0_rotule_ball",
-      "parentId": "amazinghand_body_r_wrist_interface_custom_servo_horn_3_ball_link_4_rotule_ball_5",
+      "id": "amazinghand_occ_r_wrist_interface_custom_06ce1e86c8eb7f87_geom_0",
+      "parentId": "amazinghand_body_r_wrist_interface_custom_06ce1e86c8eb7f87",
       "name": "rotule ball",
       "level": "component",
       "depth": 5,
@@ -5155,8 +5155,8 @@
       }
     },
     {
-      "id": "amazinghand_occ_r_wrist_interface_custom_servo_horn_3_ball_link_4_rotule_ball_5_geom_1_rotule_ball",
-      "parentId": "amazinghand_body_r_wrist_interface_custom_servo_horn_3_ball_link_4_rotule_ball_5",
+      "id": "amazinghand_occ_r_wrist_interface_custom_06ce1e86c8eb7f87_geom_1",
+      "parentId": "amazinghand_body_r_wrist_interface_custom_06ce1e86c8eb7f87",
       "name": "rotule ball",
       "level": "component",
       "depth": 5,
@@ -5200,8 +5200,8 @@
       }
     },
     {
-      "id": "amazinghand_occ_r_wrist_interface_custom_servo_horn_3_ball_link_4_rotule_ball_5_geom_2_ph_pan_head_screw_m2x0_40_x_10_2803432263e518bbd16bccbbef8784ed",
-      "parentId": "amazinghand_body_r_wrist_interface_custom_servo_horn_3_ball_link_4_rotule_ball_5",
+      "id": "amazinghand_occ_r_wrist_interface_custom_06ce1e86c8eb7f87_geom_2",
+      "parentId": "amazinghand_body_r_wrist_interface_custom_06ce1e86c8eb7f87",
       "name": "ph pan head screw m2x0 40 x 10  2803432263e518bbd16bccbbef8784ed",
       "level": "component",
       "depth": 5,
@@ -5245,8 +5245,8 @@
       }
     },
     {
-      "id": "amazinghand_occ_r_wrist_interface_custom_servo_horn_3_ball_link_4_rotule_ball_5_geom_3_link",
-      "parentId": "amazinghand_body_r_wrist_interface_custom_servo_horn_3_ball_link_4_rotule_ball_5",
+      "id": "amazinghand_occ_r_wrist_interface_custom_06ce1e86c8eb7f87_geom_3",
+      "parentId": "amazinghand_body_r_wrist_interface_custom_06ce1e86c8eb7f87",
       "name": "link",
       "level": "component",
       "depth": 5,
@@ -5287,8 +5287,8 @@
       }
     },
     {
-      "id": "amazinghand_occ_r_wrist_interface_custom_servo_horn_3_ball_link_4_rotule_ball_5_geom_4_ph_pan_head_screw_m2x0_40_x_10_2803432263e518bbd16bccbbef8784ed",
-      "parentId": "amazinghand_body_r_wrist_interface_custom_servo_horn_3_ball_link_4_rotule_ball_5",
+      "id": "amazinghand_occ_r_wrist_interface_custom_06ce1e86c8eb7f87_geom_4",
+      "parentId": "amazinghand_body_r_wrist_interface_custom_06ce1e86c8eb7f87",
       "name": "ph pan head screw m2x0 40 x 10  2803432263e518bbd16bccbbef8784ed",
       "level": "component",
       "depth": 5,
@@ -5332,8 +5332,8 @@
       }
     },
     {
-      "id": "amazinghand_body_r_wrist_interface_custom_servo_horn_3_ball_link_4_rotule_ball_5_std00333_plast_tcb_torx_2_5x8_configuration_copy_of_default_3",
-      "parentId": "amazinghand_body_r_wrist_interface_custom_servo_horn_3_ball_link_4_rotule_ball_5",
+      "id": "amazinghand_body_r_wrist_interface_custom_3b70c12ba229f259",
+      "parentId": "amazinghand_body_r_wrist_interface_custom_06ce1e86c8eb7f87",
       "name": "std00333_plast_tcb_torx_2_5x8__configuration_copy_of_default_3",
       "level": "subsystem",
       "depth": 5,
@@ -5362,8 +5362,8 @@
       }
     },
     {
-      "id": "amazinghand_occ_r_wrist_interface_custom_servo_horn_3_ball_link_4_rotule_ball_5_std00333_plast_tcb_torx_2_5x8_configuration_copy_of_default_3_geom_0_gimbal",
-      "parentId": "amazinghand_body_r_wrist_interface_custom_servo_horn_3_ball_link_4_rotule_ball_5_std00333_plast_tcb_torx_2_5x8_configuration_copy_of_default_3",
+      "id": "amazinghand_occ_r_wrist_interface_custom_3b70c12ba229f259_geom_0",
+      "parentId": "amazinghand_body_r_wrist_interface_custom_3b70c12ba229f259",
       "name": "gimbal",
       "level": "component",
       "depth": 6,
@@ -5404,8 +5404,8 @@
       }
     },
     {
-      "id": "amazinghand_occ_r_wrist_interface_custom_servo_horn_3_ball_link_4_rotule_ball_5_std00333_plast_tcb_torx_2_5x8_configuration_copy_of_default_3_geom_1_std00333_plast_tcb_torx_2_5x8_configuration_copy_of_default",
-      "parentId": "amazinghand_body_r_wrist_interface_custom_servo_horn_3_ball_link_4_rotule_ball_5_std00333_plast_tcb_torx_2_5x8_configuration_copy_of_default_3",
+      "id": "amazinghand_occ_r_wrist_interface_custom_3b70c12ba229f259_geom_1",
+      "parentId": "amazinghand_body_r_wrist_interface_custom_3b70c12ba229f259",
       "name": "std00333 plast tcb torx 2 5x8  configuration copy of default",
       "level": "component",
       "depth": 6,
@@ -5449,8 +5449,8 @@
       }
     },
     {
-      "id": "amazinghand_occ_r_wrist_interface_custom_servo_horn_3_ball_link_4_rotule_ball_5_std00333_plast_tcb_torx_2_5x8_configuration_copy_of_default_3_geom_2_plain_washer_large_grade_a_m2_5_9a369f0dc77bf9c598cdf3fb468977e5",
-      "parentId": "amazinghand_body_r_wrist_interface_custom_servo_horn_3_ball_link_4_rotule_ball_5_std00333_plast_tcb_torx_2_5x8_configuration_copy_of_default_3",
+      "id": "amazinghand_occ_r_wrist_interface_custom_3b70c12ba229f259_geom_2",
+      "parentId": "amazinghand_body_r_wrist_interface_custom_3b70c12ba229f259",
       "name": "plain washer large grade a m2 5  9a369f0dc77bf9c598cdf3fb468977e5",
       "level": "component",
       "depth": 6,
@@ -5494,8 +5494,8 @@
       }
     },
     {
-      "id": "amazinghand_occ_r_wrist_interface_custom_servo_horn_3_ball_link_4_rotule_ball_5_std00333_plast_tcb_torx_2_5x8_configuration_copy_of_default_3_geom_3_parallel_pin_2_x_10_fee063fca0c8b40e46bbc4ffff61d999",
-      "parentId": "amazinghand_body_r_wrist_interface_custom_servo_horn_3_ball_link_4_rotule_ball_5_std00333_plast_tcb_torx_2_5x8_configuration_copy_of_default_3",
+      "id": "amazinghand_occ_r_wrist_interface_custom_3b70c12ba229f259_geom_3",
+      "parentId": "amazinghand_body_r_wrist_interface_custom_3b70c12ba229f259",
       "name": "parallel pin 2 x 10  fee063fca0c8b40e46bbc4ffff61d999",
       "level": "component",
       "depth": 6,
@@ -5539,8 +5539,8 @@
       }
     },
     {
-      "id": "amazinghand_body_r_wrist_interface_custom_servo_horn_3_ball_link_4_rotule_ball_5_parallel_pin_2_x_10_fee063fca0c8b40e46bbc4ffff61d999_3",
-      "parentId": "amazinghand_body_r_wrist_interface_custom_servo_horn_3_ball_link_4_rotule_ball_5",
+      "id": "amazinghand_body_r_wrist_interface_custom_2fe230bbaf2cdcd7",
+      "parentId": "amazinghand_body_r_wrist_interface_custom_06ce1e86c8eb7f87",
       "name": "parallel_pin_2_x_10__fee063fca0c8b40e46bbc4ffff61d999_3",
       "level": "subsystem",
       "depth": 5,
@@ -5569,8 +5569,8 @@
       }
     },
     {
-      "id": "amazinghand_occ_r_wrist_interface_custom_servo_horn_3_ball_link_4_rotule_ball_5_parallel_pin_2_x_10_fee063fca0c8b40e46bbc4ffff61d999_3_geom_0_std00447_thermoplastique_m2_5x6_configuration_default",
-      "parentId": "amazinghand_body_r_wrist_interface_custom_servo_horn_3_ball_link_4_rotule_ball_5_parallel_pin_2_x_10_fee063fca0c8b40e46bbc4ffff61d999_3",
+      "id": "amazinghand_occ_r_wrist_interface_custom_2fe230bbaf2cdcd7_geom_0",
+      "parentId": "amazinghand_body_r_wrist_interface_custom_2fe230bbaf2cdcd7",
       "name": "std00447 thermoplastique m2 5x6  configuration default",
       "level": "component",
       "depth": 6,
@@ -5614,8 +5614,8 @@
       }
     },
     {
-      "id": "amazinghand_occ_r_wrist_interface_custom_servo_horn_3_ball_link_4_rotule_ball_5_parallel_pin_2_x_10_fee063fca0c8b40e46bbc4ffff61d999_3_geom_1_std00447_thermoplastique_m2_5x6_configuration_default",
-      "parentId": "amazinghand_body_r_wrist_interface_custom_servo_horn_3_ball_link_4_rotule_ball_5_parallel_pin_2_x_10_fee063fca0c8b40e46bbc4ffff61d999_3",
+      "id": "amazinghand_occ_r_wrist_interface_custom_2fe230bbaf2cdcd7_geom_1",
+      "parentId": "amazinghand_body_r_wrist_interface_custom_2fe230bbaf2cdcd7",
       "name": "std00447 thermoplastique m2 5x6  configuration default",
       "level": "component",
       "depth": 6,
@@ -5659,8 +5659,8 @@
       }
     },
     {
-      "id": "amazinghand_occ_r_wrist_interface_custom_servo_horn_3_ball_link_4_rotule_ball_5_parallel_pin_2_x_10_fee063fca0c8b40e46bbc4ffff61d999_3_geom_2_parallel_pin_2_x_10_fee063fca0c8b40e46bbc4ffff61d999",
-      "parentId": "amazinghand_body_r_wrist_interface_custom_servo_horn_3_ball_link_4_rotule_ball_5_parallel_pin_2_x_10_fee063fca0c8b40e46bbc4ffff61d999_3",
+      "id": "amazinghand_occ_r_wrist_interface_custom_2fe230bbaf2cdcd7_geom_2",
+      "parentId": "amazinghand_body_r_wrist_interface_custom_2fe230bbaf2cdcd7",
       "name": "parallel pin 2 x 10  fee063fca0c8b40e46bbc4ffff61d999",
       "level": "component",
       "depth": 6,
@@ -5704,8 +5704,8 @@
       }
     },
     {
-      "id": "amazinghand_occ_r_wrist_interface_custom_servo_horn_3_ball_link_4_rotule_ball_5_parallel_pin_2_x_10_fee063fca0c8b40e46bbc4ffff61d999_3_geom_3_distal",
-      "parentId": "amazinghand_body_r_wrist_interface_custom_servo_horn_3_ball_link_4_rotule_ball_5_parallel_pin_2_x_10_fee063fca0c8b40e46bbc4ffff61d999_3",
+      "id": "amazinghand_occ_r_wrist_interface_custom_2fe230bbaf2cdcd7_geom_3",
+      "parentId": "amazinghand_body_r_wrist_interface_custom_2fe230bbaf2cdcd7",
       "name": "distal",
       "level": "component",
       "depth": 6,
@@ -5746,8 +5746,8 @@
       }
     },
     {
-      "id": "amazinghand_occ_r_wrist_interface_custom_servo_horn_3_ball_link_4_rotule_ball_5_parallel_pin_2_x_10_fee063fca0c8b40e46bbc4ffff61d999_3_geom_4_distal_shell",
-      "parentId": "amazinghand_body_r_wrist_interface_custom_servo_horn_3_ball_link_4_rotule_ball_5_parallel_pin_2_x_10_fee063fca0c8b40e46bbc4ffff61d999_3",
+      "id": "amazinghand_occ_r_wrist_interface_custom_2fe230bbaf2cdcd7_geom_4",
+      "parentId": "amazinghand_body_r_wrist_interface_custom_2fe230bbaf2cdcd7",
       "name": "distal shell",
       "level": "component",
       "depth": 6,
@@ -5788,8 +5788,8 @@
       }
     },
     {
-      "id": "amazinghand_body_r_wrist_interface_custom_servo_horn_3_ball_link_4_rotule_ball_5_parallel_pin_2_x_10_fee063fca0c8b40e46bbc4ffff61d999_3_parallel_pin_2_x_16_da4b7ddbe9d803fe3fbc70f2e822b99b_3",
-      "parentId": "amazinghand_body_r_wrist_interface_custom_servo_horn_3_ball_link_4_rotule_ball_5_parallel_pin_2_x_10_fee063fca0c8b40e46bbc4ffff61d999_3",
+      "id": "amazinghand_body_r_wrist_interface_custom_5e8478453a8d0e89",
+      "parentId": "amazinghand_body_r_wrist_interface_custom_2fe230bbaf2cdcd7",
       "name": "parallel_pin_2_x_16__da4b7ddbe9d803fe3fbc70f2e822b99b_3",
       "level": "subsystem",
       "depth": 6,
@@ -5818,8 +5818,8 @@
       }
     },
     {
-      "id": "amazinghand_occ_r_wrist_interface_custom_servo_horn_3_ball_link_4_rotule_ball_5_parallel_pin_2_x_10_fee063fca0c8b40e46bbc4ffff61d999_3_parallel_pin_2_x_16_da4b7ddbe9d803fe3fbc70f2e822b99b_3_geom_0_proximal_shell",
-      "parentId": "amazinghand_body_r_wrist_interface_custom_servo_horn_3_ball_link_4_rotule_ball_5_parallel_pin_2_x_10_fee063fca0c8b40e46bbc4ffff61d999_3_parallel_pin_2_x_16_da4b7ddbe9d803fe3fbc70f2e822b99b_3",
+      "id": "amazinghand_occ_r_wrist_interface_custom_5e8478453a8d0e89_geom_0",
+      "parentId": "amazinghand_body_r_wrist_interface_custom_5e8478453a8d0e89",
       "name": "proximal shell",
       "level": "component",
       "depth": 7,
@@ -5860,8 +5860,8 @@
       }
     },
     {
-      "id": "amazinghand_occ_r_wrist_interface_custom_servo_horn_3_ball_link_4_rotule_ball_5_parallel_pin_2_x_10_fee063fca0c8b40e46bbc4ffff61d999_3_parallel_pin_2_x_16_da4b7ddbe9d803fe3fbc70f2e822b99b_3_geom_1_std00447_thermoplastique_m2_5x6_configuration_default",
-      "parentId": "amazinghand_body_r_wrist_interface_custom_servo_horn_3_ball_link_4_rotule_ball_5_parallel_pin_2_x_10_fee063fca0c8b40e46bbc4ffff61d999_3_parallel_pin_2_x_16_da4b7ddbe9d803fe3fbc70f2e822b99b_3",
+      "id": "amazinghand_occ_r_wrist_interface_custom_5e8478453a8d0e89_geom_1",
+      "parentId": "amazinghand_body_r_wrist_interface_custom_5e8478453a8d0e89",
       "name": "std00447 thermoplastique m2 5x6  configuration default",
       "level": "component",
       "depth": 7,
@@ -5905,8 +5905,8 @@
       }
     },
     {
-      "id": "amazinghand_occ_r_wrist_interface_custom_servo_horn_3_ball_link_4_rotule_ball_5_parallel_pin_2_x_10_fee063fca0c8b40e46bbc4ffff61d999_3_parallel_pin_2_x_16_da4b7ddbe9d803fe3fbc70f2e822b99b_3_geom_2_proximal",
-      "parentId": "amazinghand_body_r_wrist_interface_custom_servo_horn_3_ball_link_4_rotule_ball_5_parallel_pin_2_x_10_fee063fca0c8b40e46bbc4ffff61d999_3_parallel_pin_2_x_16_da4b7ddbe9d803fe3fbc70f2e822b99b_3",
+      "id": "amazinghand_occ_r_wrist_interface_custom_5e8478453a8d0e89_geom_2",
+      "parentId": "amazinghand_body_r_wrist_interface_custom_5e8478453a8d0e89",
       "name": "proximal",
       "level": "component",
       "depth": 7,
@@ -5947,8 +5947,8 @@
       }
     },
     {
-      "id": "amazinghand_occ_r_wrist_interface_custom_servo_horn_3_ball_link_4_rotule_ball_5_parallel_pin_2_x_10_fee063fca0c8b40e46bbc4ffff61d999_3_parallel_pin_2_x_16_da4b7ddbe9d803fe3fbc70f2e822b99b_3_geom_3_parallel_pin_2_x_16_da4b7ddbe9d803fe3fbc70f2e822b99b",
-      "parentId": "amazinghand_body_r_wrist_interface_custom_servo_horn_3_ball_link_4_rotule_ball_5_parallel_pin_2_x_10_fee063fca0c8b40e46bbc4ffff61d999_3_parallel_pin_2_x_16_da4b7ddbe9d803fe3fbc70f2e822b99b_3",
+      "id": "amazinghand_occ_r_wrist_interface_custom_5e8478453a8d0e89_geom_3",
+      "parentId": "amazinghand_body_r_wrist_interface_custom_5e8478453a8d0e89",
       "name": "parallel pin 2 x 16  da4b7ddbe9d803fe3fbc70f2e822b99b",
       "level": "component",
       "depth": 7,
@@ -5992,8 +5992,8 @@
       }
     },
     {
-      "id": "amazinghand_occ_r_wrist_interface_custom_servo_horn_3_ball_link_4_rotule_ball_5_parallel_pin_2_x_10_fee063fca0c8b40e46bbc4ffff61d999_3_parallel_pin_2_x_16_da4b7ddbe9d803fe3fbc70f2e822b99b_3_geom_4_std00447_thermoplastique_m2_5x6_configuration_default",
-      "parentId": "amazinghand_body_r_wrist_interface_custom_servo_horn_3_ball_link_4_rotule_ball_5_parallel_pin_2_x_10_fee063fca0c8b40e46bbc4ffff61d999_3_parallel_pin_2_x_16_da4b7ddbe9d803fe3fbc70f2e822b99b_3",
+      "id": "amazinghand_occ_r_wrist_interface_custom_5e8478453a8d0e89_geom_4",
+      "parentId": "amazinghand_body_r_wrist_interface_custom_5e8478453a8d0e89",
       "name": "std00447 thermoplastique m2 5x6  configuration default",
       "level": "component",
       "depth": 7,
@@ -6037,8 +6037,8 @@
       }
     },
     {
-      "id": "amazinghand_occ_r_wrist_interface_custom_servo_horn_3_ball_link_4_rotule_ball_5_parallel_pin_2_x_10_fee063fca0c8b40e46bbc4ffff61d999_3_parallel_pin_2_x_16_da4b7ddbe9d803fe3fbc70f2e822b99b_3_geom_5_parallel_pin_2_x_16_da4b7ddbe9d803fe3fbc70f2e822b99b",
-      "parentId": "amazinghand_body_r_wrist_interface_custom_servo_horn_3_ball_link_4_rotule_ball_5_parallel_pin_2_x_10_fee063fca0c8b40e46bbc4ffff61d999_3_parallel_pin_2_x_16_da4b7ddbe9d803fe3fbc70f2e822b99b_3",
+      "id": "amazinghand_occ_r_wrist_interface_custom_5e8478453a8d0e89_geom_5",
+      "parentId": "amazinghand_body_r_wrist_interface_custom_5e8478453a8d0e89",
       "name": "parallel pin 2 x 16  da4b7ddbe9d803fe3fbc70f2e822b99b",
       "level": "component",
       "depth": 7,
@@ -6082,8 +6082,8 @@
       }
     },
     {
-      "id": "amazinghand_body_r_wrist_interface_rotule_ball_6",
-      "parentId": "amazinghand_body_r_wrist_interface",
+      "id": "amazinghand_body_r_wrist_interface_rotule_47c19394440eba7f",
+      "parentId": "amazinghand_body_r_wrist_interface_a91ec14549ced6cb",
       "name": "rotule_ball_6",
       "level": "subsystem",
       "depth": 2,
@@ -6112,8 +6112,8 @@
       }
     },
     {
-      "id": "amazinghand_occ_r_wrist_interface_rotule_ball_6_geom_0_rotule_ball",
-      "parentId": "amazinghand_body_r_wrist_interface_rotule_ball_6",
+      "id": "amazinghand_occ_r_wrist_interface_rotule_47c19394440eba7f_geom_0",
+      "parentId": "amazinghand_body_r_wrist_interface_rotule_47c19394440eba7f",
       "name": "rotule ball",
       "level": "component",
       "depth": 3,
@@ -6157,8 +6157,8 @@
       }
     },
     {
-      "id": "amazinghand_occ_r_wrist_interface_rotule_ball_6_geom_1_custom_servo_horn",
-      "parentId": "amazinghand_body_r_wrist_interface_rotule_ball_6",
+      "id": "amazinghand_occ_r_wrist_interface_rotule_47c19394440eba7f_geom_1",
+      "parentId": "amazinghand_body_r_wrist_interface_rotule_47c19394440eba7f",
       "name": "custom servo horn",
       "level": "component",
       "depth": 3,
@@ -6202,8 +6202,8 @@
       }
     },
     {
-      "id": "amazinghand_occ_r_wrist_interface_rotule_ball_6_geom_2_ph_pan_head_screw_m2x0_40_x_10_2803432263e518bbd16bccbbef8784ed",
-      "parentId": "amazinghand_body_r_wrist_interface_rotule_ball_6",
+      "id": "amazinghand_occ_r_wrist_interface_rotule_47c19394440eba7f_geom_2",
+      "parentId": "amazinghand_body_r_wrist_interface_rotule_47c19394440eba7f",
       "name": "ph pan head screw m2x0 40 x 10  2803432263e518bbd16bccbbef8784ed",
       "level": "component",
       "depth": 3,
@@ -6247,8 +6247,8 @@
       }
     },
     {
-      "id": "amazinghand_body_r_wrist_interface_rotule_ball_6_ball_link_5",
-      "parentId": "amazinghand_body_r_wrist_interface_rotule_ball_6",
+      "id": "amazinghand_body_r_wrist_interface_rotule_dfed9128edbaafbd",
+      "parentId": "amazinghand_body_r_wrist_interface_rotule_47c19394440eba7f",
       "name": "ball_link_5",
       "level": "subsystem",
       "depth": 3,
@@ -6277,8 +6277,8 @@
       }
     },
     {
-      "id": "amazinghand_occ_r_wrist_interface_rotule_ball_6_ball_link_5_geom_0_rotule_lever",
-      "parentId": "amazinghand_body_r_wrist_interface_rotule_ball_6_ball_link_5",
+      "id": "amazinghand_occ_r_wrist_interface_rotule_dfed9128edbaafbd_geom_0",
+      "parentId": "amazinghand_body_r_wrist_interface_rotule_dfed9128edbaafbd",
       "name": "rotule lever",
       "level": "component",
       "depth": 4,
@@ -6322,8 +6322,8 @@
       }
     },
     {
-      "id": "amazinghand_occ_r_wrist_interface_rotule_ball_6_ball_link_5_geom_1_rotule_lever",
-      "parentId": "amazinghand_body_r_wrist_interface_rotule_ball_6_ball_link_5",
+      "id": "amazinghand_occ_r_wrist_interface_rotule_dfed9128edbaafbd_geom_1",
+      "parentId": "amazinghand_body_r_wrist_interface_rotule_dfed9128edbaafbd",
       "name": "rotule lever",
       "level": "component",
       "depth": 4,
@@ -6367,8 +6367,8 @@
       }
     },
     {
-      "id": "amazinghand_occ_r_wrist_interface_rotule_ball_6_ball_link_5_geom_2_m2_rod_l18",
-      "parentId": "amazinghand_body_r_wrist_interface_rotule_ball_6_ball_link_5",
+      "id": "amazinghand_occ_r_wrist_interface_rotule_dfed9128edbaafbd_geom_2",
+      "parentId": "amazinghand_body_r_wrist_interface_rotule_dfed9128edbaafbd",
       "name": "m2 rod l18",
       "level": "component",
       "depth": 4,
@@ -6412,8 +6412,8 @@
       }
     },
     {
-      "id": "amazinghand_occ_r_wrist_interface_rotule_ball_6_ball_link_5_geom_3_spacer",
-      "parentId": "amazinghand_body_r_wrist_interface_rotule_ball_6_ball_link_5",
+      "id": "amazinghand_occ_r_wrist_interface_rotule_dfed9128edbaafbd_geom_3",
+      "parentId": "amazinghand_body_r_wrist_interface_rotule_dfed9128edbaafbd",
       "name": "spacer",
       "level": "component",
       "depth": 4,
@@ -6454,8 +6454,8 @@
       }
     },
     {
-      "id": "amazinghand_body_r_wrist_interface_custom_servo_horn_4",
-      "parentId": "amazinghand_body_r_wrist_interface",
+      "id": "amazinghand_body_r_wrist_interface_custom_b14f48e4b6cc3ffe",
+      "parentId": "amazinghand_body_r_wrist_interface_a91ec14549ced6cb",
       "name": "custom_servo_horn_4",
       "level": "subsystem",
       "depth": 2,
@@ -6484,8 +6484,8 @@
       }
     },
     {
-      "id": "amazinghand_occ_r_wrist_interface_custom_servo_horn_4_geom_0_rotule_ball",
-      "parentId": "amazinghand_body_r_wrist_interface_custom_servo_horn_4",
+      "id": "amazinghand_occ_r_wrist_interface_custom_b14f48e4b6cc3ffe_geom_0",
+      "parentId": "amazinghand_body_r_wrist_interface_custom_b14f48e4b6cc3ffe",
       "name": "rotule ball",
       "level": "component",
       "depth": 3,
@@ -6529,8 +6529,8 @@
       }
     },
     {
-      "id": "amazinghand_occ_r_wrist_interface_custom_servo_horn_4_geom_1_custom_servo_horn",
-      "parentId": "amazinghand_body_r_wrist_interface_custom_servo_horn_4",
+      "id": "amazinghand_occ_r_wrist_interface_custom_b14f48e4b6cc3ffe_geom_1",
+      "parentId": "amazinghand_body_r_wrist_interface_custom_b14f48e4b6cc3ffe",
       "name": "custom servo horn",
       "level": "component",
       "depth": 3,
@@ -6574,8 +6574,8 @@
       }
     },
     {
-      "id": "amazinghand_occ_r_wrist_interface_custom_servo_horn_4_geom_2_ph_pan_head_screw_m2x0_40_x_10_2803432263e518bbd16bccbbef8784ed",
-      "parentId": "amazinghand_body_r_wrist_interface_custom_servo_horn_4",
+      "id": "amazinghand_occ_r_wrist_interface_custom_b14f48e4b6cc3ffe_geom_2",
+      "parentId": "amazinghand_body_r_wrist_interface_custom_b14f48e4b6cc3ffe",
       "name": "ph pan head screw m2x0 40 x 10  2803432263e518bbd16bccbbef8784ed",
       "level": "component",
       "depth": 3,
@@ -6619,8 +6619,8 @@
       }
     },
     {
-      "id": "amazinghand_body_r_wrist_interface_custom_servo_horn_4_ball_link_6",
-      "parentId": "amazinghand_body_r_wrist_interface_custom_servo_horn_4",
+      "id": "amazinghand_body_r_wrist_interface_custom_f5450924ac053f0c",
+      "parentId": "amazinghand_body_r_wrist_interface_custom_b14f48e4b6cc3ffe",
       "name": "ball_link_6",
       "level": "subsystem",
       "depth": 3,
@@ -6649,8 +6649,8 @@
       }
     },
     {
-      "id": "amazinghand_occ_r_wrist_interface_custom_servo_horn_4_ball_link_6_geom_0_rotule_lever",
-      "parentId": "amazinghand_body_r_wrist_interface_custom_servo_horn_4_ball_link_6",
+      "id": "amazinghand_occ_r_wrist_interface_custom_f5450924ac053f0c_geom_0",
+      "parentId": "amazinghand_body_r_wrist_interface_custom_f5450924ac053f0c",
       "name": "rotule lever",
       "level": "component",
       "depth": 4,
@@ -6694,8 +6694,8 @@
       }
     },
     {
-      "id": "amazinghand_occ_r_wrist_interface_custom_servo_horn_4_ball_link_6_geom_1_rotule_lever",
-      "parentId": "amazinghand_body_r_wrist_interface_custom_servo_horn_4_ball_link_6",
+      "id": "amazinghand_occ_r_wrist_interface_custom_f5450924ac053f0c_geom_1",
+      "parentId": "amazinghand_body_r_wrist_interface_custom_f5450924ac053f0c",
       "name": "rotule lever",
       "level": "component",
       "depth": 4,
@@ -6739,8 +6739,8 @@
       }
     },
     {
-      "id": "amazinghand_occ_r_wrist_interface_custom_servo_horn_4_ball_link_6_geom_2_m2_rod_l18",
-      "parentId": "amazinghand_body_r_wrist_interface_custom_servo_horn_4_ball_link_6",
+      "id": "amazinghand_occ_r_wrist_interface_custom_f5450924ac053f0c_geom_2",
+      "parentId": "amazinghand_body_r_wrist_interface_custom_f5450924ac053f0c",
       "name": "m2 rod l18",
       "level": "component",
       "depth": 4,
@@ -6784,8 +6784,8 @@
       }
     },
     {
-      "id": "amazinghand_occ_r_wrist_interface_custom_servo_horn_4_ball_link_6_geom_3_spacer",
-      "parentId": "amazinghand_body_r_wrist_interface_custom_servo_horn_4_ball_link_6",
+      "id": "amazinghand_occ_r_wrist_interface_custom_f5450924ac053f0c_geom_3",
+      "parentId": "amazinghand_body_r_wrist_interface_custom_f5450924ac053f0c",
       "name": "spacer",
       "level": "component",
       "depth": 4,
@@ -6826,8 +6826,8 @@
       }
     },
     {
-      "id": "amazinghand_body_r_wrist_interface_custom_servo_horn_4_ball_link_6_rotule_ball_7",
-      "parentId": "amazinghand_body_r_wrist_interface_custom_servo_horn_4_ball_link_6",
+      "id": "amazinghand_body_r_wrist_interface_custom_6099cfde5cd69d4b",
+      "parentId": "amazinghand_body_r_wrist_interface_custom_f5450924ac053f0c",
       "name": "rotule_ball_7",
       "level": "subsystem",
       "depth": 4,
@@ -6856,8 +6856,8 @@
       }
     },
     {
-      "id": "amazinghand_occ_r_wrist_interface_custom_servo_horn_4_ball_link_6_rotule_ball_7_geom_0_rotule_ball",
-      "parentId": "amazinghand_body_r_wrist_interface_custom_servo_horn_4_ball_link_6_rotule_ball_7",
+      "id": "amazinghand_occ_r_wrist_interface_custom_6099cfde5cd69d4b_geom_0",
+      "parentId": "amazinghand_body_r_wrist_interface_custom_6099cfde5cd69d4b",
       "name": "rotule ball",
       "level": "component",
       "depth": 5,
@@ -6901,8 +6901,8 @@
       }
     },
     {
-      "id": "amazinghand_occ_r_wrist_interface_custom_servo_horn_4_ball_link_6_rotule_ball_7_geom_1_link",
-      "parentId": "amazinghand_body_r_wrist_interface_custom_servo_horn_4_ball_link_6_rotule_ball_7",
+      "id": "amazinghand_occ_r_wrist_interface_custom_6099cfde5cd69d4b_geom_1",
+      "parentId": "amazinghand_body_r_wrist_interface_custom_6099cfde5cd69d4b",
       "name": "link",
       "level": "component",
       "depth": 5,
@@ -6943,8 +6943,8 @@
       }
     },
     {
-      "id": "amazinghand_occ_r_wrist_interface_custom_servo_horn_4_ball_link_6_rotule_ball_7_geom_2_ph_pan_head_screw_m2x0_40_x_10_2803432263e518bbd16bccbbef8784ed",
-      "parentId": "amazinghand_body_r_wrist_interface_custom_servo_horn_4_ball_link_6_rotule_ball_7",
+      "id": "amazinghand_occ_r_wrist_interface_custom_6099cfde5cd69d4b_geom_2",
+      "parentId": "amazinghand_body_r_wrist_interface_custom_6099cfde5cd69d4b",
       "name": "ph pan head screw m2x0 40 x 10  2803432263e518bbd16bccbbef8784ed",
       "level": "component",
       "depth": 5,
@@ -6988,8 +6988,8 @@
       }
     },
     {
-      "id": "amazinghand_occ_r_wrist_interface_custom_servo_horn_4_ball_link_6_rotule_ball_7_geom_3_ph_pan_head_screw_m2x0_40_x_10_2803432263e518bbd16bccbbef8784ed",
-      "parentId": "amazinghand_body_r_wrist_interface_custom_servo_horn_4_ball_link_6_rotule_ball_7",
+      "id": "amazinghand_occ_r_wrist_interface_custom_6099cfde5cd69d4b_geom_3",
+      "parentId": "amazinghand_body_r_wrist_interface_custom_6099cfde5cd69d4b",
       "name": "ph pan head screw m2x0 40 x 10  2803432263e518bbd16bccbbef8784ed",
       "level": "component",
       "depth": 5,
@@ -7033,8 +7033,8 @@
       }
     },
     {
-      "id": "amazinghand_occ_r_wrist_interface_custom_servo_horn_4_ball_link_6_rotule_ball_7_geom_4_rotule_ball",
-      "parentId": "amazinghand_body_r_wrist_interface_custom_servo_horn_4_ball_link_6_rotule_ball_7",
+      "id": "amazinghand_occ_r_wrist_interface_custom_6099cfde5cd69d4b_geom_4",
+      "parentId": "amazinghand_body_r_wrist_interface_custom_6099cfde5cd69d4b",
       "name": "rotule ball",
       "level": "component",
       "depth": 5,
@@ -7078,8 +7078,8 @@
       }
     },
     {
-      "id": "amazinghand_body_r_wrist_interface_custom_servo_horn_4_ball_link_6_rotule_ball_7_std00333_plast_tcb_torx_2_5x8_configuration_copy_of_default_4",
-      "parentId": "amazinghand_body_r_wrist_interface_custom_servo_horn_4_ball_link_6_rotule_ball_7",
+      "id": "amazinghand_body_r_wrist_interface_custom_a716e9232506da51",
+      "parentId": "amazinghand_body_r_wrist_interface_custom_6099cfde5cd69d4b",
       "name": "std00333_plast_tcb_torx_2_5x8__configuration_copy_of_default_4",
       "level": "subsystem",
       "depth": 5,
@@ -7108,8 +7108,8 @@
       }
     },
     {
-      "id": "amazinghand_occ_r_wrist_interface_custom_servo_horn_4_ball_link_6_rotule_ball_7_std00333_plast_tcb_torx_2_5x8_configuration_copy_of_default_4_geom_0_parallel_pin_2_x_10_fee063fca0c8b40e46bbc4ffff61d999",
-      "parentId": "amazinghand_body_r_wrist_interface_custom_servo_horn_4_ball_link_6_rotule_ball_7_std00333_plast_tcb_torx_2_5x8_configuration_copy_of_default_4",
+      "id": "amazinghand_occ_r_wrist_interface_custom_a716e9232506da51_geom_0",
+      "parentId": "amazinghand_body_r_wrist_interface_custom_a716e9232506da51",
       "name": "parallel pin 2 x 10  fee063fca0c8b40e46bbc4ffff61d999",
       "level": "component",
       "depth": 6,
@@ -7153,8 +7153,8 @@
       }
     },
     {
-      "id": "amazinghand_occ_r_wrist_interface_custom_servo_horn_4_ball_link_6_rotule_ball_7_std00333_plast_tcb_torx_2_5x8_configuration_copy_of_default_4_geom_1_plain_washer_large_grade_a_m2_5_9a369f0dc77bf9c598cdf3fb468977e5",
-      "parentId": "amazinghand_body_r_wrist_interface_custom_servo_horn_4_ball_link_6_rotule_ball_7_std00333_plast_tcb_torx_2_5x8_configuration_copy_of_default_4",
+      "id": "amazinghand_occ_r_wrist_interface_custom_a716e9232506da51_geom_1",
+      "parentId": "amazinghand_body_r_wrist_interface_custom_a716e9232506da51",
       "name": "plain washer large grade a m2 5  9a369f0dc77bf9c598cdf3fb468977e5",
       "level": "component",
       "depth": 6,
@@ -7198,8 +7198,8 @@
       }
     },
     {
-      "id": "amazinghand_occ_r_wrist_interface_custom_servo_horn_4_ball_link_6_rotule_ball_7_std00333_plast_tcb_torx_2_5x8_configuration_copy_of_default_4_geom_2_gimbal",
-      "parentId": "amazinghand_body_r_wrist_interface_custom_servo_horn_4_ball_link_6_rotule_ball_7_std00333_plast_tcb_torx_2_5x8_configuration_copy_of_default_4",
+      "id": "amazinghand_occ_r_wrist_interface_custom_a716e9232506da51_geom_2",
+      "parentId": "amazinghand_body_r_wrist_interface_custom_a716e9232506da51",
       "name": "gimbal",
       "level": "component",
       "depth": 6,
@@ -7240,8 +7240,8 @@
       }
     },
     {
-      "id": "amazinghand_occ_r_wrist_interface_custom_servo_horn_4_ball_link_6_rotule_ball_7_std00333_plast_tcb_torx_2_5x8_configuration_copy_of_default_4_geom_3_std00333_plast_tcb_torx_2_5x8_configuration_copy_of_default",
-      "parentId": "amazinghand_body_r_wrist_interface_custom_servo_horn_4_ball_link_6_rotule_ball_7_std00333_plast_tcb_torx_2_5x8_configuration_copy_of_default_4",
+      "id": "amazinghand_occ_r_wrist_interface_custom_a716e9232506da51_geom_3",
+      "parentId": "amazinghand_body_r_wrist_interface_custom_a716e9232506da51",
       "name": "std00333 plast tcb torx 2 5x8  configuration copy of default",
       "level": "component",
       "depth": 6,
@@ -7285,8 +7285,8 @@
       }
     },
     {
-      "id": "amazinghand_body_r_wrist_interface_custom_servo_horn_4_ball_link_6_rotule_ball_7_parallel_pin_2_x_10_fee063fca0c8b40e46bbc4ffff61d999_4",
-      "parentId": "amazinghand_body_r_wrist_interface_custom_servo_horn_4_ball_link_6_rotule_ball_7",
+      "id": "amazinghand_body_r_wrist_interface_custom_e1720fa5b26c378e",
+      "parentId": "amazinghand_body_r_wrist_interface_custom_6099cfde5cd69d4b",
       "name": "parallel_pin_2_x_10__fee063fca0c8b40e46bbc4ffff61d999_4",
       "level": "subsystem",
       "depth": 5,
@@ -7315,8 +7315,8 @@
       }
     },
     {
-      "id": "amazinghand_occ_r_wrist_interface_custom_servo_horn_4_ball_link_6_rotule_ball_7_parallel_pin_2_x_10_fee063fca0c8b40e46bbc4ffff61d999_4_geom_0_distal_shell",
-      "parentId": "amazinghand_body_r_wrist_interface_custom_servo_horn_4_ball_link_6_rotule_ball_7_parallel_pin_2_x_10_fee063fca0c8b40e46bbc4ffff61d999_4",
+      "id": "amazinghand_occ_r_wrist_interface_custom_e1720fa5b26c378e_geom_0",
+      "parentId": "amazinghand_body_r_wrist_interface_custom_e1720fa5b26c378e",
       "name": "distal shell",
       "level": "component",
       "depth": 6,
@@ -7357,8 +7357,8 @@
       }
     },
     {
-      "id": "amazinghand_occ_r_wrist_interface_custom_servo_horn_4_ball_link_6_rotule_ball_7_parallel_pin_2_x_10_fee063fca0c8b40e46bbc4ffff61d999_4_geom_1_std00447_thermoplastique_m2_5x6_configuration_default",
-      "parentId": "amazinghand_body_r_wrist_interface_custom_servo_horn_4_ball_link_6_rotule_ball_7_parallel_pin_2_x_10_fee063fca0c8b40e46bbc4ffff61d999_4",
+      "id": "amazinghand_occ_r_wrist_interface_custom_e1720fa5b26c378e_geom_1",
+      "parentId": "amazinghand_body_r_wrist_interface_custom_e1720fa5b26c378e",
       "name": "std00447 thermoplastique m2 5x6  configuration default",
       "level": "component",
       "depth": 6,
@@ -7402,8 +7402,8 @@
       }
     },
     {
-      "id": "amazinghand_occ_r_wrist_interface_custom_servo_horn_4_ball_link_6_rotule_ball_7_parallel_pin_2_x_10_fee063fca0c8b40e46bbc4ffff61d999_4_geom_2_parallel_pin_2_x_10_fee063fca0c8b40e46bbc4ffff61d999",
-      "parentId": "amazinghand_body_r_wrist_interface_custom_servo_horn_4_ball_link_6_rotule_ball_7_parallel_pin_2_x_10_fee063fca0c8b40e46bbc4ffff61d999_4",
+      "id": "amazinghand_occ_r_wrist_interface_custom_e1720fa5b26c378e_geom_2",
+      "parentId": "amazinghand_body_r_wrist_interface_custom_e1720fa5b26c378e",
       "name": "parallel pin 2 x 10  fee063fca0c8b40e46bbc4ffff61d999",
       "level": "component",
       "depth": 6,
@@ -7447,8 +7447,8 @@
       }
     },
     {
-      "id": "amazinghand_occ_r_wrist_interface_custom_servo_horn_4_ball_link_6_rotule_ball_7_parallel_pin_2_x_10_fee063fca0c8b40e46bbc4ffff61d999_4_geom_3_distal",
-      "parentId": "amazinghand_body_r_wrist_interface_custom_servo_horn_4_ball_link_6_rotule_ball_7_parallel_pin_2_x_10_fee063fca0c8b40e46bbc4ffff61d999_4",
+      "id": "amazinghand_occ_r_wrist_interface_custom_e1720fa5b26c378e_geom_3",
+      "parentId": "amazinghand_body_r_wrist_interface_custom_e1720fa5b26c378e",
       "name": "distal",
       "level": "component",
       "depth": 6,
@@ -7489,8 +7489,8 @@
       }
     },
     {
-      "id": "amazinghand_occ_r_wrist_interface_custom_servo_horn_4_ball_link_6_rotule_ball_7_parallel_pin_2_x_10_fee063fca0c8b40e46bbc4ffff61d999_4_geom_4_std00447_thermoplastique_m2_5x6_configuration_default",
-      "parentId": "amazinghand_body_r_wrist_interface_custom_servo_horn_4_ball_link_6_rotule_ball_7_parallel_pin_2_x_10_fee063fca0c8b40e46bbc4ffff61d999_4",
+      "id": "amazinghand_occ_r_wrist_interface_custom_e1720fa5b26c378e_geom_4",
+      "parentId": "amazinghand_body_r_wrist_interface_custom_e1720fa5b26c378e",
       "name": "std00447 thermoplastique m2 5x6  configuration default",
       "level": "component",
       "depth": 6,
@@ -7534,8 +7534,8 @@
       }
     },
     {
-      "id": "amazinghand_body_r_wrist_interface_custom_servo_horn_4_ball_link_6_rotule_ball_7_parallel_pin_2_x_10_fee063fca0c8b40e46bbc4ffff61d999_4_parallel_pin_2_x_16_da4b7ddbe9d803fe3fbc70f2e822b99b_4",
-      "parentId": "amazinghand_body_r_wrist_interface_custom_servo_horn_4_ball_link_6_rotule_ball_7_parallel_pin_2_x_10_fee063fca0c8b40e46bbc4ffff61d999_4",
+      "id": "amazinghand_body_r_wrist_interface_custom_603428fd62fdd6b3",
+      "parentId": "amazinghand_body_r_wrist_interface_custom_e1720fa5b26c378e",
       "name": "parallel_pin_2_x_16__da4b7ddbe9d803fe3fbc70f2e822b99b_4",
       "level": "subsystem",
       "depth": 6,
@@ -7564,8 +7564,8 @@
       }
     },
     {
-      "id": "amazinghand_occ_r_wrist_interface_custom_servo_horn_4_ball_link_6_rotule_ball_7_parallel_pin_2_x_10_fee063fca0c8b40e46bbc4ffff61d999_4_parallel_pin_2_x_16_da4b7ddbe9d803fe3fbc70f2e822b99b_4_geom_0_std00447_thermoplastique_m2_5x6_configuration_default",
-      "parentId": "amazinghand_body_r_wrist_interface_custom_servo_horn_4_ball_link_6_rotule_ball_7_parallel_pin_2_x_10_fee063fca0c8b40e46bbc4ffff61d999_4_parallel_pin_2_x_16_da4b7ddbe9d803fe3fbc70f2e822b99b_4",
+      "id": "amazinghand_occ_r_wrist_interface_custom_603428fd62fdd6b3_geom_0",
+      "parentId": "amazinghand_body_r_wrist_interface_custom_603428fd62fdd6b3",
       "name": "std00447 thermoplastique m2 5x6  configuration default",
       "level": "component",
       "depth": 7,
@@ -7609,8 +7609,8 @@
       }
     },
     {
-      "id": "amazinghand_occ_r_wrist_interface_custom_servo_horn_4_ball_link_6_rotule_ball_7_parallel_pin_2_x_10_fee063fca0c8b40e46bbc4ffff61d999_4_parallel_pin_2_x_16_da4b7ddbe9d803fe3fbc70f2e822b99b_4_geom_1_parallel_pin_2_x_16_da4b7ddbe9d803fe3fbc70f2e822b99b",
-      "parentId": "amazinghand_body_r_wrist_interface_custom_servo_horn_4_ball_link_6_rotule_ball_7_parallel_pin_2_x_10_fee063fca0c8b40e46bbc4ffff61d999_4_parallel_pin_2_x_16_da4b7ddbe9d803fe3fbc70f2e822b99b_4",
+      "id": "amazinghand_occ_r_wrist_interface_custom_603428fd62fdd6b3_geom_1",
+      "parentId": "amazinghand_body_r_wrist_interface_custom_603428fd62fdd6b3",
       "name": "parallel pin 2 x 16  da4b7ddbe9d803fe3fbc70f2e822b99b",
       "level": "component",
       "depth": 7,
@@ -7654,8 +7654,8 @@
       }
     },
     {
-      "id": "amazinghand_occ_r_wrist_interface_custom_servo_horn_4_ball_link_6_rotule_ball_7_parallel_pin_2_x_10_fee063fca0c8b40e46bbc4ffff61d999_4_parallel_pin_2_x_16_da4b7ddbe9d803fe3fbc70f2e822b99b_4_geom_2_parallel_pin_2_x_16_da4b7ddbe9d803fe3fbc70f2e822b99b",
-      "parentId": "amazinghand_body_r_wrist_interface_custom_servo_horn_4_ball_link_6_rotule_ball_7_parallel_pin_2_x_10_fee063fca0c8b40e46bbc4ffff61d999_4_parallel_pin_2_x_16_da4b7ddbe9d803fe3fbc70f2e822b99b_4",
+      "id": "amazinghand_occ_r_wrist_interface_custom_603428fd62fdd6b3_geom_2",
+      "parentId": "amazinghand_body_r_wrist_interface_custom_603428fd62fdd6b3",
       "name": "parallel pin 2 x 16  da4b7ddbe9d803fe3fbc70f2e822b99b",
       "level": "component",
       "depth": 7,
@@ -7699,8 +7699,8 @@
       }
     },
     {
-      "id": "amazinghand_occ_r_wrist_interface_custom_servo_horn_4_ball_link_6_rotule_ball_7_parallel_pin_2_x_10_fee063fca0c8b40e46bbc4ffff61d999_4_parallel_pin_2_x_16_da4b7ddbe9d803fe3fbc70f2e822b99b_4_geom_3_proximal_shell",
-      "parentId": "amazinghand_body_r_wrist_interface_custom_servo_horn_4_ball_link_6_rotule_ball_7_parallel_pin_2_x_10_fee063fca0c8b40e46bbc4ffff61d999_4_parallel_pin_2_x_16_da4b7ddbe9d803fe3fbc70f2e822b99b_4",
+      "id": "amazinghand_occ_r_wrist_interface_custom_603428fd62fdd6b3_geom_3",
+      "parentId": "amazinghand_body_r_wrist_interface_custom_603428fd62fdd6b3",
       "name": "proximal shell",
       "level": "component",
       "depth": 7,
@@ -7741,8 +7741,8 @@
       }
     },
     {
-      "id": "amazinghand_occ_r_wrist_interface_custom_servo_horn_4_ball_link_6_rotule_ball_7_parallel_pin_2_x_10_fee063fca0c8b40e46bbc4ffff61d999_4_parallel_pin_2_x_16_da4b7ddbe9d803fe3fbc70f2e822b99b_4_geom_4_proximal",
-      "parentId": "amazinghand_body_r_wrist_interface_custom_servo_horn_4_ball_link_6_rotule_ball_7_parallel_pin_2_x_10_fee063fca0c8b40e46bbc4ffff61d999_4_parallel_pin_2_x_16_da4b7ddbe9d803fe3fbc70f2e822b99b_4",
+      "id": "amazinghand_occ_r_wrist_interface_custom_603428fd62fdd6b3_geom_4",
+      "parentId": "amazinghand_body_r_wrist_interface_custom_603428fd62fdd6b3",
       "name": "proximal",
       "level": "component",
       "depth": 7,
@@ -7783,8 +7783,8 @@
       }
     },
     {
-      "id": "amazinghand_occ_r_wrist_interface_custom_servo_horn_4_ball_link_6_rotule_ball_7_parallel_pin_2_x_10_fee063fca0c8b40e46bbc4ffff61d999_4_parallel_pin_2_x_16_da4b7ddbe9d803fe3fbc70f2e822b99b_4_geom_5_std00447_thermoplastique_m2_5x6_configuration_default",
-      "parentId": "amazinghand_body_r_wrist_interface_custom_servo_horn_4_ball_link_6_rotule_ball_7_parallel_pin_2_x_10_fee063fca0c8b40e46bbc4ffff61d999_4_parallel_pin_2_x_16_da4b7ddbe9d803fe3fbc70f2e822b99b_4",
+      "id": "amazinghand_occ_r_wrist_interface_custom_603428fd62fdd6b3_geom_5",
+      "parentId": "amazinghand_body_r_wrist_interface_custom_603428fd62fdd6b3",
       "name": "std00447 thermoplastique m2 5x6  configuration default",
       "level": "component",
       "depth": 7,
@@ -7828,8 +7828,8 @@
       }
     },
     {
-      "id": "amazinghand_body_r_wrist_interface_rotule_ball_8",
-      "parentId": "amazinghand_body_r_wrist_interface",
+      "id": "amazinghand_body_r_wrist_interface_rotule_f271e3bd12b41d34",
+      "parentId": "amazinghand_body_r_wrist_interface_a91ec14549ced6cb",
       "name": "rotule_ball_8",
       "level": "subsystem",
       "depth": 2,
@@ -7858,8 +7858,8 @@
       }
     },
     {
-      "id": "amazinghand_occ_r_wrist_interface_rotule_ball_8_geom_0_ph_pan_head_screw_m2x0_40_x_10_2803432263e518bbd16bccbbef8784ed",
-      "parentId": "amazinghand_body_r_wrist_interface_rotule_ball_8",
+      "id": "amazinghand_occ_r_wrist_interface_rotule_f271e3bd12b41d34_geom_0",
+      "parentId": "amazinghand_body_r_wrist_interface_rotule_f271e3bd12b41d34",
       "name": "ph pan head screw m2x0 40 x 10  2803432263e518bbd16bccbbef8784ed",
       "level": "component",
       "depth": 3,
@@ -7903,8 +7903,8 @@
       }
     },
     {
-      "id": "amazinghand_occ_r_wrist_interface_rotule_ball_8_geom_1_rotule_ball",
-      "parentId": "amazinghand_body_r_wrist_interface_rotule_ball_8",
+      "id": "amazinghand_occ_r_wrist_interface_rotule_f271e3bd12b41d34_geom_1",
+      "parentId": "amazinghand_body_r_wrist_interface_rotule_f271e3bd12b41d34",
       "name": "rotule ball",
       "level": "component",
       "depth": 3,
@@ -7948,8 +7948,8 @@
       }
     },
     {
-      "id": "amazinghand_occ_r_wrist_interface_rotule_ball_8_geom_2_custom_servo_horn",
-      "parentId": "amazinghand_body_r_wrist_interface_rotule_ball_8",
+      "id": "amazinghand_occ_r_wrist_interface_rotule_f271e3bd12b41d34_geom_2",
+      "parentId": "amazinghand_body_r_wrist_interface_rotule_f271e3bd12b41d34",
       "name": "custom servo horn",
       "level": "component",
       "depth": 3,
@@ -7993,8 +7993,8 @@
       }
     },
     {
-      "id": "amazinghand_body_r_wrist_interface_rotule_ball_8_ball_link_7",
-      "parentId": "amazinghand_body_r_wrist_interface_rotule_ball_8",
+      "id": "amazinghand_body_r_wrist_interface_rotule_30acc14b226ff696",
+      "parentId": "amazinghand_body_r_wrist_interface_rotule_f271e3bd12b41d34",
       "name": "ball_link_7",
       "level": "subsystem",
       "depth": 3,
@@ -8023,8 +8023,8 @@
       }
     },
     {
-      "id": "amazinghand_occ_r_wrist_interface_rotule_ball_8_ball_link_7_geom_0_rotule_lever",
-      "parentId": "amazinghand_body_r_wrist_interface_rotule_ball_8_ball_link_7",
+      "id": "amazinghand_occ_r_wrist_interface_rotule_30acc14b226ff696_geom_0",
+      "parentId": "amazinghand_body_r_wrist_interface_rotule_30acc14b226ff696",
       "name": "rotule lever",
       "level": "component",
       "depth": 4,
@@ -8068,8 +8068,8 @@
       }
     },
     {
-      "id": "amazinghand_occ_r_wrist_interface_rotule_ball_8_ball_link_7_geom_1_rotule_lever",
-      "parentId": "amazinghand_body_r_wrist_interface_rotule_ball_8_ball_link_7",
+      "id": "amazinghand_occ_r_wrist_interface_rotule_30acc14b226ff696_geom_1",
+      "parentId": "amazinghand_body_r_wrist_interface_rotule_30acc14b226ff696",
       "name": "rotule lever",
       "level": "component",
       "depth": 4,
@@ -8113,8 +8113,8 @@
       }
     },
     {
-      "id": "amazinghand_occ_r_wrist_interface_rotule_ball_8_ball_link_7_geom_2_m2_rod_l18",
-      "parentId": "amazinghand_body_r_wrist_interface_rotule_ball_8_ball_link_7",
+      "id": "amazinghand_occ_r_wrist_interface_rotule_30acc14b226ff696_geom_2",
+      "parentId": "amazinghand_body_r_wrist_interface_rotule_30acc14b226ff696",
       "name": "m2 rod l18",
       "level": "component",
       "depth": 4,
@@ -8158,8 +8158,8 @@
       }
     },
     {
-      "id": "amazinghand_occ_r_wrist_interface_rotule_ball_8_ball_link_7_geom_3_spacer",
-      "parentId": "amazinghand_body_r_wrist_interface_rotule_ball_8_ball_link_7",
+      "id": "amazinghand_occ_r_wrist_interface_rotule_30acc14b226ff696_geom_3",
+      "parentId": "amazinghand_body_r_wrist_interface_rotule_30acc14b226ff696",
       "name": "spacer",
       "level": "component",
       "depth": 4,
