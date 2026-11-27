@@ -1283,7 +1283,10 @@ export function AssemblyScene({
           <div>
             <a
               href={
-                assembly.nodes.find((node) => node.id === assembly.rootNodeId)?.provenance.sourceUrl
+                assembly.archetypeId === 'amazinghand_v1'
+                  ? AMAZING_HAND_SOURCE_PRESENTATION.assemblyGuideUrl
+                  : assembly.nodes.find((node) => node.id === assembly.rootNodeId)?.provenance
+                      .sourceUrl
               }>
               {assembly.archetypeId === 'amazinghand_v1'
                 ? AMAZING_HAND_SOURCE_PRESENTATION.attribution
@@ -1292,6 +1295,17 @@ export function AssemblyScene({
                   : 'Poppy project and authors · CC-BY-SA-4.0 · Official source STEP'}
             </a>
           </div>
+          {assembly.archetypeId === 'amazinghand_v1' ? (
+            <div>
+              <a
+                href={
+                  assembly.nodes.find((node) => node.id === assembly.rootNodeId)?.provenance
+                    .sourceUrl
+                }>
+                Pinned right-hand MJCF placements
+              </a>
+            </div>
+          ) : null}
           {assembly.nodes.map((node) =>
             node.geometry?.kind === 'visual_only' ? (
               <div key={node.id}>
@@ -1463,26 +1477,26 @@ export function AssemblyScene({
         className={classes.hudBar}
         role="group"
         aria-label={
-          assembly.archetypeId === 'amazinghand_v1'
-            ? 'Parts inspection controls'
-            : 'Assembly controls'
+          assembly.archetypeId === 'amazinghand_v1' ? 'Assembly controls' : 'Assembly controls'
         }>
         <button
           type="button"
           className={classes.explodeButton}
           disabled={!supportsExplode}
-          title={supportsExplode ? undefined : 'Source assembly has no verified explode offsets'}
+          title={
+            supportsExplode
+              ? assembly.archetypeId === 'amazinghand_v1'
+                ? 'Explode for visual inspection'
+                : undefined
+              : 'Source assembly has no verified explode offsets'
+          }
           aria-pressed={state.explodeFactor > 0.001}
           onClick={() => {
             interruptPlayback();
             onToggleExplodePreset();
           }}>
           <HudIcon kind="explode" />
-          {assembly.archetypeId === 'amazinghand_v1'
-            ? `Spread parts (${explodePercent}%)`
-            : supportsExplode
-              ? `Explode (${explodePercent}%)`
-              : 'Explode unavailable'}
+          {supportsExplode ? `Explode (${explodePercent}%)` : 'Explode unavailable'}
         </button>
         <input
           type="range"

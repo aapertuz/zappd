@@ -3,18 +3,29 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import math
+import struct
 import urllib.request
+import xml.etree.ElementTree as ET
 import zipfile
 from pathlib import Path, PurePosixPath
 from typing import Any
 
+import numpy as np
+from OCP.BRep import BRep_Tool
+from OCP.BRepBuilderAPI import BRepBuilderAPI_Transform
 from OCP.BRepCheck import BRepCheck_Analyzer
+from OCP.BRepMesh import BRepMesh_IncrementalMesh
+from OCP.Bnd import Bnd_Box
+from OCP.BRepBndLib import BRepBndLib
 from OCP.IFSelect import IFSelect_RetDone
-from OCP.STEPControl import STEPControl_Reader
+from OCP.STEPControl import STEPControl_AsIs, STEPControl_Reader, STEPControl_Writer
 from OCP.TopAbs import TopAbs_FACE, TopAbs_SOLID
 from OCP.TopExp import TopExp_Explorer
+from OCP.TopoDS import TopoDS
+from OCP.gp import gp_Trsf
 
-from ingest_upstream_catalog import center_and_write_step, exact_bounds_mm
+from ingest_upstream_catalog import center_and_write_step
 
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
@@ -26,27 +37,51 @@ SOURCE_RAW_BASE = f"https://raw.githubusercontent.com/pollen-robotics/AmazingHan
 SOURCE_ARCHIVE_URL = f"https://github.com/pollen-robotics/AmazingHand/archive/{SOURCE_COMMIT}.zip"
 SOURCE_ARCHIVE_SHA256 = "0a4ddf6ad476f4f9329d728c59a7f0a5065e914c8da7b61ebb3c109a36430573"
 SOURCE_LICENSE = "CC-BY-4.0"
+SOURCE_SOFTWARE_LICENSE = "Apache-2.0"
 SOURCE_NAME = f"Pollen Robotics, AmazingHand at {SOURCE_COMMIT}"
+MJCF_PATH = "Demo/AHSimulation/AHSimulation/AH_Right/mjcf/robot.xml"
+KEYFRAME_PATH = "Demo/AHSimulation/AHSimulation/AH_Right/mjcf/keyframes.xml"
+ASSET_DIRECTORY = "Demo/AHSimulation/AHSimulation/AH_Right/mjcf/assets"
 SOURCE_STEP_PREFIX = "cad/step/"
-EXPECTED_STEP_COUNT = 20
+ROOT_ID = "amazinghand_right_hand"
 CATALOG_PATH = REPO_ROOT / "src" / "shared" / "domain" / "data" / "amazinghand_v1.json"
-ROOT_ID = "amazinghand_source_parts"
-GROUPS = {
-    "hand_base": ("amazinghand_group_hand_base", "Base and wrist interfaces"),
-    "hand_frame": ("amazinghand_group_hand_frame", "Hand plates and shells"),
-    "finger_parts": ("amazinghand_group_finger_parts", "Finger parts"),
-    "linkage_parts": ("amazinghand_group_linkage_parts", "Linkage parts"),
-    "other_parts": ("amazinghand_group_other_parts", "Other STEP parts"),
-}
+APP_AXIS = np.array(
+    [[1.0, 0.0, 0.0, 0.0], [0.0, 0.0, 1.0, 0.0], [0.0, -1.0, 0.0, 0.0], [0.0, 0.0, 0.0, 1.0]],
+    dtype=np.float64,
+)
 COLOR_BY_CATEGORY = {
-    "hand_base": "#64748b",
-    "hand_frame": "#4f87a8",
-    "finger_parts": "#668c87",
-    "linkage_parts": "#aa8751",
-    "other_parts": "#777989",
+    "hand_base": "#596c82",
+    "hand_frame": "#337994",
+    "finger_parts": "#4f7669",
+    "linkage_parts": "#a77a37",
+    "actuator": "#63697b",
 }
-LAYOUT_COLUMNS = 4
-LAYOUT_GAP_MM = 24.0
+MESH_TO_STEP = {
+    "distal": "Amazing Hand Parts - Distal.step",
+    "distal_shell": "Amazing Hand Parts - Distal_Shell.step",
+    "finger_frame_1": "Amazing Hand Parts - Finger_Frame-1.step",
+    "finger_frame_2": "Amazing Hand Parts - Finger_Frame-2.step",
+    "gimbal": "Amazing Hand Parts - Gimbal.step",
+    "link": "Amazing Hand Parts - Link.step",
+    "proximal": "Amazing Hand Parts - Proximal.step",
+    "proximal_shell": "Amazing Hand Parts - Proximal_Shell.step",
+    "r_hand_plate": "Amazing Hand Parts - R-Hand_Plate.step",
+    "r_wrist_interface": "Amazing Hand Parts - R-Wrist_Interface.step",
+    "spacer": "BallJoint_Rod - Spacer.step",
+}
+MESH_CATEGORY = {
+    "r_wrist_interface": "hand_base",
+    "r_hand_plate": "hand_frame",
+    "finger_frame_1": "hand_frame",
+    "finger_frame_2": "hand_frame",
+    "proximal": "finger_parts",
+    "proximal_shell": "finger_parts",
+    "distal": "finger_parts",
+    "distal_shell": "finger_parts",
+    "gimbal": "finger_parts",
+    "link": "linkage_parts",
+    "spacer": "linkage_parts",
+}
 
 
 def _sha256(payload: bytes) -> str:
@@ -80,108 +115,93 @@ def _read_source_shape(source_bytes: bytes, source_name: str) -> tuple[Any, int,
             raise ValueError(f"Cannot read upstream STEP file {source_name}")
         reader.TransferRoots()
         shape = reader.OneShape()
-    faces = TopExp_Explorer(shape, TopAbs_FACE)
     face_count = 0
+    faces = TopExp_Explorer(shape, TopAbs_FACE)
     while faces.More():
         face_count += 1
         faces.Next()
-    solids = TopExp_Explorer(shape, TopAbs_SOLID)
     solid_count = 0
+    solids = TopExp_Explorer(shape, TopAbs_SOLID)
     while solids.More():
         solid_count += 1
         solids.Next()
     return shape, face_count, solid_count, BRepCheck_Analyzer(shape).IsValid()
 
 
-def _category_for_source(source_name: str) -> str:
-    name = source_name.casefold()
-    if "base" in name or "wrist_interface" in name or "so-arm_interface" in name:
-        return "hand_base"
-    if "shell" in name or "hand_plate" in name:
-        return "hand_frame"
-    if "proximal" in name or "distal" in name or "finger_frame" in name:
-        return "finger_parts"
-    if "link" in name or "gimbal" in name or "balljoint" in name:
-        return "linkage_parts"
-    return "other_parts"
+def _quaternion_matrix(value: str | None) -> np.ndarray:
+    quaternion = np.array([1.0, 0.0, 0.0, 0.0], dtype=np.float64)
+    if value is not None:
+        quaternion = np.fromstring(value, sep=" ", dtype=np.float64)
+    if len(quaternion) != 4 or not np.isfinite(quaternion).all():
+        raise ValueError(f"Invalid MJCF quaternion: {value}")
+    magnitude = float(np.linalg.norm(quaternion))
+    if magnitude < 1e-12:
+        raise ValueError(f"Zero-length MJCF quaternion: {value}")
+    w, x, y, z = quaternion / magnitude
+    matrix = np.eye(4, dtype=np.float64)
+    matrix[:3, :3] = [
+        [1 - 2 * (y * y + z * z), 2 * (x * y - z * w), 2 * (x * z + y * w)],
+        [2 * (x * y + z * w), 1 - 2 * (x * x + z * z), 2 * (y * z - x * w)],
+        [2 * (x * z - y * w), 2 * (y * z + x * w), 1 - 2 * (x * x + y * y)],
+    ]
+    return matrix
 
 
-def _inspection_positions(
-    source_parts: list[dict[str, Any]],
-) -> dict[str, list[float]]:
-    positions: dict[str, list[float]] = {}
-    parts_by_category = {
-        category: [part for part in source_parts if part["category"] == category]
-        for category in GROUPS
-    }
-    group_cursor_z_mm = 0.0
-    for category in GROUPS:
-        parts = parts_by_category[category]
-        if not parts:
-            continue
-        row_heights = [
-            max(part["dimensionsMm"][1] for part in parts[row:row + LAYOUT_COLUMNS])
-            for row in range(0, len(parts), LAYOUT_COLUMNS)
-        ]
-        group_height = sum(row_heights) + LAYOUT_GAP_MM * max(len(row_heights) - 1, 0)
-        row_z = group_cursor_z_mm - group_height / 2
-        for row_index, row_start in enumerate(range(0, len(parts), LAYOUT_COLUMNS)):
-            row_parts = parts[row_start:row_start + LAYOUT_COLUMNS]
-            row_width = sum(part["dimensionsMm"][0] for part in row_parts)
-            row_width += LAYOUT_GAP_MM * max(len(row_parts) - 1, 0)
-            cursor_x = -row_width / 2
-            row_height = row_heights[row_index]
-            for part in row_parts:
-                width_mm, height_mm, _ = part["dimensionsMm"]
-                positions[part["id"]] = [
-                    round((cursor_x + width_mm / 2) / 1000, 6),
-                    0.0,
-                    round((row_z + row_height / 2) / 1000, 6),
-                ]
-                cursor_x += width_mm + LAYOUT_GAP_MM
-            row_z += row_height + LAYOUT_GAP_MM
-        group_cursor_z_mm -= group_height + LAYOUT_GAP_MM * 2
-    return positions
+def _translation_matrix(value: str | None) -> np.ndarray:
+    matrix = np.eye(4, dtype=np.float64)
+    if value is not None:
+        translation = np.fromstring(value, sep=" ", dtype=np.float64)
+        if len(translation) != 3 or not np.isfinite(translation).all():
+            raise ValueError(f"Invalid MJCF position: {value}")
+        matrix[:3, 3] = translation
+    return matrix
 
 
-def _set_inspection_bounds(
-    nodes: list[dict[str, Any]],
-    positions: dict[str, list[float]],
-) -> None:
-    by_id = {node["id"]: node for node in nodes}
-    parts_by_category = {
-        category: [
-            node
-            for node in nodes
-            if node["level"] == "component" and node["category"] == category
-        ]
-        for category in GROUPS
-    }
-
-    def apply_bounds(target: dict[str, Any], parts: list[dict[str, Any]]) -> None:
-        mins = [float("inf"), float("inf"), float("inf")]
-        maxs = [float("-inf"), float("-inf"), float("-inf")]
-        for part in parts:
-            center = positions[part["id"]]
-            for axis in range(3):
-                half_extent = part["dimensionsMm"][axis] / 2000
-                mins[axis] = min(mins[axis], center[axis] - half_extent)
-                maxs[axis] = max(maxs[axis], center[axis] + half_extent)
-        target["restPositionMeters"] = [
-            round((mins[axis] + maxs[axis]) / 2, 6) for axis in range(3)
-        ]
-        target["dimensionsMm"] = [
-            round((maxs[axis] - mins[axis]) * 1000, 2) for axis in range(3)
-        ]
-
-    for category, (group_id, _) in GROUPS.items():
-        if not parts_by_category[category]:
-            continue
-        apply_bounds(by_id[group_id], parts_by_category[category])
-    apply_bounds(by_id[ROOT_ID], [part for parts in parts_by_category.values() for part in parts])
+def _stl_triangles(payload: bytes, source_name: str) -> tuple[np.ndarray, np.ndarray]:
+    if len(payload) < 84:
+        raise ValueError(f"Invalid STL source mesh {source_name}")
+    triangle_count = struct.unpack_from("<I", payload, 80)[0]
+    if len(payload) != 84 + triangle_count * 50:
+        raise ValueError(f"Unsupported non-binary STL source mesh {source_name}")
+    record = np.dtype([("normal", "<f4", (3,)), ("vertices", "<f4", (3, 3)), ("attribute", "<u2")])
+    triangles = np.frombuffer(payload, dtype=record, offset=84)
+    vertices = triangles["vertices"].reshape((-1, 3)).astype(np.float64)
+    normals = np.repeat(triangles["normal"], 3, axis=0).astype(np.float64)
+    if not np.isfinite(vertices).all() or not np.isfinite(normals).all():
+        raise ValueError(f"Nonfinite STL source mesh {source_name}")
+    return vertices, normals
 
 
-def _group_node(
+def _step_transform(matrix_meters: np.ndarray) -> Any:
+    rotation = matrix_meters[:3, :3]
+    translation_mm = matrix_meters[:3, 3] * 1000.0
+    transform = gp_Trsf()
+    transform.SetValues(
+        rotation[0, 0], rotation[0, 1], rotation[0, 2], translation_mm[0],
+        rotation[1, 0], rotation[1, 1], rotation[1, 2], translation_mm[1],
+        rotation[2, 0], rotation[2, 1], rotation[2, 2], translation_mm[2],
+    )
+    return transform
+
+
+def _shape_bounds_mm(shape: Any) -> tuple[np.ndarray, np.ndarray]:
+    box = Bnd_Box()
+    BRepBndLib.AddOptimal_s(shape, box, False, False)
+    box.SetGap(0.0)
+    low = box.CornerMin()
+    high = box.CornerMax()
+    return np.array([low.X(), low.Y(), low.Z()]), np.array([high.X(), high.Y(), high.Z()])
+
+
+def _matrix_record(matrix: np.ndarray) -> str:
+    return ",".join(f"{value:.12g}" for value in matrix.reshape(-1))
+
+
+def _source_url(path: str) -> str:
+    return f"{SOURCE_RAW_BASE}/{path.replace(' ', '%20')}"
+
+
+def _node(
     node_id: str,
     parent_id: str | None,
     name: str,
@@ -190,7 +210,10 @@ def _group_node(
     category: str,
     source_path: str,
     source_sha256: str,
-    source_license: str,
+    rest_position: np.ndarray,
+    dimensions_mm: np.ndarray,
+    geometry: dict[str, Any],
+    specifications: dict[str, Any],
 ) -> dict[str, Any]:
     return {
         "id": node_id,
@@ -200,25 +223,39 @@ def _group_node(
         "depth": depth,
         "category": category,
         "colorHex": COLOR_BY_CATEGORY.get(category, "#64748b"),
-        "dimensionsMm": [0.0, 0.0, 0.0],
-        "restPositionMeters": [0.0, 0.0, 0.0],
+        "dimensionsMm": [round(float(value), 2) for value in dimensions_mm],
+        "restPositionMeters": [round(float(value), 6) for value in rest_position],
         "explodeDirection": [0.0, 0.0, 0.0],
         "explodeDistanceMeters": 0.0,
         "materialHint": "unspecified",
         "origin": "open_step_catalog",
-        "spdxLicense": source_license,
-        "sourceUrl": f"{SOURCE_RAW_BASE}/{source_path}",
+        "spdxLicense": SOURCE_LICENSE,
+        "sourceUrl": _source_url(source_path),
         "sourceName": SOURCE_NAME,
         "stepFixtureName": None,
-        "geometry": {"kind": "assembly"},
+        "geometry": geometry,
         "specifications": {
             "sourceSha256": source_sha256,
             "sourceOccurrencePath": source_path,
             "engineeringValidation": "Not established by source import",
-            "geometryStatus": "assembly",
-            "sourceCoordinateFrame": "source_step_z_up_millimeters",
+            "geometryStatus": geometry["kind"],
+            "sourceCoordinateFrame": "mjcf_z_up_meters_to_app_y_up_meters",
+            **specifications,
         },
     }
+
+
+def _body_slug(path: str) -> str:
+    return "_".join(
+        "_".join("".join(char.lower() if char.isalnum() else " " for char in part).split())
+        for part in path.split("/")
+    )
+
+
+def _bbox_from_points(points: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+    if points.ndim != 2 or points.shape[1] != 3 or len(points) == 0:
+        raise ValueError("Expected nonempty three-dimensional mesh points")
+    return points.min(axis=0), points.max(axis=0)
 
 
 def _build_catalog_from_archive(archive_path: Path) -> dict[str, Any]:
@@ -230,8 +267,7 @@ def _build_catalog_from_archive(archive_path: Path) -> dict[str, Any]:
 
     archive, prefix = _read_archive(archive_path)
     try:
-        readme_path = "README.md"
-        readme_bytes = archive.read(f"{prefix}{readme_path}")
+        readme_bytes = archive.read(f"{prefix}README.md")
         readme = readme_bytes.decode("utf-8")
         if "Creative Commons Attribution 4.0 International License" not in readme:
             raise ValueError("AmazingHand source does not declare the expected mechanical design license")
@@ -239,136 +275,236 @@ def _build_catalog_from_archive(archive_path: Path) -> dict[str, Any]:
         if b"Apache License" not in license_bytes or b"Version 2.0" not in license_bytes:
             raise ValueError("AmazingHand source archive does not contain the expected software license")
 
-        step_members = sorted(
-            member
+        robot_path = f"{prefix}{MJCF_PATH}"
+        robot_bytes = archive.read(robot_path)
+        robot = ET.fromstring(robot_bytes)
+        visual_assets: dict[str, str] = {}
+        for mesh in robot.findall("./asset/mesh"):
+            file_path = mesh.get("file")
+            if file_path is None or Path(file_path).suffix.casefold() != ".stl":
+                continue
+            mesh_name = mesh.get("name") or Path(file_path).stem
+            if mesh_name in visual_assets:
+                raise ValueError(f"Duplicate AmazingHand MJCF mesh name: {mesh_name}")
+            visual_assets[mesh_name] = f"{ASSET_DIRECTORY}/{file_path}"
+
+        source_steps = {
+            member[len(prefix):]: member
             for member in archive.namelist()
             if member.startswith(f"{prefix}{SOURCE_STEP_PREFIX}") and member.lower().endswith(".step")
-        )
-        if len(step_members) != EXPECTED_STEP_COUNT:
-            raise ValueError(f"Expected {EXPECTED_STEP_COUNT} STEP source files, found {len(step_members)}")
-        active_categories = {
-            _category_for_source(PurePosixPath(member).name) for member in step_members
         }
-        nodes = [
-            _group_node(
-                ROOT_ID,
-                None,
-                "AmazingHand CAD parts",
-                "project",
-                0,
-                "assembly",
-                readme_path,
-                _sha256(readme_bytes),
-                SOURCE_LICENSE,
-            )
-        ]
-        group_nodes: dict[str, dict[str, Any]] = {}
-        for category, (group_id, group_name) in GROUPS.items():
-            if category not in active_categories:
-                continue
-            group = _group_node(
-                group_id,
-                ROOT_ID,
-                group_name,
+        if len(source_steps) != 20:
+            raise ValueError(f"Expected 20 STEP source files, found {len(source_steps)}")
+
+        step_shapes: dict[str, tuple[Any, str, int, int]] = {}
+        for mesh_name, step_name in MESH_TO_STEP.items():
+            source_path = f"{SOURCE_STEP_PREFIX}{step_name}"
+            if source_path not in source_steps:
+                raise ValueError(f"Missing pinned STEP source for MJCF mesh {mesh_name}: {source_path}")
+            payload = archive.read(source_steps[source_path])
+            shape, face_count, solid_count, valid = _read_source_shape(payload, step_name)
+            if not valid or face_count < 4 or solid_count < 1:
+                raise ValueError(f"Invalid source STEP geometry mapped to MJCF mesh {mesh_name}")
+            step_shapes[mesh_name] = (shape, source_path, _sha256(payload), face_count)
+
+        nodes: list[dict[str, Any]] = []
+        root = _node(
+            ROOT_ID,
+            None,
+            "AmazingHand right hand",
+            "project",
+            0,
+            "hand_base",
+            MJCF_PATH,
+            _sha256(robot_bytes),
+            np.zeros(3),
+            np.zeros(3),
+            {"kind": "assembly"},
+            {"mjcfRootPath": "worldbody", "assemblyPose": "zero keyframe"},
+        )
+        nodes.append(root)
+        body_nodes: dict[str, dict[str, Any]] = {}
+        component_bounds: dict[str, tuple[np.ndarray, np.ndarray]] = {}
+        component_ids_by_mesh: dict[str, list[str]] = {}
+        occurrence_index = 0
+
+        def visit_body(body: ET.Element, parent_path: str, parent_matrix: np.ndarray, depth: int) -> None:
+            nonlocal occurrence_index
+            body_name = body.get("name")
+            if body_name is None:
+                raise ValueError("AmazingHand MJCF body lacks a stable name")
+            body_path = f"{parent_path}/{body_name}" if parent_path else body_name
+            body_matrix = parent_matrix @ _translation_matrix(body.get("pos")) @ _quaternion_matrix(body.get("quat"))
+            app_body_matrix = APP_AXIS @ body_matrix
+            body_id = f"amazinghand_body_{_body_slug(body_path)}"
+            body_node = _node(
+                body_id,
+                f"amazinghand_body_{_body_slug(parent_path)}" if parent_path else ROOT_ID,
+                body_name,
                 "subsystem",
-                1,
-                category,
-                readme_path,
-                _sha256(readme_bytes),
-                SOURCE_LICENSE,
+                depth,
+                "hand_base" if depth == 1 else "hand_frame",
+                MJCF_PATH,
+                _sha256(robot_bytes),
+                app_body_matrix[:3, 3],
+                np.zeros(3),
+                {"kind": "assembly"},
+                {"mjcfBodyPath": body_path},
             )
-            nodes.append(group)
-            group_nodes[category] = group
+            nodes.append(body_node)
+            body_nodes[body_path] = body_node
 
-        source_parts: list[dict[str, Any]] = []
-        for member in step_members:
-            source_path = member[len(prefix):]
-            source_name = PurePosixPath(source_path).name
-            source_stem = Path(source_name).stem
-            slug = "_".join(part for part in "".join(char.lower() if char.isalnum() else " " for char in source_stem).split())
-            node_id = f"amazinghand_part_{slug}"
-            category = _category_for_source(source_name)
-            payload = archive.read(member)
-            shape, face_count, solid_count, brep_valid = _read_source_shape(payload, source_name)
-            bounds_min, bounds_max = exact_bounds_mm(shape)
-            raw_dimensions = [bounds_max[0] - bounds_min[0], bounds_max[1] - bounds_min[1], bounds_max[2] - bounds_min[2]]
-            dimensions_mm = [round(raw_dimensions[0], 2), round(raw_dimensions[2], 2), round(raw_dimensions[1], 2)]
-            source_center_meters = [
-                (bounds_min[0] + bounds_max[0]) / 2000,
-                (bounds_min[2] + bounds_max[2]) / 2000,
-                -(bounds_min[1] + bounds_max[1]) / 2000,
-            ]
-            available = brep_valid and face_count >= 4 and solid_count > 0
-            fixture_name = f"amazinghand_{slug}.step" if available else None
-            geometry = {"kind": "available", "role": "solid"} if available else {
-                "kind": "unavailable",
-                "reason": (
-                    "Source STEP topology is invalid"
-                    if not brep_valid
-                    else "Source STEP does not contain a valid solid with sufficient geometric detail"
-                ),
-            }
-            node = {
-                "id": node_id,
-                "parentId": group_nodes[category]["id"],
-                "name": source_stem.replace("_", " ").replace("-", " ").strip(),
-                "level": "component",
-                "depth": 2,
-                "category": category,
-                "colorHex": COLOR_BY_CATEGORY[category],
-                "dimensionsMm": dimensions_mm,
-                "restPositionMeters": [0.0, 0.0, 0.0],
-                "explodeDirection": [0.0, 0.0, 0.0],
-                "explodeDistanceMeters": 0.0,
-                "materialHint": "unspecified",
-                "origin": "open_step_catalog",
-                "spdxLicense": SOURCE_LICENSE,
-                "sourceUrl": f"{SOURCE_RAW_BASE}/{source_path.replace(' ', '%20')}",
-                "sourceName": SOURCE_NAME,
-                "stepFixtureName": fixture_name,
-                "geometry": geometry,
-                "specifications": {
-                    "sourceSha256": _sha256(payload),
-                    "sourceOccurrencePath": source_path,
-                    "sourceCoordinateFrame": "source_step_z_up_millimeters",
-                    "inspectionLayout": "spaced_parts_collection_not_assembly",
-                    "sourceCenterAppXMm": round(source_center_meters[0] * 1000, 3),
-                    "sourceCenterAppYMm": round(source_center_meters[1] * 1000, 3),
-                    "sourceCenterAppZMm": round(source_center_meters[2] * 1000, 3),
-                    "brepFaces": face_count,
-                    "brepSolids": solid_count,
-                    "geometryStatus": geometry["kind"],
-                    "geometryDetail": geometry.get("role", geometry.get("reason", "")),
-                },
-            }
-            source_parts.append(node)
+            for geom_index, geom in enumerate(body.findall("geom")):
+                if geom.get("class") != "visual" or geom.get("type") != "mesh":
+                    continue
+                mesh_name = geom.get("mesh")
+                if mesh_name not in visual_assets:
+                    raise ValueError(f"MJCF visual geom references an unknown mesh: {mesh_name}")
+                mesh_path = visual_assets[mesh_name]
+                mesh_bytes = archive.read(f"{prefix}{mesh_path}")
+                vertices, normals = _stl_triangles(mesh_bytes, mesh_path)
+                geom_matrix = (
+                    body_matrix
+                    @ _translation_matrix(geom.get("pos"))
+                    @ _quaternion_matrix(geom.get("quat"))
+                )
+                app_matrix = APP_AXIS @ geom_matrix
+                app_vertices = (app_matrix[:3, :3] @ vertices.T).T + app_matrix[:3, 3]
+                low, high = _bbox_from_points(app_vertices)
+                center = (low + high) / 2
+                dimensions = (high - low) * 1000
+                category = MESH_CATEGORY.get(mesh_name, "actuator")
+                source_path = f"{robot_path.removeprefix(prefix)}#/{body_path}/geom[{geom_index}]"
+                component_id = f"amazinghand_occ_{_body_slug(body_path)}_geom_{geom_index}_{_body_slug(mesh_name)}"
+                source_geometry = {"kind": "available", "role": "solid"}
+                specs: dict[str, Any] = {
+                    "mjcfBodyPath": body_path,
+                    "mjcfGeomIndex": geom_index,
+                    "sourceMeshName": mesh_name,
+                    "sourceMeshPath": mesh_path,
+                    "sourceMeshSha256": _sha256(mesh_bytes),
+                    "mjcfWorldTransform": _matrix_record(app_matrix),
+                    "poseSource": "MJCF robot.xml body and visual geom transforms at zero keyframe",
+                }
+                if mesh_name in step_shapes:
+                    shape, cad_path, cad_sha256, face_count = step_shapes[mesh_name]
+                    transformed_shape = BRepBuilderAPI_Transform(
+                        shape, _step_transform(geom_matrix), True
+                    ).Shape()
+                    low_mm, high_mm = _shape_bounds_mm(transformed_shape)
+                    dims_step = high_mm - low_mm
+                    center_step = (low_mm + high_mm) / 2
+                    center_app = np.array([center_step[0], center_step[2], -center_step[1]]) / 1000
+                    dims_app = np.array([dims_step[0], dims_step[2], dims_step[1]])
+                    if np.max(np.abs(dims_app - dimensions)) > 0.1 or np.max(np.abs(center_app - center)) > 0.0001:
+                        raise ValueError(
+                            f"MJCF mesh and STEP occurrence diverge for {mesh_name} at {body_path}/geom[{geom_index}]: dimensions {dims_app.tolist()} vs {dimensions.tolist()}, centers {center_app.tolist()} vs {center.tolist()}"
+                        )
+                    source_path = cad_path
+                    source_sha = cad_sha256
+                    specs.update(
+                        {
+                            "sourceSha256": cad_sha256,
+                            "sourceCadPath": cad_path,
+                            "sourceCadSha256": cad_sha256,
+                            "sourceMeshSha256": _sha256(mesh_bytes),
+                            "brepFaces": face_count,
+                            "sourceMeshStepAlignmentMaxMm": round(float(np.max(np.abs(dims_app - dimensions))), 5),
+                            "geometryDetail": "solid",
+                        }
+                    )
+                else:
+                    source_sha = _sha256(mesh_bytes)
+                    source_geometry = {
+                        "kind": "visual_only",
+                        "cadRejectionReason": "No corresponding STEP solid is included in the pinned source CAD set",
+                        "sourceUrl": _source_url(mesh_path),
+                        "archiveSha256": archive_sha256,
+                        "memberPath": mesh_path,
+                        "sha256": source_sha,
+                        "spdxLicense": SOURCE_LICENSE,
+                        "sourceOccurrencePath": f"{body_path}/geom[{geom_index}]",
+                        "sourceCoordinateFrame": "assembly_y_up_millimeters",
+                    }
+                    specs.update(
+                        {
+                            "sourceSha256": source_sha,
+                            "geometryDetail": "visual_only_source_stl_no_mapped_step_solid",
+                        }
+                    )
+                component = _node(
+                    component_id,
+                    body_id,
+                    mesh_name.replace("_", " "),
+                    "component",
+                    depth + 1,
+                    category,
+                    source_path,
+                    source_sha,
+                    center,
+                    dimensions,
+                    source_geometry,
+                    specs,
+                )
+                nodes.append(component)
+                component_bounds[component_id] = (low, high)
+                component_ids_by_mesh.setdefault(mesh_name, []).append(component_id)
+                occurrence_index += 1
 
-        positions = _inspection_positions(source_parts)
-        for node in source_parts:
-            node["restPositionMeters"] = positions[node["id"]]
-            node["explodeDistanceMeters"] = max(0.025, min(0.12, max(node["dimensionsMm"]) / 2000))
-            nodes.append(node)
-        _set_inspection_bounds(nodes, positions)
+            for child in body.findall("body"):
+                visit_body(child, body_path, body_matrix, depth + 1)
+
+        worldbody = robot.find("worldbody")
+        if worldbody is None:
+            raise ValueError("AmazingHand MJCF has no worldbody")
+        for body in worldbody.findall("body"):
+            visit_body(body, "", np.eye(4, dtype=np.float64), 1)
+        if occurrence_index == 0:
+            raise ValueError("AmazingHand MJCF has no visual mesh occurrences")
+
         nodes_by_id = {node["id"]: node for node in nodes}
-        for node in source_parts:
-            position = positions[node["id"]]
-            group_position = nodes_by_id[node["parentId"]]["restPositionMeters"]
-            delta = [position[axis] - group_position[axis] for axis in range(3)]
-            distance = sum(value * value for value in delta) ** 0.5
-            node["explodeDirection"] = (
-                [value / distance for value in delta]
-                if distance > 0.000001
-                else [0.0, 1.0, 0.0]
+        descendant_bounds: dict[str, list[tuple[np.ndarray, np.ndarray]]] = {}
+        for component_id, bounds in component_bounds.items():
+            parent_id = nodes_by_id[component_id]["parentId"]
+            while parent_id is not None:
+                descendant_bounds.setdefault(parent_id, []).append(bounds)
+                parent_id = nodes_by_id[parent_id]["parentId"]
+        for node_id, bounds in descendant_bounds.items():
+            low = np.min(np.stack([bound[0] for bound in bounds]), axis=0)
+            high = np.max(np.stack([bound[1] for bound in bounds]), axis=0)
+            node = nodes_by_id[node_id]
+            node["dimensionsMm"] = [round(float(value), 2) for value in (high - low) * 1000]
+            if node_id == ROOT_ID:
+                node["restPositionMeters"] = [round(float(value), 6) for value in (low + high) / 2]
+
+        for node in nodes:
+            if node["level"] != "component":
+                continue
+            parent = nodes_by_id[node["parentId"]]
+            delta = np.array(node["restPositionMeters"]) - np.array(parent["restPositionMeters"])
+            distance = float(np.linalg.norm(delta))
+            if distance < 1e-6:
+                angle = (len(node["id"]) % 17) * 2.399963229728653
+                delta = np.array([math.cos(angle), 0.35, math.sin(angle)])
+                distance = float(np.linalg.norm(delta))
+            node["explodeDirection"] = [round(float(value / distance), 9) for value in delta]
+            node["explodeDistanceMeters"] = round(
+                max(0.018, min(0.06, float(max(node["dimensionsMm"])) / 4000)), 6
             )
 
-        if len({node["id"] for node in nodes}) != len(nodes):
-            raise ValueError("AmazingHand source STEP part names do not produce unique stable IDs")
+        ids = [node["id"] for node in nodes]
+        if len(set(ids)) != len(ids):
+            raise ValueError("AmazingHand MJCF occurrence paths do not produce unique stable IDs")
+        component_count = sum(node["level"] == "component" for node in nodes)
+        if component_count != occurrence_index:
+            raise ValueError("AmazingHand occurrence count differs from the imported MJCF mesh count")
+        keyframe_bytes = archive.read(f"{prefix}{KEYFRAME_PATH}")
         return {
             "semantics": "source_inspection",
             "archetypeId": ARCHETYPE_ID,
-            "title": "AmazingHand source parts inspection",
-            "summary": "Pinned Pollen Robotics STEP parts shown in a spaced inspection layout. The source provides part files but no STEP occurrence assembly; layout positions are not assembled placements. Engineering validation and assembly instructions are not established.",
-            "keywords": ["amazinghand", "amazing hand", "amazing hand cad", "pollen robotics amazinghand", "pollen robotics hand", "pollen robotics", "hand cad"],
+            "title": "AmazingHand assembled right hand",
+            "summary": "Right-hand visual assembly placed from Pollen Robotics MJCF body and geom transforms. STEP-backed occurrences use pinned source solids; remaining source mesh occurrences are visual only. Assembly guide attribution is preserved. Engineering validation and powered kinematics are not established.",
+            "keywords": ["amazinghand", "amazing hand", "amazing hand cad", "pollen robotics amazinghand", "pollen robotics hand", "right hand", "robotic hand"],
             "rootNodeId": ROOT_ID,
             "nodes": nodes,
             "relationships": [],
@@ -377,19 +513,24 @@ def _build_catalog_from_archive(archive_path: Path) -> dict[str, Any]:
             "sourceRepository": SOURCE_REPOSITORY,
             "sourceArchiveSha256": archive_sha256,
             "sourceLicense": SOURCE_LICENSE,
-            "softwareLicense": "Apache-2.0",
+            "softwareLicense": SOURCE_SOFTWARE_LICENSE,
             "sourceAssembly": {
-                "kind": "parts_collection",
-                "stepPartCount": len(source_parts),
-                "mjcfReference": "Demo/AHSimulation/AHSimulation/AH_Right/mjcf/robot.xml",
-                "placementStatus": "Not imported. MJCF visual geometry includes repeated articulated STL occurrences without one-to-one STEP occurrences.",
+                "kind": "mjcf_assembled_right_hand",
+                "mjcfReference": MJCF_PATH,
+                "keyframeReference": KEYFRAME_PATH,
+                "keyframeSha256": _sha256(keyframe_bytes),
+                "visualOccurrenceCount": occurrence_index,
+                "stepBackedOccurrenceCount": sum(len(values) for mesh, values in component_ids_by_mesh.items() if mesh in step_shapes),
+                "visualOnlyOccurrenceCount": sum(len(values) for mesh, values in component_ids_by_mesh.items() if mesh not in step_shapes),
+                "distinctSourceStepMeshes": sorted(step_shapes),
+                "excludedRightHandParts": [
+                    "Palm and top shells lack MJCF placements and are excluded from the default scene",
+                    "Left-hand alternatives, assembly tooling, and SO-ARM interface are not right-hand simulation occurrences",
+                ],
+                "placementStatus": "MJCF source body and visual geom transforms composed into the application frame",
             },
-            "coordinateMapping": "Inspection layout uses STEP Z-up millimeters converted to application Y-up meters as [x, z, -y]; component layout positions are not source assembly placements.",
-            "inspectionLayout": {
-                "kind": "spaced_parts_collection_not_assembly",
-                "columns": LAYOUT_COLUMNS,
-                "gapMm": LAYOUT_GAP_MM,
-            },
+            "coordinateMapping": "MJCF Z-up meters converted to application Y-up meters by [x, z, -y]; source STEP coordinates are verified against their pinned STL counterpart before occurrence placement.",
+            "inspectionLayout": {"kind": "source_mjcf_assembled_pose"},
         }
     finally:
         archive.close()
@@ -409,47 +550,55 @@ def prepare_pinned_source(
 
     archive, prefix = _read_archive(archive_path)
     try:
-        source_parts = {
-            node["specifications"]["sourceOccurrencePath"]: node
-            for node in catalog["nodes"]
-            if node["level"] == "component"
-        }
-        archived_parts = {
+        step_members = {
             member[len(prefix):]: member
             for member in archive.namelist()
             if member.startswith(f"{prefix}{SOURCE_STEP_PREFIX}") and member.lower().endswith(".step")
         }
-        if set(archived_parts) != set(source_parts):
-            raise ValueError("AmazingHand source STEP part list differs from the pinned catalog")
-        readme_bytes = archive.read(f"{prefix}README.md")
-        if _sha256(readme_bytes) != catalog["nodes"][0]["specifications"]["sourceSha256"]:
-            raise ValueError("AmazingHand README SHA-256 does not match the pinned catalog")
+        if len(step_members) != 20:
+            raise ValueError(f"Expected 20 pinned STEP inputs, found {len(step_members)}")
         cache_dir.mkdir(parents=True, exist_ok=True)
-        for source_path, node in source_parts.items():
-            payload = archive.read(archived_parts[source_path])
-            if _sha256(payload) != node["specifications"]["sourceSha256"]:
-                raise ValueError(f"AmazingHand STEP SHA-256 mismatch for {source_path}")
-            shape, face_count, solid_count, brep_valid = _read_source_shape(payload, source_path)
-            if node["geometry"]["kind"] == "unavailable":
-                if brep_valid and face_count >= 4 and solid_count > 0:
-                    raise ValueError(f"AmazingHand source geometry unexpectedly became available for {source_path}")
+        mesh_cache = cache_dir / "amazinghand_source_meshes"
+        mesh_cache.mkdir(parents=True, exist_ok=True)
+        step_payloads: dict[str, bytes] = {}
+        for node in catalog["nodes"]:
+            if node["level"] != "component":
                 continue
+            specifications = node["specifications"]
+            if node["geometry"]["kind"] == "visual_only":
+                mesh_path = specifications["sourceMeshPath"]
+                payload = archive.read(f"{prefix}{mesh_path}")
+                if _sha256(payload) != specifications["sourceMeshSha256"]:
+                    raise ValueError(f"AmazingHand source STL SHA-256 mismatch for {mesh_path}")
+                (mesh_cache / Path(mesh_path).name).write_bytes(payload)
+                continue
+            source_path = specifications["sourceCadPath"]
+            payload = step_payloads.get(source_path)
+            if payload is None:
+                payload = archive.read(f"{prefix}{source_path}")
+                if _sha256(payload) != specifications["sourceCadSha256"]:
+                    raise ValueError(f"AmazingHand STEP SHA-256 mismatch for {source_path}")
+                step_payloads[source_path] = payload
+            shape, face_count, solid_count, brep_valid = _read_source_shape(payload, source_path)
             if not brep_valid or face_count < 4 or solid_count < 1:
                 raise ValueError(f"AmazingHand source STEP topology changed for {source_path}")
-            fixture_name = node["stepFixtureName"]
-            metadata = center_and_write_step(shape, cache_dir / fixture_name)
-            expected_dimensions = node["dimensionsMm"]
-            actual_dimensions = [metadata["dimensionsMm"][0], metadata["dimensionsMm"][2], metadata["dimensionsMm"][1]]
-            if any(abs(actual - expected) > 0.01 for actual, expected in zip(actual_dimensions, expected_dimensions)):
-                raise ValueError(f"AmazingHand source STEP dimensions differ from the pinned catalog for {source_path}")
-            expected_center = [
-                node["specifications"]["sourceCenterAppXMm"] / 1000,
-                node["specifications"]["sourceCenterAppYMm"] / 1000,
-                node["specifications"]["sourceCenterAppZMm"] / 1000,
-            ]
-            if any(abs(actual - expected) > 0.000001 for actual, expected in zip(metadata["restPositionMeters"], expected_center)):
-                raise ValueError(f"AmazingHand source STEP coordinate frame differs from the pinned catalog for {source_path}")
+            matrix = np.fromstring(specifications["mjcfWorldTransform"], sep=",").reshape((4, 4))
+            source_matrix = np.linalg.inv(APP_AXIS) @ matrix
+            transformed_shape = BRepBuilderAPI_Transform(
+                shape, _step_transform(source_matrix), True
+            ).Shape()
+            fixture_name = f"{node['id']}.step"
+            metadata = center_and_write_step(transformed_shape, cache_dir / fixture_name)
+            actual_dimensions_app = np.array(
+                [metadata["dimensionsMm"][0], metadata["dimensionsMm"][2], metadata["dimensionsMm"][1]]
+            )
+            if np.max(np.abs(actual_dimensions_app - np.array(node["dimensionsMm"]))) > 0.1:
+                raise ValueError(f"AmazingHand STEP occurrence dimensions changed for {node['id']}")
+            if np.max(np.abs(np.array(metadata["restPositionMeters"]) - np.array(node["restPositionMeters"]))) > 0.0001:
+                raise ValueError(f"AmazingHand STEP occurrence pose changed for {node['id']}")
+            node["stepFixtureName"] = fixture_name
             node["expectedStepSha256"] = metadata["stepSha256"]
+            node["specifications"]["expectedStepSha256"] = metadata["stepSha256"]
     finally:
         archive.close()
     return catalog
@@ -471,7 +620,7 @@ def download_pinned_archive(destination: Path) -> Path:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Normalize the pinned AmazingHand STEP parts catalog")
+    parser = argparse.ArgumentParser(description="Import the pinned AmazingHand right-hand MJCF assembly")
     parser.add_argument("--archive", required=True)
     parser.add_argument("--catalog-out", default=str(CATALOG_PATH))
     parser.add_argument("--cache-dir", default=str(REPO_ROOT / "backend" / "data" / "open_step_cache"))
