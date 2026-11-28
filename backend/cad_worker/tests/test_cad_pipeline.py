@@ -30,7 +30,7 @@ from geometry_pipeline import (
     parse_glb_diagnostics, parse_usdz_prim_paths, run_cad_pipeline, shape_bounds_mm,
     translate_shape_mm, world_rest_to_cad_mm,
 )
-from ingest_upstream_catalog import OPEN_QUADRUPED_SOURCES
+from ingest_upstream_catalog import OPEN_QUADRUPED_SOURCES, normalize_step_file_timestamp
 from material_skins import build_skin_texture_set, resolve_material_skin, srgb_hex_to_linear_rgba
 
 
@@ -359,6 +359,14 @@ def assert_usdz_skins(usdz_path: Path, nodes_spec: list[dict]) -> None:
         cid = node["id"]
         assert re.search(rf"rel material:binding = </World/Materials/mat_{cid}(?:_\d+)?>", usda)
     assert set(re.findall(r"@\./(textures/[^@]+)@", usda)) == set(names[1:])
+
+
+def test_step_timestamp_normalization_is_stable() -> None:
+    first = b"FILE_NAME('Open CASCADE Shape Model','2026-11-24T02:24:36',('Author'),()"
+    second = b"FILE_NAME('Open CASCADE Shape Model','2026-11-25T09:12:00',('Author'),()"
+
+    assert normalize_step_file_timestamp(first) == normalize_step_file_timestamp(second)
+    assert b"2000-01-01T00:00:00" in normalize_step_file_timestamp(first)
 
 
 def test_all_robotics_categories_pass_opencascade_validation(tmp_path: Path) -> None:
