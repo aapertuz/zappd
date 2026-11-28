@@ -2,6 +2,7 @@ import {
   type CatalogArchetypeId,
   AMAZINGHAND_ARCHETYPE,
   DUAL_SCORPION_ARCHETYPE,
+  HEX_B12_ARCHETYPE,
   OPEN_QUADRUPED_ARCHETYPE,
   PARAMETRIC_MULTIROTOR_ARCHETYPE,
   POPPY_ARCHETYPE,
@@ -13,6 +14,7 @@ import {
 
 import amazingHand from '@/assets/images/assembly-previews/amazinghand_v1.png';
 import dualScorpion from '@/assets/images/assembly-previews/dual_scorpion_v1.png';
+import hexB12 from '@/assets/images/assembly-previews/hex_b12_v1.png';
 import quadruped from '@/assets/images/assembly-previews/open_quadruped_v1.png';
 import rover from '@/assets/images/assembly-previews/open_source_rover_v1.png';
 import multirotor from '@/assets/images/assembly-previews/parametric_multirotor_v1.png';
@@ -31,4 +33,5 @@ export const previewImages: Readonly<Record<CatalogArchetypeId, number>> = {
   [ROBOTIC_ARM_ARCHETYPE.archetypeId]: arm,
   [DUAL_SCORPION_ARCHETYPE.archetypeId]: dualScorpion,
   [AMAZINGHAND_ARCHETYPE.archetypeId]: amazingHand,
+  [HEX_B12_ARCHETYPE.archetypeId]: hexB12,
 };

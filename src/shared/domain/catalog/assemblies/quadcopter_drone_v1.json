@@ -21,7 +21,7 @@
       "materialHint": "assembly_root",
       "origin": "open_step_catalog",
       "spdxLicense": "NOASSERTION",
-      "sourceUrl": "https://github.com/AnupAdhikari64/Drone-CAD/blob/main/Drone-Assembly.FCStd",
+      "sourceUrl": "https://github.com/AnupAdhikari64/Drone-CAD/blob/f15f1a9cad6f901fee5460a1a3e9ce545ccbbcf8/Drone-Assembly.FCStd",
       "sourceName": "AnupAdhikari64 Drone-CAD FreeCAD Master Assembly",
       "stepFixtureName": null,
       "specifications": {
@@ -45,7 +45,7 @@
       "materialHint": "carbon_fiber_composite",
       "origin": "open_step_catalog",
       "spdxLicense": "NOASSERTION",
-      "sourceUrl": "https://github.com/AnupAdhikari64/Drone-CAD/blob/main/1.Base.FCStd",
+      "sourceUrl": "https://github.com/AnupAdhikari64/Drone-CAD/blob/f15f1a9cad6f901fee5460a1a3e9ce545ccbbcf8/1.Base.FCStd",
       "sourceName": "Drone-CAD Dual Octagonal Chassis Plates & Standoffs",
       "stepFixtureName": null,
       "specifications": {
@@ -68,7 +68,7 @@
       "materialHint": "anodized_aluminum",
       "origin": "open_step_catalog",
       "spdxLicense": "NOASSERTION",
-      "sourceUrl": "https://github.com/AnupAdhikari64/Drone-CAD/blob/main/2.%20Hang.FCStd",
+      "sourceUrl": "https://github.com/AnupAdhikari64/Drone-CAD/blob/f15f1a9cad6f901fee5460a1a3e9ce545ccbbcf8/2.%20Hang.FCStd",
       "sourceName": "Drone-CAD Cantilevered Motor Arms",
       "stepFixtureName": null,
       "specifications": {
@@ -91,7 +91,7 @@
       "materialHint": "anodized_aluminum",
       "origin": "open_step_catalog",
       "spdxLicense": "NOASSERTION",
-      "sourceUrl": "https://github.com/AnupAdhikari64/Drone-CAD/blob/main/3.%20Motor.FCStd",
+      "sourceUrl": "https://github.com/AnupAdhikari64/Drone-CAD/blob/f15f1a9cad6f901fee5460a1a3e9ce545ccbbcf8/3.%20Motor.FCStd",
       "sourceName": "Drone-CAD Outrunner Motors, Propellers & Hub Covers",
       "stepFixtureName": null,
       "specifications": {
@@ -134,14 +134,14 @@
       "materialHint": "carbon_fiber",
       "origin": "open_step_catalog",
       "spdxLicense": "NOASSERTION",
-      "sourceUrl": "https://github.com/AnupAdhikari64/Drone-CAD/blob/main/1.Base.FCStd",
+      "sourceUrl": "https://github.com/AnupAdhikari64/Drone-CAD/blob/f15f1a9cad6f901fee5460a1a3e9ce545ccbbcf8/1.Base.FCStd",
       "sourceName": "Drone-CAD 1.Base.FCStd (Lower Plate)",
       "stepFixtureName": "drone_cad_base_lower.step",
       "specifications": {
         "thicknessMm": 2.5,
         "brepFaces": 26
       },
-      "expectedStepSha256": "44239f173e992173145e86542a8933eded64549b1b37b4c0ac947a5cba6b14eb"
+      "expectedStepSha256": "d6892717e80eb1461d6e0498141c66030fdd8d0af6afeed2689e8da49da4999d"
     },
     {
       "id": "comp_base_plate_upper",
@@ -158,14 +158,14 @@
       "materialHint": "carbon_fiber",
       "origin": "open_step_catalog",
       "spdxLicense": "NOASSERTION",
-      "sourceUrl": "https://github.com/AnupAdhikari64/Drone-CAD/blob/main/1.Base.FCStd",
+      "sourceUrl": "https://github.com/AnupAdhikari64/Drone-CAD/blob/f15f1a9cad6f901fee5460a1a3e9ce545ccbbcf8/1.Base.FCStd",
       "sourceName": "Drone-CAD 1.Base.FCStd (Upper Plate)",
       "stepFixtureName": "drone_cad_base_upper.step",
       "specifications": {
         "thicknessMm": 2.5,
         "brepFaces": 26
       },
-      "expectedStepSha256": "35521d0135e8356a515c3157586ea91d001e165e8763cd2a7a01eac28a3aaa7d"
+      "expectedStepSha256": "840c2debfbf504f39392c8cb40c940323e6e0ebcd74ba94cb868f2ef30f56082"
     },
     {
       "id": "subcomp_standoff_1",
@@ -182,7 +182,7 @@
       "materialHint": "brass",
       "origin": "open_step_catalog",
       "spdxLicense": "NOASSERTION",
-      "sourceUrl": "https://github.com/AnupAdhikari64/Drone-CAD/blob/main/4.%20Nut.FCStd",
+      "sourceUrl": "https://github.com/AnupAdhikari64/Drone-CAD/blob/f15f1a9cad6f901fee5460a1a3e9ce545ccbbcf8/4.%20Nut.FCStd",
       "sourceName": "Drone-CAD 4. Nut.FCStd",
       "stepFixtureName": "drone_cad_standoff_1.step",
       "specifications": {
@@ -190,7 +190,7 @@
         "heightMm": 14.0,
         "brepFaces": 9
       },
-      "expectedStepSha256": "d97b2fab60450c52d70b2281b58ec2a0bcc2031a0da593d4fa3325e8c86932bb"
+      "expectedStepSha256": "6f2aeb0b0e9f0b10dcd634d0c23ed314a404d0cf5b60f86c70821666390e7990"
     },
     {
       "id": "subcomp_standoff_2",
@@ -207,7 +207,7 @@
       "materialHint": "brass",
       "origin": "open_step_catalog",
       "spdxLicense": "NOASSERTION",
-      "sourceUrl": "https://github.com/AnupAdhikari64/Drone-CAD/blob/main/4.%20Nut.FCStd",
+      "sourceUrl": "https://github.com/AnupAdhikari64/Drone-CAD/blob/f15f1a9cad6f901fee5460a1a3e9ce545ccbbcf8/4.%20Nut.FCStd",
       "sourceName": "Drone-CAD 4. Nut.FCStd",
       "stepFixtureName": "drone_cad_standoff_2.step",
       "specifications": {
@@ -215,7 +215,7 @@
         "heightMm": 14.0,
         "brepFaces": 9
       },
-      "expectedStepSha256": "2d9294933d0fdb599ab1b9b1207c99667b6d0f85e78e893c1f67416fc0b3f2e5"
+      "expectedStepSha256": "22d06fe95660fa05dc5145490a87d7d2b66c5b346f4dd9feba2cb79548e89f10"
     },
     {
       "id": "subcomp_standoff_3",
@@ -232,7 +232,7 @@
       "materialHint": "brass",
       "origin": "open_step_catalog",
       "spdxLicense": "NOASSERTION",
-      "sourceUrl": "https://github.com/AnupAdhikari64/Drone-CAD/blob/main/4.%20Nut.FCStd",
+      "sourceUrl": "https://github.com/AnupAdhikari64/Drone-CAD/blob/f15f1a9cad6f901fee5460a1a3e9ce545ccbbcf8/4.%20Nut.FCStd",
       "sourceName": "Drone-CAD 4. Nut.FCStd",
       "stepFixtureName": "drone_cad_standoff_3.step",
       "specifications": {
@@ -240,7 +240,7 @@
         "heightMm": 14.0,
         "brepFaces": 9
       },
-      "expectedStepSha256": "7dd773a26450c3f922d835190870419e66e1dcdbed5349d4e67ddbeb56f37140"
+      "expectedStepSha256": "dbefb37b25cccdb289f306c80972db5955f946b1ed9ea4d75560e59410166e55"
     },
     {
       "id": "subcomp_standoff_4",
@@ -257,7 +257,7 @@
       "materialHint": "brass",
       "origin": "open_step_catalog",
       "spdxLicense": "NOASSERTION",
-      "sourceUrl": "https://github.com/AnupAdhikari64/Drone-CAD/blob/main/4.%20Nut.FCStd",
+      "sourceUrl": "https://github.com/AnupAdhikari64/Drone-CAD/blob/f15f1a9cad6f901fee5460a1a3e9ce545ccbbcf8/4.%20Nut.FCStd",
       "sourceName": "Drone-CAD 4. Nut.FCStd",
       "stepFixtureName": "drone_cad_standoff_4.step",
       "specifications": {
@@ -265,7 +265,7 @@
         "heightMm": 14.0,
         "brepFaces": 9
       },
-      "expectedStepSha256": "b55061d4246de33f7ac2005baae74c3d7d8de6d3ca94ccb24af6de70e8dd9e3b"
+      "expectedStepSha256": "19a2909b6013ef369957d687ec0afdc11271fc808e9c10aa418de7944066b602"
     },
     {
       "id": "subcomp_standoff_5",
@@ -282,7 +282,7 @@
       "materialHint": "brass",
       "origin": "open_step_catalog",
       "spdxLicense": "NOASSERTION",
-      "sourceUrl": "https://github.com/AnupAdhikari64/Drone-CAD/blob/main/4.%20Nut.FCStd",
+      "sourceUrl": "https://github.com/AnupAdhikari64/Drone-CAD/blob/f15f1a9cad6f901fee5460a1a3e9ce545ccbbcf8/4.%20Nut.FCStd",
       "sourceName": "Drone-CAD 4. Nut.FCStd",
       "stepFixtureName": "drone_cad_standoff_5.step",
       "specifications": {
@@ -290,7 +290,7 @@
         "heightMm": 14.0,
         "brepFaces": 9
       },
-      "expectedStepSha256": "2c382327169da27cd7830fb8dae301cd8afb0d2921701c3e890840bc814f2fb2"
+      "expectedStepSha256": "492b1221dc4b1d9a4e7a0f23d419a81a6d3e384685f5324412fe3aaf0eba5620"
     },
     {
       "id": "subcomp_standoff_6",
@@ -307,7 +307,7 @@
       "materialHint": "brass",
       "origin": "open_step_catalog",
       "spdxLicense": "NOASSERTION",
-      "sourceUrl": "https://github.com/AnupAdhikari64/Drone-CAD/blob/main/4.%20Nut.FCStd",
+      "sourceUrl": "https://github.com/AnupAdhikari64/Drone-CAD/blob/f15f1a9cad6f901fee5460a1a3e9ce545ccbbcf8/4.%20Nut.FCStd",
       "sourceName": "Drone-CAD 4. Nut.FCStd",
       "stepFixtureName": "drone_cad_standoff_6.step",
       "specifications": {
@@ -315,7 +315,7 @@
         "heightMm": 14.0,
         "brepFaces": 9
       },
-      "expectedStepSha256": "ed2acbebfa047d8e963fa7b10fa010281bd58ca95331e2e11a35b5cdeef5eebe"
+      "expectedStepSha256": "6084c718812aecb99a5aaac3a8a7f2f8064c71ac9c01c38fbd664201ef3bf159"
     },
     {
       "id": "subcomp_standoff_7",
@@ -332,7 +332,7 @@
       "materialHint": "brass",
       "origin": "open_step_catalog",
       "spdxLicense": "NOASSERTION",
-      "sourceUrl": "https://github.com/AnupAdhikari64/Drone-CAD/blob/main/4.%20Nut.FCStd",
+      "sourceUrl": "https://github.com/AnupAdhikari64/Drone-CAD/blob/f15f1a9cad6f901fee5460a1a3e9ce545ccbbcf8/4.%20Nut.FCStd",
       "sourceName": "Drone-CAD 4. Nut.FCStd",
       "stepFixtureName": "drone_cad_standoff_7.step",
       "specifications": {
@@ -340,7 +340,7 @@
         "heightMm": 14.0,
         "brepFaces": 9
       },
-      "expectedStepSha256": "a49db64c0a959302dd0841370fa4459a0158821e49a3adc8180950cd7bd379af"
+      "expectedStepSha256": "838a43495b6cbbc44360d427f88db599ae50a52e47704037709d0e52695091d7"
     },
     {
       "id": "subcomp_standoff_8",
@@ -357,7 +357,7 @@
       "materialHint": "brass",
       "origin": "open_step_catalog",
       "spdxLicense": "NOASSERTION",
-      "sourceUrl": "https://github.com/AnupAdhikari64/Drone-CAD/blob/main/4.%20Nut.FCStd",
+      "sourceUrl": "https://github.com/AnupAdhikari64/Drone-CAD/blob/f15f1a9cad6f901fee5460a1a3e9ce545ccbbcf8/4.%20Nut.FCStd",
       "sourceName": "Drone-CAD 4. Nut.FCStd",
       "stepFixtureName": "drone_cad_standoff_8.step",
       "specifications": {
@@ -365,7 +365,7 @@
         "heightMm": 14.0,
         "brepFaces": 9
       },
-      "expectedStepSha256": "d40648247a3fdf0b581b91850028df7d079066bdae6bc6900118ba21791505c9"
+      "expectedStepSha256": "5a85a88e32369c2378b1372ca00cd6649956801081b032cdbdbabd99383cda58"
     },
     {
       "id": "comp_arm_fl",
@@ -382,14 +382,14 @@
       "materialHint": "anodized_aluminum",
       "origin": "open_step_catalog",
       "spdxLicense": "NOASSERTION",
-      "sourceUrl": "https://github.com/AnupAdhikari64/Drone-CAD/blob/main/2.%20Hang.FCStd",
+      "sourceUrl": "https://github.com/AnupAdhikari64/Drone-CAD/blob/f15f1a9cad6f901fee5460a1a3e9ce545ccbbcf8/2.%20Hang.FCStd",
       "sourceName": "Drone-CAD 2. Hang.FCStd",
       "stepFixtureName": "drone_cad_arm_fl.step",
       "specifications": {
         "heightMm": 20.0,
         "brepFaces": 20
       },
-      "expectedStepSha256": "f6afdf51e97443a54d3692a5af1da3b8b3302b5e506de5cd2965bda8931da33f"
+      "expectedStepSha256": "bf4598dd7bc1108a181f316b63b6cc1f7d8dc2d8cd9afd988a3827c3bff8bff0"
     },
     {
       "id": "comp_arm_fr",
@@ -406,14 +406,14 @@
       "materialHint": "anodized_aluminum",
       "origin": "open_step_catalog",
       "spdxLicense": "NOASSERTION",
-      "sourceUrl": "https://github.com/AnupAdhikari64/Drone-CAD/blob/main/2.%20Hang.FCStd",
+      "sourceUrl": "https://github.com/AnupAdhikari64/Drone-CAD/blob/f15f1a9cad6f901fee5460a1a3e9ce545ccbbcf8/2.%20Hang.FCStd",
       "sourceName": "Drone-CAD 2. Hang.FCStd",
       "stepFixtureName": "drone_cad_arm_fr.step",
       "specifications": {
         "heightMm": 20.0,
         "brepFaces": 20
       },
-      "expectedStepSha256": "97279614277df3b8ae2413c1f720b892731c82d455c117bd596bf692a9e0161d"
+      "expectedStepSha256": "be9352978aa52a063a0e1f8afd636c52bdeb5eff8a1b07100283901a4889add2"
     },
     {
       "id": "comp_arm_rl",
@@ -430,14 +430,14 @@
       "materialHint": "anodized_aluminum",
       "origin": "open_step_catalog",
       "spdxLicense": "NOASSERTION",
-      "sourceUrl": "https://github.com/AnupAdhikari64/Drone-CAD/blob/main/2.%20Hang.FCStd",
+      "sourceUrl": "https://github.com/AnupAdhikari64/Drone-CAD/blob/f15f1a9cad6f901fee5460a1a3e9ce545ccbbcf8/2.%20Hang.FCStd",
       "sourceName": "Drone-CAD 2. Hang.FCStd",
       "stepFixtureName": "drone_cad_arm_rl.step",
       "specifications": {
         "heightMm": 20.0,
         "brepFaces": 20
       },
-      "expectedStepSha256": "1b82611832a59a3efa432447d9d2cb194cbb3e5858a9b6ebe1b7f0aacfa58181"
+      "expectedStepSha256": "1d5d026f57da1b071478ff9772ca87831b2d71d0861453238618ed30bad9a087"
     },
     {
       "id": "comp_arm_rr",
@@ -454,14 +454,14 @@
       "materialHint": "anodized_aluminum",
       "origin": "open_step_catalog",
       "spdxLicense": "NOASSERTION",
-      "sourceUrl": "https://github.com/AnupAdhikari64/Drone-CAD/blob/main/2.%20Hang.FCStd",
+      "sourceUrl": "https://github.com/AnupAdhikari64/Drone-CAD/blob/f15f1a9cad6f901fee5460a1a3e9ce545ccbbcf8/2.%20Hang.FCStd",
       "sourceName": "Drone-CAD 2. Hang.FCStd",
       "stepFixtureName": "drone_cad_arm_rr.step",
       "specifications": {
         "heightMm": 20.0,
         "brepFaces": 20
       },
-      "expectedStepSha256": "94ad75a14a0cd5197e69521b874f56437142d55233e60a5e5f7f8aabb4c1f71f"
+      "expectedStepSha256": "c3a4ca282674c9a96647c5a2f8c6325417b3b612f04293b363bc6629e68032dc"
     },
     {
       "id": "comp_motor_fl",
@@ -478,7 +478,7 @@
       "materialHint": "anodized_aluminum",
       "origin": "open_step_catalog",
       "spdxLicense": "NOASSERTION",
-      "sourceUrl": "https://github.com/AnupAdhikari64/Drone-CAD/blob/main/3.%20Motor.FCStd",
+      "sourceUrl": "https://github.com/AnupAdhikari64/Drone-CAD/blob/f15f1a9cad6f901fee5460a1a3e9ce545ccbbcf8/3.%20Motor.FCStd",
       "sourceName": "Drone-CAD 3. Motor.FCStd",
       "stepFixtureName": "drone_cad_motor_fl.step",
       "specifications": {
@@ -487,7 +487,7 @@
         "spinDirection": "CW",
         "brepFaces": 44
       },
-      "expectedStepSha256": "2bd49bfe9aec6b1d4650e3c5c9ea6b4316b94b0946e6b5dbc56aec87870de761",
+      "expectedStepSha256": "0887bb02b920f9a263d1e267ee377ba6066285eb5c4cdfdf96e3bc6d23e760ca",
       "ports": [
         {
           "portId": "port_phase_in",
@@ -514,7 +514,7 @@
       "materialHint": "anodized_aluminum",
       "origin": "open_step_catalog",
       "spdxLicense": "NOASSERTION",
-      "sourceUrl": "https://github.com/AnupAdhikari64/Drone-CAD/blob/main/3.%20Motor.FCStd",
+      "sourceUrl": "https://github.com/AnupAdhikari64/Drone-CAD/blob/f15f1a9cad6f901fee5460a1a3e9ce545ccbbcf8/3.%20Motor.FCStd",
       "sourceName": "Drone-CAD 3. Motor.FCStd",
       "stepFixtureName": "drone_cad_motor_fr.step",
       "specifications": {
@@ -523,7 +523,7 @@
         "spinDirection": "CCW",
         "brepFaces": 44
       },
-      "expectedStepSha256": "3fb613b4d7e331b877d56f72c05d5f68f92998ab10b545d944a312ca9c018029",
+      "expectedStepSha256": "d16cd000b4a9c81da9ed895627f19a3415984622584d515f9e746bc4cf7509ba",
       "ports": [
         {
           "portId": "port_phase_in",
@@ -550,7 +550,7 @@
       "materialHint": "anodized_aluminum",
       "origin": "open_step_catalog",
       "spdxLicense": "NOASSERTION",
-      "sourceUrl": "https://github.com/AnupAdhikari64/Drone-CAD/blob/main/3.%20Motor.FCStd",
+      "sourceUrl": "https://github.com/AnupAdhikari64/Drone-CAD/blob/f15f1a9cad6f901fee5460a1a3e9ce545ccbbcf8/3.%20Motor.FCStd",
       "sourceName": "Drone-CAD 3. Motor.FCStd",
       "stepFixtureName": "drone_cad_motor_rl.step",
       "specifications": {
@@ -559,7 +559,7 @@
         "spinDirection": "CCW",
         "brepFaces": 44
       },
-      "expectedStepSha256": "79c5afa4c72a42836429f7e09704a1f247151e49cc4fc0cf889dc29dece590eb",
+      "expectedStepSha256": "20c77758d0e02976dfd3a1ccfacb27ad4680d09481f428c41c3e6d2400d58a3f",
       "ports": [
         {
           "portId": "port_phase_in",
@@ -586,7 +586,7 @@
       "materialHint": "anodized_aluminum",
       "origin": "open_step_catalog",
       "spdxLicense": "NOASSERTION",
-      "sourceUrl": "https://github.com/AnupAdhikari64/Drone-CAD/blob/main/3.%20Motor.FCStd",
+      "sourceUrl": "https://github.com/AnupAdhikari64/Drone-CAD/blob/f15f1a9cad6f901fee5460a1a3e9ce545ccbbcf8/3.%20Motor.FCStd",
       "sourceName": "Drone-CAD 3. Motor.FCStd",
       "stepFixtureName": "drone_cad_motor_rr.step",
       "specifications": {
@@ -595,7 +595,7 @@
         "spinDirection": "CW",
         "brepFaces": 44
       },
-      "expectedStepSha256": "4be84cb94eb4fba84fb14992bb3faa0875b822f882eb8025ec0474cbadd8f175",
+      "expectedStepSha256": "0032acc7992546be2799cbb2cad4b58c0842442d904b784cb4e7ef541e234161",
       "ports": [
         {
           "portId": "port_phase_in",
@@ -622,7 +622,7 @@
       "materialHint": "polycarbonate",
       "origin": "open_step_catalog",
       "spdxLicense": "NOASSERTION",
-      "sourceUrl": "https://github.com/AnupAdhikari64/Drone-CAD/blob/main/5.%20Propeller.FCStd",
+      "sourceUrl": "https://github.com/AnupAdhikari64/Drone-CAD/blob/f15f1a9cad6f901fee5460a1a3e9ce545ccbbcf8/5.%20Propeller.FCStd",
       "sourceName": "Drone-CAD 5. Propeller.FCStd",
       "stepFixtureName": "drone_cad_prop_fl.step",
       "specifications": {
@@ -630,7 +630,7 @@
         "hubHeightMm": 9.0,
         "brepFaces": 38
       },
-      "expectedStepSha256": "dcad0051725d0ff1ea72f11055aac0d3f836a781ed8191a3a10c2df2c6cc63e9"
+      "expectedStepSha256": "e5deea0e72f84c043d1d77530265b68f114b2cfff52c7db688545f288c0f0cca"
     },
     {
       "id": "subcomp_prop_fr",
@@ -647,7 +647,7 @@
       "materialHint": "polycarbonate",
       "origin": "open_step_catalog",
       "spdxLicense": "NOASSERTION",
-      "sourceUrl": "https://github.com/AnupAdhikari64/Drone-CAD/blob/main/5.%20Propeller.FCStd",
+      "sourceUrl": "https://github.com/AnupAdhikari64/Drone-CAD/blob/f15f1a9cad6f901fee5460a1a3e9ce545ccbbcf8/5.%20Propeller.FCStd",
       "sourceName": "Drone-CAD 5. Propeller.FCStd",
       "stepFixtureName": "drone_cad_prop_fr.step",
       "specifications": {
@@ -655,7 +655,7 @@
         "hubHeightMm": 9.0,
         "brepFaces": 38
       },
-      "expectedStepSha256": "d1dfda32659ef9b71b8d34e04ef0648f55e1044559131f0c82931f4f92827970"
+      "expectedStepSha256": "c7a9dbde684e9e0f68bb0bc2acc1a4fe44827a03637da5f20114d1d9acb5ecc5"
     },
     {
       "id": "subcomp_prop_rl",
@@ -672,7 +672,7 @@
       "materialHint": "polycarbonate",
       "origin": "open_step_catalog",
       "spdxLicense": "NOASSERTION",
-      "sourceUrl": "https://github.com/AnupAdhikari64/Drone-CAD/blob/main/5.%20Propeller.FCStd",
+      "sourceUrl": "https://github.com/AnupAdhikari64/Drone-CAD/blob/f15f1a9cad6f901fee5460a1a3e9ce545ccbbcf8/5.%20Propeller.FCStd",
       "sourceName": "Drone-CAD 5. Propeller.FCStd",
       "stepFixtureName": "drone_cad_prop_rl.step",
       "specifications": {
@@ -680,7 +680,7 @@
         "hubHeightMm": 9.0,
         "brepFaces": 38
       },
-      "expectedStepSha256": "90757e50f28315955eb0d4a43f13236799fdf2c6ed4a4351ee03175f8144d72a"
+      "expectedStepSha256": "09e24b4c2e76067fde2c1b3a483d687d7d00a146f9f1a04680f23066b92170fa"
     },
     {
       "id": "subcomp_prop_rr",
@@ -697,7 +697,7 @@
       "materialHint": "polycarbonate",
       "origin": "open_step_catalog",
       "spdxLicense": "NOASSERTION",
-      "sourceUrl": "https://github.com/AnupAdhikari64/Drone-CAD/blob/main/5.%20Propeller.FCStd",
+      "sourceUrl": "https://github.com/AnupAdhikari64/Drone-CAD/blob/f15f1a9cad6f901fee5460a1a3e9ce545ccbbcf8/5.%20Propeller.FCStd",
       "sourceName": "Drone-CAD 5. Propeller.FCStd",
       "stepFixtureName": "drone_cad_prop_rr.step",
       "specifications": {
@@ -705,7 +705,7 @@
         "hubHeightMm": 9.0,
         "brepFaces": 38
       },
-      "expectedStepSha256": "74dceaa345357114eb9711dccccc036b4b6793378efd78b98c1170a85b93f65b"
+      "expectedStepSha256": "33ada9ee99435d15d689d99f062f81ce7b862e6df61d9e27cc2a20696568d576"
     },
     {
       "id": "subcomp_prop_cover_fl",
@@ -722,7 +722,7 @@
       "materialHint": "anodized_aluminum",
       "origin": "open_step_catalog",
       "spdxLicense": "NOASSERTION",
-      "sourceUrl": "https://github.com/AnupAdhikari64/Drone-CAD/blob/main/6.%20Cover.FCStd",
+      "sourceUrl": "https://github.com/AnupAdhikari64/Drone-CAD/blob/f15f1a9cad6f901fee5460a1a3e9ce545ccbbcf8/6.%20Cover.FCStd",
       "sourceName": "Drone-CAD 6. Cover.FCStd",
       "stepFixtureName": "drone_cad_cover_fl.step",
       "specifications": {
@@ -730,7 +730,7 @@
         "heightMm": 4.5,
         "brepFaces": 4
       },
-      "expectedStepSha256": "6d9fe09d92a8e596ba0ad87f85fe787b986fee4569e48b68adb2189b43df536c"
+      "expectedStepSha256": "e13b835a264b0dd88d9907c26f1d2c15300115bd257d36443f2008a5e333b504"
     },
     {
       "id": "subcomp_prop_cover_fr",
@@ -747,7 +747,7 @@
       "materialHint": "anodized_aluminum",
       "origin": "open_step_catalog",
       "spdxLicense": "NOASSERTION",
-      "sourceUrl": "https://github.com/AnupAdhikari64/Drone-CAD/blob/main/6.%20Cover.FCStd",
+      "sourceUrl": "https://github.com/AnupAdhikari64/Drone-CAD/blob/f15f1a9cad6f901fee5460a1a3e9ce545ccbbcf8/6.%20Cover.FCStd",
       "sourceName": "Drone-CAD 6. Cover.FCStd",
       "stepFixtureName": "drone_cad_cover_fr.step",
       "specifications": {
@@ -755,7 +755,7 @@
         "heightMm": 4.5,
         "brepFaces": 4
       },
-      "expectedStepSha256": "2241d6a4d039d88c3f30a5b070e3434b39491a0d4e947b9fe32c0ace324b618f"
+      "expectedStepSha256": "fe9a81f8256567ce0e774e4c28bb3eb40a10178fcdadd56d6bce960d6224b39d"
     },
     {
       "id": "subcomp_prop_cover_rl",
@@ -772,7 +772,7 @@
       "materialHint": "anodized_aluminum",
       "origin": "open_step_catalog",
       "spdxLicense": "NOASSERTION",
-      "sourceUrl": "https://github.com/AnupAdhikari64/Drone-CAD/blob/main/6.%20Cover.FCStd",
+      "sourceUrl": "https://github.com/AnupAdhikari64/Drone-CAD/blob/f15f1a9cad6f901fee5460a1a3e9ce545ccbbcf8/6.%20Cover.FCStd",
       "sourceName": "Drone-CAD 6. Cover.FCStd",
       "stepFixtureName": "drone_cad_cover_rl.step",
       "specifications": {
@@ -780,7 +780,7 @@
         "heightMm": 4.5,
         "brepFaces": 4
       },
-      "expectedStepSha256": "d089ddb4d1ed5ed81996bdd739ea3fc9b4f3a8deaae7afd1986872418fe94cf3"
+      "expectedStepSha256": "f56baaf053b4c04d9f7ee942cb0da99b4f5ebdb75cea2c6bdde7daf1c73b932f"
     },
     {
       "id": "subcomp_prop_cover_rr",
@@ -797,7 +797,7 @@
       "materialHint": "anodized_aluminum",
       "origin": "open_step_catalog",
       "spdxLicense": "NOASSERTION",
-      "sourceUrl": "https://github.com/AnupAdhikari64/Drone-CAD/blob/main/6.%20Cover.FCStd",
+      "sourceUrl": "https://github.com/AnupAdhikari64/Drone-CAD/blob/f15f1a9cad6f901fee5460a1a3e9ce545ccbbcf8/6.%20Cover.FCStd",
       "sourceName": "Drone-CAD 6. Cover.FCStd",
       "stepFixtureName": "drone_cad_cover_rr.step",
       "specifications": {
@@ -805,7 +805,7 @@
         "heightMm": 4.5,
         "brepFaces": 4
       },
-      "expectedStepSha256": "43a58f6ea5139c5c174b8ee092cf476f613daf7f246293189cc048a86a0c2ef3"
+      "expectedStepSha256": "d8cffe5d57c72fd39ae2e4497f04cca3cc001bfb2fe82ec9e0f40c1297fdc82c"
     },
     {
       "id": "comp_quad_4in1_esc",
