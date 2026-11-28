@@ -217,7 +217,7 @@
       "dimensionsMm": [203.0, 53.4, 114.0],
       "restPositionMeters": [-0.0035, -0.025601, -0.0],
       "explodeDirection": [0, -1, 0],
-      "explodeDistanceMeters": 0.036,
+      "explodeDistanceMeters": 0.095,
       "materialHint": "abs_3d_printed",
       "origin": "open_step_catalog",
       "spdxLicense": "MIT",
@@ -228,7 +228,33 @@
         "brepFaces": 113,
         "upstreamStepSha256": "cb3db97723f485b32d20ebc8c511f56b27eb7d3b026e1d6c2ccde836b0c8dfc1"
       },
-      "expectedStepSha256": "bfa080a088b0618d1fce77f0eced835832edd9014acfec0741a00f8f6e75f2d9"
+      "expectedStepSha256": "bfa080a088b0618d1fce77f0eced835832edd9014acfec0741a00f8f6e75f2d9",
+      "enclosureRole": "shell"
+    },
+    {
+      "id": "comp_oq_top",
+      "parentId": "sub_oq_body",
+      "name": "Upper chassis shell",
+      "level": "component",
+      "depth": 2,
+      "category": "structure",
+      "colorHex": "#727D85",
+      "dimensionsMm": [203.00000000002, 57.39778528689814, 114.00001525892648],
+      "restPositionMeters": [-0.0035, 0.035, 0],
+      "explodeDirection": [0, 1, 0],
+      "explodeDistanceMeters": 0.095,
+      "enclosureRole": "shell",
+      "materialHint": "abs_3d_printed",
+      "origin": "open_step_catalog",
+      "spdxLicense": "MIT",
+      "sourceName": "Open Quadruped by Adham Elarabawy Top.step",
+      "sourceUrl": "https://raw.githubusercontent.com/adham-elarabawy/open-quadruped/b0ab4fa599f94460828bf3aa4514240ae917ed38/hardware/3d-printing/Covers/step/Top.step",
+      "stepFixtureName": "oq_top.step",
+      "specifications": {
+        "brepFaces": 115,
+        "upstreamStepSha256": "e9812e066f753d012df59da1f336b75531e7e8e6553b864c69f7a3200681acdb"
+      },
+      "expectedStepSha256": "d73fc9ed89a5046f97a00001c9d68b2865109207d315cc7601cb8bb9fb9eaaef"
     },
     {
       "id": "comp_oq_electronics_plate",
@@ -252,7 +278,8 @@
         "brepFaces": 92,
         "upstreamStepSha256": "0d0d07e5ab8435f03b9811e40e9fed82aa0f7ffe36dcfe0b809f4dd1b62528f7"
       },
-      "expectedStepSha256": "48d43e36a7f068a6eeeb280c138e52300a5fe4b30c7ed1af7d4f4775f594ad0e"
+      "expectedStepSha256": "48d43e36a7f068a6eeeb280c138e52300a5fe4b30c7ed1af7d4f4775f594ad0e",
+      "enclosureRole": "internal"
     },
     {
       "id": "comp_oq_front_shoulder",
@@ -1094,7 +1121,8 @@
           "localPositionMeters": [0, 0, 0],
           "normalDirection": [0, 1, 0]
         }
-      ]
+      ],
+      "enclosureRole": "internal"
     },
     {
       "id": "comp_oq_battery",
@@ -1230,7 +1258,8 @@
           "localPositionMeters": [0, 0, 0],
           "normalDirection": [0, 1, 0]
         }
-      ]
+      ],
+      "enclosureRole": "internal"
     },
     {
       "id": "comp_oq_front_left_upper_servo",
@@ -1711,7 +1740,8 @@
       "depth": 2,
       "restPositionMeters": [-0.049, -0.0040999999999999995, -0.02],
       "explodeDirection": [0, 1, 0],
-      "explodeDistanceMeters": 0.036
+      "explodeDistanceMeters": 0.036,
+      "enclosureRole": "internal"
     },
     {
       "name": "Quadruped gait controller board",
@@ -1794,7 +1824,8 @@
       "restPositionMeters": [-0.041, -0.00865, 0.016],
       "explodeDirection": [0, 1, 0],
       "explodeDistanceMeters": 0.036,
-      "restRotationDeg": [0, 180, 0]
+      "restRotationDeg": [0, 180, 0],
+      "enclosureRole": "internal"
     },
     {
       "name": "9-DOF navigation IMU board",
@@ -1848,7 +1879,8 @@
       "depth": 2,
       "restPositionMeters": [-0.013, -0.0114275, -0.023],
       "explodeDirection": [0, 1, 0],
-      "explodeDistanceMeters": 0.036
+      "explodeDistanceMeters": 0.036,
+      "enclosureRole": "internal"
     },
     {
       "id": "comp_oq_battery_dc",
@@ -1874,7 +1906,8 @@
         "fromConnectorClearanceMm": 0.8,
         "toConnectorClearanceMm": 0.8
       },
-      "expectedStepSha256": "424cde1b3165cb9f0c0876a395d5f23a4c6a5fafccc795769f08fa670c750486"
+      "expectedStepSha256": "424cde1b3165cb9f0c0876a395d5f23a4c6a5fafccc795769f08fa670c750486",
+      "enclosureRole": "internal"
     },
     {
       "id": "comp_oq_bec_hub_dc",
@@ -1900,7 +1933,8 @@
         "fromConnectorClearanceMm": 0.8,
         "toConnectorClearanceMm": 0.8
       },
-      "expectedStepSha256": "e052d5ed1c7d51fb9583281906a4931fc5b6b45f9a94d901aa7e504bea523b95"
+      "expectedStepSha256": "e052d5ed1c7d51fb9583281906a4931fc5b6b45f9a94d901aa7e504bea523b95",
+      "enclosureRole": "internal"
     },
     {
       "id": "comp_oq_bec_compute_dc",
@@ -1926,7 +1960,8 @@
         "fromConnectorClearanceMm": 0.8,
         "toConnectorClearanceMm": 0.8
       },
-      "expectedStepSha256": "3d660a70d47b34b8dbc3c2f901b46809fd52a7590bc8117cb8d20c9ed8ad8a6d"
+      "expectedStepSha256": "3d660a70d47b34b8dbc3c2f901b46809fd52a7590bc8117cb8d20c9ed8ad8a6d",
+      "enclosureRole": "internal"
     },
     {
       "id": "comp_oq_compute_usb",
@@ -1952,7 +1987,8 @@
         "fromConnectorClearanceMm": 0.8,
         "toConnectorClearanceMm": 0.8
       },
-      "expectedStepSha256": "ece489c6734a80c2fc4d21fd1cb5f549981c541a3cc4459bf385eae1f117dbc2"
+      "expectedStepSha256": "ece489c6734a80c2fc4d21fd1cb5f549981c541a3cc4459bf385eae1f117dbc2",
+      "enclosureRole": "internal"
     },
     {
       "id": "comp_oq_compute_imu",
@@ -1978,7 +2014,8 @@
         "fromConnectorClearanceMm": 0.8,
         "toConnectorClearanceMm": 0.8
       },
-      "expectedStepSha256": "dbce9ca53f10ba8d95787ead0526c1dc957af20325090a341cf9d2376b1fb04e"
+      "expectedStepSha256": "dbce9ca53f10ba8d95787ead0526c1dc957af20325090a341cf9d2376b1fb04e",
+      "enclosureRole": "internal"
     },
     {
       "id": "comp_oq_front_pwm",
@@ -1988,8 +2025,8 @@
       "depth": 2,
       "category": "wiring",
       "colorHex": "#CC2929",
-      "dimensionsMm": [85.7731897917495, 59.99508296894374, 47.44562963405416],
-      "restPositionMeters": [0.10643659479587474, 0.026947541484471874, -0.04231031471702708],
+      "dimensionsMm": [85.70670199156024, 41.53002169737593, 50.36115557439888],
+      "restPositionMeters": [0.10640335089578011, 0.017715010848687967, -0.04094153258611402],
       "explodeDirection": [0, 1, 0],
       "explodeDistanceMeters": 0.036,
       "materialHint": "silicone_wire",
@@ -2000,11 +2037,11 @@
       "stepFixtureName": "oq_front_pwm.step",
       "specifications": {
         "relationshipId": "rel_oq_front_pwm",
-        "brepFaces": 36,
+        "brepFaces": 84,
         "fromConnectorClearanceMm": 0.8,
         "toConnectorClearanceMm": 0.8
       },
-      "expectedStepSha256": "0df157f432e5aa12555102f423f97020f34c2f4cd34e1a4765e2fbf6615b50e4"
+      "expectedStepSha256": "ef0aba2bd90abab4d7b6cd749d38fb59fd8da344acfbc8ff765395ed9a863a08"
     },
     {
       "id": "comp_oq_front_left_upper_pwm",
@@ -2014,8 +2051,8 @@
       "depth": 2,
       "category": "wiring",
       "colorHex": "#CC2929",
-      "dimensionsMm": [35.270395163302716, 67.5137125909935, 128.21985832265955],
-      "restPositionMeters": [0.08118519748165136, 0.030706856295496757, -0.07469742906132976],
+      "dimensionsMm": [49.63884009807061, 44.84615780719558, 128.0636030832162],
+      "restPositionMeters": [0.0883694199490353, 0.019373078903597792, -0.07461930144160811],
       "explodeDirection": [0, 1, 0],
       "explodeDistanceMeters": 0.036,
       "materialHint": "silicone_wire",
@@ -2026,11 +2063,11 @@
       "stepFixtureName": "oq_front_left_upper_pwm.step",
       "specifications": {
         "relationshipId": "rel_oq_front_left_upper_pwm",
-        "brepFaces": 36,
+        "brepFaces": 120,
         "fromConnectorClearanceMm": 0.8,
         "toConnectorClearanceMm": 0.8
       },
-      "expectedStepSha256": "162cae1f145a053ae82bed41371211b7f083992590744ea669c9afff18d5fa3f"
+      "expectedStepSha256": "b51855181db86c59cd9c01230f0aa944c5afb3c6c29109c2ac028606bae2e4cb"
     },
     {
       "id": "comp_oq_front_left_knee_pwm",
@@ -2040,8 +2077,8 @@
       "depth": 2,
       "category": "wiring",
       "colorHex": "#CC2929",
-      "dimensionsMm": [72.78575759762609, 129.46647525637658, 131.8763564162029],
-      "restPositionMeters": [0.09994287869881306, -0.012362762371811694, -0.06852567810810146],
+      "dimensionsMm": [45.671502018253285, 83.3049228195688, 132.02183172741016],
+      "restPositionMeters": [0.08638575090912665, -0.035443538590215616, -0.0685984157637051],
       "explodeDirection": [0, 1, 0],
       "explodeDistanceMeters": 0.036,
       "materialHint": "silicone_wire",
@@ -2052,11 +2089,11 @@
       "stepFixtureName": "oq_front_left_knee_pwm.step",
       "specifications": {
         "relationshipId": "rel_oq_front_left_knee_pwm",
-        "brepFaces": 60,
+        "brepFaces": 96,
         "fromConnectorClearanceMm": 0.8,
         "toConnectorClearanceMm": 0.8
       },
-      "expectedStepSha256": "33ad525e0a89cfc28fbe47a37bdd538facb717e3efb10ab68a525504ad7386ef"
+      "expectedStepSha256": "701664f15c085974d5cca07ae832b409d492803f69cf3dab69845826b99edc7c"
     },
     {
       "id": "comp_oq_front_right_pwm",
@@ -2066,8 +2103,8 @@
       "depth": 2,
       "category": "wiring",
       "colorHex": "#CC2929",
-      "dimensionsMm": [85.90113929884481, 60.12052204408803, 63.80407642267661],
-      "restPositionMeters": [0.10650056954942243, 0.027010261022044017, 0.0343145381113383],
+      "dimensionsMm": [85.93583684178685, 42.05588186177924, 63.65937937713231],
+      "restPositionMeters": [0.10651791832089341, 0.017977940930889624, 0.03424218958856615],
       "explodeDirection": [0, 1, 0],
       "explodeDistanceMeters": 0.036,
       "materialHint": "silicone_wire",
@@ -2078,11 +2115,11 @@
       "stepFixtureName": "oq_front_right_pwm.step",
       "specifications": {
         "relationshipId": "rel_oq_front_right_pwm",
-        "brepFaces": 36,
+        "brepFaces": 72,
         "fromConnectorClearanceMm": 0.8,
         "toConnectorClearanceMm": 0.8
       },
-      "expectedStepSha256": "3316007a60afa10d21644528c097edacf5729325b8ded4c831359ab8691e6f7c"
+      "expectedStepSha256": "6425bde4b69f1dc697be3bafce4e53247f2acdae852e4038451d7b513e8829ef"
     },
     {
       "id": "comp_oq_front_right_upper_pwm",
@@ -2092,8 +2129,8 @@
       "depth": 2,
       "category": "wiring",
       "colorHex": "#CC2929",
-      "dimensionsMm": [35.067058701237606, 67.51421347512061, 128.39679309575916],
-      "restPositionMeters": [0.0810835292506188, 0.03070710673756031, 0.07461089644787958],
+      "dimensionsMm": [49.631938266623216, 44.78879689781335, 128.20884781681022],
+      "restPositionMeters": [0.0883659690333116, 0.019344398448906678, 0.0745169238084051],
       "explodeDirection": [0, 1, 0],
       "explodeDistanceMeters": 0.036,
       "materialHint": "silicone_wire",
@@ -2104,11 +2141,11 @@
       "stepFixtureName": "oq_front_right_upper_pwm.step",
       "specifications": {
         "relationshipId": "rel_oq_front_right_upper_pwm",
-        "brepFaces": 36,
+        "brepFaces": 132,
         "fromConnectorClearanceMm": 0.8,
         "toConnectorClearanceMm": 0.8
       },
-      "expectedStepSha256": "37794fe0af53cdd7fe1a682bb735c4d7e1980e206ae1ed9f20657de007eac10c"
+      "expectedStepSha256": "9f202dd22ac23725e2c80ffd77bb3ca2d69db762455012bdb1b5a88ad5b75278"
     },
     {
       "id": "comp_oq_front_right_knee_pwm",
@@ -2118,8 +2155,8 @@
       "depth": 2,
       "category": "wiring",
       "colorHex": "#CC2929",
-      "dimensionsMm": [72.84404794335106, 129.43626063194827, 115.94714556141872],
-      "restPositionMeters": [0.09997202387167554, -0.012377869684025856, 0.07638607268070936],
+      "dimensionsMm": [45.08961418689631, 82.80458483708388, 119.99849595915506],
+      "restPositionMeters": [0.08609480699344814, -0.03569370758145806, 0.0745089878811592],
       "explodeDirection": [0, 1, 0],
       "explodeDistanceMeters": 0.036,
       "materialHint": "silicone_wire",
@@ -2130,11 +2167,11 @@
       "stepFixtureName": "oq_front_right_knee_pwm.step",
       "specifications": {
         "relationshipId": "rel_oq_front_right_knee_pwm",
-        "brepFaces": 60,
+        "brepFaces": 120,
         "fromConnectorClearanceMm": 0.8,
         "toConnectorClearanceMm": 0.8
       },
-      "expectedStepSha256": "5963ce81334c2b8b330fbe303581c652a37395ff32c2c1974b11ef6e6cb000ab"
+      "expectedStepSha256": "5483e4ef6b76cd232c2f59d567bf05cc81af47f0f207a1b372a26fdcbf76dc2e"
     },
     {
       "id": "comp_oq_rear_left_pwm",
@@ -2144,8 +2181,8 @@
       "depth": 2,
       "category": "wiring",
       "colorHex": "#CC2929",
-      "dimensionsMm": [183.35777176103718, 59.73483444106557, 44.65745797572629],
-      "restPositionMeters": [-0.07922888578051858, 0.02681741722053279, -0.04091622888786314],
+      "dimensionsMm": [183.8576364057763, 46.756126483422705, 47.980612440490454],
+      "restPositionMeters": [-0.07947881810288814, 0.020328063241711356, -0.03874031308205113],
       "explodeDirection": [0, 1, 0],
       "explodeDistanceMeters": 0.036,
       "materialHint": "silicone_wire",
@@ -2156,11 +2193,11 @@
       "stepFixtureName": "oq_rear_left_pwm.step",
       "specifications": {
         "relationshipId": "rel_oq_rear_left_pwm",
-        "brepFaces": 36,
+        "brepFaces": 132,
         "fromConnectorClearanceMm": 0.8,
         "toConnectorClearanceMm": 0.8
       },
-      "expectedStepSha256": "e741652dcbc7a6c5f2cbe030eeca3fc638ded610d844eb76eb38f45fcfb4f161"
+      "expectedStepSha256": "360330d1c1925ccb64c1ffa722ac5561cfa62af6ef87ab43bb90f06ea310dd61"
     },
     {
       "id": "comp_oq_rear_left_upper_pwm",
@@ -2170,8 +2207,8 @@
       "depth": 2,
       "category": "wiring",
       "colorHex": "#CC2929",
-      "dimensionsMm": [151.09233959469907, 67.17557223959665, 127.4931712175253],
-      "restPositionMeters": [-0.06309616969734953, 0.030537786119798325, -0.07433408550876265],
+      "dimensionsMm": [151.0532984057742, 44.92014253666014, 127.64698709299093],
+      "restPositionMeters": [-0.0630766491028871, 0.01941007126833007, -0.07441099344649547],
       "explodeDirection": [0, 1, 0],
       "explodeDistanceMeters": 0.036,
       "materialHint": "silicone_wire",
@@ -2182,11 +2219,11 @@
       "stepFixtureName": "oq_rear_left_upper_pwm.step",
       "specifications": {
         "relationshipId": "rel_oq_rear_left_upper_pwm",
-        "brepFaces": 36,
+        "brepFaces": 144,
         "fromConnectorClearanceMm": 0.8,
         "toConnectorClearanceMm": 0.8
       },
-      "expectedStepSha256": "f857e997d8f3fa20c219271ec410d2a427b588298a4e51254b86cf328fcc0e2c"
+      "expectedStepSha256": "e947c428355bdc5435a97a8d80787c151558c0cee551ead893c393275db0dc1b"
     },
     {
       "id": "comp_oq_rear_left_knee_pwm",
@@ -2196,8 +2233,8 @@
       "depth": 2,
       "category": "wiring",
       "colorHex": "#CC2929",
-      "dimensionsMm": [176.44259871309782, 129.17122334997424, 131.6179209384603],
-      "restPositionMeters": [-0.0757712992565489, -0.012510388325012873, -0.06839646036923015],
+      "dimensionsMm": [156.22917193209315, 84.24328224015227, 132.0028242473406],
+      "restPositionMeters": [-0.06566458586604657, -0.03497435887992385, -0.06858891202367032],
       "explodeDirection": [0, 1, 0],
       "explodeDistanceMeters": 0.036,
       "materialHint": "silicone_wire",
@@ -2208,11 +2245,11 @@
       "stepFixtureName": "oq_rear_left_knee_pwm.step",
       "specifications": {
         "relationshipId": "rel_oq_rear_left_knee_pwm",
-        "brepFaces": 60,
+        "brepFaces": 132,
         "fromConnectorClearanceMm": 0.8,
         "toConnectorClearanceMm": 0.8
       },
-      "expectedStepSha256": "91366a148999d34624cd11dc3e5b95cb3875f0bb3140c070f7b6107737f57f8b"
+      "expectedStepSha256": "c802585af8f67f0630a023c77a769337f2f6e3d3dd0d161dec6a93aafe501af4"
     },
     {
       "id": "comp_oq_rear_pwm",
@@ -2222,8 +2259,8 @@
       "depth": 2,
       "category": "wiring",
       "colorHex": "#CC2929",
-      "dimensionsMm": [183.4372430001413, 59.77860832758337, 52.93964773432922],
-      "restPositionMeters": [-0.07926862140007064, 0.026839304163791686, 0.036882323767164604],
+      "dimensionsMm": [183.90698536492462, 47.20650277398505, 52.33495755429087],
+      "restPositionMeters": [-0.0795034925824623, 0.02055325138699253, 0.036579978677145436],
       "explodeDirection": [0, 1, 0],
       "explodeDistanceMeters": 0.036,
       "materialHint": "silicone_wire",
@@ -2234,11 +2271,11 @@
       "stepFixtureName": "oq_rear_pwm.step",
       "specifications": {
         "relationshipId": "rel_oq_rear_pwm",
-        "brepFaces": 36,
+        "brepFaces": 168,
         "fromConnectorClearanceMm": 0.8,
         "toConnectorClearanceMm": 0.8
       },
-      "expectedStepSha256": "f4cb35c9f3e09e22a5265031fdae636892e667df3157d1d3619cab7b2b19da11"
+      "expectedStepSha256": "f29dfdd684592e63f7efd4a3af84631d86563ba91cf1c0929350013a3f5aa8f0"
     },
     {
       "id": "comp_oq_rear_right_upper_pwm",
@@ -2248,8 +2285,8 @@
       "depth": 2,
       "category": "wiring",
       "colorHex": "#CC2929",
-      "dimensionsMm": [151.30145306165358, 67.19984764725469, 135.60457336305072],
-      "restPositionMeters": [-0.06320072643082679, 0.030549923823627347, 0.07021478658152536],
+      "dimensionsMm": [151.25292757721624, 44.924302121038046, 135.82308851038295],
+      "restPositionMeters": [-0.06317646368860812, 0.019412151060519026, 0.07032404415519147],
       "explodeDirection": [0, 1, 0],
       "explodeDistanceMeters": 0.036,
       "materialHint": "silicone_wire",
@@ -2260,11 +2297,11 @@
       "stepFixtureName": "oq_rear_right_upper_pwm.step",
       "specifications": {
         "relationshipId": "rel_oq_rear_right_upper_pwm",
-        "brepFaces": 36,
+        "brepFaces": 144,
         "fromConnectorClearanceMm": 0.8,
         "toConnectorClearanceMm": 0.8
       },
-      "expectedStepSha256": "99119e995cae1ec2a2c75e705b29485abe8a4750be5dacbd55de41cc06ed31d0"
+      "expectedStepSha256": "c1317352dfdf975d078f03066e5513de703b7abd1ea165d67fd9061dac9e5b6f"
     },
     {
       "id": "comp_oq_rear_right_knee_pwm",
@@ -2274,8 +2311,8 @@
       "depth": 2,
       "category": "wiring",
       "colorHex": "#CC2929",
-      "dimensionsMm": [176.59743359499743, 129.11808837959765, 115.91410020066095],
-      "restPositionMeters": [-0.07584871669749871, -0.012536955810201164, 0.07636955000033048],
+      "dimensionsMm": [156.1241386575389, 83.90534258007361, 118.539574753486],
+      "restPositionMeters": [-0.06561206922876944, -0.0351433287099632, 0.07556089494619977],
       "explodeDirection": [0, 1, 0],
       "explodeDistanceMeters": 0.036,
       "materialHint": "silicone_wire",
@@ -2286,11 +2323,11 @@
       "stepFixtureName": "oq_rear_right_knee_pwm.step",
       "specifications": {
         "relationshipId": "rel_oq_rear_right_knee_pwm",
-        "brepFaces": 60,
+        "brepFaces": 108,
         "fromConnectorClearanceMm": 0.8,
         "toConnectorClearanceMm": 0.8
       },
-      "expectedStepSha256": "95ec10742aed411893f58256a278daa9a74997629eb3affdcef55bf92b9c89e9"
+      "expectedStepSha256": "479d130ef3eb7d079af57825d9428028c98fe5b0d7b47b95303940875ce60ab9"
     }
   ],
   "relationships": [
@@ -2349,6 +2386,14 @@
       "connectionType": "assembly_mount",
       "howConnected": "The lower shell locates the chassis rails.",
       "whyConnected": "The shell protects the electronics bay."
+    },
+    {
+      "id": "rel_oq_top",
+      "fromComponentId": "comp_oq_top",
+      "toComponentId": "sub_oq_body",
+      "connectionType": "assembly_mount",
+      "howConnected": "Seat the upper shell over the chassis rails and between the shoulder frames.",
+      "whyConnected": "The removable cover encloses the battery, controller, and servo wiring."
     },
     {
       "id": "rel_oq_chassis_left",
@@ -2828,8 +2873,12 @@
       "wireBundleDiameterMm": 2.0,
       "routingStyle": "filleted_polyline",
       "routingWaypointsMeters": [
-        [0.064, 0.056, -0.0200875],
-        [0.148, 0.056, -0.065]
+        [0.064, 0.00815, -0.0200875],
+        [0.07875, 0.01575, -0.01725],
+        [0.08175, 0.01575, -0.01725],
+        [0.10875, 0.02475, -0.02725],
+        [0.13675, 0.02875, -0.05225],
+        [0.148, 0.0398, -0.065]
       ]
     },
     {
@@ -2852,8 +2901,17 @@
       "wireBundleDiameterMm": 2.0,
       "routingStyle": "filleted_polyline",
       "routingWaypointsMeters": [
-        [0.064, 0.063, -0.0120875],
-        [0.097842, 0.063, -0.13745]
+        [0.064, 0.00815, -0.0120875],
+        [0.08675, 0.01275, -0.01725],
+        [0.10875, 0.01975, -0.02625],
+        [0.10975, 0.01975, -0.02725],
+        [0.11075, 0.01975, -0.02825],
+        [0.11175, 0.01975, -0.02925],
+        [0.11175, 0.02175, -0.06625],
+        [0.10875, 0.03375, -0.08425],
+        [0.10775, 0.03475, -0.08525],
+        [0.10475, 0.03775, -0.11325],
+        [0.097842, 0.041348, -0.13745]
       ]
     },
     {
@@ -2876,10 +2934,13 @@
       "wireBundleDiameterMm": 2.0,
       "routingStyle": "filleted_polyline",
       "routingWaypointsMeters": [
-        [0.064, 0.051, -0.0040875],
-        [0.135, 0.051, -0.13345],
-        [0.135, -0.057896, -0.13345],
-        [0.092462, -0.067896, -0.13345]
+        [0.064, 0.00815, -0.0040875],
+        [0.08175, -0.01125, -0.01625],
+        [0.08475, -0.01425, -0.01925],
+        [0.08575, -0.05125, -0.06325],
+        [0.10775, -0.05925, -0.08625],
+        [0.10775, -0.06125, -0.11225],
+        [0.092462, -0.068896, -0.13345]
       ]
     },
     {
@@ -2902,8 +2963,11 @@
       "wireBundleDiameterMm": 2.0,
       "routingStyle": "filleted_polyline",
       "routingWaypointsMeters": [
-        [0.064, 0.056, 0.0039125],
-        [0.148, 0.056, 0.06545]
+        [0.064, 0.00815, 0.0039125],
+        [0.10675, 0.02475, 0.02675],
+        [0.13575, 0.02875, 0.05175],
+        [0.13675, 0.02875, 0.05275],
+        [0.148, 0.0398, 0.06545]
       ]
     },
     {
@@ -2926,8 +2990,20 @@
       "wireBundleDiameterMm": 2.0,
       "routingStyle": "filleted_polyline",
       "routingWaypointsMeters": [
-        [0.064, 0.063, 0.0119125],
-        [0.097642, 0.063, 0.13745]
+        [0.064, 0.00815, 0.0119125],
+        [0.08475, 0.01275, 0.01675],
+        [0.08875, 0.01275, 0.01675],
+        [0.10675, 0.01975, 0.02575],
+        [0.10775, 0.01975, 0.02675],
+        [0.10875, 0.01975, 0.02775],
+        [0.10975, 0.01975, 0.02875],
+        [0.11075, 0.01975, 0.02975],
+        [0.11175, 0.01975, 0.03075],
+        [0.11175, 0.02175, 0.06675],
+        [0.10875, 0.03375, 0.08375],
+        [0.10775, 0.03475, 0.08675],
+        [0.10475, 0.03775, 0.11375],
+        [0.097642, 0.041348, 0.13745]
       ]
     },
     {
@@ -2950,10 +3026,15 @@
       "wireBundleDiameterMm": 2.0,
       "routingStyle": "filleted_polyline",
       "routingWaypointsMeters": [
-        [0.064, 0.051, 0.0199125],
-        [0.135, 0.051, 0.13345],
-        [0.135, -0.057896, 0.13345],
-        [0.092262, -0.067896, 0.13345]
+        [0.064, 0.00815, 0.0199125],
+        [0.07975, -0.00825, 0.01575],
+        [0.08175, -0.01025, 0.01675],
+        [0.08475, -0.01325, 0.01975],
+        [0.08475, -0.05025, 0.06175],
+        [0.10675, -0.05925, 0.08575],
+        [0.10775, -0.05925, 0.08675],
+        [0.10775, -0.06225, 0.11275],
+        [0.092262, -0.068896, 0.13345]
       ]
     },
     {
@@ -2976,8 +3057,16 @@
       "wireBundleDiameterMm": 2.0,
       "routingStyle": "filleted_polyline",
       "routingWaypointsMeters": [
-        [0.012, 0.056, -0.0200875],
-        [-0.17, 0.056, -0.06185]
+        [0.012, 0.01015, -0.0200875],
+        [-0.07025, 0.01975, -0.02325],
+        [-0.08025, 0.02175, -0.01625],
+        [-0.08625, 0.02175, -0.01625],
+        [-0.13125, 0.02675, -0.04125],
+        [-0.13625, 0.03175, -0.03925],
+        [-0.13825, 0.03975, -0.03925],
+        [-0.14025, 0.04175, -0.04025],
+        [-0.14125, 0.04275, -0.04125],
+        [-0.17, 0.0418, -0.06185]
       ]
     },
     {
@@ -3000,8 +3089,17 @@
       "wireBundleDiameterMm": 2.0,
       "routingStyle": "filleted_polyline",
       "routingWaypointsMeters": [
-        [0.012, 0.063, -0.0120875],
-        [-0.137158, 0.063, -0.13745]
+        [0.012, 0.01215, -0.0120875],
+        [0.00375, 0.01575, -0.02025],
+        [-0.00925, 0.02175, -0.02225],
+        [-0.08625, 0.02575, -0.01625],
+        [-0.09225, 0.02675, -0.02225],
+        [-0.11425, 0.02175, -0.05425],
+        [-0.11525, 0.02175, -0.06425],
+        [-0.12625, 0.03275, -0.08325],
+        [-0.12725, 0.03475, -0.08525],
+        [-0.13025, 0.03775, -0.11325],
+        [-0.137158, 0.041348, -0.13745]
       ]
     },
     {
@@ -3024,10 +3122,16 @@
       "wireBundleDiameterMm": 2.0,
       "routingStyle": "filleted_polyline",
       "routingWaypointsMeters": [
-        [0.012, 0.051, -0.0040875],
-        [-0.162538, 0.051, -0.13345],
-        [-0.162538, -0.057896, -0.13345],
-        [-0.142538, -0.067896, -0.13345]
+        [0.012, 0.00815, -0.0040875],
+        [-0.01325, -0.00125, -0.00825],
+        [-0.05325, -0.00425, -0.00825],
+        [-0.06625, -0.00625, -0.01025],
+        [-0.07325, -0.00725, -0.01325],
+        [-0.08625, -0.01725, -0.01625],
+        [-0.08825, -0.01725, -0.01825],
+        [-0.12725, -0.05625, -0.07425],
+        [-0.12725, -0.06125, -0.11225],
+        [-0.142538, -0.068896, -0.13345]
       ]
     },
     {
@@ -3050,8 +3154,19 @@
       "wireBundleDiameterMm": 2.0,
       "routingStyle": "filleted_polyline",
       "routingWaypointsMeters": [
-        [0.012, 0.056, 0.0119125],
-        [-0.17, 0.056, 0.062]
+        [0.012, 0.01015, 0.0119125],
+        [0.00475, 0.00775, 0.01475],
+        [-0.02525, 0.00075, 0.02675],
+        [-0.02825, 0.00075, 0.02575],
+        [-0.07325, 0.00975, 0.02175],
+        [-0.07625, 0.00975, 0.01975],
+        [-0.08025, 0.01275, 0.01675],
+        [-0.08625, 0.01375, 0.01675],
+        [-0.13125, 0.02675, 0.04175],
+        [-0.13625, 0.03175, 0.03975],
+        [-0.13825, 0.03975, 0.03975],
+        [-0.14125, 0.04275, 0.04275],
+        [-0.17, 0.0418, 0.062]
       ]
     },
     {
@@ -3074,8 +3189,17 @@
       "wireBundleDiameterMm": 2.0,
       "routingStyle": "filleted_polyline",
       "routingWaypointsMeters": [
-        [0.012, 0.063, 0.0039125],
-        [-0.137358, 0.063, 0.13745]
+        [0.012, 0.00815, 0.0039125],
+        [-0.01925, -0.00025, 0.00775],
+        [-0.07625, 0.00075, 0.01375],
+        [-0.08625, 0.00675, 0.01675],
+        [-0.11125, 0.02175, 0.04175],
+        [-0.11525, 0.02175, 0.06475],
+        [-0.12625, 0.03275, 0.08275],
+        [-0.12625, 0.03375, 0.08375],
+        [-0.12725, 0.03475, 0.08675],
+        [-0.13025, 0.03775, 0.11375],
+        [-0.137358, 0.041348, 0.13745]
       ]
     },
     {
@@ -3098,10 +3222,14 @@
       "wireBundleDiameterMm": 2.0,
       "routingStyle": "filleted_polyline",
       "routingWaypointsMeters": [
-        [0.012, 0.051, 0.0199125],
-        [-0.162738, 0.051, 0.13345],
-        [-0.162738, -0.057896, 0.13345],
-        [-0.142738, -0.067896, 0.13345]
+        [0.012, 0.00815, 0.0199125],
+        [-0.00325, 0.00175, 0.01975],
+        [-0.00625, 0.00075, 0.01875],
+        [-0.03525, -0.00025, 0.01875],
+        [-0.08625, -0.01425, 0.01775],
+        [-0.12325, -0.05125, 0.05775],
+        [-0.12825, -0.06225, 0.11275],
+        [-0.142738, -0.068896, 0.13345]
       ]
     },
     {
@@ -3369,6 +3497,14 @@
         "rel_oq_rear_right_knee_pwm",
         "rel_oq_rear_right_knee_pwm_harness"
       ]
+    },
+    {
+      "id": "step_oq_13",
+      "order": 13,
+      "title": "Fit the upper shell",
+      "summary": "After connecting the servo leads, seat the cover over the chassis and check that the leads clear the shell.",
+      "componentIds": ["comp_oq_top"],
+      "relationshipIds": ["rel_oq_top"]
     }
   ]
 }
