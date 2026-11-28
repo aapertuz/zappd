@@ -26,8 +26,6 @@ from enclosure_bounds import (
 PENDING_ENCLOSURE_FIXES = {
     "open_quadruped_v1",
     "parametric_multirotor_v1",
-    "open_source_rover_v1",
-    "quadcopter_drone_v1",
     "robotic_arm_3dof_v1",
     "poppy_humanoid_v1",
 }
