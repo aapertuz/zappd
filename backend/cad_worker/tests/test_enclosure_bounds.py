@@ -25,13 +25,15 @@ from enclosure_bounds import (
 
 PENDING_ENCLOSURE_FIXES = {
     "parametric_multirotor_v1",
-    "poppy_humanoid_v1",
 }
 
 
 @pytest.mark.parametrize("archetype_id", CATALOG_SPECS)
 def test_catalog_packaging_baseline(archetype_id: str) -> None:
-    violations = check_enclosure_containment(CATALOG_SPECS[archetype_id], REPO_STEP_CACHE_DIR)
+    tolerance_mm = 0.0 if archetype_id == "poppy_humanoid_v1" else 0.5
+    violations = check_enclosure_containment(
+        CATALOG_SPECS[archetype_id], REPO_STEP_CACHE_DIR, tolerance_mm=tolerance_mm,
+    )
     assert all(violation.zone_label != "unassigned" for violation in violations), violations
     if archetype_id in PENDING_ENCLOSURE_FIXES:
         assert len(violations) > 0

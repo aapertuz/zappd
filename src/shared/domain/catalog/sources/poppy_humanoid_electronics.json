@@ -1,4 +1,5 @@
 {
+  "shellComponentIds": ["poppy_1_28_1", "poppy_1_28_5", "poppy_1_17_1", "poppy_1_14"],
   "sourcePorts": {
     "poppy_1_28_3": {
       "specifications": {
@@ -45,7 +46,7 @@
         {
           "portId": "port_dc_in",
           "label": "5 V computer power input",
-          "connectorType": "5.5 \u00d7 2.1 mm barrel jack",
+          "connectorType": "5.5 × 2.1 mm barrel jack",
           "busKind": "dc_power",
           "localPositionMeters": [0.04215, -0.003, -0.018],
           "exitDirection": [1.0, 0.0, 0.0],
@@ -77,10 +78,7 @@
       ]
     },
     "poppy_1_18": {
-      "specifications": {
-        "nominalVoltageV": 12,
-        "controller": "upper_body_controller"
-      },
+      "specifications": { "nominalVoltageV": 12, "controller": "upper_body_controller" },
       "ports": [
         {
           "portId": "port_dxl_power",
@@ -570,10 +568,7 @@
       ]
     },
     "poppy_1_19": {
-      "specifications": {
-        "nominalVoltageV": 12,
-        "controller": "lower_body_controller"
-      },
+      "specifications": { "nominalVoltageV": 12, "controller": "lower_body_controller" },
       "ports": [
         {
           "portId": "port_dxl_power",
@@ -870,26 +865,21 @@
       ]
     },
     "poppy_1_28_8_2": {
-      "specifications": {
-        "cameraModule": "Videw JDEPC-OV04",
-        "connectorModel": "SM05B-SRSS-TB"
-      },
+      "specifications": { "cameraModule": "Videw JDEPC-OV04", "connectorModel": "SM05B-SRSS-TB" },
       "ports": [
         {
           "portId": "port_camera",
           "label": "Camera interface",
           "connectorType": "JST-SH 5-pin",
           "busKind": "usb_data",
-          "localPositionMeters": [-0.000375, 0.0029621, 0.0005],
-          "exitDirection": [0.0, 1.0, 0.0],
+          "localPositionMeters": [0.0, 0.00257811, -0.00273092],
+          "exitDirection": [0.0, 0.0, -1.0],
           "wireColorsHex": ["#222428", "#cc2929", "#ececec", "#2bb673"]
         }
       ]
     },
     "poppy_1_28_14": {
-      "specifications": {
-        "imuModel": "9DOF Razor v23"
-      },
+      "specifications": { "imuModel": "9DOF Razor v23" },
       "ports": [
         {
           "portId": "port_serial",
@@ -910,8 +900,8 @@
           "label": "Reference display input",
           "connectorType": "Display interface datum",
           "busKind": "mipi_csi2",
-          "localPositionMeters": [0.0215, 0.0258181, -0.013996],
-          "exitDirection": [0.0, 1.0, 0.0],
+          "localPositionMeters": [-0.054899, 0.016338, -0.011964],
+          "exitDirection": [-1.0, 0.0, 0.0],
           "role": "sink"
         }
       ]
@@ -946,14 +936,8 @@
     }
   },
   "subsystems": [
-    {
-      "id": "sub_poppy_electronics",
-      "name": "Poppy Electronics & Bus Hubs"
-    },
-    {
-      "id": "sub_poppy_wiring",
-      "name": "Dynamixel Daisy-Chain Harnesses"
-    }
+    { "id": "sub_poppy_electronics", "name": "Poppy Electronics & Bus Hubs" },
+    { "id": "sub_poppy_wiring", "name": "Dynamixel Daisy-Chain Harnesses" }
   ],
   "boards": [
     {
@@ -961,94 +945,70 @@
       "cotsId": "kicad_poppy_usb2ax",
       "name": "Upper USB2AX TTL interface",
       "mountComponentId": "poppy_1_28_1",
-      "mountDescription": "Rear head / neck inspection placement.",
-      "restPositionMeters": [-0.02125, 0.29125, -0.065],
-      "specifications": {
-        "controller": "upper_body_controller"
-      },
-      "portOverrides": {
-        "port_dxl_ttl": {
-          "wireColorsHex": ["#222428", "#e5c158"]
-        }
-      }
+      "mountDescription": "Upper interface inside the head between the Odroid XU4 and screen.",
+      "restPositionMeters": [0.018, 0.355, 0.004],
+      "specifications": { "controller": "upper_body_controller" },
+      "portOverrides": { "port_dxl_ttl": { "wireColorsHex": ["#222428", "#e5c158"] } },
+      "restRotationDeg": [0, 0, -90]
     },
     {
       "id": "comp_poppy_usb2ax_lower",
       "cotsId": "kicad_poppy_usb2ax",
       "name": "Lower USB2AX TTL interface",
       "mountComponentId": "poppy_1_28_1",
-      "mountDescription": "Rear head / neck inspection placement.",
-      "restPositionMeters": [0.01625, 0.29625, -0.0725],
-      "specifications": {
-        "controller": "lower_body_controller"
-      },
-      "portOverrides": {
-        "port_dxl_ttl": {
-          "wireColorsHex": ["#222428", "#e5c158"]
-        }
-      }
+      "mountDescription": "Lower interface in the head pocket below the Odroid XU4.",
+      "restPositionMeters": [0.0, 0.301, -0.031],
+      "specifications": { "controller": "lower_body_controller" },
+      "portOverrides": { "port_dxl_ttl": { "wireColorsHex": ["#222428", "#e5c158"] } },
+      "restRotationDeg": [0, 90, 90]
     },
     {
       "id": "comp_poppy_upper_3p_hub",
       "cotsId": "kicad_poppy_upper_3p_hub",
       "name": "Upper Bioloid 3P hub",
       "mountComponentId": "poppy_1_17_1",
-      "mountDescription": "Behind the chest near the upper power injector.",
-      "restPositionMeters": [0.0, 0.255, -0.0625],
-      "specifications": {
-        "controller": "upper_body_controller"
-      },
-      "portOverrides": {
-        "port_hub_2": {
-          "busKind": "dc_power",
-          "nominalVoltageV": 12
-        }
-      }
+      "mountDescription": "Upper 3P hub inside the lower rear chest cavity.",
+      "restPositionMeters": [0.0, 0.135, -0.038],
+      "specifications": { "controller": "upper_body_controller" },
+      "portOverrides": { "port_hub_2": { "busKind": "dc_power", "nominalVoltageV": 12 } }
     },
     {
       "id": "comp_poppy_battery",
       "cotsId": "cots_battery_3s_18650",
       "name": "3S 18650 battery pack",
       "mountComponentId": "poppy_1_14",
-      "mountDescription": "Reference pack placement behind the lower torso.",
-      "restPositionMeters": [0.0, 0.138, -0.108],
-      "specifications": {
-        "controller": "power_distribution"
-      }
+      "mountDescription": "Vertical 3S pack seated against the rear torso recess.",
+      "restPositionMeters": [0.0, 0.161, -0.066],
+      "specifications": { "controller": "power_distribution" },
+      "restRotationDeg": [90, 180, 90]
     },
     {
       "id": "comp_poppy_power_dist",
       "cotsId": "kicad_poppy_power_dist",
       "name": "12 V power distribution and switch board",
       "mountComponentId": "poppy_1_17_1",
-      "mountDescription": "Rear torso placement between the two Dynamixel power injectors.",
-      "restPositionMeters": [0.0, 0.171, -0.062],
-      "specifications": {
-        "controller": "power_distribution"
-      }
+      "mountDescription": "12 V distribution board inside the rear chest cavity.",
+      "restPositionMeters": [0.0, 0.162, -0.036],
+      "specifications": { "controller": "power_distribution" }
     },
     {
       "id": "comp_poppy_5v_buck",
       "cotsId": "kicad_poppy_5v_buck",
       "name": "12 V to 5 V buck regulator",
       "mountComponentId": "poppy_1_17_1",
-      "mountDescription": "Rear upper chest placement below the neck.",
-      "restPositionMeters": [0.037, 0.269, -0.082],
-      "specifications": {
-        "controller": "power_distribution",
-        "combinedOutputLimitA": 4
-      }
+      "mountDescription": "Buck regulator in the upper rear torso recess.",
+      "restPositionMeters": [0.0, 0.214, -0.052],
+      "specifications": { "controller": "power_distribution", "combinedOutputLimitA": 4 }
     },
     {
       "id": "comp_poppy_audio_amp",
       "cotsId": "kicad_poppy_audio_amp",
       "name": "Stereo class-D audio amplifier",
       "mountComponentId": "poppy_1_28_1",
-      "mountDescription": "Reference amplifier placement behind the head computer.",
-      "restPositionMeters": [0.0, 0.375, -0.057],
-      "specifications": {
-        "controller": "head_peripherals"
-      }
+      "mountDescription": "Amplifier inside the head between the Odroid XU4 and screen.",
+      "restPositionMeters": [-0.018, 0.355, 0.004],
+      "specifications": { "controller": "head_peripherals" },
+      "restRotationDeg": [0, 180, 0]
     }
   ],
   "cables": [
@@ -1074,8 +1034,12 @@
         "routingStyle": "filleted_polyline",
         "routingWaypointsMeters": [
           [-0.038, 0.33, -0.069632],
-          [-0.025, 0.31625, -0.07],
-          [-0.02125, 0.311225, -0.06535]
+          [-0.038, 0.322, -0.069632],
+          [-0.033, 0.309, -0.056],
+          [-0.021, 0.312, -0.044],
+          [0.016, 0.337, -0.007],
+          [0.037975, 0.360656854, -0.002006854],
+          [0.037975, 0.355, 0.00365]
         ],
         "wireBundleDiameterMm": 3.0
       }
@@ -1086,7 +1050,9 @@
       "specifications": {
         "controller": "upper_body_controller",
         "circuit": "upper",
-        "busKind": "ttl_serial"
+        "busKind": "ttl_serial",
+        "fromConnectorClearanceMm": 0.35,
+        "toConnectorClearanceMm": 0.35
       },
       "relationship": {
         "id": "rel_poppy_wire_ttl_upper",
@@ -1099,9 +1065,12 @@
         "whyConnected": "Carries the upper circuit in the Poppy inspection layout.",
         "routingStyle": "filleted_polyline",
         "routingWaypointsMeters": [
-          [-0.02125, 0.28025, -0.0772],
-          [-0.029, 0.251, -0.081],
-          [-0.015, 0.251, -0.0747]
+          [0.007, 0.355, -0.0067],
+          [0.007, 0.328, -0.007],
+          [-0.003, 0.27, -0.037],
+          [-0.022, 0.23, -0.044],
+          [-0.022, 0.14, -0.049],
+          [-0.015, 0.131, -0.0487]
         ],
         "wireBundleDiameterMm": 2.25
       }
@@ -1112,7 +1081,9 @@
       "specifications": {
         "controller": "upper_body_controller",
         "circuit": "upper",
-        "busKind": "dc_power"
+        "busKind": "dc_power",
+        "fromConnectorClearanceMm": 0.35,
+        "toConnectorClearanceMm": 0.35
       },
       "relationship": {
         "id": "rel_poppy_wire_power_upper",
@@ -1125,11 +1096,10 @@
         "whyConnected": "Carries the upper circuit in the Poppy inspection layout.",
         "routingStyle": "filleted_polyline",
         "routingWaypointsMeters": [
-          [-0.00715, 0.2508269, -0.04295],
-          [-0.00125, 0.24375, -0.0575],
-          [-0.00125, 0.24375, -0.065],
-          [0.0, 0.24625, -0.07125],
-          [0.002, 0.251, -0.0747]
+          [-0.009792803, 0.250877767, -0.04295],
+          [-0.017, 0.236, -0.045],
+          [-0.015, 0.154, -0.05],
+          [-0.000642803, 0.131, -0.050250867]
         ],
         "wireBundleDiameterMm": 1.7
       }
@@ -1140,7 +1110,9 @@
       "specifications": {
         "controller": "upper_body_controller",
         "circuit": "head",
-        "busKind": "ttl_serial"
+        "busKind": "ttl_serial",
+        "fromConnectorClearanceMm": 0.35,
+        "toConnectorClearanceMm": 0.35
       },
       "relationship": {
         "id": "rel_poppy_wire_head_z",
@@ -1153,19 +1125,17 @@
         "whyConnected": "Carries the head circuit in the Poppy inspection layout.",
         "routingStyle": "filleted_polyline",
         "routingWaypointsMeters": [
-          [-0.015, 0.259, -0.0747],
-          [-0.0225, 0.25125, -0.07125],
-          [-0.02125, 0.20125, -0.0225],
-          [-0.01875, 0.18125, -0.01],
-          [-0.01625, 0.1775, -0.00625],
-          [-0.01625, 0.17625, -0.00375],
-          [-0.01125, 0.17625, 0.00125],
-          [-0.0075, 0.18, 0.00375],
-          [-0.00625, 0.18375, 0.00375],
-          [-0.00625, 0.1975, 0.00375],
-          [0.00375, 0.205, 0.00375],
-          [0.00375, 0.2275, 0.00375],
-          [0.0, 0.2313375, 0.0098]
+          [-0.013017897, 0.139, -0.04836315],
+          [-0.023, 0.167, -0.038],
+          [-0.023, 0.201, -0.015],
+          [-0.019, 0.215, -0.001],
+          [-0.016, 0.218, 0.0],
+          [-0.015, 0.219, 0.0],
+          [-0.014, 0.22, 0.0],
+          [-0.013, 0.221, 0.0],
+          [-0.012, 0.222, 0.0],
+          [-0.009, 0.224, 0.001],
+          [0.0, 0.2308375, 0.0098]
         ],
         "wireBundleDiameterMm": 2.25
       }
@@ -1214,7 +1184,9 @@
       "specifications": {
         "controller": "upper_body_controller",
         "circuit": "torso",
-        "busKind": "ttl_serial"
+        "busKind": "ttl_serial",
+        "fromConnectorClearanceMm": 0.35,
+        "toConnectorClearanceMm": 0.35
       },
       "relationship": {
         "id": "rel_poppy_wire_bust_y",
@@ -1227,12 +1199,10 @@
         "whyConnected": "Carries the torso circuit in the Poppy inspection layout.",
         "routingStyle": "filleted_polyline",
         "routingWaypointsMeters": [
-          [0.002, 0.259, -0.0747],
-          [-0.00375, 0.25, -0.07125],
-          [-0.0175, 0.19625, -0.045],
-          [-0.0175, 0.18875, -0.045],
-          [-0.0175, 0.17875, -0.035],
-          [-0.014, 0.1755625, -0.029375]
+          [0.002, 0.139, -0.0487],
+          [-0.003, 0.171, -0.04],
+          [-0.011, 0.177, -0.032],
+          [-0.014, 0.1770625, -0.029375]
         ],
         "wireBundleDiameterMm": 2.25
       }
@@ -1258,9 +1228,8 @@
         "whyConnected": "Carries the torso circuit in the Poppy inspection layout.",
         "routingStyle": "filleted_polyline",
         "routingWaypointsMeters": [
-          [0.014, 0.1755625, -0.029375],
-          [-0.01, 0.17375, 0.005],
-          [-0.012325, 0.1755625, 0.0068]
+          [0.014, 0.1770625, -0.029375],
+          [-0.012325, 0.1750625, 0.0068]
         ],
         "wireBundleDiameterMm": 2.25
       }
@@ -1359,7 +1328,9 @@
       "specifications": {
         "controller": "upper_body_controller",
         "circuit": "left_arm",
-        "busKind": "ttl_serial"
+        "busKind": "ttl_serial",
+        "fromConnectorClearanceMm": 0.35,
+        "toConnectorClearanceMm": 0.35
       },
       "relationship": {
         "id": "rel_poppy_wire_l_shoulder_y",
@@ -1372,9 +1343,8 @@
         "whyConnected": "Carries the left arm circuit in the Poppy inspection layout.",
         "routingStyle": "filleted_polyline",
         "routingWaypointsMeters": [
-          [0.019, 0.251, -0.0747],
-          [0.02625, 0.245, -0.06875],
-          [0.055675, 0.242487, -0.01765]
+          [0.019, 0.131, -0.0487],
+          [0.055675, 0.242487, -0.01615]
         ],
         "wireBundleDiameterMm": 2.25
       }
@@ -1466,7 +1436,9 @@
       "specifications": {
         "controller": "upper_body_controller",
         "circuit": "right_arm",
-        "busKind": "ttl_serial"
+        "busKind": "ttl_serial",
+        "fromConnectorClearanceMm": 0.35,
+        "toConnectorClearanceMm": 0.35
       },
       "relationship": {
         "id": "rel_poppy_wire_r_shoulder_y",
@@ -1479,11 +1451,11 @@
         "whyConnected": "Carries the right arm circuit in the Poppy inspection layout.",
         "routingStyle": "filleted_polyline",
         "routingWaypointsMeters": [
-          [0.019, 0.259, -0.0747],
-          [0.00875, 0.24625, -0.07],
-          [0.00125, 0.24, -0.0625],
-          [-0.04, 0.24, -0.0425],
-          [-0.063675, 0.242487, -0.01765]
+          [0.016357197, 0.139, -0.050250867],
+          [-0.005, 0.175, -0.042],
+          [-0.051, 0.232, -0.023],
+          [-0.061, 0.242, -0.021],
+          [-0.063675, 0.245129803, -0.017700867]
         ],
         "wireBundleDiameterMm": 2.25
       }
@@ -1576,7 +1548,8 @@
         "controller": "lower_body_controller",
         "circuit": "lower",
         "busKind": "usb_data",
-        "toConnectorClearanceMm": 0.35
+        "toConnectorClearanceMm": 0.35,
+        "fromConnectorClearanceMm": 0.35
       },
       "relationship": {
         "id": "rel_poppy_wire_usb_lower",
@@ -1589,15 +1562,10 @@
         "whyConnected": "Carries the lower circuit in the Poppy inspection layout.",
         "routingStyle": "filleted_polyline",
         "routingWaypointsMeters": [
-          [0.022, 0.3153667, -0.0538343],
-          [0.00375, 0.3125, -0.04375],
-          [-0.0125, 0.3125, -0.04375],
-          [-0.01375, 0.31, -0.045],
-          [-0.01375, 0.3075, -0.05125],
-          [-0.005, 0.305, -0.06],
-          [-0.00375, 0.305, -0.065],
-          [0.005, 0.315, -0.07125],
-          [0.01625, 0.321225, -0.07285]
+          [0.022, 0.3193667, -0.0538343],
+          [0.014, 0.3193667, -0.0538343],
+          [-0.019975, 0.30865, -0.031],
+          [-0.019975, 0.30065, -0.031]
         ],
         "wireBundleDiameterMm": 3.0
       }
@@ -1608,7 +1576,9 @@
       "specifications": {
         "controller": "lower_body_controller",
         "circuit": "lower",
-        "busKind": "ttl_serial"
+        "busKind": "ttl_serial",
+        "fromConnectorClearanceMm": 0.35,
+        "toConnectorClearanceMm": 0.35
       },
       "relationship": {
         "id": "rel_poppy_wire_ttl_lower",
@@ -1621,10 +1591,13 @@
         "whyConnected": "Carries the lower circuit in the Poppy inspection layout.",
         "routingStyle": "filleted_polyline",
         "routingWaypointsMeters": [
-          [0.01625, 0.28525, -0.0847],
-          [0.0075, 0.06, -0.06375],
-          [0.0075, 0.0425, -0.05625],
-          [-0.0045, 0.0028, -0.0353636]
+          [0.011, 0.2903, -0.031],
+          [0.007, 0.286, -0.032],
+          [0.007, 0.276, -0.032],
+          [0.025, 0.215, -0.045],
+          [0.035, 0.1, -0.045],
+          [0.002, 0.011, -0.043],
+          [-0.0045, 0.0028, -0.0358636]
         ],
         "wireBundleDiameterMm": 2.25
       }
@@ -1635,7 +1608,8 @@
       "specifications": {
         "controller": "lower_body_controller",
         "circuit": "lower",
-        "busKind": "dc_power"
+        "busKind": "dc_power",
+        "fromConnectorClearanceMm": 0.1
       },
       "relationship": {
         "id": "rel_poppy_wire_power_lower",
@@ -1648,7 +1622,8 @@
         "whyConnected": "Carries the lower circuit in the Poppy inspection layout.",
         "routingStyle": "filleted_polyline",
         "routingWaypointsMeters": [
-          [-0.00715, 0.0661, -0.0686],
+          [-0.00715, 0.06485, -0.0633],
+          [-0.0072, 0.056, -0.0623],
           [-0.0075, 0.0425, -0.05625],
           [0.0025, 0.025, -0.04125],
           [0.0055, 0.0028, -0.0353636]
@@ -1931,7 +1906,8 @@
         "controller": "head_peripherals",
         "circuit": "camera",
         "busKind": "usb_data",
-        "toConnectorClearanceMm": 1.15
+        "toConnectorClearanceMm": 1.15,
+        "fromConnectorClearanceMm": 0.35
       },
       "relationship": {
         "id": "rel_poppy_wire_camera",
@@ -1944,10 +1920,10 @@
         "whyConnected": "Carries the camera circuit in the Poppy inspection layout.",
         "routingStyle": "filleted_polyline",
         "routingWaypointsMeters": [
-          [0.002, 0.325, -0.061643],
-          [0.0, 0.3275, -0.06625],
-          [-0.00125, 0.3325, -0.06625],
-          [-0.02585, 0.3908721, 0.008517]
+          [0.002, 0.325, -0.055143],
+          [0.0, 0.328, -0.065],
+          [-0.001, 0.331, -0.066],
+          [-0.025475, 0.37798811, -0.00271392]
         ],
         "wireBundleDiameterMm": 3.0
       }
@@ -1999,9 +1975,8 @@
         "whyConnected": "Feeds the 3S pack into the distribution board.",
         "routingStyle": "filleted_polyline",
         "routingWaypointsMeters": [
-          [-0.03624, 0.11963, -0.088745],
-          [-0.023, 0.129, -0.076],
-          [-0.0124, 0.175, -0.07825]
+          [0.019255, 0.19724, -0.04763],
+          [-0.0124, 0.166, -0.05225]
         ],
         "wireBundleDiameterMm": 2.2
       }
@@ -2027,10 +2002,10 @@
         "whyConnected": "Supplies the upper Dynamixel power injector.",
         "routingStyle": "filleted_polyline",
         "routingWaypointsMeters": [
-          [-0.014, 0.164, -0.06825],
-          [-0.025, 0.173, -0.056],
-          [-0.023, 0.175, -0.052],
-          [-0.007, 0.182837, -0.04365]
+          [-0.014, 0.155, -0.04225],
+          [-0.008, 0.163, -0.048],
+          [-0.008, 0.175, -0.047],
+          [-0.007, 0.180837, -0.04365]
         ],
         "wireBundleDiameterMm": 1.8
       }
@@ -2056,8 +2031,8 @@
         "whyConnected": "Supplies the lower Dynamixel power injector.",
         "routingStyle": "filleted_polyline",
         "routingWaypointsMeters": [
-          [0.0, 0.164, -0.06825],
-          [0.007, 0.12365, -0.05645]
+          [0.001982103, 0.155, -0.04191315],
+          [0.007, 0.125200867, -0.053807197]
         ],
         "wireBundleDiameterMm": 1.8
       }
@@ -2083,8 +2058,10 @@
         "whyConnected": "Supplies the 5 V regulator from the distribution board.",
         "routingStyle": "filleted_polyline",
         "routingWaypointsMeters": [
-          [0.014, 0.164, -0.06825],
-          [0.027, 0.262, -0.0917]
+          [0.014, 0.155, -0.04225],
+          [-0.001, 0.186, -0.049],
+          [-0.006, 0.201, -0.056],
+          [-0.01, 0.207, -0.0617]
         ],
         "wireBundleDiameterMm": 1.8
       }
@@ -2110,15 +2087,10 @@
         "whyConnected": "Supplies regulated 5 V to the head computer.",
         "routingStyle": "filleted_polyline",
         "routingWaypointsMeters": [
-          [0.037, 0.262, -0.0917],
-          [0.032, 0.288, -0.082],
-          [0.022, 0.288, -0.052],
-          [0.01, 0.282, -0.04],
-          [0.006, 0.282, -0.036],
-          [0.004, 0.284, -0.034],
-          [0.004, 0.29, -0.032],
-          [0.042, 0.328, -0.048],
-          [0.043508, 0.332324, -0.052092]
+          [0.0, 0.207, -0.0617],
+          [0.007, 0.287, -0.037],
+          [0.007, 0.291, -0.037],
+          [0.045508, 0.332324, -0.052092]
         ],
         "wireBundleDiameterMm": 1.8
       }
@@ -2144,10 +2116,10 @@
         "whyConnected": "Supplies regulated 5 V to the amplifier.",
         "routingStyle": "filleted_polyline",
         "routingWaypointsMeters": [
-          [0.047, 0.262, -0.0917],
-          [0.018, 0.312, -0.09],
-          [-0.008, 0.374, -0.072],
-          [-0.01, 0.379, -0.0677]
+          [0.01, 0.207, -0.0617],
+          [0.0, 0.262, -0.05],
+          [-0.004, 0.35, 0.011],
+          [-0.008, 0.359, 0.0147]
         ],
         "wireBundleDiameterMm": 1.8
       }
@@ -2173,13 +2145,10 @@
         "whyConnected": "Carries the audio signal from a reference USB audio adapter to the amplifier input.",
         "routingStyle": "filleted_polyline",
         "routingWaypointsMeters": [
-          [-0.0155, 0.349425, -0.0365],
-          [-0.022, 0.358, -0.028],
-          [-0.016, 0.358, -0.02],
-          [-0.008, 0.372, -0.012],
-          [-0.006, 0.388, -0.016],
-          [0.006, 0.39, -0.062],
-          [0.01, 0.3795, -0.0679]
+          [-0.0155, 0.3494252, -0.0365],
+          [-0.023, 0.367, 0.001],
+          [-0.023, 0.367, 0.006],
+          [-0.025357197, 0.3595, 0.014450867]
         ],
         "wireBundleDiameterMm": 1.8
       }
@@ -2205,9 +2174,7 @@
         "whyConnected": "Carries the amplified left channel to the left head speaker.",
         "routingStyle": "filleted_polyline",
         "routingWaypointsMeters": [
-          [-0.009, 0.369, -0.0677],
-          [-0.022, 0.374, -0.062],
-          [-0.048, 0.382, -0.014],
+          [-0.009, 0.349, 0.0147],
           [-0.045924, 0.341374, 0.012382]
         ],
         "wireBundleDiameterMm": 1.6
@@ -2234,9 +2201,8 @@
         "whyConnected": "Carries the amplified right channel to the right head speaker.",
         "routingStyle": "filleted_polyline",
         "routingWaypointsMeters": [
-          [0.007, 0.369, -0.0677],
-          [0.02, 0.372, -0.062],
-          [0.048, 0.382, -0.014],
+          [-0.025, 0.349, 0.0167],
+          [0.007, 0.348, 0.017],
           [0.045924, 0.341374, 0.012382]
         ],
         "wireBundleDiameterMm": 1.6
@@ -2264,10 +2230,8 @@
         "routingStyle": "filleted_polyline",
         "routingWaypointsMeters": [
           [-0.050842, 0.344324, -0.022092],
-          [-0.048, 0.354, -0.022],
-          [-0.012, 0.374, -0.004],
-          [0.004, 0.39, 0.004],
-          [0.0215, 0.386594, 0.015]
+          [-0.061, 0.368, -0.001],
+          [-0.060899, 0.371114, 0.017032]
         ],
         "wireBundleDiameterMm": 1.8
       }

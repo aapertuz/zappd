@@ -3762,7 +3762,8 @@
         "geometryStatus": "available",
         "geometryDetail": "solid"
       },
-      "expectedStepSha256": "c5790005abd9975a3b8e753995797f9e0cbf0f6a523502b297e6a4a99725ca78"
+      "expectedStepSha256": "c5790005abd9975a3b8e753995797f9e0cbf0f6a523502b297e6a4a99725ca78",
+      "enclosureRole": "shell"
     },
     {
       "id": "poppy_1_15",
@@ -4723,7 +4724,8 @@
         "geometryStatus": "available",
         "geometryDetail": "solid"
       },
-      "expectedStepSha256": "07390b9fe0595ba33dd73c91d7e1e687c04d0c646d4c3632127b1f49245555ef"
+      "expectedStepSha256": "07390b9fe0595ba33dd73c91d7e1e687c04d0c646d4c3632127b1f49245555ef",
+      "enclosureRole": "shell"
     },
     {
       "id": "poppy_1_17_2",
@@ -7286,7 +7288,8 @@
         "geometryStatus": "available",
         "geometryDetail": "solid"
       },
-      "expectedStepSha256": "5d230cba646150bdfb21d03abcfd1bf201e19a9cedf6006f85a147ffcccccee1"
+      "expectedStepSha256": "5d230cba646150bdfb21d03abcfd1bf201e19a9cedf6006f85a147ffcccccee1",
+      "enclosureRole": "shell"
     },
     {
       "id": "poppy_1_28_2",
@@ -7585,7 +7588,8 @@
         "brepFaces": 0,
         "geometryStatus": "unavailable",
         "geometryDetail": "Source BRep topology validation failed; geometry excluded"
-      }
+      },
+      "enclosureRole": "shell"
     },
     {
       "id": "poppy_1_28_6",
@@ -7650,8 +7654,8 @@
           "label": "Reference display input",
           "connectorType": "Display interface datum",
           "busKind": "mipi_csi2",
-          "localPositionMeters": [0.0215, 0.0258181, -0.013996],
-          "exitDirection": [0.0, 1.0, 0.0],
+          "localPositionMeters": [-0.054899, 0.016338, -0.011964],
+          "exitDirection": [-1.0, 0.0, 0.0],
           "role": "sink"
         }
       ]
@@ -7749,8 +7753,8 @@
           "label": "Camera interface",
           "connectorType": "JST-SH 5-pin",
           "busKind": "usb_data",
-          "localPositionMeters": [-0.000375, 0.0029621, 0.0005],
-          "exitDirection": [0.0, 1.0, 0.0],
+          "localPositionMeters": [0.0, 0.00257811, -0.00273092],
+          "exitDirection": [0.0, 0.0, -1.0],
           "wireColorsHex": ["#222428", "#cc2929", "#ececec", "#2bb673"]
         }
       ]
@@ -8112,7 +8116,9 @@
       "spdxLicense": "CC-BY-SA-4.0",
       "sourceUrl": "kicad://zappd/kicad_poppy_usb2ax",
       "sourceName": "Zappd kicad_poppy_usb2ax.kicad_pcb with KiCad kicad-packages3D models",
-      "restPositionMeters": [-0.02125, 0.29125, -0.065],
+      "restPositionMeters": [0.018, 0.355, 0.004],
+      "enclosureRole": "internal",
+      "restRotationDeg": [0, 0, -90],
       "dimensionsMm": [15.0, 30.0, 9.4],
       "stepFixtureName": "kicad_poppy_usb2ax.step",
       "expectedStepSha256": "49ff1a64ccb7bad6bd397133395a40f6d0da4f41901402833cfb2da13dee2f3f",
@@ -8171,7 +8177,9 @@
       "spdxLicense": "CC-BY-SA-4.0",
       "sourceUrl": "kicad://zappd/kicad_poppy_usb2ax",
       "sourceName": "Zappd kicad_poppy_usb2ax.kicad_pcb with KiCad kicad-packages3D models",
-      "restPositionMeters": [0.01625, 0.29625, -0.0725],
+      "restPositionMeters": [0.0, 0.301, -0.031],
+      "enclosureRole": "internal",
+      "restRotationDeg": [0, 90, 90],
       "dimensionsMm": [15.0, 30.0, 9.4],
       "stepFixtureName": "kicad_poppy_usb2ax.step",
       "expectedStepSha256": "49ff1a64ccb7bad6bd397133395a40f6d0da4f41901402833cfb2da13dee2f3f",
@@ -8230,7 +8238,8 @@
       "spdxLicense": "CC-BY-SA-4.0",
       "sourceUrl": "kicad://zappd/kicad_poppy_upper_3p_hub",
       "sourceName": "Zappd kicad_poppy_upper_3p_hub.kicad_pcb with KiCad kicad-packages3D models",
-      "restPositionMeters": [0.0, 0.255, -0.0625],
+      "restPositionMeters": [0.0, 0.135, -0.038],
+      "enclosureRole": "internal",
       "dimensionsMm": [48.0, 16.0, 9.4],
       "stepFixtureName": "kicad_poppy_upper_3p_hub.step",
       "expectedStepSha256": "5710c2fbffa5c35f170a64687eefea5fd5de17e65f84458906b3707b30981599",
@@ -8340,7 +8349,9 @@
       "spdxLicense": "NOASSERTION",
       "sourceUrl": "https://raw.githubusercontent.com/robotjaol/custom-components/1626f92986822050eb3a6232f536b564801d6426/BATTERY_HOLDER_18650_X3/3%20Battery%20Holder%20With%20Batteries.step",
       "sourceName": "robotjaol/custom-components 3 Battery Holder With Batteries.step",
-      "restPositionMeters": [0.0, 0.138, -0.108],
+      "restPositionMeters": [0.0, 0.161, -0.066],
+      "enclosureRole": "internal",
+      "restRotationDeg": [90, 180, 90],
       "dimensionsMm": [77.98, 24.74, 59.63],
       "stepFixtureName": "cots_battery_3s_18650.step",
       "expectedStepSha256": "2447b23136e63ef600e444d6d1cda79b3e6b0405f8e6f5667f069647d5d4b611",
@@ -8461,7 +8472,8 @@
       "spdxLicense": "CC-BY-SA-4.0",
       "sourceUrl": "kicad://zappd/kicad_poppy_power_dist",
       "sourceName": "Zappd kicad_poppy_power_dist.kicad_pcb with KiCad kicad-packages3D models",
-      "restPositionMeters": [0.0, 0.171, -0.062],
+      "restPositionMeters": [0.0, 0.162, -0.036],
+      "enclosureRole": "internal",
       "dimensionsMm": [46.0, 26.0, 20.5],
       "stepFixtureName": "kicad_poppy_power_dist.step",
       "expectedStepSha256": "a2b367b8903d3bffa393157e06ea24a0b31adfee11e2115ec356400e4880d220",
@@ -8545,7 +8557,8 @@
       "spdxLicense": "CC-BY-SA-4.0",
       "sourceUrl": "kicad://zappd/kicad_poppy_5v_buck",
       "sourceName": "Zappd kicad_poppy_5v_buck.kicad_pcb with KiCad kicad-packages3D models",
-      "restPositionMeters": [0.037, 0.269, -0.082],
+      "restPositionMeters": [0.0, 0.214, -0.052],
+      "enclosureRole": "internal",
       "dimensionsMm": [34.0, 22.0, 11.4],
       "stepFixtureName": "kicad_poppy_5v_buck.step",
       "expectedStepSha256": "1375d1459e130d6d3313f6d4edc2ee307394eeede8c96c131a5cc91a33ea08b7",
@@ -8617,7 +8630,9 @@
       "spdxLicense": "CC-BY-SA-4.0",
       "sourceUrl": "kicad://zappd/kicad_poppy_audio_amp",
       "sourceName": "Zappd kicad_poppy_audio_amp.kicad_pcb with KiCad kicad-packages3D models",
-      "restPositionMeters": [0.0, 0.375, -0.057],
+      "restPositionMeters": [-0.018, 0.355, 0.004],
+      "enclosureRole": "internal",
+      "restRotationDeg": [0, 180, 0],
       "dimensionsMm": [32.0, 20.0, 9.4],
       "stepFixtureName": "kicad_poppy_audio_amp.step",
       "expectedStepSha256": "5c8d5e849e82c7be9c73dfd168f881c207e4f2cfce6c01a244c8916cb34bdaf6",
@@ -8701,6 +8716,7 @@
       "spdxLicense": "CC-BY-SA-4.0",
       "sourceUrl": "harness://zappd/poppy_humanoid_v1/rel_poppy_wire_usb_upper",
       "sourceName": "Poppy Humanoid inspection routing",
+      "enclosureRole": "internal",
       "stepFixtureName": "comp_poppy_cable_usb_upper.step",
       "specifications": {
         "relationshipId": "rel_poppy_wire_usb_upper",
@@ -8710,9 +8726,9 @@
         "fromConnectorClearanceMm": 0.55,
         "toConnectorClearanceMm": 0.35
       },
-      "expectedStepSha256": "179cceedbd2bda6ed7b89eb33c20f0de6b81721a32ea2ae0640387733097cac0",
-      "restPositionMeters": [-0.029995850124506795, 0.3185125000500001, -0.06753140854370486],
-      "dimensionsMm": [20.058299950986406, 23.875000100000022, 7.935820486065559]
+      "expectedStepSha256": "9593b35706e4817f476fd23c5fbe470cd6e63196edf84c3a272e9d6ed11588d8",
+      "restPositionMeters": [-2.4131136311012824e-5, 0.33410498991468285, -0.032347026524444135],
+      "dimensionsMm": [80.00173792737799, 51.82352305795183, 75.46994715111171]
     },
     {
       "id": "comp_poppy_cable_ttl_upper",
@@ -8730,16 +8746,19 @@
       "spdxLicense": "CC-BY-SA-4.0",
       "sourceUrl": "harness://zappd/poppy_humanoid_v1/rel_poppy_wire_ttl_upper",
       "sourceName": "Poppy Humanoid inspection routing",
+      "enclosureRole": "internal",
       "stepFixtureName": "comp_poppy_cable_ttl_upper.step",
       "specifications": {
         "relationshipId": "rel_poppy_wire_ttl_upper",
         "controller": "upper_body_controller",
         "circuit": "upper",
-        "busKind": "ttl_serial"
+        "busKind": "ttl_serial",
+        "fromConnectorClearanceMm": 0.35,
+        "toConnectorClearanceMm": 0.35
       },
-      "expectedStepSha256": "b4e080a3f561aab8e0ed3ac082ea870b435c51da0fc25784fdb84f9e26cb9348",
-      "restPositionMeters": [-0.02137405473059133, 0.26533272509599237, -0.07415066262219547],
-      "dimensionsMm": [14.96857553398163, 31.15807941978005, 13.901325244390932]
+      "expectedStepSha256": "849ff2043e07e61b676f120a968c92ebcc81cfab3ec4eaa8346d272f369953b6",
+      "restPositionMeters": [-0.007498822867881868, 0.24279470875285, -0.02536481288106838],
+      "dimensionsMm": [31.794704759293165, 225.7341121060648, 48.62962576213676]
     },
     {
       "id": "comp_poppy_cable_power_upper",
@@ -8757,16 +8776,19 @@
       "spdxLicense": "CC-BY-SA-4.0",
       "sourceUrl": "harness://zappd/poppy_humanoid_v1/rel_poppy_wire_power_upper",
       "sourceName": "Poppy Humanoid inspection routing",
+      "enclosureRole": "internal",
       "stepFixtureName": "comp_poppy_cable_power_upper.step",
       "specifications": {
         "relationshipId": "rel_poppy_wire_power_upper",
         "controller": "upper_body_controller",
         "circuit": "upper",
-        "busKind": "dc_power"
+        "busKind": "dc_power",
+        "fromConnectorClearanceMm": 0.35,
+        "toConnectorClearanceMm": 0.35
       },
-      "expectedStepSha256": "869a9acda6ecc396e5191becff04d1dd65079a0e52100f494984844e3ab0675b",
-      "restPositionMeters": [-0.002478763006513634, 0.24738946333779516, -0.05813085101899543],
-      "dimensionsMm": [10.342474186972737, 9.304731707304711, 32.51170223799085]
+      "expectedStepSha256": "b08fd01519d35c1c09f0532e2fa641b57f148d295f97487244108bd3a98e50e0",
+      "restPositionMeters": [-0.007402044827603927, 0.18964933500656617, -0.04656522933269033],
+      "dimensionsMm": [20.521170094696906, 118.7345010167609, 9.380458865380682]
     },
     {
       "id": "comp_poppy_cable_head_z",
@@ -8784,16 +8806,19 @@
       "spdxLicense": "CC-BY-SA-4.0",
       "sourceUrl": "harness://zappd/poppy_humanoid_v1/rel_poppy_wire_head_z",
       "sourceName": "Poppy Humanoid inspection routing",
+      "enclosureRole": "internal",
       "stepFixtureName": "comp_poppy_cable_head_z.step",
       "specifications": {
         "relationshipId": "rel_poppy_wire_head_z",
         "controller": "upper_body_controller",
         "circuit": "head",
-        "busKind": "ttl_serial"
+        "busKind": "ttl_serial",
+        "fromConnectorClearanceMm": 0.35,
+        "toConnectorClearanceMm": 0.35
       },
-      "expectedStepSha256": "87536da8fc80356ab5078f77da3a3efc3e4f49dc504829bebc308a0920baebea",
-      "restPositionMeters": [-0.009030958215853797, 0.21722316991083995, -0.03226686812801547],
-      "dimensionsMm": [28.547090175439102, 84.45366037832025, 85.28283742456027]
+      "expectedStepSha256": "def36c1b8683877d97db53e41e65a66cf7c9c24198ea6db730ba430b3f38251d",
+      "restPositionMeters": [-0.011503153647496496, 0.18851874995000004, -0.018890213532167747],
+      "dimensionsMm": [25.99335252685117, 99.93750010000002, 58.513328606100806]
     },
     {
       "id": "comp_poppy_cable_head_y",
@@ -8811,6 +8836,7 @@
       "spdxLicense": "CC-BY-SA-4.0",
       "sourceUrl": "harness://zappd/poppy_humanoid_v1/rel_poppy_wire_head_y",
       "sourceName": "Poppy Humanoid inspection routing",
+      "enclosureRole": "internal",
       "stepFixtureName": "comp_poppy_cable_head_y.step",
       "specifications": {
         "relationshipId": "rel_poppy_wire_head_y",
@@ -8840,16 +8866,19 @@
       "spdxLicense": "CC-BY-SA-4.0",
       "sourceUrl": "harness://zappd/poppy_humanoid_v1/rel_poppy_wire_bust_y",
       "sourceName": "Poppy Humanoid inspection routing",
+      "enclosureRole": "internal",
       "stepFixtureName": "comp_poppy_cable_bust_y.step",
       "specifications": {
         "relationshipId": "rel_poppy_wire_bust_y",
         "controller": "upper_body_controller",
         "circuit": "torso",
-        "busKind": "ttl_serial"
+        "busKind": "ttl_serial",
+        "fromConnectorClearanceMm": 0.35,
+        "toConnectorClearanceMm": 0.35
       },
-      "expectedStepSha256": "8e4a06fe12bc197bc8d385ff12c82ad000dc44fe88292895b9a8d0c665e59aa6",
-      "restPositionMeters": [-0.007611517593423795, 0.2177267951946348, -0.05175415103954129],
-      "dimensionsMm": [22.223035386847606, 83.44640981073053, 45.96281647065608]
+      "expectedStepSha256": "b5b9d08818308f94ba2020cf487eda2f955ec0bc67be244dbdd7f939e8535117",
+      "restPositionMeters": [-0.005998241337872976, 0.16063124995000003, -0.03875943756343148],
+      "dimensionsMm": [18.996482875745954, 44.16250010000002, 19.84061943143219]
     },
     {
       "id": "comp_poppy_cable_bust_x",
@@ -8867,6 +8896,7 @@
       "spdxLicense": "CC-BY-SA-4.0",
       "sourceUrl": "harness://zappd/poppy_humanoid_v1/rel_poppy_wire_bust_x",
       "sourceName": "Poppy Humanoid inspection routing",
+      "enclosureRole": "internal",
       "stepFixtureName": "comp_poppy_cable_bust_x.step",
       "specifications": {
         "relationshipId": "rel_poppy_wire_bust_x",
@@ -8876,9 +8906,9 @@
         "fromConnectorClearanceMm": 2.0,
         "toConnectorClearanceMm": 3.0
       },
-      "expectedStepSha256": "04a20c36340bceafd408700fdb889294296495fa6a089e814242fbfa8aab855f",
-      "restPositionMeters": [0.0003169003356483158, 0.17678424440487642, -0.011744669406040444],
-      "dimensionsMm": [28.26619952870336, 8.556511190247193, 38.26066138791911]
+      "expectedStepSha256": "cb47410966ec8e73291510b20845851491329b0dba09ba59bde95256304664ad",
+      "restPositionMeters": [0.00033794758694294114, 0.1774654475970488, -0.011651030539702211],
+      "dimensionsMm": [28.224105026114117, 7.194104805902356, 38.44793912059558]
     },
     {
       "id": "comp_poppy_cable_abs_z",
@@ -8896,6 +8926,7 @@
       "spdxLicense": "CC-BY-SA-4.0",
       "sourceUrl": "harness://zappd/poppy_humanoid_v1/rel_poppy_wire_abs_z",
       "sourceName": "Poppy Humanoid inspection routing",
+      "enclosureRole": "internal",
       "stepFixtureName": "comp_poppy_cable_abs_z.step",
       "specifications": {
         "relationshipId": "rel_poppy_wire_abs_z",
@@ -8924,6 +8955,7 @@
       "spdxLicense": "CC-BY-SA-4.0",
       "sourceUrl": "harness://zappd/poppy_humanoid_v1/rel_poppy_wire_abs_y",
       "sourceName": "Poppy Humanoid inspection routing",
+      "enclosureRole": "internal",
       "stepFixtureName": "comp_poppy_cable_abs_y.step",
       "specifications": {
         "relationshipId": "rel_poppy_wire_abs_y",
@@ -8951,6 +8983,7 @@
       "spdxLicense": "CC-BY-SA-4.0",
       "sourceUrl": "harness://zappd/poppy_humanoid_v1/rel_poppy_wire_abs_x",
       "sourceName": "Poppy Humanoid inspection routing",
+      "enclosureRole": "internal",
       "stepFixtureName": "comp_poppy_cable_abs_x.step",
       "specifications": {
         "relationshipId": "rel_poppy_wire_abs_x",
@@ -8978,16 +9011,19 @@
       "spdxLicense": "CC-BY-SA-4.0",
       "sourceUrl": "harness://zappd/poppy_humanoid_v1/rel_poppy_wire_l_shoulder_y",
       "sourceName": "Poppy Humanoid inspection routing",
+      "enclosureRole": "internal",
       "stepFixtureName": "comp_poppy_cable_l_shoulder_y.step",
       "specifications": {
         "relationshipId": "rel_poppy_wire_l_shoulder_y",
         "controller": "upper_body_controller",
         "circuit": "left_arm",
-        "busKind": "ttl_serial"
+        "busKind": "ttl_serial",
+        "fromConnectorClearanceMm": 0.35,
+        "toConnectorClearanceMm": 0.35
       },
-      "expectedStepSha256": "05fe18561d5f27f6803f1e906359e24142b581f2924491e36908ce665a008a3b",
-      "restPositionMeters": [0.03698656072731613, 0.24624819417204497, -0.042245994165907505],
-      "dimensionsMm": [38.973121654632266, 10.403611855910043, 64.19198833181505]
+      "expectedStepSha256": "eef2036aecaa6a1c927ba87455208092b8d3a5126779869650e0e38f99caa746",
+      "restPositionMeters": [0.03723496865855124, 0.18705518129963464, -0.02966416608858085],
+      "dimensionsMm": [39.46993751710249, 113.01036279926922, 38.32833217716177]
     },
     {
       "id": "comp_poppy_cable_l_shoulder_x",
@@ -9005,6 +9041,7 @@
       "spdxLicense": "CC-BY-SA-4.0",
       "sourceUrl": "harness://zappd/poppy_humanoid_v1/rel_poppy_wire_l_shoulder_x",
       "sourceName": "Poppy Humanoid inspection routing",
+      "enclosureRole": "internal",
       "stepFixtureName": "comp_poppy_cable_l_shoulder_x.step",
       "specifications": {
         "relationshipId": "rel_poppy_wire_l_shoulder_x",
@@ -9032,6 +9069,7 @@
       "spdxLicense": "CC-BY-SA-4.0",
       "sourceUrl": "harness://zappd/poppy_humanoid_v1/rel_poppy_wire_l_arm_z",
       "sourceName": "Poppy Humanoid inspection routing",
+      "enclosureRole": "internal",
       "stepFixtureName": "comp_poppy_cable_l_arm_z.step",
       "specifications": {
         "relationshipId": "rel_poppy_wire_l_arm_z",
@@ -9059,6 +9097,7 @@
       "spdxLicense": "CC-BY-SA-4.0",
       "sourceUrl": "harness://zappd/poppy_humanoid_v1/rel_poppy_wire_l_elbow_y",
       "sourceName": "Poppy Humanoid inspection routing",
+      "enclosureRole": "internal",
       "stepFixtureName": "comp_poppy_cable_l_elbow_y.step",
       "specifications": {
         "relationshipId": "rel_poppy_wire_l_elbow_y",
@@ -9086,16 +9125,19 @@
       "spdxLicense": "CC-BY-SA-4.0",
       "sourceUrl": "harness://zappd/poppy_humanoid_v1/rel_poppy_wire_r_shoulder_y",
       "sourceName": "Poppy Humanoid inspection routing",
+      "enclosureRole": "internal",
       "stepFixtureName": "comp_poppy_cable_r_shoulder_y.step",
       "specifications": {
         "relationshipId": "rel_poppy_wire_r_shoulder_y",
         "controller": "upper_body_controller",
         "circuit": "right_arm",
-        "busKind": "ttl_serial"
+        "busKind": "ttl_serial",
+        "fromConnectorClearanceMm": 0.35,
+        "toConnectorClearanceMm": 0.35
       },
-      "expectedStepSha256": "dc2c92da94b0608fdc79060be4655269bec83c7ed9d64cb9fa360f96e63dc020",
-      "restPositionMeters": [-0.021942285584463466, 0.24898628882751825, -0.042534617784666745],
-      "dimensionsMm": [84.88457136892694, 20.92742254496352, 64.76923556933353]
+      "expectedStepSha256": "c62fedcc9d2d20d61bbe04a3c6508e80ca3ffabc5149b9d41b96f1d4a8122f24",
+      "restPositionMeters": [-0.021955940224351437, 0.19229879816356044, -0.030417875589876985],
+      "dimensionsMm": [84.51221030818613, 107.49759652712092, 40.86371349840965]
     },
     {
       "id": "comp_poppy_cable_r_shoulder_x",
@@ -9113,6 +9155,7 @@
       "spdxLicense": "CC-BY-SA-4.0",
       "sourceUrl": "harness://zappd/poppy_humanoid_v1/rel_poppy_wire_r_shoulder_x",
       "sourceName": "Poppy Humanoid inspection routing",
+      "enclosureRole": "internal",
       "stepFixtureName": "comp_poppy_cable_r_shoulder_x.step",
       "specifications": {
         "relationshipId": "rel_poppy_wire_r_shoulder_x",
@@ -9140,6 +9183,7 @@
       "spdxLicense": "CC-BY-SA-4.0",
       "sourceUrl": "harness://zappd/poppy_humanoid_v1/rel_poppy_wire_r_arm_z",
       "sourceName": "Poppy Humanoid inspection routing",
+      "enclosureRole": "internal",
       "stepFixtureName": "comp_poppy_cable_r_arm_z.step",
       "specifications": {
         "relationshipId": "rel_poppy_wire_r_arm_z",
@@ -9167,6 +9211,7 @@
       "spdxLicense": "CC-BY-SA-4.0",
       "sourceUrl": "harness://zappd/poppy_humanoid_v1/rel_poppy_wire_r_elbow_y",
       "sourceName": "Poppy Humanoid inspection routing",
+      "enclosureRole": "internal",
       "stepFixtureName": "comp_poppy_cable_r_elbow_y.step",
       "specifications": {
         "relationshipId": "rel_poppy_wire_r_elbow_y",
@@ -9194,17 +9239,19 @@
       "spdxLicense": "CC-BY-SA-4.0",
       "sourceUrl": "harness://zappd/poppy_humanoid_v1/rel_poppy_wire_usb_lower",
       "sourceName": "Poppy Humanoid inspection routing",
+      "enclosureRole": "internal",
       "stepFixtureName": "comp_poppy_cable_usb_lower.step",
       "specifications": {
         "relationshipId": "rel_poppy_wire_usb_lower",
         "controller": "lower_body_controller",
         "circuit": "lower",
         "busKind": "usb_data",
-        "toConnectorClearanceMm": 0.35
+        "toConnectorClearanceMm": 0.35,
+        "fromConnectorClearanceMm": 0.35
       },
-      "expectedStepSha256": "7126a8bf1269cd474f09dcff06544cfac072f867b33c1f0b63d3afbffb8b483c",
-      "restPositionMeters": [0.003424933095655578, 0.3144773843240227, -0.0583654124977972],
-      "dimensionsMm": [38.05013400868885, 21.778631351954516, 32.93994817744372]
+      "expectedStepSha256": "bc0d7392a5ec056816cfd7b1d3e74648648f08302dd173444135c76a08a40cd0",
+      "restPositionMeters": [0.0006257873354711841, 0.31222163728547114, -0.04251864011297721],
+      "dimensionsMm": [43.64842552905763, 25.590125429057707, 26.681319974045596]
     },
     {
       "id": "comp_poppy_cable_ttl_lower",
@@ -9222,16 +9269,19 @@
       "spdxLicense": "CC-BY-SA-4.0",
       "sourceUrl": "harness://zappd/poppy_humanoid_v1/rel_poppy_wire_ttl_lower",
       "sourceName": "Poppy Humanoid inspection routing",
+      "enclosureRole": "internal",
       "stepFixtureName": "comp_poppy_cable_ttl_lower.step",
       "specifications": {
         "relationshipId": "rel_poppy_wire_ttl_lower",
         "controller": "lower_body_controller",
         "circuit": "lower",
-        "busKind": "ttl_serial"
+        "busKind": "ttl_serial",
+        "fromConnectorClearanceMm": 0.35,
+        "toConnectorClearanceMm": 0.35
       },
-      "expectedStepSha256": "e6f33a8e6d46f78fdf7916bfa50ca5fa517a46464836242abea492985f5d3dce",
-      "restPositionMeters": [0.0058836678160851825, 0.143945558134885, -0.05646745084060382],
-      "dimensionsMm": [23.529723391359056, 283.9324133419948, 57.207701681207645]
+      "expectedStepSha256": "a388c3c3b2eb1013517991e8a0ef7590586f1fb5693920471f70aeb746fb6427",
+      "restPositionMeters": [0.015019755625949245, 0.14873115159768818, -0.03730605014807827],
+      "dimensionsMm": [41.14029594350676, 294.4376968046236, 18.18490029615655]
     },
     {
       "id": "comp_poppy_cable_power_lower",
@@ -9249,16 +9299,18 @@
       "spdxLicense": "CC-BY-SA-4.0",
       "sourceUrl": "harness://zappd/poppy_humanoid_v1/rel_poppy_wire_power_lower",
       "sourceName": "Poppy Humanoid inspection routing",
+      "enclosureRole": "internal",
       "stepFixtureName": "comp_poppy_cable_power_lower.step",
       "specifications": {
         "relationshipId": "rel_poppy_wire_power_lower",
         "controller": "lower_body_controller",
         "circuit": "lower",
-        "busKind": "dc_power"
+        "busKind": "dc_power",
+        "fromConnectorClearanceMm": 0.1
       },
-      "expectedStepSha256": "6dbf0669723a12f0a36095be47cded9e4196aa85c37290b6b8525673f179641e",
-      "restPositionMeters": [-0.0009921976587335265, 0.0344496395545961, -0.04777573766965493],
-      "dimensionsMm": [15.134394613669206, 64.3007210908078, 39.82427533930987]
+      "expectedStepSha256": "2c8daefdc58e584af68f29316aebdd0927b99f026715a82c658fd1dcd8af9262",
+      "restPositionMeters": [-0.000987419041638494, 0.03438499691439909, -0.045772788072852476],
+      "dimensionsMm": [15.124429317626557, 64.20066084707268, 35.81837614570496]
     },
     {
       "id": "comp_poppy_cable_r_hip_x",
@@ -9276,6 +9328,7 @@
       "spdxLicense": "CC-BY-SA-4.0",
       "sourceUrl": "harness://zappd/poppy_humanoid_v1/rel_poppy_wire_r_hip_x",
       "sourceName": "Poppy Humanoid inspection routing",
+      "enclosureRole": "internal",
       "stepFixtureName": "comp_poppy_cable_r_hip_x.step",
       "specifications": {
         "relationshipId": "rel_poppy_wire_r_hip_x",
@@ -9304,6 +9357,7 @@
       "spdxLicense": "CC-BY-SA-4.0",
       "sourceUrl": "harness://zappd/poppy_humanoid_v1/rel_poppy_wire_l_hip_x",
       "sourceName": "Poppy Humanoid inspection routing",
+      "enclosureRole": "internal",
       "stepFixtureName": "comp_poppy_cable_l_hip_x.step",
       "specifications": {
         "relationshipId": "rel_poppy_wire_l_hip_x",
@@ -9333,6 +9387,7 @@
       "spdxLicense": "CC-BY-SA-4.0",
       "sourceUrl": "harness://zappd/poppy_humanoid_v1/rel_poppy_wire_l_hip_z",
       "sourceName": "Poppy Humanoid inspection routing",
+      "enclosureRole": "internal",
       "stepFixtureName": "comp_poppy_cable_l_hip_z.step",
       "specifications": {
         "relationshipId": "rel_poppy_wire_l_hip_z",
@@ -9360,6 +9415,7 @@
       "spdxLicense": "CC-BY-SA-4.0",
       "sourceUrl": "harness://zappd/poppy_humanoid_v1/rel_poppy_wire_l_hip_y",
       "sourceName": "Poppy Humanoid inspection routing",
+      "enclosureRole": "internal",
       "stepFixtureName": "comp_poppy_cable_l_hip_y.step",
       "specifications": {
         "relationshipId": "rel_poppy_wire_l_hip_y",
@@ -9387,6 +9443,7 @@
       "spdxLicense": "CC-BY-SA-4.0",
       "sourceUrl": "harness://zappd/poppy_humanoid_v1/rel_poppy_wire_l_knee_y",
       "sourceName": "Poppy Humanoid inspection routing",
+      "enclosureRole": "internal",
       "stepFixtureName": "comp_poppy_cable_l_knee_y.step",
       "specifications": {
         "relationshipId": "rel_poppy_wire_l_knee_y",
@@ -9414,6 +9471,7 @@
       "spdxLicense": "CC-BY-SA-4.0",
       "sourceUrl": "harness://zappd/poppy_humanoid_v1/rel_poppy_wire_l_ankle_y",
       "sourceName": "Poppy Humanoid inspection routing",
+      "enclosureRole": "internal",
       "stepFixtureName": "comp_poppy_cable_l_ankle_y.step",
       "specifications": {
         "relationshipId": "rel_poppy_wire_l_ankle_y",
@@ -9441,6 +9499,7 @@
       "spdxLicense": "CC-BY-SA-4.0",
       "sourceUrl": "harness://zappd/poppy_humanoid_v1/rel_poppy_wire_r_hip_z",
       "sourceName": "Poppy Humanoid inspection routing",
+      "enclosureRole": "internal",
       "stepFixtureName": "comp_poppy_cable_r_hip_z.step",
       "specifications": {
         "relationshipId": "rel_poppy_wire_r_hip_z",
@@ -9468,6 +9527,7 @@
       "spdxLicense": "CC-BY-SA-4.0",
       "sourceUrl": "harness://zappd/poppy_humanoid_v1/rel_poppy_wire_r_hip_y",
       "sourceName": "Poppy Humanoid inspection routing",
+      "enclosureRole": "internal",
       "stepFixtureName": "comp_poppy_cable_r_hip_y.step",
       "specifications": {
         "relationshipId": "rel_poppy_wire_r_hip_y",
@@ -9495,6 +9555,7 @@
       "spdxLicense": "CC-BY-SA-4.0",
       "sourceUrl": "harness://zappd/poppy_humanoid_v1/rel_poppy_wire_r_knee_y",
       "sourceName": "Poppy Humanoid inspection routing",
+      "enclosureRole": "internal",
       "stepFixtureName": "comp_poppy_cable_r_knee_y.step",
       "specifications": {
         "relationshipId": "rel_poppy_wire_r_knee_y",
@@ -9522,6 +9583,7 @@
       "spdxLicense": "CC-BY-SA-4.0",
       "sourceUrl": "harness://zappd/poppy_humanoid_v1/rel_poppy_wire_r_ankle_y",
       "sourceName": "Poppy Humanoid inspection routing",
+      "enclosureRole": "internal",
       "stepFixtureName": "comp_poppy_cable_r_ankle_y.step",
       "specifications": {
         "relationshipId": "rel_poppy_wire_r_ankle_y",
@@ -9549,17 +9611,19 @@
       "spdxLicense": "CC-BY-SA-4.0",
       "sourceUrl": "harness://zappd/poppy_humanoid_v1/rel_poppy_wire_camera",
       "sourceName": "Poppy Humanoid inspection routing",
+      "enclosureRole": "internal",
       "stepFixtureName": "comp_poppy_cable_camera.step",
       "specifications": {
         "relationshipId": "rel_poppy_wire_camera",
         "controller": "head_peripherals",
         "circuit": "camera",
         "busKind": "usb_data",
-        "toConnectorClearanceMm": 1.15
+        "toConnectorClearanceMm": 1.15,
+        "fromConnectorClearanceMm": 0.35
       },
-      "expectedStepSha256": "d71cf4feb2d6e36d0bf1be782fb77fdb0f6a9f03363c3aade418f1e4fa0d03fe",
-      "restPositionMeters": [-0.011423880728270532, 0.35719056886403827, -0.028473687230277937],
-      "dimensionsMm": [30.89776165654105, 65.2811379280767, 77.81570205462829]
+      "expectedStepSha256": "30d30b1c3ee1420508c631901c08d8505b34d9016f734a4fcd8fd7f3a077de2a",
+      "restPositionMeters": [-0.011493467451712253, 0.35206396672906803, -0.03126970559460369],
+      "dimensionsMm": [31.03693510342452, 55.027933658136305, 70.81157118920738]
     },
     {
       "id": "comp_poppy_cable_imu",
@@ -9577,6 +9641,7 @@
       "spdxLicense": "CC-BY-SA-4.0",
       "sourceUrl": "harness://zappd/poppy_humanoid_v1/rel_poppy_wire_imu",
       "sourceName": "Poppy Humanoid inspection routing",
+      "enclosureRole": "internal",
       "stepFixtureName": "comp_poppy_cable_imu.step",
       "specifications": {
         "relationshipId": "rel_poppy_wire_imu",
@@ -9605,6 +9670,7 @@
       "spdxLicense": "CC-BY-SA-4.0",
       "sourceUrl": "harness://zappd/poppy_humanoid_v1/rel_poppy_wire_batt_main",
       "sourceName": "Poppy Humanoid inspection routing",
+      "enclosureRole": "internal",
       "stepFixtureName": "comp_poppy_cable_batt_main.step",
       "specifications": {
         "relationshipId": "rel_poppy_wire_batt_main",
@@ -9614,9 +9680,9 @@
         "fromConnectorClearanceMm": 0.5,
         "toConnectorClearanceMm": 0.5
       },
-      "expectedStepSha256": "1c7b3fc3bf019157d3a73824029cb4bffba0836383b291e7036e22bb521edda3",
-      "restPositionMeters": [-0.023960141874991844, 0.14760502596125274, -0.0814320588735294],
-      "dimensionsMm": [25.853834097075143, 56.20029783237837, 17.364117747058813]
+      "expectedStepSha256": "0218c8c67c24def6ef396c67e0543c61a18b23c54f9455ba102d9fe791a53281",
+      "restPositionMeters": [0.0034275000000000243, 0.18161999999999998, -0.049939999999999984],
+      "dimensionsMm": [34.39323549411763, 32.534117847058894, 6.421904830763829]
     },
     {
       "id": "comp_poppy_cable_smps_upper_in",
@@ -9634,6 +9700,7 @@
       "spdxLicense": "CC-BY-SA-4.0",
       "sourceUrl": "harness://zappd/poppy_humanoid_v1/rel_poppy_wire_smps_upper_in",
       "sourceName": "Poppy Humanoid inspection routing",
+      "enclosureRole": "internal",
       "stepFixtureName": "comp_poppy_cable_smps_upper_in.step",
       "specifications": {
         "relationshipId": "rel_poppy_wire_smps_upper_in",
@@ -9643,9 +9710,9 @@
         "fromConnectorClearanceMm": 0.5,
         "toConnectorClearanceMm": 0.5
       },
-      "expectedStepSha256": "bce268d185eb2eae703e4b4ce7c083121ea083645ff08e3cc3e6c69a8bb54995",
-      "restPositionMeters": [-0.015523905634723329, 0.17590379406764708, -0.05522584157251453],
-      "dimensionsMm": [18.825415618976738, 24.866411864705896, 25.182416718717413]
+      "expectedStepSha256": "ed71d27753d414c1259b6c61e1f88c372fe3244efa58238b0d74c746a34c494d",
+      "restPositionMeters": [-0.010534897409995246, 0.17140379406764708, -0.042697717244392995],
+      "dimensionsMm": [9.19785243883303, 33.866411864705896, 11.895434488785995]
     },
     {
       "id": "comp_poppy_cable_smps_lower_in",
@@ -9663,6 +9730,7 @@
       "spdxLicense": "CC-BY-SA-4.0",
       "sourceUrl": "harness://zappd/poppy_humanoid_v1/rel_poppy_wire_smps_lower_in",
       "sourceName": "Poppy Humanoid inspection routing",
+      "enclosureRole": "internal",
       "stepFixtureName": "comp_poppy_cable_smps_lower_in.step",
       "specifications": {
         "relationshipId": "rel_poppy_wire_smps_lower_in",
@@ -9672,9 +9740,9 @@
         "fromConnectorClearanceMm": 0.5,
         "toConnectorClearanceMm": 0.5
       },
-      "expectedStepSha256": "0ef344658e5bafe16fa8698af7f59ea4395f0739a7de68aae3cd14903668993a",
-      "restPositionMeters": [0.003494208802547212, 0.14133970593235293, -0.062016138300840185],
-      "dimensionsMm": [9.256064863917956, 46.379411864705844, 12.426616102258727]
+      "expectedStepSha256": "a259f27447074ff5d612a8c770cc0ae8c56f9de9d1a15f4780cd27b0264a7ce8",
+      "restPositionMeters": [0.003597949389650231, 0.1367057211153337, -0.046658810064371115],
+      "dimensionsMm": [9.005885847170928, 37.64738149874435, 20.622880135723634]
     },
     {
       "id": "comp_poppy_cable_buck_in",
@@ -9692,6 +9760,7 @@
       "spdxLicense": "CC-BY-SA-4.0",
       "sourceUrl": "harness://zappd/poppy_humanoid_v1/rel_poppy_wire_buck_in",
       "sourceName": "Poppy Humanoid inspection routing",
+      "enclosureRole": "internal",
       "stepFixtureName": "comp_poppy_cable_buck_in.step",
       "specifications": {
         "relationshipId": "rel_poppy_wire_buck_in",
@@ -9701,9 +9770,9 @@
         "fromConnectorClearanceMm": 0.5,
         "toConnectorClearanceMm": 0.5
       },
-      "expectedStepSha256": "498365d7785d013f8852073b9c15f4ef86741a52fcbb41853e2bf9caea667354",
-      "restPositionMeters": [0.02048954818497541, 0.21307879060556997, -0.07725296046192857],
-      "dimensionsMm": [15.246743628774341, 99.21640494055168, 29.005920923857175]
+      "expectedStepSha256": "feb637f3da858674eb377c4248dc5273e3becda7103c26079e5efbe200acd937",
+      "restPositionMeters": [0.002175698122929072, 0.18127445251344135, -0.048967076148753945],
+      "dimensionsMm": [25.916251012965393, 53.60772875629445, 24.434152297507893]
     },
     {
       "id": "comp_poppy_cable_xu4_power",
@@ -9721,6 +9790,7 @@
       "spdxLicense": "CC-BY-SA-4.0",
       "sourceUrl": "harness://zappd/poppy_humanoid_v1/rel_poppy_wire_xu4_power",
       "sourceName": "Poppy Humanoid inspection routing",
+      "enclosureRole": "internal",
       "stepFixtureName": "comp_poppy_cable_xu4_power.step",
       "specifications": {
         "relationshipId": "rel_poppy_wire_xu4_power",
@@ -9730,9 +9800,9 @@
         "fromConnectorClearanceMm": 0.5,
         "toConnectorClearanceMm": 0.5
       },
-      "expectedStepSha256": "5be59591a85eeadb05e31dc46fc25d36846c8e9c883581b88fff85c0547a2578",
-      "restPositionMeters": [0.023556817385699782, 0.2973069311291951, -0.061696442258132006],
-      "dimensionsMm": [41.36637203640143, 71.67268598780197, 59.703014663482044]
+      "expectedStepSha256": "0ccc07ececc435fe9c93a7fe8b2837703dfdac2f409884ab121b34397e790340",
+      "restPositionMeters": [0.022032676948336966, 0.26994236392740795, -0.04900107843351597],
+      "dimensionsMm": [46.33300115549746, 126.94355158422763, 25.18214847005148]
     },
     {
       "id": "comp_poppy_cable_amp_power",
@@ -9750,6 +9820,7 @@
       "spdxLicense": "CC-BY-SA-4.0",
       "sourceUrl": "harness://zappd/poppy_humanoid_v1/rel_poppy_wire_amp_power",
       "sourceName": "Poppy Humanoid inspection routing",
+      "enclosureRole": "internal",
       "stepFixtureName": "comp_poppy_cable_amp_power.step",
       "specifications": {
         "relationshipId": "rel_poppy_wire_amp_power",
@@ -9759,9 +9830,9 @@
         "fromConnectorClearanceMm": 0.5,
         "toConnectorClearanceMm": 0.5
       },
-      "expectedStepSha256": "3245f37b2da1844451bc42e7b63f2d3490e0546ef93e1227e434c74ea176a07e",
-      "restPositionMeters": [0.018622144796691092, 0.32074270640856595, -0.07732807627409816],
-      "dimensionsMm": [59.023357665441345, 118.54423654654374, 30.25615254819634]
+      "expectedStepSha256": "ec08c4cf8cf5b662f170fecdaed5f362e184702026f4dbdb3d00efcb69ad8eaa",
+      "restPositionMeters": [0.001019375497070782, 0.28310646768753883, -0.023694633891887758],
+      "dimensionsMm": [20.228896264681964, 153.27175910448943, 76.29511941482339]
     },
     {
       "id": "comp_poppy_cable_audio_in",
@@ -9779,6 +9850,7 @@
       "spdxLicense": "CC-BY-SA-4.0",
       "sourceUrl": "harness://zappd/poppy_humanoid_v1/rel_poppy_wire_audio_in",
       "sourceName": "Poppy Humanoid inspection routing",
+      "enclosureRole": "internal",
       "stepFixtureName": "comp_poppy_cable_audio_in.step",
       "specifications": {
         "relationshipId": "rel_poppy_wire_audio_in",
@@ -9788,9 +9860,9 @@
         "fromConnectorClearanceMm": 0.5,
         "toConnectorClearanceMm": 0.5
       },
-      "expectedStepSha256": "4483969f84097eab1b183db49d7a0b477605ca9872eb236f7d292bd9ea2e6e96",
-      "restPositionMeters": [-0.0051030153415990145, 0.3672955856553583, -0.03918560605487686],
-      "dimensionsMm": [32.89598218802324, 46.74077131071675, 55.86941974177648]
+      "expectedStepSha256": "bb2fe97134f1913e6f1194577aded6381f8490449ad5bb4c93961768f4a9f68d",
+      "restPositionMeters": [-0.022147433643977355, 0.3562063808494143, -0.012139656256940246],
+      "dimensionsMm": [14.194867487954712, 24.56236169882868, 51.72068768611951]
     },
     {
       "id": "comp_poppy_cable_spk_left",
@@ -9808,6 +9880,7 @@
       "spdxLicense": "CC-BY-SA-4.0",
       "sourceUrl": "harness://zappd/poppy_humanoid_v1/rel_poppy_wire_spk_left",
       "sourceName": "Poppy Humanoid inspection routing",
+      "enclosureRole": "internal",
       "stepFixtureName": "comp_poppy_cable_spk_left.step",
       "specifications": {
         "relationshipId": "rel_poppy_wire_spk_left",
@@ -9817,9 +9890,9 @@
         "fromConnectorClearanceMm": 0.5,
         "toConnectorClearanceMm": 0.5
       },
-      "expectedStepSha256": "9cb236985aea2a8d6e01ddd8ae6ecca556a0878c7eccb2d8dfddc696703ddb8c",
-      "restPositionMeters": [-0.029703911714705888, 0.3613587871510192, -0.027446964456080355],
-      "dimensionsMm": [43.44017657058825, 41.99405406249599, 80.72995093209376]
+      "expectedStepSha256": "95ad031a143a92b08ba312a8cf1058fa5ab16a2448622b1b3c130b8f34d9e8dc",
+      "restPositionMeters": [-0.029703911714705884, 0.3451301479710927, 0.01237378857906318],
+      "dimensionsMm": [43.44017657058823, 8.680880728403054, 6.347577158126352]
     },
     {
       "id": "comp_poppy_cable_spk_right",
@@ -9837,6 +9910,7 @@
       "spdxLicense": "CC-BY-SA-4.0",
       "sourceUrl": "harness://zappd/poppy_humanoid_v1/rel_poppy_wire_spk_right",
       "sourceName": "Poppy Humanoid inspection routing",
+      "enclosureRole": "internal",
       "stepFixtureName": "comp_poppy_cable_spk_right.step",
       "specifications": {
         "relationshipId": "rel_poppy_wire_spk_right",
@@ -9846,9 +9920,9 @@
         "fromConnectorClearanceMm": 0.5,
         "toConnectorClearanceMm": 0.5
       },
-      "expectedStepSha256": "1e95b27f1ea1fe6ea7e26e51d603b16bfe21a10cb58f7ec22e6b7a50b4f0336a",
-      "restPositionMeters": [0.028703911714705887, 0.36126441815611227, -0.027379244547860955],
-      "dimensionsMm": [45.44017657058824, 41.74181857754519, 80.85181862140449]
+      "expectedStepSha256": "8008e1853d67945ce93708243d6b47cded87827052050b80b75641b4050b4a8d",
+      "restPositionMeters": [0.012703911714705883, 0.34517780481245236, 0.01360593117061102],
+      "dimensionsMm": [77.44017657058825, 8.58556704568366, 8.811862341222042]
     },
     {
       "id": "comp_poppy_cable_display",
@@ -9866,6 +9940,7 @@
       "spdxLicense": "CC-BY-SA-4.0",
       "sourceUrl": "harness://zappd/poppy_humanoid_v1/rel_poppy_wire_display",
       "sourceName": "Poppy Humanoid inspection routing",
+      "enclosureRole": "internal",
       "stepFixtureName": "comp_poppy_cable_display.step",
       "specifications": {
         "relationshipId": "rel_poppy_wire_display",
@@ -9875,9 +9950,9 @@
         "fromConnectorClearanceMm": 0.5,
         "toConnectorClearanceMm": 0.5
       },
-      "expectedStepSha256": "2220f4386b80c830a5e1d0a788f11c3b7e755a24144f6d502ca7e8a317b1d745",
-      "restPositionMeters": [-0.013903146367251346, 0.3672218993100158, -0.003786006103582675],
-      "dimensionsMm": [73.46994133032256, 46.695798820031655, 39.611987992834656]
+      "expectedStepSha256": "172f7d63d34e6e55b8c9c06890b0aa21771a1f5f53282cf0ea8e1c75ccaa32f6",
+      "restPositionMeters": [-0.053779951964099126, 0.35813248412426607, -0.0027314943911153477],
+      "dimensionsMm": [16.875903928198326, 28.51696844853211, 41.721011417769276]
     }
   ],
   "relationships": [
@@ -9886,7 +9961,7 @@
       "fromComponentId": "poppy_1_28_1",
       "toComponentId": "comp_poppy_usb2ax_upper",
       "connectionType": "assembly_mount",
-      "howConnected": "Rear head / neck inspection placement.",
+      "howConnected": "Upper interface inside the head between the Odroid XU4 and screen.",
       "whyConnected": "Locates the reference part in the Poppy inspection assembly."
     },
     {
@@ -9894,7 +9969,7 @@
       "fromComponentId": "poppy_1_28_1",
       "toComponentId": "comp_poppy_usb2ax_lower",
       "connectionType": "assembly_mount",
-      "howConnected": "Rear head / neck inspection placement.",
+      "howConnected": "Lower interface in the head pocket below the Odroid XU4.",
       "whyConnected": "Locates the reference part in the Poppy inspection assembly."
     },
     {
@@ -9902,7 +9977,7 @@
       "fromComponentId": "poppy_1_17_1",
       "toComponentId": "comp_poppy_upper_3p_hub",
       "connectionType": "assembly_mount",
-      "howConnected": "Behind the chest near the upper power injector.",
+      "howConnected": "Upper 3P hub inside the lower rear chest cavity.",
       "whyConnected": "Locates the reference part in the Poppy inspection assembly."
     },
     {
@@ -9910,7 +9985,7 @@
       "fromComponentId": "poppy_1_14",
       "toComponentId": "comp_poppy_battery",
       "connectionType": "assembly_mount",
-      "howConnected": "Reference pack placement behind the lower torso.",
+      "howConnected": "Vertical 3S pack seated against the rear torso recess.",
       "whyConnected": "Locates the reference part in the Poppy inspection assembly."
     },
     {
@@ -9918,7 +9993,7 @@
       "fromComponentId": "poppy_1_17_1",
       "toComponentId": "comp_poppy_power_dist",
       "connectionType": "assembly_mount",
-      "howConnected": "Rear torso placement between the two Dynamixel power injectors.",
+      "howConnected": "12 V distribution board inside the rear chest cavity.",
       "whyConnected": "Locates the reference part in the Poppy inspection assembly."
     },
     {
@@ -9926,7 +10001,7 @@
       "fromComponentId": "poppy_1_17_1",
       "toComponentId": "comp_poppy_5v_buck",
       "connectionType": "assembly_mount",
-      "howConnected": "Rear upper chest placement below the neck.",
+      "howConnected": "Buck regulator in the upper rear torso recess.",
       "whyConnected": "Locates the reference part in the Poppy inspection assembly."
     },
     {
@@ -9934,7 +10009,7 @@
       "fromComponentId": "poppy_1_28_1",
       "toComponentId": "comp_poppy_audio_amp",
       "connectionType": "assembly_mount",
-      "howConnected": "Reference amplifier placement behind the head computer.",
+      "howConnected": "Amplifier inside the head between the Odroid XU4 and screen.",
       "whyConnected": "Locates the reference part in the Poppy inspection assembly."
     },
     {
@@ -9949,8 +10024,12 @@
       "routingStyle": "filleted_polyline",
       "routingWaypointsMeters": [
         [-0.038, 0.33, -0.069632],
-        [-0.025, 0.31625, -0.07],
-        [-0.02125, 0.311225, -0.06535]
+        [-0.038, 0.322, -0.069632],
+        [-0.033, 0.309, -0.056],
+        [-0.021, 0.312, -0.044],
+        [0.016, 0.337, -0.007],
+        [0.037975, 0.360656854, -0.002006854],
+        [0.037975, 0.355, 0.00365]
       ],
       "wireBundleDiameterMm": 3.0
     },
@@ -9973,9 +10052,12 @@
       "whyConnected": "Carries the upper circuit in the Poppy inspection layout.",
       "routingStyle": "filleted_polyline",
       "routingWaypointsMeters": [
-        [-0.02125, 0.28025, -0.0772],
-        [-0.029, 0.251, -0.081],
-        [-0.015, 0.251, -0.0747]
+        [0.007, 0.355, -0.0067],
+        [0.007, 0.328, -0.007],
+        [-0.003, 0.27, -0.037],
+        [-0.022, 0.23, -0.044],
+        [-0.022, 0.14, -0.049],
+        [-0.015, 0.131, -0.0487]
       ],
       "wireBundleDiameterMm": 2.25
     },
@@ -9998,11 +10080,10 @@
       "whyConnected": "Carries the upper circuit in the Poppy inspection layout.",
       "routingStyle": "filleted_polyline",
       "routingWaypointsMeters": [
-        [-0.00715, 0.2508269, -0.04295],
-        [-0.00125, 0.24375, -0.0575],
-        [-0.00125, 0.24375, -0.065],
-        [0.0, 0.24625, -0.07125],
-        [0.002, 0.251, -0.0747]
+        [-0.009792803, 0.250877767, -0.04295],
+        [-0.017, 0.236, -0.045],
+        [-0.015, 0.154, -0.05],
+        [-0.000642803, 0.131, -0.050250867]
       ],
       "wireBundleDiameterMm": 1.7
     },
@@ -10025,19 +10106,17 @@
       "whyConnected": "Carries the head circuit in the Poppy inspection layout.",
       "routingStyle": "filleted_polyline",
       "routingWaypointsMeters": [
-        [-0.015, 0.259, -0.0747],
-        [-0.0225, 0.25125, -0.07125],
-        [-0.02125, 0.20125, -0.0225],
-        [-0.01875, 0.18125, -0.01],
-        [-0.01625, 0.1775, -0.00625],
-        [-0.01625, 0.17625, -0.00375],
-        [-0.01125, 0.17625, 0.00125],
-        [-0.0075, 0.18, 0.00375],
-        [-0.00625, 0.18375, 0.00375],
-        [-0.00625, 0.1975, 0.00375],
-        [0.00375, 0.205, 0.00375],
-        [0.00375, 0.2275, 0.00375],
-        [0.0, 0.2313375, 0.0098]
+        [-0.013017897, 0.139, -0.04836315],
+        [-0.023, 0.167, -0.038],
+        [-0.023, 0.201, -0.015],
+        [-0.019, 0.215, -0.001],
+        [-0.016, 0.218, 0.0],
+        [-0.015, 0.219, 0.0],
+        [-0.014, 0.22, 0.0],
+        [-0.013, 0.221, 0.0],
+        [-0.012, 0.222, 0.0],
+        [-0.009, 0.224, 0.001],
+        [0.0, 0.2308375, 0.0098]
       ],
       "wireBundleDiameterMm": 2.25
     },
@@ -10095,12 +10174,10 @@
       "whyConnected": "Carries the torso circuit in the Poppy inspection layout.",
       "routingStyle": "filleted_polyline",
       "routingWaypointsMeters": [
-        [0.002, 0.259, -0.0747],
-        [-0.00375, 0.25, -0.07125],
-        [-0.0175, 0.19625, -0.045],
-        [-0.0175, 0.18875, -0.045],
-        [-0.0175, 0.17875, -0.035],
-        [-0.014, 0.1755625, -0.029375]
+        [0.002, 0.139, -0.0487],
+        [-0.003, 0.171, -0.04],
+        [-0.011, 0.177, -0.032],
+        [-0.014, 0.1770625, -0.029375]
       ],
       "wireBundleDiameterMm": 2.25
     },
@@ -10123,9 +10200,8 @@
       "whyConnected": "Carries the torso circuit in the Poppy inspection layout.",
       "routingStyle": "filleted_polyline",
       "routingWaypointsMeters": [
-        [0.014, 0.1755625, -0.029375],
-        [-0.01, 0.17375, 0.005],
-        [-0.012325, 0.1755625, 0.0068]
+        [0.014, 0.1770625, -0.029375],
+        [-0.012325, 0.1750625, 0.0068]
       ],
       "wireBundleDiameterMm": 2.25
     },
@@ -10232,9 +10308,8 @@
       "whyConnected": "Carries the left arm circuit in the Poppy inspection layout.",
       "routingStyle": "filleted_polyline",
       "routingWaypointsMeters": [
-        [0.019, 0.251, -0.0747],
-        [0.02625, 0.245, -0.06875],
-        [0.055675, 0.242487, -0.01765]
+        [0.019, 0.131, -0.0487],
+        [0.055675, 0.242487, -0.01615]
       ],
       "wireBundleDiameterMm": 2.25
     },
@@ -10335,11 +10410,11 @@
       "whyConnected": "Carries the right arm circuit in the Poppy inspection layout.",
       "routingStyle": "filleted_polyline",
       "routingWaypointsMeters": [
-        [0.019, 0.259, -0.0747],
-        [0.00875, 0.24625, -0.07],
-        [0.00125, 0.24, -0.0625],
-        [-0.04, 0.24, -0.0425],
-        [-0.063675, 0.242487, -0.01765]
+        [0.016357197, 0.139, -0.050250867],
+        [-0.005, 0.175, -0.042],
+        [-0.051, 0.232, -0.023],
+        [-0.061, 0.242, -0.021],
+        [-0.063675, 0.245129803, -0.017700867]
       ],
       "wireBundleDiameterMm": 2.25
     },
@@ -10440,15 +10515,10 @@
       "whyConnected": "Carries the lower circuit in the Poppy inspection layout.",
       "routingStyle": "filleted_polyline",
       "routingWaypointsMeters": [
-        [0.022, 0.3153667, -0.0538343],
-        [0.00375, 0.3125, -0.04375],
-        [-0.0125, 0.3125, -0.04375],
-        [-0.01375, 0.31, -0.045],
-        [-0.01375, 0.3075, -0.05125],
-        [-0.005, 0.305, -0.06],
-        [-0.00375, 0.305, -0.065],
-        [0.005, 0.315, -0.07125],
-        [0.01625, 0.321225, -0.07285]
+        [0.022, 0.3193667, -0.0538343],
+        [0.014, 0.3193667, -0.0538343],
+        [-0.019975, 0.30865, -0.031],
+        [-0.019975, 0.30065, -0.031]
       ],
       "wireBundleDiameterMm": 3.0
     },
@@ -10471,10 +10541,13 @@
       "whyConnected": "Carries the lower circuit in the Poppy inspection layout.",
       "routingStyle": "filleted_polyline",
       "routingWaypointsMeters": [
-        [0.01625, 0.28525, -0.0847],
-        [0.0075, 0.06, -0.06375],
-        [0.0075, 0.0425, -0.05625],
-        [-0.0045, 0.0028, -0.0353636]
+        [0.011, 0.2903, -0.031],
+        [0.007, 0.286, -0.032],
+        [0.007, 0.276, -0.032],
+        [0.025, 0.215, -0.045],
+        [0.035, 0.1, -0.045],
+        [0.002, 0.011, -0.043],
+        [-0.0045, 0.0028, -0.0358636]
       ],
       "wireBundleDiameterMm": 2.25
     },
@@ -10497,7 +10570,8 @@
       "whyConnected": "Carries the lower circuit in the Poppy inspection layout.",
       "routingStyle": "filleted_polyline",
       "routingWaypointsMeters": [
-        [-0.00715, 0.0661, -0.0686],
+        [-0.00715, 0.06485, -0.0633],
+        [-0.0072, 0.056, -0.0623],
         [-0.0075, 0.0425, -0.05625],
         [0.0025, 0.025, -0.04125],
         [0.0055, 0.0028, -0.0353636]
@@ -10778,10 +10852,10 @@
       "whyConnected": "Carries the camera circuit in the Poppy inspection layout.",
       "routingStyle": "filleted_polyline",
       "routingWaypointsMeters": [
-        [0.002, 0.325, -0.061643],
-        [0.0, 0.3275, -0.06625],
-        [-0.00125, 0.3325, -0.06625],
-        [-0.02585, 0.3908721, 0.008517]
+        [0.002, 0.325, -0.055143],
+        [0.0, 0.328, -0.065],
+        [-0.001, 0.331, -0.066],
+        [-0.025475, 0.37798811, -0.00271392]
       ],
       "wireBundleDiameterMm": 3.0
     },
@@ -10828,9 +10902,8 @@
       "whyConnected": "Feeds the 3S pack into the distribution board.",
       "routingStyle": "filleted_polyline",
       "routingWaypointsMeters": [
-        [-0.03624, 0.11963, -0.088745],
-        [-0.023, 0.129, -0.076],
-        [-0.0124, 0.175, -0.07825]
+        [0.019255, 0.19724, -0.04763],
+        [-0.0124, 0.166, -0.05225]
       ],
       "wireBundleDiameterMm": 2.2
     },
@@ -10853,10 +10926,10 @@
       "whyConnected": "Supplies the upper Dynamixel power injector.",
       "routingStyle": "filleted_polyline",
       "routingWaypointsMeters": [
-        [-0.014, 0.164, -0.06825],
-        [-0.025, 0.173, -0.056],
-        [-0.023, 0.175, -0.052],
-        [-0.007, 0.182837, -0.04365]
+        [-0.014, 0.155, -0.04225],
+        [-0.008, 0.163, -0.048],
+        [-0.008, 0.175, -0.047],
+        [-0.007, 0.180837, -0.04365]
       ],
       "wireBundleDiameterMm": 1.8
     },
@@ -10879,8 +10952,8 @@
       "whyConnected": "Supplies the lower Dynamixel power injector.",
       "routingStyle": "filleted_polyline",
       "routingWaypointsMeters": [
-        [0.0, 0.164, -0.06825],
-        [0.007, 0.12365, -0.05645]
+        [0.001982103, 0.155, -0.04191315],
+        [0.007, 0.125200867, -0.053807197]
       ],
       "wireBundleDiameterMm": 1.8
     },
@@ -10903,8 +10976,10 @@
       "whyConnected": "Supplies the 5 V regulator from the distribution board.",
       "routingStyle": "filleted_polyline",
       "routingWaypointsMeters": [
-        [0.014, 0.164, -0.06825],
-        [0.027, 0.262, -0.0917]
+        [0.014, 0.155, -0.04225],
+        [-0.001, 0.186, -0.049],
+        [-0.006, 0.201, -0.056],
+        [-0.01, 0.207, -0.0617]
       ],
       "wireBundleDiameterMm": 1.8
     },
@@ -10927,15 +11002,10 @@
       "whyConnected": "Supplies regulated 5 V to the head computer.",
       "routingStyle": "filleted_polyline",
       "routingWaypointsMeters": [
-        [0.037, 0.262, -0.0917],
-        [0.032, 0.288, -0.082],
-        [0.022, 0.288, -0.052],
-        [0.01, 0.282, -0.04],
-        [0.006, 0.282, -0.036],
-        [0.004, 0.284, -0.034],
-        [0.004, 0.29, -0.032],
-        [0.042, 0.328, -0.048],
-        [0.043508, 0.332324, -0.052092]
+        [0.0, 0.207, -0.0617],
+        [0.007, 0.287, -0.037],
+        [0.007, 0.291, -0.037],
+        [0.045508, 0.332324, -0.052092]
       ],
       "wireBundleDiameterMm": 1.8
     },
@@ -10958,10 +11028,10 @@
       "whyConnected": "Supplies regulated 5 V to the amplifier.",
       "routingStyle": "filleted_polyline",
       "routingWaypointsMeters": [
-        [0.047, 0.262, -0.0917],
-        [0.018, 0.312, -0.09],
-        [-0.008, 0.374, -0.072],
-        [-0.01, 0.379, -0.0677]
+        [0.01, 0.207, -0.0617],
+        [0.0, 0.262, -0.05],
+        [-0.004, 0.35, 0.011],
+        [-0.008, 0.359, 0.0147]
       ],
       "wireBundleDiameterMm": 1.8
     },
@@ -10984,13 +11054,10 @@
       "whyConnected": "Carries the audio signal from a reference USB audio adapter to the amplifier input.",
       "routingStyle": "filleted_polyline",
       "routingWaypointsMeters": [
-        [-0.0155, 0.349425, -0.0365],
-        [-0.022, 0.358, -0.028],
-        [-0.016, 0.358, -0.02],
-        [-0.008, 0.372, -0.012],
-        [-0.006, 0.388, -0.016],
-        [0.006, 0.39, -0.062],
-        [0.01, 0.3795, -0.0679]
+        [-0.0155, 0.3494252, -0.0365],
+        [-0.023, 0.367, 0.001],
+        [-0.023, 0.367, 0.006],
+        [-0.025357197, 0.3595, 0.014450867]
       ],
       "wireBundleDiameterMm": 1.8
     },
@@ -11013,9 +11080,7 @@
       "whyConnected": "Carries the amplified left channel to the left head speaker.",
       "routingStyle": "filleted_polyline",
       "routingWaypointsMeters": [
-        [-0.009, 0.369, -0.0677],
-        [-0.022, 0.374, -0.062],
-        [-0.048, 0.382, -0.014],
+        [-0.009, 0.349, 0.0147],
         [-0.045924, 0.341374, 0.012382]
       ],
       "wireBundleDiameterMm": 1.6
@@ -11039,9 +11104,8 @@
       "whyConnected": "Carries the amplified right channel to the right head speaker.",
       "routingStyle": "filleted_polyline",
       "routingWaypointsMeters": [
-        [0.007, 0.369, -0.0677],
-        [0.02, 0.372, -0.062],
-        [0.048, 0.382, -0.014],
+        [-0.025, 0.349, 0.0167],
+        [0.007, 0.348, 0.017],
         [0.045924, 0.341374, 0.012382]
       ],
       "wireBundleDiameterMm": 1.6
@@ -11066,10 +11130,8 @@
       "routingStyle": "filleted_polyline",
       "routingWaypointsMeters": [
         [-0.050842, 0.344324, -0.022092],
-        [-0.048, 0.354, -0.022],
-        [-0.012, 0.374, -0.004],
-        [0.004, 0.39, 0.004],
-        [0.0215, 0.386594, 0.015]
+        [-0.061, 0.368, -0.001],
+        [-0.060899, 0.371114, 0.017032]
       ],
       "wireBundleDiameterMm": 1.8
     },

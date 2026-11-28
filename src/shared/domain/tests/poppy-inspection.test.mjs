@@ -86,6 +86,18 @@ it('catalogs Poppy boards, routed cables, and separate Dynamixel buses', () => {
   assert.deepEqual(controllers, new Set(['upper_body_controller', 'lower_body_controller']));
 });
 
+it('exposes Poppy shells to visibility and keeps electronics available for inspection', () => {
+  const { nodes } = getCatalogArchetypeById('poppy_humanoid_v1');
+  const shells = nodes.filter(({ enclosureRole }) => enclosureRole === 'shell');
+  const electronics = nodes.filter(({ id }) => id.startsWith('comp_poppy_'));
+  assert.deepEqual(
+    new Set(shells.map(({ id }) => id)),
+    new Set(['poppy_1_28_1', 'poppy_1_28_5', 'poppy_1_17_1', 'poppy_1_14']),
+  );
+  assert.equal(electronics.length, 50);
+  assert.ok(electronics.every(({ enclosureRole }) => enclosureRole === 'internal'));
+});
+
 it('routes battery and 5 V power and connects each head peripheral to its assigned port', () => {
   const { nodes, relationships } = getCatalogArchetypeById('poppy_humanoid_v1');
   const nodesById = new Map(nodes.map((node) => [node.id, node]));

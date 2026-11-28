@@ -17,8 +17,9 @@ from OCP.TopAbs import TopAbs_SOLID
 from OCP.TopExp import TopExp_Explorer
 from OCP.collections import List_TopoDS_Shape
 
+from cad_pose import place_shape
 from catalog_ingestor import REPO_COTS_LIBRARY_DIR, REPO_STEP_CACHE_DIR, resolve_component_step
-from geometry_pipeline import shape_bounds_mm, translate_shape_mm, world_rest_to_cad_mm
+from geometry_pipeline import shape_bounds_mm
 
 
 class PairResult(TypedDict):
@@ -61,8 +62,7 @@ def _shape_worker(queue, first, second, ids, threshold):
 
 
 def _worker(queue, nodes, cache: Path, threshold: float):
-    shapes = [translate_shape_mm(resolve_component_step(node, cache)['shape'],
-                                world_rest_to_cad_mm(node['restPositionMeters'])) for node in nodes]
+    shapes = [place_shape(resolve_component_step(node, cache)['shape'], node) for node in nodes]
     queue.put(exact_pair(*shapes, [node['id'] for node in nodes], threshold))
 
 
@@ -89,11 +89,17 @@ def analyze(
             exclusions.append(dict(componentId=node['id'], reason=geometry))
             continue
         resolved = resolve_component_step(node, cache)
-        provenance.append(dict(componentId=node['id'], fixture=node['stepFixtureName'], sha256=resolved['sha256'], restPositionMeters=node['restPositionMeters']))
+        provenance.append({
+            'componentId': node['id'],
+            'fixture': node['stepFixtureName'],
+            'sha256': resolved['sha256'],
+            'restPositionMeters': node['restPositionMeters'],
+            **({'restRotationDeg': node['restRotationDeg']} if 'restRotationDeg' in node else {}),
+        })
         shape = resolved['shape']
         if not TopExp_Explorer(shape, TopAbs_SOLID).More():
             raise ValueError(f"Component {node['id']} declared solid has no CAD solid")
-        placed = translate_shape_mm(shape, world_rest_to_cad_mm(node['restPositionMeters']))
+        placed = place_shape(shape, node)
         placed_shapes[node['id']] = placed
         bounds[node['id']] = shape_bounds_mm(placed)
         nodes.append(node)
@@ -168,12 +174,17 @@ def load_cached_report(spec: dict, cache: Path) -> dict | None:
     if json.loads(payload) != spec or hashlib.sha256(payload).hexdigest() != report.get("catalogSha256"):
         return None
     expected = {
-        node["id"]: (node["stepFixtureName"], node["expectedStepSha256"], node["restPositionMeters"])
+        node["id"]: (
+            node["stepFixtureName"], node["expectedStepSha256"],
+            node["restPositionMeters"], node.get("restRotationDeg"),
+        )
         for node in spec["nodes"]
         if node["geometry"] == {"kind": "available", "role": "solid"}
     }
     reported = {
-        node["componentId"]: (node["fixture"], node["sha256"], node["restPositionMeters"])
+        node["componentId"]: (
+            node["fixture"], node["sha256"], node["restPositionMeters"], node.get("restRotationDeg"),
+        )
         for node in report["sourceComponents"]
     }
     if expected != reported:
