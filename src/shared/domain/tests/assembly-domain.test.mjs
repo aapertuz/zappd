@@ -730,10 +730,12 @@ describe('shared domain contracts', () => {
     assert.equal(assemblyHasShellNodes([internal, shell, legacy]), true);
   });
 
-  it('peels Reachy Mini and Rover shells before moving their internal components', () => {
+  it('peels catalog shells before moving their internal components', () => {
     for (const [archetypeId, shellId, internalId, shellDistance] of [
       ['reachy_mini_v1', 'comp_reachy_top_shell', 'comp_reachy_main_plate', 0.165],
       ['open_source_rover_v1', 'comp_rover_compute_bay', 'comp_nova2_jetson_carrier', 0.075],
+      ['open_quadruped_v1', 'comp_oq_top', 'comp_oq_hub', 0.095],
+      ['open_quadruped_v1', 'comp_oq_bottom', 'comp_oq_hub', 0.095],
     ]) {
       const { nodes } = getCatalogArchetypeById(archetypeId);
       const nodesById = Object.fromEntries(nodes.map((node) => [node.id, node]));

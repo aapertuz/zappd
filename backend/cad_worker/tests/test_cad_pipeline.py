@@ -38,7 +38,7 @@ EXPECTED_NODE_COUNTS = {
     "quadcopter_drone_v1": 50,
     "robotic_arm_3dof_v1": 34,
     "open_source_rover_v1": 31,
-    "open_quadruped_v1": 67,
+    "open_quadruped_v1": 68,
     "parametric_multirotor_v1": 49,
     "reachy_mini_v1": 102,
     "poppy_humanoid_v1": 303,
