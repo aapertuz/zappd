@@ -115,6 +115,7 @@ describe('geometry-driven camera framing', () => {
 
   const catalogDistanceBounds = {
     open_quadruped_v1: [1.4, 1.7],
+    hex_b12_v1: [1.45, 1.9],
     reachy_mini_v1: [1.25, 1.4],
     poppy_humanoid_v1: [2.8, 3.4],
   };

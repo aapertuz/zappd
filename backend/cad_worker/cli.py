@@ -85,14 +85,14 @@ def main() -> int:
             if json_path.is_symlink() or json_path.exists():
                 parser.error("--inject-collision-test --json-out must not already exist")
 
-    source_inspection_ids = {"dual_scorpion_v1", "amazinghand_v1"}
+    source_inspection_ids = {"dual_scorpion_v1", "amazinghand_v1", "hex_b12_v1"}
     targets = (
         [archetype_id for archetype_id in CATALOG_SPECS if archetype_id not in source_inspection_ids]
         if args.all_archetypes
         else [args.archetype]
     )
     if args.all_archetypes and args.download_source:
-        targets.extend(["dual_scorpion_v1", "amazinghand_v1"])
+        targets.extend(["dual_scorpion_v1", "amazinghand_v1", "hex_b12_v1"])
     elif args.all_archetypes and args.source_archive:
         targets.append("dual_scorpion_v1")
     results = []
@@ -102,7 +102,7 @@ def main() -> int:
             if args.output_dir and not args.all_archetypes
             else repo_root / "backend" / "data" / "exports" / archetype_id
         )
-        source_inspection = archetype_id in {"dual_scorpion_v1", "amazinghand_v1"}
+        source_inspection = archetype_id in {"dual_scorpion_v1", "amazinghand_v1", "hex_b12_v1"}
         source_temp_dir: TemporaryDirectory[str] | None = None
         if archetype_id == "dual_scorpion_v1":
             from dual_scorpion_catalog import CATALOG_PATH, download_pinned_archive, prepare_pinned_source
@@ -135,6 +135,20 @@ def main() -> int:
                     "AmazingHand source inspection needs --source-archive or --download-source"
                 )
             spec = prepare_pinned_source(source_archive, cache_dir, catalog_path)
+        elif archetype_id == "hex_b12_v1":
+            from hex_b12_catalog import CATALOG_PATH, download_pinned_archive, prepare_pinned_source
+
+            catalog_path = Path(args.catalog_json) if args.catalog_json else CATALOG_PATH
+            if args.source_archive and args.download_source:
+                raise ValueError("Choose either --source-archive or --download-source")
+            if args.source_archive:
+                source_archive = Path(args.source_archive)
+            elif args.download_source:
+                source_temp_dir = TemporaryDirectory(prefix="zappd-hex-b12-")
+                source_archive = download_pinned_archive(Path(source_temp_dir.name) / "hex_b12.zip")
+            else:
+                raise ValueError("HEX-B12 source inspection needs --source-archive or --download-source")
+            spec = prepare_pinned_source(source_archive, cache_dir, catalog_path)
         else:
             spec = resolve_catalog_spec(archetype_id, args.catalog_json)
         pipeline = run_cad_pipeline
@@ -147,6 +161,9 @@ def main() -> int:
         elif archetype_id == "amazinghand_v1":
             from amazinghand_pipeline import run_amazinghand_pipeline
             pipeline = run_amazinghand_pipeline
+        elif archetype_id == "hex_b12_v1":
+            from hex_b12_pipeline import run_hex_b12_pipeline
+            pipeline = run_hex_b12_pipeline
         try:
             pipeline_kwargs = {"inject_collision_test": args.inject_collision_test}
             if not source_inspection:

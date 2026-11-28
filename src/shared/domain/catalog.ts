@@ -26,6 +26,7 @@ import {
 } from './assembly';
 import amazingHandSourceCatalog from './catalog/assemblies/amazinghand_v1.json' with { type: 'json' };
 import dualScorpionSourceCatalog from './catalog/assemblies/dual_scorpion_v1.json' with { type: 'json' };
+import hexB12Catalog from './catalog/assemblies/hex_b12_v1.json' with { type: 'json' };
 import openQuadrupedCatalog from './catalog/assemblies/open_quadruped_v1.json' with { type: 'json' };
 import roverCatalog from './catalog/assemblies/open_source_rover_v1.json' with { type: 'json' };
 import parametricMultirotorCatalog from './catalog/assemblies/parametric_multirotor_v1.json' with { type: 'json' };
@@ -103,6 +104,7 @@ export const POPPY_ARCHETYPE = parseCatalogArchetype(poppyCatalog);
 
 export const DUAL_SCORPION_ARCHETYPE = parseCatalogArchetype(dualScorpionSourceCatalog);
 export const AMAZINGHAND_ARCHETYPE = parseCatalogArchetype(amazingHandSourceCatalog);
+export const HEX_B12_ARCHETYPE = parseCatalogArchetype(hexB12Catalog);
 
 export const CATALOG_ARCHETYPES: readonly CatalogArchetypeDefinition[] = [
   QUADCOPTER_ARCHETYPE,
@@ -114,6 +116,7 @@ export const CATALOG_ARCHETYPES: readonly CatalogArchetypeDefinition[] = [
   POPPY_ARCHETYPE,
   DUAL_SCORPION_ARCHETYPE,
   AMAZINGHAND_ARCHETYPE,
+  HEX_B12_ARCHETYPE,
 ];
 
 export function listCatalogArchetypes(): readonly CatalogArchetypeDefinition[] {
