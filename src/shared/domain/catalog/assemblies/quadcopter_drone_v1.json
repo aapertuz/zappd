@@ -1109,8 +1109,8 @@
       "depth": 2,
       "category": "wiring",
       "colorHex": "#cc2929",
-      "dimensionsMm": [21.907084666481044, 68.04625772818714, 11.24473158678935],
-      "restPositionMeters": [-0.04178846117564163, 0.0017919522935053323, 0.0155899872477818],
+      "dimensionsMm": [18.25727779872831, 75.90761499327125, 11.216358042115601],
+      "restPositionMeters": [-0.03986253767122407, 0.002012630926047379, 0.015604174020118669],
       "explodeDirection": [-1, 0, 0],
       "explodeDistanceMeters": 0.026,
       "materialHint": "silicone_wire",
@@ -1121,9 +1121,11 @@
       "stepFixtureName": "comp_quad_cable_battery_esc.step",
       "specifications": {
         "relationshipId": "rel_quad_battery_esc",
-        "brepFaces": 40
+        "brepFaces": 64,
+        "fromConnectorClearanceMm": 0.8,
+        "toConnectorClearanceMm": 0.8
       },
-      "expectedStepSha256": "d355dca371924095d84b84964440f0a1181e60f2e8a77778829b1cd9cd1f3a24"
+      "expectedStepSha256": "a62e36f1a9641d0cb5d4f51bb7927ce80e84c0ac907437add07d1e38f436e190"
     },
     {
       "id": "comp_quad_cable_fc_esc",
@@ -1877,7 +1879,17 @@
       "whyConnected": "The PDB filters and distributes the pack supply.",
       "fromPortId": "port_pack_out",
       "toPortId": "port_batt_in",
-      "wireBundleDiameterMm": 3.2
+      "wireBundleDiameterMm": 3.2,
+      "routingWaypointsMeters": [
+        [-0.03624, -0.035, 0.019254999999999998],
+        [-0.048049999999999995, -0.035, 0.019254999999999998],
+        [-0.048049999999999995, -0.026, 0.019254999999999998],
+        [-0.048049999999999995, -0.015, 0.015],
+        [-0.048049999999999995, 0.038, 0.015],
+        [-0.042, 0.039, 0.015],
+        [-0.032, 0.039, 0.0119]
+      ],
+      "routingStyle": "filleted_polyline"
     },
     {
       "id": "rel_quad_battery_esc_harness",
