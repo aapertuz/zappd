@@ -138,7 +138,7 @@
       "depth": 2,
       "category": "chassis",
       "colorHex": "#566879",
-      "dimensionsMm": [116.00000000000001, 3.0000000000000115, 116.00000000000001],
+      "dimensionsMm": [96.00000000000003, 3.0000000000000147, 92.00000000000001],
       "restPositionMeters": [0.0, 0.0275, 0.0],
       "explodeDirection": [0, 1, 0],
       "explodeDistanceMeters": 0.04,
@@ -151,7 +151,7 @@
       "sourceUrl": "parametric://zappd/parametric_multirotor_v1/comp_multi_upper",
       "sourceName": "Zappd Multirotor CAD family",
       "stepFixtureName": "parametric_multirotor_v1/upper_plate.step",
-      "expectedStepSha256": "df8848ee92dbb8358cf32fad0e8d0b0cb9748c71a64436028301d47cbe37ade9"
+      "expectedStepSha256": "8b70255942602edf5c0fb13e857c14c0820e834df98015dbca18851d127933da"
     },
     {
       "id": "comp_multi_deck_post_1",
@@ -162,7 +162,7 @@
       "category": "standoff",
       "colorHex": "#566879",
       "dimensionsMm": [6.2, 26.0, 6.2],
-      "restPositionMeters": [-0.019, 0.013, 0.019],
+      "restPositionMeters": [-0.042, 0.013, 0.018],
       "explodeDirection": [0, 1, 0],
       "explodeDistanceMeters": 0.04,
       "materialHint": "anodized_aluminum",
@@ -185,7 +185,7 @@
       "category": "standoff",
       "colorHex": "#566879",
       "dimensionsMm": [6.2, 26.0, 6.2],
-      "restPositionMeters": [-0.019, 0.013, -0.019],
+      "restPositionMeters": [-0.042, 0.013, -0.018],
       "explodeDirection": [0, 1, 0],
       "explodeDistanceMeters": 0.04,
       "materialHint": "anodized_aluminum",
@@ -208,7 +208,7 @@
       "category": "standoff",
       "colorHex": "#566879",
       "dimensionsMm": [6.2, 26.0, 6.2],
-      "restPositionMeters": [0.019, 0.013, -0.019],
+      "restPositionMeters": [0.042, 0.013, -0.018],
       "explodeDirection": [0, 1, 0],
       "explodeDistanceMeters": 0.04,
       "materialHint": "anodized_aluminum",
@@ -231,7 +231,7 @@
       "category": "standoff",
       "colorHex": "#566879",
       "dimensionsMm": [6.2, 26.0, 6.2],
-      "restPositionMeters": [0.019, 0.013, 0.019],
+      "restPositionMeters": [0.042, 0.013, 0.018],
       "explodeDirection": [0, 1, 0],
       "explodeDistanceMeters": 0.04,
       "materialHint": "anodized_aluminum",
@@ -253,8 +253,8 @@
       "depth": 2,
       "category": "chassis",
       "colorHex": "#566879",
-      "dimensionsMm": [114.5, 4.0, 35.0],
-      "restPositionMeters": [-0.063816387002, 0.002, -0.063816387002],
+      "dimensionsMm": [101.5, 4.0, 35.0],
+      "restPositionMeters": [-0.06841258108, 0.002, -0.06841258108],
       "explodeDirection": [0, 1, 0],
       "explodeDistanceMeters": 0.04,
       "materialHint": "anodized_aluminum",
@@ -266,7 +266,7 @@
       "sourceUrl": "parametric://zappd/parametric_multirotor_v1/comp_multi_arm_1",
       "sourceName": "Zappd Multirotor CAD family",
       "stepFixtureName": "parametric_multirotor_v1/arm_130_4.step",
-      "expectedStepSha256": "31d7d93d9a81f5364e13b6dcb26f68646f1ff536f08257613d7c1efa364c6660",
+      "expectedStepSha256": "08ef6060c78ef195442e06735b4cb67da0c7138a50687fd2c5360667e0f81244",
       "restRotationDeg": [0, 135, 0]
     },
     {
@@ -346,8 +346,8 @@
       "depth": 2,
       "category": "chassis",
       "colorHex": "#566879",
-      "dimensionsMm": [114.5, 4.0, 35.0],
-      "restPositionMeters": [0.063816387002, 0.002, -0.063816387002],
+      "dimensionsMm": [101.5, 4.0, 35.0],
+      "restPositionMeters": [0.06841258108, 0.002, -0.06841258108],
       "explodeDirection": [0, 1, 0],
       "explodeDistanceMeters": 0.04,
       "materialHint": "anodized_aluminum",
@@ -359,7 +359,7 @@
       "sourceUrl": "parametric://zappd/parametric_multirotor_v1/comp_multi_arm_2",
       "sourceName": "Zappd Multirotor CAD family",
       "stepFixtureName": "parametric_multirotor_v1/arm_130_4.step",
-      "expectedStepSha256": "31d7d93d9a81f5364e13b6dcb26f68646f1ff536f08257613d7c1efa364c6660",
+      "expectedStepSha256": "08ef6060c78ef195442e06735b4cb67da0c7138a50687fd2c5360667e0f81244",
       "restRotationDeg": [0, 45, 0]
     },
     {
@@ -439,8 +439,8 @@
       "depth": 2,
       "category": "chassis",
       "colorHex": "#566879",
-      "dimensionsMm": [114.5, 4.0, 35.0],
-      "restPositionMeters": [0.063816387002, 0.002, 0.063816387002],
+      "dimensionsMm": [101.5, 4.0, 35.0],
+      "restPositionMeters": [0.06841258108, 0.002, 0.06841258108],
       "explodeDirection": [0, 1, 0],
       "explodeDistanceMeters": 0.04,
       "materialHint": "anodized_aluminum",
@@ -452,7 +452,7 @@
       "sourceUrl": "parametric://zappd/parametric_multirotor_v1/comp_multi_arm_3",
       "sourceName": "Zappd Multirotor CAD family",
       "stepFixtureName": "parametric_multirotor_v1/arm_130_4.step",
-      "expectedStepSha256": "31d7d93d9a81f5364e13b6dcb26f68646f1ff536f08257613d7c1efa364c6660",
+      "expectedStepSha256": "08ef6060c78ef195442e06735b4cb67da0c7138a50687fd2c5360667e0f81244",
       "restRotationDeg": [0, 315, 0]
     },
     {
@@ -532,8 +532,8 @@
       "depth": 2,
       "category": "chassis",
       "colorHex": "#566879",
-      "dimensionsMm": [114.5, 4.0, 35.0],
-      "restPositionMeters": [-0.063816387002, 0.002, 0.063816387002],
+      "dimensionsMm": [101.5, 4.0, 35.0],
+      "restPositionMeters": [-0.06841258108, 0.002, 0.06841258108],
       "explodeDirection": [0, 1, 0],
       "explodeDistanceMeters": 0.04,
       "materialHint": "anodized_aluminum",
@@ -545,7 +545,7 @@
       "sourceUrl": "parametric://zappd/parametric_multirotor_v1/comp_multi_arm_4",
       "sourceName": "Zappd Multirotor CAD family",
       "stepFixtureName": "parametric_multirotor_v1/arm_130_4.step",
-      "expectedStepSha256": "31d7d93d9a81f5364e13b6dcb26f68646f1ff536f08257613d7c1efa364c6660",
+      "expectedStepSha256": "08ef6060c78ef195442e06735b4cb67da0c7138a50687fd2c5360667e0f81244",
       "restRotationDeg": [0, 225, 0]
     },
     {
@@ -625,8 +625,8 @@
       "depth": 2,
       "category": "standoff",
       "colorHex": "#566879",
-      "dimensionsMm": [6.0, 4.0, 6.0],
-      "restPositionMeters": [-0.024, 0.031, -0.01],
+      "dimensionsMm": [6.0, 3.0, 6.0],
+      "restPositionMeters": [-0.02, 0.0015, 0.002],
       "explodeDirection": [0, 1, 0],
       "explodeDistanceMeters": 0.04,
       "materialHint": "anodized_aluminum",
@@ -637,8 +637,8 @@
       "spdxLicense": "MIT",
       "sourceUrl": "parametric://zappd/parametric_multirotor_v1/comp_multi_esc_support",
       "sourceName": "Zappd Multirotor CAD family",
-      "stepFixtureName": "parametric_multirotor_v1/pcb_support.step",
-      "expectedStepSha256": "c6afa5c3183df4b03c8770b3e18261b360cd2d05fbd4122b210bb516c496e918"
+      "stepFixtureName": "parametric_multirotor_v1/pcb_support_3.step",
+      "expectedStepSha256": "e8bb88bd30589379064866747038106c036a580815548320e8723b988dcaacd5"
     },
     {
       "id": "comp_multi_esc",
@@ -649,7 +649,7 @@
       "category": "motor_controller",
       "colorHex": "#247052",
       "dimensionsMm": [36.0, 20.5, 36.0],
-      "restPositionMeters": [-0.024, 0.04037, -0.01],
+      "restPositionMeters": [-0.02, 0.01037, 0.002],
       "explodeDirection": [0, 1, 0],
       "explodeDistanceMeters": 0.04,
       "materialHint": "fr4_pcb",
@@ -765,7 +765,7 @@
           "exitDirection": [0, 1, 0]
         }
       ],
-      "restRotationDeg": [0, 0, 0]
+      "restRotationDeg": [0, 180, 0]
     },
     {
       "id": "comp_multi_fc_support",
@@ -775,8 +775,8 @@
       "depth": 2,
       "category": "standoff",
       "colorHex": "#566879",
-      "dimensionsMm": [6.0, 4.0, 6.0],
-      "restPositionMeters": [-0.002, 0.031, 0.031],
+      "dimensionsMm": [6.0, 8.3, 6.0],
+      "restPositionMeters": [0.004, 0.00415, 0.0395],
       "explodeDirection": [0, 1, 0],
       "explodeDistanceMeters": 0.04,
       "materialHint": "anodized_aluminum",
@@ -787,8 +787,8 @@
       "spdxLicense": "MIT",
       "sourceUrl": "parametric://zappd/parametric_multirotor_v1/comp_multi_fc_support",
       "sourceName": "Zappd Multirotor CAD family",
-      "stepFixtureName": "parametric_multirotor_v1/pcb_support.step",
-      "expectedStepSha256": "c6afa5c3183df4b03c8770b3e18261b360cd2d05fbd4122b210bb516c496e918"
+      "stepFixtureName": "parametric_multirotor_v1/pcb_support_8.3.step",
+      "expectedStepSha256": "91509e1d27f7b39abeeffc3270ea31e99de56316b1570662b13797b02301a702"
     },
     {
       "id": "comp_multi_fc",
@@ -799,7 +799,7 @@
       "category": "flight_controller",
       "colorHex": "#247052",
       "dimensionsMm": [36.0, 5.845, 36.175],
-      "restPositionMeters": [-0.002, 0.0359, 0.031],
+      "restPositionMeters": [0.004, 0.0112, 0.0395],
       "explodeDirection": [0, 1, 0],
       "explodeDistanceMeters": 0.04,
       "materialHint": "fr4_pcb",
@@ -927,7 +927,7 @@
           "exitDirection": [0.0, 1.0, -0.0]
         }
       ],
-      "restRotationDeg": [0, 0, 0]
+      "restRotationDeg": [0, -90, 0]
     },
     {
       "id": "comp_multi_rx_support",
@@ -937,8 +937,8 @@
       "depth": 2,
       "category": "standoff",
       "colorHex": "#566879",
-      "dimensionsMm": [6.0, 4.0, 6.0],
-      "restPositionMeters": [0.035, 0.031, 0.03],
+      "dimensionsMm": [6.0, 7.0, 6.0],
+      "restPositionMeters": [-0.0245, 0.0035, 0.04],
       "explodeDirection": [0, 1, 0],
       "explodeDistanceMeters": 0.04,
       "materialHint": "anodized_aluminum",
@@ -949,8 +949,8 @@
       "spdxLicense": "MIT",
       "sourceUrl": "parametric://zappd/parametric_multirotor_v1/comp_multi_rx_support",
       "sourceName": "Zappd Multirotor CAD family",
-      "stepFixtureName": "parametric_multirotor_v1/pcb_support.step",
-      "expectedStepSha256": "c6afa5c3183df4b03c8770b3e18261b360cd2d05fbd4122b210bb516c496e918"
+      "stepFixtureName": "parametric_multirotor_v1/pcb_support_7.step",
+      "expectedStepSha256": "c7ae90d8db089ef1145cc15ef59f297cb3200d79ab9c872219883b27d9cc6a1e"
     },
     {
       "id": "comp_multi_rx",
@@ -961,7 +961,7 @@
       "category": "radio_receiver",
       "colorHex": "#247052",
       "dimensionsMm": [18.0, 5.845, 14.0],
-      "restPositionMeters": [0.035, 0.0359, 0.03],
+      "restPositionMeters": [-0.0245, 0.0099, 0.04],
       "explodeDirection": [0, 1, 0],
       "explodeDistanceMeters": 0.04,
       "materialHint": "fr4_pcb",
@@ -1015,8 +1015,8 @@
       "depth": 2,
       "category": "standoff",
       "colorHex": "#566879",
-      "dimensionsMm": [6.0, 4.0, 6.0],
-      "restPositionMeters": [0.0, 0.031, -0.042],
+      "dimensionsMm": [6.0, 3.0, 6.0],
+      "restPositionMeters": [0.0, 0.0015, -0.0315],
       "explodeDirection": [0, 1, 0],
       "explodeDistanceMeters": 0.04,
       "materialHint": "anodized_aluminum",
@@ -1027,8 +1027,8 @@
       "spdxLicense": "MIT",
       "sourceUrl": "parametric://zappd/parametric_multirotor_v1/comp_multi_pdb_bec_support",
       "sourceName": "Zappd Multirotor CAD family",
-      "stepFixtureName": "parametric_multirotor_v1/pcb_support.step",
-      "expectedStepSha256": "c6afa5c3183df4b03c8770b3e18261b360cd2d05fbd4122b210bb516c496e918"
+      "stepFixtureName": "parametric_multirotor_v1/pcb_support_3.step",
+      "expectedStepSha256": "e8bb88bd30589379064866747038106c036a580815548320e8723b988dcaacd5"
     },
     {
       "id": "comp_multi_pdb_bec",
@@ -1039,7 +1039,7 @@
       "category": "power_distribution",
       "colorHex": "#247052",
       "dimensionsMm": [46.0, 20.5, 28.0],
-      "restPositionMeters": [0.0, 0.04037, -0.042],
+      "restPositionMeters": [0.0, 0.01037, -0.0315],
       "explodeDirection": [0, 1, 0],
       "explodeDistanceMeters": 0.04,
       "materialHint": "fr4_pcb",
@@ -1151,7 +1151,7 @@
       "category": "standoff",
       "colorHex": "#566879",
       "dimensionsMm": [6.0, 4.0, 6.0],
-      "restPositionMeters": [-0.039, 0.031, 0.031],
+      "restPositionMeters": [-0.014, 0.031, 0.03],
       "explodeDirection": [0, 1, 0],
       "explodeDistanceMeters": 0.04,
       "materialHint": "anodized_aluminum",
@@ -1162,7 +1162,7 @@
       "spdxLicense": "MIT",
       "sourceUrl": "parametric://zappd/parametric_multirotor_v1/comp_multi_gps_support",
       "sourceName": "Zappd Multirotor CAD family",
-      "stepFixtureName": "parametric_multirotor_v1/pcb_support.step",
+      "stepFixtureName": "parametric_multirotor_v1/pcb_support_4.step",
       "expectedStepSha256": "c6afa5c3183df4b03c8770b3e18261b360cd2d05fbd4122b210bb516c496e918"
     },
     {
@@ -1174,7 +1174,7 @@
       "category": "sensor_module",
       "colorHex": "#247052",
       "dimensionsMm": [22.0, 5.845, 18.0],
-      "restPositionMeters": [-0.039, 0.0359, 0.031],
+      "restPositionMeters": [-0.014, 0.0359, 0.03],
       "explodeDirection": [0, 1, 0],
       "explodeDistanceMeters": 0.04,
       "materialHint": "fr4_pcb",
@@ -1229,7 +1229,7 @@
       "category": "standoff",
       "colorHex": "#566879",
       "dimensionsMm": [6.0, 4.0, 6.0],
-      "restPositionMeters": [0.037, 0.031, -0.042],
+      "restPositionMeters": [0.018, 0.031, -0.02],
       "explodeDirection": [0, 1, 0],
       "explodeDistanceMeters": 0.04,
       "materialHint": "anodized_aluminum",
@@ -1240,7 +1240,7 @@
       "spdxLicense": "MIT",
       "sourceUrl": "parametric://zappd/parametric_multirotor_v1/comp_multi_telemetry_support",
       "sourceName": "Zappd Multirotor CAD family",
-      "stepFixtureName": "parametric_multirotor_v1/pcb_support.step",
+      "stepFixtureName": "parametric_multirotor_v1/pcb_support_4.step",
       "expectedStepSha256": "c6afa5c3183df4b03c8770b3e18261b360cd2d05fbd4122b210bb516c496e918"
     },
     {
@@ -1252,7 +1252,7 @@
       "category": "telemetry_beacon",
       "colorHex": "#247052",
       "dimensionsMm": [22.0, 5.845, 16.0],
-      "restPositionMeters": [0.037, 0.0359, -0.042],
+      "restPositionMeters": [0.018, 0.0359, -0.02],
       "explodeDirection": [0, 1, 0],
       "explodeDistanceMeters": 0.04,
       "materialHint": "fr4_pcb",
@@ -1310,7 +1310,7 @@
           "exitDirection": [0.0, 1.0, -0.0]
         }
       ],
-      "restRotationDeg": [0, 0, 0]
+      "restRotationDeg": [0, 180, 0]
     },
     {
       "id": "comp_multi_battery_cradle",
@@ -1469,31 +1469,8 @@
           "localPositionMeters": [-0.03624, -0.01237, 0.019255],
           "exitDirection": [0, -1, 0]
         }
-      ]
-    },
-    {
-      "id": "comp_multi_wire_esc_power",
-      "parentId": "sub_multi_wiring",
-      "name": "Quadcopter 4-in-1 brushless ESC battery feed harness",
-      "level": "component",
-      "depth": 2,
-      "category": "wiring",
-      "colorHex": "#cc2929",
-      "dimensionsMm": [36.25205825673929, 5.495911450493239, 43.77893500535847],
-      "restPositionMeters": [-0.0069966172636637645, 0.05416795572524662, -0.02024435612673253],
-      "explodeDirection": [0, 1, 0],
-      "explodeDistanceMeters": 0.04,
-      "materialHint": "silicone_wire",
-      "specifications": {
-        "relationshipId": "rel_multi_pdb_bec_esc",
-        "brepFaces": 24
-      },
-      "origin": "procedural_harness",
-      "spdxLicense": "MIT",
-      "sourceUrl": "harness://zappd/parametric_multirotor_v1/comp_multi_wire_esc_power",
-      "sourceName": "Zappd Multirotor CAD family",
-      "stepFixtureName": "parametric_multirotor_v1/wiring/4-260-26-4/comp_multi_wire_esc_power.step",
-      "expectedStepSha256": "81244a21d50b083e02652d0e23fe6f2228a5eea066c0cc9839a9ed82d7b90f81"
+      ],
+      "restRotationDeg": [0, -90, 0]
     },
     {
       "id": "comp_multi_wire_main_power",
@@ -1503,8 +1480,8 @@
       "depth": 2,
       "category": "wiring",
       "colorHex": "#cc2929",
-      "dimensionsMm": [50.28393011110163, 93.63276630884457, 62.15988382217395],
-      "restPositionMeters": [-0.03595854988141215, 0.010187032019716394, -0.010691118281675203],
+      "dimensionsMm": [8.5585940896389, 62.76999255876484, 26.12946220352199],
+      "restPositionMeters": [-0.01550511481988644, -0.0058487666200293465, -0.04244850144240793],
       "explodeDirection": [0, 1, 0],
       "explodeDistanceMeters": 0.04,
       "materialHint": "silicone_wire",
@@ -1517,55 +1494,79 @@
       "sourceUrl": "harness://zappd/parametric_multirotor_v1/comp_multi_wire_main_power",
       "sourceName": "Zappd Multirotor CAD family",
       "stepFixtureName": "parametric_multirotor_v1/wiring/4-260-26-4/comp_multi_wire_main_power.step",
-      "expectedStepSha256": "5c57b68a324d7d44b613a4f883dd2acad198bb767e7d7060e008dbad264135fd"
+      "expectedStepSha256": "1a0056b3dcf0c61e5a5519222372da59a49100f0acae4f5fc38df984dee18cc5"
     },
     {
-      "id": "comp_multi_wire_esc_signal",
+      "id": "comp_multi_wire_esc_power",
       "parentId": "sub_multi_wiring",
-      "name": "Flight controller signal harness",
+      "name": "Quadcopter 4-in-1 brushless ESC battery feed harness",
       "level": "component",
       "depth": 2,
       "category": "wiring",
       "colorHex": "#cc2929",
-      "dimensionsMm": [1.955045831225883, 6.0014116599210965, 26.909050361535222],
-      "restPositionMeters": [-0.01052752281561294, 0.04262070582996051, 0.007957974919232395],
+      "dimensionsMm": [32.2274490073663, 3.8768864574116897, 23.36812296222149],
+      "restPositionMeters": [-0.00498431263897727, 0.023358443228705845, -0.019949762148301024],
       "explodeDirection": [0, 1, 0],
       "explodeDistanceMeters": 0.04,
       "materialHint": "silicone_wire",
       "specifications": {
-        "relationshipId": "rel_multi_fc_esc",
-        "brepFaces": 36
+        "relationshipId": "rel_multi_pdb_bec_esc",
+        "brepFaces": 24
       },
       "origin": "procedural_harness",
       "spdxLicense": "MIT",
-      "sourceUrl": "harness://zappd/parametric_multirotor_v1/comp_multi_wire_esc_signal",
+      "sourceUrl": "harness://zappd/parametric_multirotor_v1/comp_multi_wire_esc_power",
       "sourceName": "Zappd Multirotor CAD family",
-      "stepFixtureName": "parametric_multirotor_v1/wiring/4-260-26-4/comp_multi_wire_esc_signal.step",
-      "expectedStepSha256": "9381f0b8e4a2917e47a818fda2659feed7f7d977b65b62006df435c3048d5497"
+      "stepFixtureName": "parametric_multirotor_v1/wiring/4-260-26-4/comp_multi_wire_esc_power.step",
+      "expectedStepSha256": "7320a0e85e9100502710477f3da73a1fa4fc03b8f0b9319f745f13c46cecafc8"
     },
     {
-      "id": "comp_multi_wire_receiver_data",
+      "id": "comp_multi_wire_telemetry_5v",
       "parentId": "sub_multi_wiring",
-      "name": "Receiver data harness",
+      "name": "Telemetry power harness",
       "level": "component",
       "depth": 2,
       "category": "wiring",
       "colorHex": "#cc2929",
-      "dimensionsMm": [33.994531567115054, 5.261255669590291, 12.902966810283896],
-      "restPositionMeters": [0.022547265683557523, 0.04225312783479511, 0.02486398330514195],
+      "dimensionsMm": [15.01116512296198, 35.43278696370298, 28.398242843743127],
+      "restPositionMeters": [0.006976170696775107, 0.027336393481851493, -0.0345652977924598],
       "explodeDirection": [0, 1, 0],
       "explodeDistanceMeters": 0.04,
       "materialHint": "silicone_wire",
       "specifications": {
-        "relationshipId": "rel_multi_fc_rx",
-        "brepFaces": 36
+        "relationshipId": "rel_multi_pdb_bec_telemetry",
+        "brepFaces": 40
       },
       "origin": "procedural_harness",
       "spdxLicense": "MIT",
-      "sourceUrl": "harness://zappd/parametric_multirotor_v1/comp_multi_wire_receiver_data",
+      "sourceUrl": "harness://zappd/parametric_multirotor_v1/comp_multi_wire_telemetry_5v",
       "sourceName": "Zappd Multirotor CAD family",
-      "stepFixtureName": "parametric_multirotor_v1/wiring/4-260-26-4/comp_multi_wire_receiver_data.step",
-      "expectedStepSha256": "6f932b25dc2791e0370e9da9c10be37cc2bda8d337ce904e39fc45f0f687d85d"
+      "stepFixtureName": "parametric_multirotor_v1/wiring/4-260-26-4/comp_multi_wire_telemetry_5v.step",
+      "expectedStepSha256": "1ed77fc9fbfffa03f80a91d30073852ab9c224e329576e544d19147c88e4cdf2"
+    },
+    {
+      "id": "comp_multi_wire_fc_5v",
+      "parentId": "sub_multi_wiring",
+      "name": "Flight controller power harness",
+      "level": "component",
+      "depth": 2,
+      "category": "wiring",
+      "colorHex": "#cc2929",
+      "dimensionsMm": [23.02739046841568, 10.425876757577798, 70.060298455808],
+      "restPositionMeters": [0.00947781847663004, 0.014832938378788903, -0.0066036744015077675],
+      "explodeDirection": [0, 1, 0],
+      "explodeDistanceMeters": 0.04,
+      "materialHint": "silicone_wire",
+      "specifications": {
+        "relationshipId": "rel_multi_pdb_bec_fc",
+        "brepFaces": 40
+      },
+      "origin": "procedural_harness",
+      "spdxLicense": "MIT",
+      "sourceUrl": "harness://zappd/parametric_multirotor_v1/comp_multi_wire_fc_5v",
+      "sourceName": "Zappd Multirotor CAD family",
+      "stepFixtureName": "parametric_multirotor_v1/wiring/4-260-26-4/comp_multi_wire_fc_5v.step",
+      "expectedStepSha256": "f367ab78c91c4674be1496c132887293efddadd1ea4d73e2328efe8370908ece"
     },
     {
       "id": "comp_multi_wire_telemetry_data",
@@ -1575,8 +1576,8 @@
       "depth": 2,
       "category": "wiring",
       "colorHex": "#cc2929",
-      "dimensionsMm": [32.9505297466302, 9.071094806817527, 77.09680626672903],
-      "restPositionMeters": [0.0262252647733151, 0.04415804740340873, -0.008635903033364518],
+      "dimensionsMm": [8.02470808312913, 30.694569190049457, 70.67833274073664],
+      "restPositionMeters": [0.010149853941564566, 0.03026978459502472, 0.017860833729631685],
       "explodeDirection": [0, 1, 0],
       "explodeDistanceMeters": 0.04,
       "materialHint": "silicone_wire",
@@ -1589,55 +1590,7 @@
       "sourceUrl": "harness://zappd/parametric_multirotor_v1/comp_multi_wire_telemetry_data",
       "sourceName": "Zappd Multirotor CAD family",
       "stepFixtureName": "parametric_multirotor_v1/wiring/4-260-26-4/comp_multi_wire_telemetry_data.step",
-      "expectedStepSha256": "864c221913fbf6d9bc8a797b2e4a0a7fc1f3e656b453ae1713dda6656e1022fc"
-    },
-    {
-      "id": "comp_multi_wire_fc_5v",
-      "parentId": "sub_multi_wiring",
-      "name": "Flight controller power harness",
-      "level": "component",
-      "depth": 2,
-      "category": "wiring",
-      "colorHex": "#cc2929",
-      "dimensionsMm": [25.569660375618874, 21.89124672301204, 89.5940926689398],
-      "restPositionMeters": [-0.0022554183231035525, 0.05056562336150601, -0.007336777294941871],
-      "explodeDirection": [0, 1, 0],
-      "explodeDistanceMeters": 0.04,
-      "materialHint": "silicone_wire",
-      "specifications": {
-        "relationshipId": "rel_multi_pdb_bec_fc",
-        "brepFaces": 24
-      },
-      "origin": "procedural_harness",
-      "spdxLicense": "MIT",
-      "sourceUrl": "harness://zappd/parametric_multirotor_v1/comp_multi_wire_fc_5v",
-      "sourceName": "Zappd Multirotor CAD family",
-      "stepFixtureName": "parametric_multirotor_v1/wiring/4-260-26-4/comp_multi_wire_fc_5v.step",
-      "expectedStepSha256": "dc60271559a0772ebcc5ca1e3774ebb17ecbbc6383117723b0726b663aaec497"
-    },
-    {
-      "id": "comp_multi_wire_telemetry_5v",
-      "parentId": "sub_multi_wiring",
-      "name": "Telemetry power harness",
-      "level": "component",
-      "depth": 2,
-      "category": "wiring",
-      "colorHex": "#cc2929",
-      "dimensionsMm": [42.730015004158545, 11.689211876677057, 8.24289671307702],
-      "restPositionMeters": [0.02083559563737339, 0.04546460593833852, -0.03498762472712674],
-      "explodeDirection": [0, 1, 0],
-      "explodeDistanceMeters": 0.04,
-      "materialHint": "silicone_wire",
-      "specifications": {
-        "relationshipId": "rel_multi_pdb_bec_telemetry",
-        "brepFaces": 24
-      },
-      "origin": "procedural_harness",
-      "spdxLicense": "MIT",
-      "sourceUrl": "harness://zappd/parametric_multirotor_v1/comp_multi_wire_telemetry_5v",
-      "sourceName": "Zappd Multirotor CAD family",
-      "stepFixtureName": "parametric_multirotor_v1/wiring/4-260-26-4/comp_multi_wire_telemetry_5v.step",
-      "expectedStepSha256": "e847d4d312b0bf2cd4e578d4d3c54c6a9a5e0ab8ff6a97fdfbe03a3ffcde37f9"
+      "expectedStepSha256": "a12a59dd5df3e850adfa49559b5844b72a043c30b7ed4df691b93a26b6e0e291"
     },
     {
       "id": "comp_multi_wire_gps_data",
@@ -1647,45 +1600,93 @@
       "depth": 2,
       "category": "wiring",
       "colorHex": "#cc2929",
-      "dimensionsMm": [45.600000200000004, 4.9500001000000395, 8.4125002],
-      "restPositionMeters": [-0.012150000000000003, 0.042097500049999986, 0.03370625000000001],
+      "dimensionsMm": [9.314232198728485, 30.647870933829168, 24.64787103382916],
+      "restPositionMeters": [-0.0056196159993642395, 0.030246435466914575, 0.040876064583085424],
       "explodeDirection": [0, 1, 0],
       "explodeDistanceMeters": 0.04,
       "materialHint": "silicone_wire",
       "specifications": {
         "relationshipId": "rel_multi_fc_gps",
-        "brepFaces": 60
+        "brepFaces": 48
       },
       "origin": "procedural_harness",
       "spdxLicense": "MIT",
       "sourceUrl": "harness://zappd/parametric_multirotor_v1/comp_multi_wire_gps_data",
       "sourceName": "Zappd Multirotor CAD family",
       "stepFixtureName": "parametric_multirotor_v1/wiring/4-260-26-4/comp_multi_wire_gps_data.step",
-      "expectedStepSha256": "42c26f11b932fc6f08f75ae54f09f3b58a7fdf2ef0767558da47e27333411317"
+      "expectedStepSha256": "85935ca1b5e520be9f1aed6aa32e262516b8d27471ee78080e898bd095423a5f"
     },
     {
-      "id": "comp_multi_wire_motor_1",
+      "id": "comp_multi_wire_motor_4",
       "parentId": "sub_multi_wiring",
-      "name": "Motor 1 phase harness",
+      "name": "Motor 4 phase harness",
       "level": "component",
       "depth": 2,
       "category": "wiring",
       "colorHex": "#cc2929",
-      "dimensionsMm": [45.08101423955399, 26.809845120062647, 55.631014239553984],
-      "restPositionMeters": [-0.05659050701977699, 0.02692007753996868, -0.05131550701977699],
+      "dimensionsMm": [48.820533775024614, 10.155671297995763, 63.37053377502462],
+      "restPositionMeters": [-0.05446026678751231, 0.010452835648997884, 0.0471852667875123],
       "explodeDirection": [0, 1, 0],
       "explodeDistanceMeters": 0.04,
       "materialHint": "silicone_wire",
       "specifications": {
-        "relationshipId": "rel_multi_esc_motor_1",
-        "brepFaces": 48
+        "relationshipId": "rel_multi_esc_motor_4",
+        "brepFaces": 36
       },
       "origin": "procedural_harness",
       "spdxLicense": "MIT",
-      "sourceUrl": "harness://zappd/parametric_multirotor_v1/comp_multi_wire_motor_1",
+      "sourceUrl": "harness://zappd/parametric_multirotor_v1/comp_multi_wire_motor_4",
       "sourceName": "Zappd Multirotor CAD family",
-      "stepFixtureName": "parametric_multirotor_v1/wiring/4-260-26-4/comp_multi_wire_motor_1.step",
-      "expectedStepSha256": "3353ab75d46ea8fe842e5c7124ea9c255bafb464119eb407cca5438951bbbe93"
+      "stepFixtureName": "parametric_multirotor_v1/wiring/4-260-26-4/comp_multi_wire_motor_4.step",
+      "expectedStepSha256": "5a02701c0671a2a8df0bbcd53d81209cfaf092d80eb0bc79301ed90fee3c2490"
+    },
+    {
+      "id": "comp_multi_wire_esc_signal",
+      "parentId": "sub_multi_wiring",
+      "name": "Flight controller signal harness",
+      "level": "component",
+      "depth": 2,
+      "category": "wiring",
+      "colorHex": "#cc2929",
+      "dimensionsMm": [50.0207488859005, 14.8281352521397, 37.75982607729064],
+      "restPositionMeters": [-0.009472874342950254, 0.017034067626069852, 0.014120087061354683],
+      "explodeDirection": [0, 1, 0],
+      "explodeDistanceMeters": 0.04,
+      "materialHint": "silicone_wire",
+      "specifications": {
+        "relationshipId": "rel_multi_fc_esc",
+        "brepFaces": 36
+      },
+      "origin": "procedural_harness",
+      "spdxLicense": "MIT",
+      "sourceUrl": "harness://zappd/parametric_multirotor_v1/comp_multi_wire_esc_signal",
+      "sourceName": "Zappd Multirotor CAD family",
+      "stepFixtureName": "parametric_multirotor_v1/wiring/4-260-26-4/comp_multi_wire_esc_signal.step",
+      "expectedStepSha256": "70972ec968557b0caf48dd33d44f8bcb0e1f82598192a566165d351929fc2120"
+    },
+    {
+      "id": "comp_multi_wire_receiver_data",
+      "parentId": "sub_multi_wiring",
+      "name": "Receiver data harness",
+      "level": "component",
+      "depth": 2,
+      "category": "wiring",
+      "colorHex": "#cc2929",
+      "dimensionsMm": [37.405868991626306, 6.388814411507269, 10.413051369041945],
+      "restPositionMeters": [-0.0031654343958131504, 0.016816907205753632, 0.043793474415479025],
+      "explodeDirection": [0, 1, 0],
+      "explodeDistanceMeters": 0.04,
+      "materialHint": "silicone_wire",
+      "specifications": {
+        "relationshipId": "rel_multi_fc_rx",
+        "brepFaces": 36
+      },
+      "origin": "procedural_harness",
+      "spdxLicense": "MIT",
+      "sourceUrl": "harness://zappd/parametric_multirotor_v1/comp_multi_wire_receiver_data",
+      "sourceName": "Zappd Multirotor CAD family",
+      "stepFixtureName": "parametric_multirotor_v1/wiring/4-260-26-4/comp_multi_wire_receiver_data.step",
+      "expectedStepSha256": "f5057c146f93355758bd6d796d09dc1438d9a62f66a0bcf00d69566bb3048441"
     },
     {
       "id": "comp_multi_wire_motor_2",
@@ -1695,21 +1696,45 @@
       "depth": 2,
       "category": "wiring",
       "colorHex": "#cc2929",
-      "dimensionsMm": [93.10885640083058, 26.52500020000003, 55.65885640083058],
-      "restPositionMeters": [0.03260442810041529, 0.02706249999999999, -0.051329428100415284],
+      "dimensionsMm": [89.10786128220494, 9.379345026318664, 67.65786128220495],
+      "restPositionMeters": [0.03460393054110247, 0.010064672513159333, -0.045328930541102465],
       "explodeDirection": [0, 1, 0],
       "explodeDistanceMeters": 0.04,
       "materialHint": "silicone_wire",
       "specifications": {
         "relationshipId": "rel_multi_esc_motor_2",
-        "brepFaces": 60
+        "brepFaces": 48
       },
       "origin": "procedural_harness",
       "spdxLicense": "MIT",
       "sourceUrl": "harness://zappd/parametric_multirotor_v1/comp_multi_wire_motor_2",
       "sourceName": "Zappd Multirotor CAD family",
       "stepFixtureName": "parametric_multirotor_v1/wiring/4-260-26-4/comp_multi_wire_motor_2.step",
-      "expectedStepSha256": "ba25c296813d1eba8e7d0e2f54d7bb6defb02783952c12eebc8eccd095b29241"
+      "expectedStepSha256": "232e53d34a43071d0692d20702a94e93fac6bf4f90d214479b20a4df46ac70df"
+    },
+    {
+      "id": "comp_multi_wire_motor_1",
+      "parentId": "sub_multi_wiring",
+      "name": "Motor 1 phase harness",
+      "level": "component",
+      "depth": 2,
+      "category": "wiring",
+      "colorHex": "#cc2929",
+      "dimensionsMm": [49.108856400830575, 9.325000100000015, 67.65885640083059],
+      "restPositionMeters": [-0.05460442810041529, 0.010037500050000009, -0.045329428100415285],
+      "explodeDirection": [0, 1, 0],
+      "explodeDistanceMeters": 0.04,
+      "materialHint": "silicone_wire",
+      "specifications": {
+        "relationshipId": "rel_multi_esc_motor_1",
+        "brepFaces": 60
+      },
+      "origin": "procedural_harness",
+      "spdxLicense": "MIT",
+      "sourceUrl": "harness://zappd/parametric_multirotor_v1/comp_multi_wire_motor_1",
+      "sourceName": "Zappd Multirotor CAD family",
+      "stepFixtureName": "parametric_multirotor_v1/wiring/4-260-26-4/comp_multi_wire_motor_1.step",
+      "expectedStepSha256": "51b916f6bc3928899a643b8245e82ed68d28cece3ad27d581de322b7af9c7f42"
     },
     {
       "id": "comp_multi_wire_motor_3",
@@ -1719,8 +1744,8 @@
       "depth": 2,
       "category": "wiring",
       "colorHex": "#cc2929",
-      "dimensionsMm": [93.10885640083058, 26.5250002, 75.65885640083057],
-      "restPositionMeters": [0.03260442810041529, 0.027062500000000003, 0.041329428100415296],
+      "dimensionsMm": [89.10885640083058, 9.325000100000004, 63.65885640083058],
+      "restPositionMeters": [0.034604428100415294, 0.010037500050000004, 0.047329428100415294],
       "explodeDirection": [0, 1, 0],
       "explodeDistanceMeters": 0.04,
       "materialHint": "silicone_wire",
@@ -1733,31 +1758,7 @@
       "sourceUrl": "harness://zappd/parametric_multirotor_v1/comp_multi_wire_motor_3",
       "sourceName": "Zappd Multirotor CAD family",
       "stepFixtureName": "parametric_multirotor_v1/wiring/4-260-26-4/comp_multi_wire_motor_3.step",
-      "expectedStepSha256": "cf1ae32314c9f7f8483da1f005177277489f25835b2360f2a7d9bbe9888a06c1"
-    },
-    {
-      "id": "comp_multi_wire_motor_4",
-      "parentId": "sub_multi_wiring",
-      "name": "Motor 4 phase harness",
-      "level": "component",
-      "depth": 2,
-      "category": "wiring",
-      "colorHex": "#cc2929",
-      "dimensionsMm": [45.09337950118333, 26.738272275205254, 75.64337950118332],
-      "restPositionMeters": [-0.056596689650591656, 0.026955863962397377, 0.041321689650591666],
-      "explodeDirection": [0, 1, 0],
-      "explodeDistanceMeters": 0.04,
-      "materialHint": "silicone_wire",
-      "specifications": {
-        "relationshipId": "rel_multi_esc_motor_4",
-        "brepFaces": 48
-      },
-      "origin": "procedural_harness",
-      "spdxLicense": "MIT",
-      "sourceUrl": "harness://zappd/parametric_multirotor_v1/comp_multi_wire_motor_4",
-      "sourceName": "Zappd Multirotor CAD family",
-      "stepFixtureName": "parametric_multirotor_v1/wiring/4-260-26-4/comp_multi_wire_motor_4.step",
-      "expectedStepSha256": "f85544370ad0a63e2231aadc076d236743c7da8ea0431dfef0b9a9260a256fc6"
+      "expectedStepSha256": "8f2c50f0e6bb1fbf589a5f1630b44f7efd129e22f31cec25716e199c2b4020ca"
     }
   ],
   "relationships": [
@@ -1930,11 +1931,11 @@
       "whyConnected": "Transfers rotation from the shaft to the mounted part."
     },
     {
-      "id": "rel_multi_esc_support_upper",
+      "id": "rel_multi_esc_support_lower",
       "fromComponentId": "comp_multi_esc_support",
-      "toComponentId": "comp_multi_upper",
+      "toComponentId": "comp_multi_lower",
       "connectionType": "rigid_fastener",
-      "howConnected": "Locate the electronics standoff on the upper deck",
+      "howConnected": "Locate the electronics standoff on the lower deck",
       "whyConnected": "Transfers loads between the mounted parts."
     },
     {
@@ -1946,11 +1947,11 @@
       "whyConnected": "Transfers loads between the mounted parts."
     },
     {
-      "id": "rel_multi_fc_support_upper",
+      "id": "rel_multi_fc_support_lower",
       "fromComponentId": "comp_multi_fc_support",
-      "toComponentId": "comp_multi_upper",
+      "toComponentId": "comp_multi_lower",
       "connectionType": "rigid_fastener",
-      "howConnected": "Locate the electronics standoff on the upper deck",
+      "howConnected": "Locate the electronics standoff on the lower deck",
       "whyConnected": "Transfers loads between the mounted parts."
     },
     {
@@ -1962,11 +1963,11 @@
       "whyConnected": "Transfers loads between the mounted parts."
     },
     {
-      "id": "rel_multi_rx_support_upper",
+      "id": "rel_multi_rx_support_lower",
       "fromComponentId": "comp_multi_rx_support",
-      "toComponentId": "comp_multi_upper",
+      "toComponentId": "comp_multi_lower",
       "connectionType": "rigid_fastener",
-      "howConnected": "Locate the electronics standoff on the upper deck",
+      "howConnected": "Locate the electronics standoff on the lower deck",
       "whyConnected": "Transfers loads between the mounted parts."
     },
     {
@@ -1978,11 +1979,11 @@
       "whyConnected": "Transfers loads between the mounted parts."
     },
     {
-      "id": "rel_multi_pdb_bec_support_upper",
+      "id": "rel_multi_pdb_bec_support_lower",
       "fromComponentId": "comp_multi_pdb_bec_support",
-      "toComponentId": "comp_multi_upper",
+      "toComponentId": "comp_multi_lower",
       "connectionType": "rigid_fastener",
-      "howConnected": "Locate the electronics standoff on the upper deck",
+      "howConnected": "Locate the electronics standoff on the lower deck",
       "whyConnected": "Transfers loads between the mounted parts."
     },
     {
@@ -2042,6 +2043,25 @@
       "whyConnected": "Keeps the parts in their installed positions."
     },
     {
+      "id": "rel_multi_battery_pdb_bec",
+      "fromComponentId": "comp_multi_battery",
+      "toComponentId": "comp_multi_pdb_bec",
+      "connectionType": "power_bus",
+      "howConnected": "Connect the main battery feed cable",
+      "whyConnected": "Feeds the downstream electronics from the 3S battery.",
+      "fromPortId": "port_pack_out",
+      "toPortId": "port_batt_in",
+      "wireBundleDiameterMm": 1.8
+    },
+    {
+      "id": "rel_multi_wire_main_power_battery",
+      "fromComponentId": "comp_multi_wire_main_power",
+      "toComponentId": "comp_multi_battery",
+      "connectionType": "assembly_mount",
+      "howConnected": "Secure the harness near its connector",
+      "whyConnected": "Keeps the parts in their installed positions."
+    },
+    {
       "id": "rel_multi_pdb_bec_esc",
       "fromComponentId": "comp_multi_pdb_bec",
       "toComponentId": "comp_multi_esc",
@@ -2061,20 +2081,96 @@
       "whyConnected": "Keeps the parts in their installed positions."
     },
     {
-      "id": "rel_multi_battery_pdb_bec",
-      "fromComponentId": "comp_multi_battery",
-      "toComponentId": "comp_multi_pdb_bec",
+      "id": "rel_multi_pdb_bec_telemetry",
+      "fromComponentId": "comp_multi_pdb_bec",
+      "toComponentId": "comp_multi_telemetry",
       "connectionType": "power_bus",
-      "howConnected": "Connect the main battery feed cable",
+      "howConnected": "Connect the telemetry power cable",
       "whyConnected": "Feeds the downstream electronics from the 3S battery.",
-      "fromPortId": "port_pack_out",
-      "toPortId": "port_batt_in",
+      "fromPortId": "port_5v_vtx",
+      "toPortId": "port_5v_in",
       "wireBundleDiameterMm": 1.8
     },
     {
-      "id": "rel_multi_wire_main_power_battery",
-      "fromComponentId": "comp_multi_wire_main_power",
-      "toComponentId": "comp_multi_battery",
+      "id": "rel_multi_wire_telemetry_5v_pdb_bec",
+      "fromComponentId": "comp_multi_wire_telemetry_5v",
+      "toComponentId": "comp_multi_pdb_bec",
+      "connectionType": "assembly_mount",
+      "howConnected": "Secure the harness near its connector",
+      "whyConnected": "Keeps the parts in their installed positions."
+    },
+    {
+      "id": "rel_multi_pdb_bec_fc",
+      "fromComponentId": "comp_multi_pdb_bec",
+      "toComponentId": "comp_multi_fc",
+      "connectionType": "power_bus",
+      "howConnected": "Connect the flight controller power cable",
+      "whyConnected": "Feeds the downstream electronics from the 3S battery.",
+      "fromPortId": "port_5v_fc",
+      "toPortId": "port_power_in",
+      "wireBundleDiameterMm": 1.8
+    },
+    {
+      "id": "rel_multi_wire_fc_5v_pdb_bec",
+      "fromComponentId": "comp_multi_wire_fc_5v",
+      "toComponentId": "comp_multi_pdb_bec",
+      "connectionType": "assembly_mount",
+      "howConnected": "Secure the harness near its connector",
+      "whyConnected": "Keeps the parts in their installed positions."
+    },
+    {
+      "id": "rel_multi_fc_telemetry",
+      "fromComponentId": "comp_multi_fc",
+      "toComponentId": "comp_multi_telemetry",
+      "connectionType": "electrical_bus",
+      "howConnected": "Connect the telemetry data cable",
+      "whyConnected": "Carries control, data, or motor phase signals.",
+      "fromPortId": "port_telemetry",
+      "toPortId": "port_telemetry",
+      "wireBundleDiameterMm": 1.8
+    },
+    {
+      "id": "rel_multi_wire_telemetry_data_fc",
+      "fromComponentId": "comp_multi_wire_telemetry_data",
+      "toComponentId": "comp_multi_fc",
+      "connectionType": "assembly_mount",
+      "howConnected": "Secure the harness near its connector",
+      "whyConnected": "Keeps the parts in their installed positions."
+    },
+    {
+      "id": "rel_multi_fc_gps",
+      "fromComponentId": "comp_multi_fc",
+      "toComponentId": "comp_multi_gps",
+      "connectionType": "electrical_bus",
+      "howConnected": "Connect the navigation sensor data cable",
+      "whyConnected": "Carries control, data, or motor phase signals.",
+      "fromPortId": "port_gps",
+      "toPortId": "port_sensor_bus",
+      "wireBundleDiameterMm": 1.8
+    },
+    {
+      "id": "rel_multi_wire_gps_data_fc",
+      "fromComponentId": "comp_multi_wire_gps_data",
+      "toComponentId": "comp_multi_fc",
+      "connectionType": "assembly_mount",
+      "howConnected": "Secure the harness near its connector",
+      "whyConnected": "Keeps the parts in their installed positions."
+    },
+    {
+      "id": "rel_multi_esc_motor_4",
+      "fromComponentId": "comp_multi_esc",
+      "toComponentId": "comp_multi_motor_4",
+      "connectionType": "electrical_bus",
+      "howConnected": "Connect the motor 4 phase cable",
+      "whyConnected": "Carries control, data, or motor phase signals.",
+      "fromPortId": "port_motor_2",
+      "toPortId": "port_phase_in",
+      "wireBundleDiameterMm": 1.8
+    },
+    {
+      "id": "rel_multi_wire_motor_4_esc",
+      "fromComponentId": "comp_multi_wire_motor_4",
+      "toComponentId": "comp_multi_esc",
       "connectionType": "assembly_mount",
       "howConnected": "Secure the harness near its connector",
       "whyConnected": "Keeps the parts in their installed positions."
@@ -2118,108 +2214,13 @@
       "whyConnected": "Keeps the parts in their installed positions."
     },
     {
-      "id": "rel_multi_fc_telemetry",
-      "fromComponentId": "comp_multi_fc",
-      "toComponentId": "comp_multi_telemetry",
-      "connectionType": "electrical_bus",
-      "howConnected": "Connect the telemetry data cable",
-      "whyConnected": "Carries control, data, or motor phase signals.",
-      "fromPortId": "port_telemetry",
-      "toPortId": "port_telemetry",
-      "wireBundleDiameterMm": 1.8
-    },
-    {
-      "id": "rel_multi_wire_telemetry_data_fc",
-      "fromComponentId": "comp_multi_wire_telemetry_data",
-      "toComponentId": "comp_multi_fc",
-      "connectionType": "assembly_mount",
-      "howConnected": "Secure the harness near its connector",
-      "whyConnected": "Keeps the parts in their installed positions."
-    },
-    {
-      "id": "rel_multi_pdb_bec_fc",
-      "fromComponentId": "comp_multi_pdb_bec",
-      "toComponentId": "comp_multi_fc",
-      "connectionType": "power_bus",
-      "howConnected": "Connect the flight controller power cable",
-      "whyConnected": "Feeds the downstream electronics from the 3S battery.",
-      "fromPortId": "port_5v_fc",
-      "toPortId": "port_power_in",
-      "wireBundleDiameterMm": 1.8
-    },
-    {
-      "id": "rel_multi_wire_fc_5v_pdb_bec",
-      "fromComponentId": "comp_multi_wire_fc_5v",
-      "toComponentId": "comp_multi_pdb_bec",
-      "connectionType": "assembly_mount",
-      "howConnected": "Secure the harness near its connector",
-      "whyConnected": "Keeps the parts in their installed positions."
-    },
-    {
-      "id": "rel_multi_pdb_bec_telemetry",
-      "fromComponentId": "comp_multi_pdb_bec",
-      "toComponentId": "comp_multi_telemetry",
-      "connectionType": "power_bus",
-      "howConnected": "Connect the telemetry power cable",
-      "whyConnected": "Feeds the downstream electronics from the 3S battery.",
-      "fromPortId": "port_5v_vtx",
-      "toPortId": "port_5v_in",
-      "wireBundleDiameterMm": 1.8
-    },
-    {
-      "id": "rel_multi_wire_telemetry_5v_pdb_bec",
-      "fromComponentId": "comp_multi_wire_telemetry_5v",
-      "toComponentId": "comp_multi_pdb_bec",
-      "connectionType": "assembly_mount",
-      "howConnected": "Secure the harness near its connector",
-      "whyConnected": "Keeps the parts in their installed positions."
-    },
-    {
-      "id": "rel_multi_fc_gps",
-      "fromComponentId": "comp_multi_fc",
-      "toComponentId": "comp_multi_gps",
-      "connectionType": "electrical_bus",
-      "howConnected": "Connect the navigation sensor data cable",
-      "whyConnected": "Carries control, data, or motor phase signals.",
-      "fromPortId": "port_gps",
-      "toPortId": "port_sensor_bus",
-      "wireBundleDiameterMm": 1.8
-    },
-    {
-      "id": "rel_multi_wire_gps_data_fc",
-      "fromComponentId": "comp_multi_wire_gps_data",
-      "toComponentId": "comp_multi_fc",
-      "connectionType": "assembly_mount",
-      "howConnected": "Secure the harness near its connector",
-      "whyConnected": "Keeps the parts in their installed positions."
-    },
-    {
-      "id": "rel_multi_esc_motor_1",
-      "fromComponentId": "comp_multi_esc",
-      "toComponentId": "comp_multi_motor_1",
-      "connectionType": "electrical_bus",
-      "howConnected": "Connect the motor 1 phase cable",
-      "whyConnected": "Carries control, data, or motor phase signals.",
-      "fromPortId": "port_motor_1",
-      "toPortId": "port_phase_in",
-      "wireBundleDiameterMm": 1.8
-    },
-    {
-      "id": "rel_multi_wire_motor_1_esc",
-      "fromComponentId": "comp_multi_wire_motor_1",
-      "toComponentId": "comp_multi_esc",
-      "connectionType": "assembly_mount",
-      "howConnected": "Secure the harness near its connector",
-      "whyConnected": "Keeps the parts in their installed positions."
-    },
-    {
       "id": "rel_multi_esc_motor_2",
       "fromComponentId": "comp_multi_esc",
       "toComponentId": "comp_multi_motor_2",
       "connectionType": "electrical_bus",
       "howConnected": "Connect the motor 2 phase cable",
       "whyConnected": "Carries control, data, or motor phase signals.",
-      "fromPortId": "port_motor_2",
+      "fromPortId": "port_motor_4",
       "toPortId": "port_phase_in",
       "wireBundleDiameterMm": 1.8
     },
@@ -2232,38 +2233,38 @@
       "whyConnected": "Keeps the parts in their installed positions."
     },
     {
-      "id": "rel_multi_esc_motor_3",
+      "id": "rel_multi_esc_motor_1",
       "fromComponentId": "comp_multi_esc",
-      "toComponentId": "comp_multi_motor_3",
+      "toComponentId": "comp_multi_motor_1",
       "connectionType": "electrical_bus",
-      "howConnected": "Connect the motor 3 phase cable",
+      "howConnected": "Connect the motor 1 phase cable",
       "whyConnected": "Carries control, data, or motor phase signals.",
       "fromPortId": "port_motor_3",
       "toPortId": "port_phase_in",
       "wireBundleDiameterMm": 1.8
     },
     {
-      "id": "rel_multi_wire_motor_3_esc",
-      "fromComponentId": "comp_multi_wire_motor_3",
+      "id": "rel_multi_wire_motor_1_esc",
+      "fromComponentId": "comp_multi_wire_motor_1",
       "toComponentId": "comp_multi_esc",
       "connectionType": "assembly_mount",
       "howConnected": "Secure the harness near its connector",
       "whyConnected": "Keeps the parts in their installed positions."
     },
     {
-      "id": "rel_multi_esc_motor_4",
+      "id": "rel_multi_esc_motor_3",
       "fromComponentId": "comp_multi_esc",
-      "toComponentId": "comp_multi_motor_4",
+      "toComponentId": "comp_multi_motor_3",
       "connectionType": "electrical_bus",
-      "howConnected": "Connect the motor 4 phase cable",
+      "howConnected": "Connect the motor 3 phase cable",
       "whyConnected": "Carries control, data, or motor phase signals.",
-      "fromPortId": "port_motor_4",
+      "fromPortId": "port_motor_1",
       "toPortId": "port_phase_in",
       "wireBundleDiameterMm": 1.8
     },
     {
-      "id": "rel_multi_wire_motor_4_esc",
-      "fromComponentId": "comp_multi_wire_motor_4",
+      "id": "rel_multi_wire_motor_3_esc",
+      "fromComponentId": "comp_multi_wire_motor_3",
       "toComponentId": "comp_multi_esc",
       "connectionType": "assembly_mount",
       "howConnected": "Secure the harness near its connector",
@@ -2350,7 +2351,7 @@
       "title": "Mount the ESC",
       "summary": "Mount the ESC.",
       "componentIds": ["comp_multi_esc_support", "comp_multi_esc"],
-      "relationshipIds": ["rel_multi_esc_support_upper", "rel_multi_esc_esc_support"]
+      "relationshipIds": ["rel_multi_esc_support_lower", "rel_multi_esc_esc_support"]
     },
     {
       "id": "step_multi_fc",
@@ -2358,7 +2359,7 @@
       "title": "Mount the FC",
       "summary": "Mount the FC.",
       "componentIds": ["comp_multi_fc_support", "comp_multi_fc"],
-      "relationshipIds": ["rel_multi_fc_support_upper", "rel_multi_fc_fc_support"]
+      "relationshipIds": ["rel_multi_fc_support_lower", "rel_multi_fc_fc_support"]
     },
     {
       "id": "step_multi_rx",
@@ -2366,7 +2367,7 @@
       "title": "Mount the RX",
       "summary": "Mount the RX.",
       "componentIds": ["comp_multi_rx_support", "comp_multi_rx"],
-      "relationshipIds": ["rel_multi_rx_support_upper", "rel_multi_rx_rx_support"]
+      "relationshipIds": ["rel_multi_rx_support_lower", "rel_multi_rx_rx_support"]
     },
     {
       "id": "step_multi_pdb_bec",
@@ -2374,7 +2375,7 @@
       "title": "Mount the PDB_BEC",
       "summary": "Mount the PDB_BEC.",
       "componentIds": ["comp_multi_pdb_bec_support", "comp_multi_pdb_bec"],
-      "relationshipIds": ["rel_multi_pdb_bec_support_upper", "rel_multi_pdb_bec_pdb_bec_support"]
+      "relationshipIds": ["rel_multi_pdb_bec_support_lower", "rel_multi_pdb_bec_pdb_bec_support"]
     },
     {
       "id": "step_multi_gps",
@@ -2404,36 +2405,36 @@
       "relationshipIds": ["rel_multi_battery_cradle_lower", "rel_multi_battery_battery_cradle"]
     },
     {
-      "id": "step_multi_wire_esc_power",
-      "order": 13,
-      "title": "Install the quadcopter 4-in-1 brushless esc battery feed harness",
-      "summary": "Install the quadcopter 4-in-1 brushless esc battery feed harness.",
-      "componentIds": ["comp_multi_wire_esc_power"],
-      "relationshipIds": ["rel_multi_pdb_bec_esc", "rel_multi_wire_esc_power_pdb_bec"]
-    },
-    {
       "id": "step_multi_wire_main_power",
-      "order": 14,
+      "order": 13,
       "title": "Install the main battery feed harness",
       "summary": "Install the main battery feed harness.",
       "componentIds": ["comp_multi_wire_main_power"],
       "relationshipIds": ["rel_multi_battery_pdb_bec", "rel_multi_wire_main_power_battery"]
     },
     {
-      "id": "step_multi_wire_esc_signal",
-      "order": 15,
-      "title": "Install the flight controller signal harness",
-      "summary": "Install the flight controller signal harness.",
-      "componentIds": ["comp_multi_wire_esc_signal"],
-      "relationshipIds": ["rel_multi_fc_esc", "rel_multi_wire_esc_signal_fc"]
+      "id": "step_multi_wire_esc_power",
+      "order": 14,
+      "title": "Install the quadcopter 4-in-1 brushless esc battery feed harness",
+      "summary": "Install the quadcopter 4-in-1 brushless esc battery feed harness.",
+      "componentIds": ["comp_multi_wire_esc_power"],
+      "relationshipIds": ["rel_multi_pdb_bec_esc", "rel_multi_wire_esc_power_pdb_bec"]
     },
     {
-      "id": "step_multi_wire_receiver_data",
+      "id": "step_multi_wire_telemetry_5v",
+      "order": 15,
+      "title": "Install the telemetry power harness",
+      "summary": "Install the telemetry power harness.",
+      "componentIds": ["comp_multi_wire_telemetry_5v"],
+      "relationshipIds": ["rel_multi_pdb_bec_telemetry", "rel_multi_wire_telemetry_5v_pdb_bec"]
+    },
+    {
+      "id": "step_multi_wire_fc_5v",
       "order": 16,
-      "title": "Install the receiver data harness",
-      "summary": "Install the receiver data harness.",
-      "componentIds": ["comp_multi_wire_receiver_data"],
-      "relationshipIds": ["rel_multi_fc_rx", "rel_multi_wire_receiver_data_fc"]
+      "title": "Install the flight controller power harness",
+      "summary": "Install the flight controller power harness.",
+      "componentIds": ["comp_multi_wire_fc_5v"],
+      "relationshipIds": ["rel_multi_pdb_bec_fc", "rel_multi_wire_fc_5v_pdb_bec"]
     },
     {
       "id": "step_multi_wire_telemetry_data",
@@ -2444,36 +2445,36 @@
       "relationshipIds": ["rel_multi_fc_telemetry", "rel_multi_wire_telemetry_data_fc"]
     },
     {
-      "id": "step_multi_wire_fc_5v",
-      "order": 18,
-      "title": "Install the flight controller power harness",
-      "summary": "Install the flight controller power harness.",
-      "componentIds": ["comp_multi_wire_fc_5v"],
-      "relationshipIds": ["rel_multi_pdb_bec_fc", "rel_multi_wire_fc_5v_pdb_bec"]
-    },
-    {
-      "id": "step_multi_wire_telemetry_5v",
-      "order": 19,
-      "title": "Install the telemetry power harness",
-      "summary": "Install the telemetry power harness.",
-      "componentIds": ["comp_multi_wire_telemetry_5v"],
-      "relationshipIds": ["rel_multi_pdb_bec_telemetry", "rel_multi_wire_telemetry_5v_pdb_bec"]
-    },
-    {
       "id": "step_multi_wire_gps_data",
-      "order": 20,
+      "order": 18,
       "title": "Install the navigation sensor data harness",
       "summary": "Install the navigation sensor data harness.",
       "componentIds": ["comp_multi_wire_gps_data"],
       "relationshipIds": ["rel_multi_fc_gps", "rel_multi_wire_gps_data_fc"]
     },
     {
-      "id": "step_multi_wire_motor_1",
+      "id": "step_multi_wire_motor_4",
+      "order": 19,
+      "title": "Install the motor 4 phase harness",
+      "summary": "Install the motor 4 phase harness.",
+      "componentIds": ["comp_multi_wire_motor_4"],
+      "relationshipIds": ["rel_multi_esc_motor_4", "rel_multi_wire_motor_4_esc"]
+    },
+    {
+      "id": "step_multi_wire_esc_signal",
+      "order": 20,
+      "title": "Install the flight controller signal harness",
+      "summary": "Install the flight controller signal harness.",
+      "componentIds": ["comp_multi_wire_esc_signal"],
+      "relationshipIds": ["rel_multi_fc_esc", "rel_multi_wire_esc_signal_fc"]
+    },
+    {
+      "id": "step_multi_wire_receiver_data",
       "order": 21,
-      "title": "Install the motor 1 phase harness",
-      "summary": "Install the motor 1 phase harness.",
-      "componentIds": ["comp_multi_wire_motor_1"],
-      "relationshipIds": ["rel_multi_esc_motor_1", "rel_multi_wire_motor_1_esc"]
+      "title": "Install the receiver data harness",
+      "summary": "Install the receiver data harness.",
+      "componentIds": ["comp_multi_wire_receiver_data"],
+      "relationshipIds": ["rel_multi_fc_rx", "rel_multi_wire_receiver_data_fc"]
     },
     {
       "id": "step_multi_wire_motor_2",
@@ -2484,20 +2485,20 @@
       "relationshipIds": ["rel_multi_esc_motor_2", "rel_multi_wire_motor_2_esc"]
     },
     {
-      "id": "step_multi_wire_motor_3",
+      "id": "step_multi_wire_motor_1",
       "order": 23,
+      "title": "Install the motor 1 phase harness",
+      "summary": "Install the motor 1 phase harness.",
+      "componentIds": ["comp_multi_wire_motor_1"],
+      "relationshipIds": ["rel_multi_esc_motor_1", "rel_multi_wire_motor_1_esc"]
+    },
+    {
+      "id": "step_multi_wire_motor_3",
+      "order": 24,
       "title": "Install the motor 3 phase harness",
       "summary": "Install the motor 3 phase harness.",
       "componentIds": ["comp_multi_wire_motor_3"],
       "relationshipIds": ["rel_multi_esc_motor_3", "rel_multi_wire_motor_3_esc"]
-    },
-    {
-      "id": "step_multi_wire_motor_4",
-      "order": 24,
-      "title": "Install the motor 4 phase harness",
-      "summary": "Install the motor 4 phase harness.",
-      "componentIds": ["comp_multi_wire_motor_4"],
-      "relationshipIds": ["rel_multi_esc_motor_4", "rel_multi_wire_motor_4_esc"]
     }
   ],
   "parameters": [
@@ -2529,7 +2530,7 @@
       "label": "Deck Gap",
       "defaultValue": 26,
       "value": 26.0,
-      "min": 20,
+      "min": 26,
       "max": 36,
       "step": 2,
       "unit": "mm"

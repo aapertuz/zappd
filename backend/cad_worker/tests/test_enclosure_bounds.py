@@ -21,24 +21,59 @@ from enclosure_bounds import (
     PackagingZone,
     check_enclosure_containment,
 )
-
-
-PENDING_ENCLOSURE_FIXES = {
-    "parametric_multirotor_v1",
-}
+from geometry_pipeline import run_cad_pipeline
+from parametric_multirotor import materialize_multirotor
 
 
 @pytest.mark.parametrize("archetype_id", CATALOG_SPECS)
-def test_catalog_packaging_baseline(archetype_id: str) -> None:
-    tolerance_mm = 0.0 if archetype_id == "poppy_humanoid_v1" else 0.5
+def test_catalog_components_fit_their_enclosures(archetype_id: str) -> None:
+    tolerance_mm = 0.0 if archetype_id in {"poppy_humanoid_v1", "parametric_multirotor_v1"} else 0.5
     violations = check_enclosure_containment(
         CATALOG_SPECS[archetype_id], REPO_STEP_CACHE_DIR, tolerance_mm=tolerance_mm,
     )
-    assert all(violation.zone_label != "unassigned" for violation in violations), violations
-    if archetype_id in PENDING_ENCLOSURE_FIXES:
-        assert len(violations) > 0
+    assert violations == []
+
+
+@pytest.mark.parametrize(
+    ("label", "overrides"),
+    [
+        ("min-4", {"rotor_count": 4, "bound": "min"}),
+        ("defaultValue-4", {"rotor_count": 4, "bound": "defaultValue"}),
+        ("max-4", {"rotor_count": 4, "bound": "max"}),
+        ("min-6", {"rotor_count": 6, "bound": "min"}),
+        ("defaultValue-6", {"rotor_count": 6, "bound": "defaultValue"}),
+        ("hex-320-30", {"rotor_count": 6, "wheelbase_mm": 320, "deck_gap_mm": 30, "arm_thickness_mm": 5}),
+        ("max-6", {"rotor_count": 6, "bound": "max"}),
+    ],
+    ids=lambda item: item if isinstance(item, str) else "",
+)
+def test_multirotor_packaging_at_parameter_limits(
+    tmp_path: Path, label: str, overrides: dict[str, float | int | str],
+) -> None:
+    catalog = CATALOG_SPECS["parametric_multirotor_v1"]
+    if "bound" in overrides:
+        bound = str(overrides["bound"])
+        resolved = {parameter["name"]: parameter[bound] for parameter in catalog["parameters"]}
+        resolved["rotor_count"] = overrides["rotor_count"]
     else:
-        assert violations == []
+        resolved = overrides
+    cache_dir = tmp_path / "steps"
+    spec = materialize_multirotor(catalog, cache_dir, resolved)
+    result = run_cad_pipeline(spec, tmp_path / "output", cache_dir)
+    assert result["validation"]["valid"], result["validation"]["failures"]
+    assert result["validation"]["interferenceCount"] == 0
+    assert result["validation"]["connectivityValid"]
+    assert result["validation"]["floatingComponentIds"] == []
+    assert result["validation"]["electricalValid"]
+
+    installed = {node["id"]: node for node in result["nodes"]}
+    for node in spec["nodes"]:
+        if node["origin"] == "procedural_harness":
+            routed = installed[node["id"]]
+            node["restPositionMeters"] = routed["restPositionMeters"]
+            node["expectedStepSha256"] = routed["provenance"]["stepSha256"]
+
+    assert check_enclosure_containment(spec, cache_dir, tolerance_mm=0.0) == []
 
 
 @pytest.fixture
