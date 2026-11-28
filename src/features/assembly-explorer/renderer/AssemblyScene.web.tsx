@@ -37,6 +37,7 @@ import {
 
 import { AssemblyParameters } from './AssemblyParameters';
 import classes from './AssemblyScene.web.module.css';
+import { resolveRenderQuality } from './renderQuality';
 import { resolveAmazingHandDisplayStyles } from '../model/amazingHandDisplayStyle';
 import { AMAZING_HAND_SOURCE_PRESENTATION } from '../model/amazingHandSourcePresentation';
 import {
@@ -564,9 +565,9 @@ function buildPhysicalCadMaterial(
   }
 
   upgraded.setValues({
-    color: displayStyle?.colorHex,
-    metalness: displayStyle?.metalness,
-    roughness: displayStyle?.roughness,
+    color: displayStyle?.colorHex ?? upgraded.color,
+    metalness: displayStyle?.metalness ?? upgraded.metalness,
+    roughness: displayStyle?.roughness ?? upgraded.roughness,
     clearcoat: displayStyle?.clearcoat ?? profile.clearcoat,
     clearcoatRoughness: displayStyle?.clearcoatRoughness ?? profile.clearcoatRoughness,
   });
@@ -1521,10 +1522,17 @@ export function AssemblyScene({
         });
         if (playbackInterruptedRef.current) settleAssemblyPlayback(animation);
         animationRef.current = animation;
+        const quality = resolveRenderQuality(gltf.scene);
+        if (runtime.renderer !== null) {
+          runtime.renderer.setPixelRatio(
+            Math.min(window.devicePixelRatio || 1, quality.maxPixelRatio),
+          );
+          runtime.renderer.shadowMap.enabled = quality.shadows;
+        }
         runtime.model = bindAssemblyModel(
           gltf.scene,
           animation.schedule,
-          runtime.webglActive,
+          runtime.webglActive && quality.edges,
           runtime.maxAnisotropy,
           runtime.environmentMap,
           new Map([
