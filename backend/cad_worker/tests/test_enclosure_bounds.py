@@ -21,11 +21,12 @@ from enclosure_bounds import (
     PackagingZone,
     check_enclosure_containment,
 )
+from geometry_pipeline import run_cad_pipeline
+from parametric_multirotor import materialize_multirotor
 
 
 PENDING_ENCLOSURE_FIXES = {
     "open_quadruped_v1",
-    "parametric_multirotor_v1",
     "open_source_rover_v1",
     "quadcopter_drone_v1",
     "robotic_arm_3dof_v1",
@@ -41,6 +42,48 @@ def test_catalog_packaging_baseline(archetype_id: str) -> None:
         assert len(violations) > 0
     else:
         assert violations == []
+
+
+@pytest.mark.parametrize(
+    ("label", "overrides"),
+    [
+        ("min-4", {"rotor_count": 4, "bound": "min"}),
+        ("defaultValue-4", {"rotor_count": 4, "bound": "defaultValue"}),
+        ("max-4", {"rotor_count": 4, "bound": "max"}),
+        ("min-6", {"rotor_count": 6, "bound": "min"}),
+        ("defaultValue-6", {"rotor_count": 6, "bound": "defaultValue"}),
+        ("hex-320-30", {"rotor_count": 6, "wheelbase_mm": 320, "deck_gap_mm": 30, "arm_thickness_mm": 5}),
+        ("max-6", {"rotor_count": 6, "bound": "max"}),
+    ],
+    ids=lambda item: item if isinstance(item, str) else "",
+)
+def test_multirotor_packaging_at_parameter_limits(
+    tmp_path: Path, label: str, overrides: dict[str, float | int | str],
+) -> None:
+    catalog = CATALOG_SPECS["parametric_multirotor_v1"]
+    if "bound" in overrides:
+        bound = str(overrides["bound"])
+        resolved = {parameter["name"]: parameter[bound] for parameter in catalog["parameters"]}
+        resolved["rotor_count"] = overrides["rotor_count"]
+    else:
+        resolved = overrides
+    cache_dir = tmp_path / "steps"
+    spec = materialize_multirotor(catalog, cache_dir, resolved)
+    result = run_cad_pipeline(spec, tmp_path / "output", cache_dir)
+    assert result["validation"]["valid"], result["validation"]["failures"]
+    assert result["validation"]["interferenceCount"] == 0
+    assert result["validation"]["connectivityValid"]
+    assert result["validation"]["floatingComponentIds"] == []
+    assert result["validation"]["electricalValid"]
+
+    installed = {node["id"]: node for node in result["nodes"]}
+    for node in spec["nodes"]:
+        if node["origin"] == "procedural_harness":
+            routed = installed[node["id"]]
+            node["restPositionMeters"] = routed["restPositionMeters"]
+            node["expectedStepSha256"] = routed["provenance"]["stepSha256"]
+
+    assert check_enclosure_containment(spec, cache_dir, tolerance_mm=0.0) == []
 
 
 @pytest.fixture
