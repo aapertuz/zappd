@@ -762,8 +762,8 @@
       "level": "component",
       "depth": 2,
       "category": "electronics",
-      "restPositionMeters": [0.05, 0.036, -0.024],
-      "restRotationDeg": [-90, 0, 0],
+      "restPositionMeters": [0, 0.0083, -0.0388],
+      "restRotationDeg": [0, 0, 0],
       "dimensionsMm": [56.3, 14.6, 38.175],
       "explodeDirection": [0, 0, -1],
       "explodeDistanceMeters": 0.036,
@@ -976,8 +976,8 @@
       "depth": 2,
       "category": "wiring",
       "colorHex": "#cc2929",
-      "dimensionsMm": [51.874074509873196, 37.035061692041374, 35.35241368234141],
-      "restPositionMeters": [-0.004887037254936596, 0.05348885427543244, -0.04271885379999423],
+      "dimensionsMm": [18.43780062605527, 60.82856357777805, 19.504375556517317],
+      "restPositionMeters": [-0.028318900313027636, 0.040773105218300784, -0.04301157882133263],
       "explodeDirection": [0, 0, -1],
       "explodeDistanceMeters": 0.026,
       "materialHint": "silicone_wire",
@@ -990,9 +990,9 @@
         "relationshipId": "rel_so100_dc_power",
         "fromConnectorClearanceMm": 0.8,
         "toConnectorClearanceMm": 0.8,
-        "brepFaces": 48
+        "brepFaces": 40
       },
-      "expectedStepSha256": "787b30003c6385a86fa6a8f054920dd71252ea7fbe389b5d2a15abb565c7a7e3"
+      "expectedStepSha256": "fd349f098bc0b5746604400776e99509f263c95d8f51bc2e0018d4af7ffb38cf"
     },
     {
       "id": "comp_so100_cable_usb_host",
@@ -1002,8 +1002,8 @@
       "depth": 2,
       "category": "wiring",
       "colorHex": "#27272a",
-      "dimensionsMm": [50.083106830628964, 30.909878627043476, 10.000000200000002],
-      "restPositionMeters": [0.034008446684685514, 0.07134243931352172, -0.02635],
+      "dimensionsMm": [36.55064706940195, 81.14737872704346, 15.250000200000002],
+      "restPositionMeters": [0.025525323434700972, 0.04622368926352173, -0.023725],
       "explodeDirection": [0, 0, -1],
       "explodeDistanceMeters": 0.026,
       "materialHint": "silicone_wire",
@@ -1014,11 +1014,11 @@
       "stepFixtureName": "comp_so100_cable_usb_host.step",
       "specifications": {
         "relationshipId": "rel_so100_usb_host",
-        "fromConnectorClearanceMm": 0.8,
+        "fromConnectorClearanceMm": 0.5,
         "toConnectorClearanceMm": 4.0,
-        "brepFaces": 24
+        "brepFaces": 32
       },
-      "expectedStepSha256": "0ad874e959465bb111f0f25d460c698c943e0a95aa25723dc78d1380faf97ade"
+      "expectedStepSha256": "a5cae9e4fd3dc75650e507a09f07743173b988eda74a4aa87250346cc6f8af0a"
     }
   ],
   "relationships": [
@@ -1304,8 +1304,8 @@
       "fromComponentId": "comp_so100_power_host",
       "toComponentId": "comp_base_housing",
       "connectionType": "assembly_mount",
-      "howConnected": "Seat the host board beside the rear Waveshare mount.",
-      "whyConnected": "The base housing supports the USB host and its regulated power output."
+      "howConnected": "Seat the host board flat behind the base housing, below the Waveshare adapter.",
+      "whyConnected": "The rear-base placement keeps the USB host and its regulated power output within the chassis width."
     },
     {
       "id": "rel_so100_dc_power",
@@ -1318,11 +1318,10 @@
       "toPortId": "port_dc_in",
       "routingStyle": "filleted_polyline",
       "routingWaypointsMeters": [
-        [0.015, 0.0359125, -0.027],
-        [0.008, 0.036, -0.053],
-        [-0.028, 0.054, -0.059],
-        [-0.03, 0.0700625, -0.042],
-        [-0.024, 0.0700625, -0.0352]
+        [-0.036, 0.0113, -0.0388875],
+        [-0.036, 0.028, -0.051],
+        [-0.036, 0.055, -0.051],
+        [-0.036, 0.0700625, -0.0352]
       ],
       "wireBundleDiameterMm": 3.2
     },
@@ -1345,8 +1344,10 @@
       "toPortId": "port_usb",
       "routingStyle": "filleted_polyline",
       "routingWaypointsMeters": [
-        [0.05815, 0.062, -0.02225],
-        [0.053, 0.072, -0.028],
+        [0.00815, 0.00655, -0.017],
+        [0.00815, 0.014, -0.017],
+        [0.04, 0.028, -0.026],
+        [0.043, 0.074, -0.029],
         [0.037, 0.083, -0.030449999999999998],
         [0.025, 0.0858, -0.030449999999999998],
         [0.01, 0.0859, -0.030449999999999998]
@@ -1430,7 +1431,7 @@
       "id": "step_arm_5",
       "order": 5,
       "title": "Mount the Host and Bus Adapter",
-      "summary": "Fit the Waveshare adapter to its rear mount, then seat the host board beside it.",
+      "summary": "Fit the Waveshare adapter to its rear mount, then seat the host board flat behind the base housing and below the adapter.",
       "componentIds": ["comp_waveshare_bus_adapter", "comp_so100_power_host"],
       "relationshipIds": ["rel_so100_bus_adapter_mount", "rel_so100_power_host_mount"]
     },
