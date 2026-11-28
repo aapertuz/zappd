@@ -78,6 +78,8 @@ def board_node(placement, fixture):
         origin, fixture["sourceUrl"], fixture["sourceName"],
         spdxLicense=fixture["spdxLicense"],
         restPositionMeters=placement["restPositionMeters"],
+        enclosureRole="internal",
+        **({"restRotationDeg": placement["restRotationDeg"]} if "restRotationDeg" in placement else {}),
         dimensionsMm=[x, z, y],
         colorHex=fixture["colorHex"],
         materialHint=fixture["materialHint"],
@@ -95,6 +97,7 @@ def cable_node(cable, archetype_id):
         f"harness://zappd/{archetype_id}/{relationship['id']}", "Poppy Humanoid inspection routing",
         colorHex="#222428",
         materialHint="silicone_wire",
+        enclosureRole="internal",
         stepFixtureName=f"{cable['id']}.step",
         specifications={"relationshipId": relationship["id"], **cable["specifications"]},
     )
@@ -124,6 +127,8 @@ def apply_poppy_electronics(spec: dict, cache_dir: Path) -> dict:
         and node["parentId"] not in {ELECTRONICS_ID, WIRING_ID}
     ]
     by_id = {node["id"]: node for node in nodes}
+    for component_id in overlay["shellComponentIds"]:
+        by_id[component_id]["enclosureRole"] = "shell"
     for node_id, metadata in overlay["sourcePorts"].items():
         node = by_id[node_id]
         node["specifications"].update(metadata["specifications"])
@@ -163,8 +168,11 @@ def verify_clear(spec, cache_dir, previous_report=None):
     }
     invalid_pairs = [
         pair for pair in report["pairs"]
-        if added_ids.intersection(pair["componentIds"])
-        and (pair["status"] != "contact_or_below_threshold" or pair["volumeMm3"] != 0)
+        if pair["status"] in {"failed", "timeout"}
+        or (
+            added_ids.intersection(pair["componentIds"])
+            and (pair["status"] != "contact_or_below_threshold" or pair["volumeMm3"] != 0)
+        )
     ]
     if invalid_pairs:
         raise RuntimeError(f"Poppy electronics interference or unresolved pairs: {invalid_pairs}")
