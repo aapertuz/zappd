@@ -5,6 +5,9 @@ service cloud.firestore {
       allow read: if true;
       allow write: if false;
     }
+    match /buildGuides/{guideId} {
+      allow get: if true;
+    }
     match /projects/{projectId} {
       allow read: if true;
       allow write: if false;
