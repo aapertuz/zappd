@@ -2,12 +2,14 @@ import { Link } from 'expo-router';
 import { useEffect, useMemo, useRef, useState } from 'react';
 
 import { type BuildGuide, getCatalogArchetypeById } from '@/shared/domain';
+import type { FirebaseWebAccount } from '@/shared/firebase';
 
 import type { LoadedAssemblyBundle } from '@/features/assembly-explorer';
 
 import { GuideDetails } from './GuideDetails';
 import { GuideQuestion } from './GuideQuestion';
 import classes from './GuideWorkspace.module.css';
+import { isAccountStepReload, resolveGuideVisitStep } from '../model/buildGuideProgress';
 import {
   type BuildTimeline,
   PARTS_SLUG,
@@ -18,6 +20,7 @@ import {
   sampleBuildTimeline,
 } from '../model/buildTimeline';
 import { BuildScene } from '../renderer/BuildScene';
+import { useBuildGuideProgress } from '../services/useBuildGuideProgress';
 
 type WorkspaceProps = {
   readonly bundle: LoadedAssemblyBundle;
@@ -25,9 +28,37 @@ type WorkspaceProps = {
 };
 
 const EMPTY_THUMBNAILS: Readonly<Record<string, string>> = {};
+const ACCOUNT_STEP_LOCATION = 'zappd.buildGuide.accountStep';
 
-function readStepSlug(timeline: BuildTimeline): string {
-  return resolveBuildSlug(window.location.hash.slice(1), timeline);
+function reloadedAccountStep(): boolean {
+  try {
+    const navigation = window.performance.getEntriesByType('navigation').at(0);
+    return isAccountStepReload({
+      navigationType:
+        navigation instanceof PerformanceNavigationTiming ? navigation.type : undefined,
+      href: window.location.href,
+      selectedHref: window.sessionStorage.getItem(ACCOUNT_STEP_LOCATION),
+    });
+  } catch {
+    return false;
+  }
+}
+
+function readLinkedStep(timeline: BuildTimeline): string | undefined {
+  const slug = window.location.hash.slice(1);
+  return resolveBuildSlug(slug, timeline) === slug ? slug : undefined;
+}
+
+function replaceStepHash(slug: string | undefined, belongsToAccount = false) {
+  const url = new URL(window.location.href);
+  url.hash = slug ?? '';
+  window.history.replaceState(window.history.state, '', url);
+  try {
+    if (belongsToAccount) window.sessionStorage.setItem(ACCOUNT_STEP_LOCATION, url.href);
+    else window.sessionStorage.removeItem(ACCOUNT_STEP_LOCATION);
+  } catch {
+    return;
+  }
 }
 
 function StepCards({
@@ -109,9 +140,28 @@ function StepCards({
 
 export function GuideWorkspace({ bundle, guide }: WorkspaceProps) {
   const timeline = useMemo(() => createBuildTimeline(guide), [guide]);
-  const [slug, setSlug] = useState(() => readStepSlug(timeline));
+  const guideProgress = useBuildGuideProgress(guide);
+  const { account } = guideProgress;
+  const [linkedStep, setLinkedStep] = useState(() =>
+    reloadedAccountStep() ? undefined : readLinkedStep(timeline),
+  );
+  const [guestStep, setGuestStep] = useState<string>();
+  const [accountStep, setAccountStep] = useState<{
+    readonly account: FirebaseWebAccount;
+    readonly slug: string;
+  }>();
+  const authoredHash = useRef<{
+    readonly account: FirebaseWebAccount | null;
+    readonly slug: string;
+  }>(null);
+  const selectedStep =
+    account === null ? guestStep : accountStep?.account === account ? accountStep.slug : undefined;
+  const slug = resolveGuideVisitStep({
+    selectedStep,
+    linkedStep,
+    savedStep: guideProgress.savedStep,
+  });
   const [hoveredGroup, setHoveredGroup] = useState<string | null>(null);
-  const [checked, setChecked] = useState<ReadonlySet<string>>(() => new Set());
   const [zoom, setZoom] = useState(1);
   const [layersSolid, setLayersSolid] = useState(false);
   const [ready, setReady] = useState(false);
@@ -120,6 +170,14 @@ export function GuideWorkspace({ bundle, guide }: WorkspaceProps) {
   const [playback, setPlayback] = useState(() =>
     initialBuildPlayback(timing, window.matchMedia('(prefers-reduced-motion: reduce)').matches),
   );
+  const [playbackSlug, setPlaybackSlug] = useState(slug);
+  if (playbackSlug !== slug) {
+    setPlaybackSlug(slug);
+    setHoveredGroup(null);
+    setPlayback(
+      initialBuildPlayback(timing, window.matchMedia('(prefers-reduced-motion: reduce)').matches),
+    );
+  }
   const { assembly, glbArrayBuffer } = bundle;
   const name = getCatalogArchetypeById(assembly.archetypeId)?.commercialName ?? assembly.title;
   const stepIndex = guide.steps.findIndex((step) => step.slug === slug);
@@ -136,19 +194,25 @@ export function GuideWorkspace({ bundle, guide }: WorkspaceProps) {
 
   useEffect(() => {
     function onHashChange() {
-      const target = readStepSlug(timeline);
-      setSlug(target);
-      setHoveredGroup(null);
-      setPlayback(
-        initialBuildPlayback(
-          timeline.steps.get(target),
-          window.matchMedia('(prefers-reduced-motion: reduce)').matches,
-        ),
-      );
+      authoredHash.current = null;
+      setGuestStep(undefined);
+      setAccountStep(undefined);
+      setLinkedStep(readLinkedStep(timeline));
     }
     window.addEventListener('hashchange', onHashChange);
     return () => window.removeEventListener('hashchange', onHashChange);
   }, [timeline]);
+
+  useEffect(() => {
+    const written = authoredHash.current;
+    if (written === null) {
+      if (reloadedAccountStep()) replaceStepHash(linkedStep);
+      return;
+    }
+    if (written.account === account) return;
+    authoredHash.current = selectedStep === undefined ? null : { account, slug: selectedStep };
+    if (window.location.hash === `#${written.slug}`) replaceStepHash(selectedStep ?? linkedStep);
+  }, [account, linkedStep, selectedStep]);
 
   useEffect(() => {
     if (!playing) return;
@@ -167,19 +231,25 @@ export function GuideWorkspace({ bundle, guide }: WorkspaceProps) {
   }, [playing, timing]);
 
   function selectStep(target: string) {
-    if (target === slug) return;
-    const url = new URL(window.location.href);
-    url.hash = target;
-    window.history.replaceState(window.history.state, '', url);
-    setSlug(target);
-    setHoveredGroup(null);
-    setPlayback(
-      initialBuildPlayback(
-        timeline.steps.get(target),
-        window.matchMedia('(prefers-reduced-motion: reduce)').matches,
-      ),
-    );
+    if (account === null) setGuestStep(target);
+    else {
+      setAccountStep({ account, slug: target });
+      guideProgress.saveStep(target);
+    }
+    authoredHash.current = { account, slug: target };
+    replaceStepHash(target, account !== null);
   }
+
+  const accountStatus =
+    guideProgress.authError ??
+    guideProgress.progressStatus?.message ??
+    (guideProgress.authKind === 'loading'
+      ? 'Checking sign-in…'
+      : guideProgress.authKind === 'guest'
+        ? 'Guest progress lasts for this visit.'
+        : 'Sign-in unavailable. Guest progress lasts for this visit.');
+  const accountError = guideProgress.authError !== undefined || guideProgress.progressStatus?.error;
+  const { accountButton } = guideProgress;
 
   return (
     <main className={classes.workspace} data-build-stage={frame.stage}>
@@ -197,6 +267,14 @@ export function GuideWorkspace({ bundle, guide }: WorkspaceProps) {
         <div className={classes.identity}>
           <strong>{name}</strong>
           <span>Build guide</span>
+        </div>
+        <div className={classes.account}>
+          <span role={accountError ? 'alert' : 'status'}>{accountStatus}</span>
+          {accountButton === undefined ? null : (
+            <button type="button" disabled={accountButton.disabled} onClick={accountButton.onClick}>
+              {accountButton.label}
+            </button>
+          )}
         </div>
       </header>
       <div className={classes.layout}>
@@ -298,14 +376,9 @@ export function GuideWorkspace({ bundle, guide }: WorkspaceProps) {
               order={stepIndex + 2}
               highlightedIds={frame.highlightedIds}
               activeSubstep={activeSubstep}
-              checked={checked}
-              onCheck={(id) =>
-                setChecked((current) => {
-                  const nextChecked = new Set(current);
-                  if (!nextChecked.delete(id)) nextChecked.add(id);
-                  return nextChecked;
-                })
-              }
+              checked={guideProgress.checkedParts}
+              canCheckParts={guideProgress.canCheckParts}
+              onCheck={guideProgress.checkPart}
               onHover={setHoveredGroup}
               onSubstep={(index) =>
                 setPlayback((current) =>

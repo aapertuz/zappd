@@ -13,3 +13,4 @@ export {
   type StoredStorageObject,
 } from './emulatorStore';
 export { createFirebaseAiLogicLocalRunner, type LocalInferenceRunner } from './firebaseAiLogic';
+export { loadFirebaseWebAuth, type FirebaseWebAccount, type FirebaseWebAuth } from './firebaseAuth';

@@ -18,6 +18,8 @@ export const FIREBASE_EMULATOR_CONFIG = {
   storageBucket: 'zappd-local-emulator.appspot.com',
   firestoreHost: '127.0.0.1',
   firestorePort: 8080,
+  authHost: '127.0.0.1',
+  authPort: 9099,
   storageHost: '127.0.0.1',
   storagePort: 9199,
 } as const;
@@ -41,6 +43,7 @@ function getFirebaseOptions(): FirebaseOptions {
       projectId: FIREBASE_EMULATOR_CONFIG.projectId,
       storageBucket: FIREBASE_EMULATOR_CONFIG.storageBucket,
       apiKey: 'local-emulator-api-key',
+      authDomain: FIREBASE_EMULATOR_CONFIG.authHost,
       appId: 'zappd-local-emulator',
     };
   }

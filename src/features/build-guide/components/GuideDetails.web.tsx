@@ -113,13 +113,15 @@ function PartRows({
   groups,
   required,
   checked,
+  canCheckParts,
   onCheck,
   onHover,
 }: {
   readonly groups: readonly PartGroup[];
   readonly required?: ReadonlySet<ComponentId>;
   readonly checked: ReadonlySet<string>;
-  readonly onCheck: (id: string) => void;
+  readonly canCheckParts: boolean;
+  readonly onCheck: (id: string, checked: boolean) => void;
   readonly onHover: (id: string | null) => void;
 }) {
   return (
@@ -140,7 +142,8 @@ function PartRows({
                 id={`part-${group.id}`}
                 type="checkbox"
                 checked={checked.has(group.id)}
-                onChange={() => onCheck(group.id)}
+                disabled={!canCheckParts}
+                onChange={(event) => onCheck(group.id, event.currentTarget.checked)}
                 onFocus={() => onHover(group.id)}
                 onBlur={() => onHover(null)}
               />
@@ -180,6 +183,7 @@ export function GuideDetails({
   highlightedIds,
   activeSubstep,
   checked,
+  canCheckParts,
   onCheck,
   onHover,
   onSubstep,
@@ -191,7 +195,8 @@ export function GuideDetails({
   readonly highlightedIds: ReadonlySet<ComponentId>;
   readonly activeSubstep: number;
   readonly checked: ReadonlySet<string>;
-  readonly onCheck: (id: string) => void;
+  readonly canCheckParts: boolean;
+  readonly onCheck: (id: string, checked: boolean) => void;
   readonly onHover: (id: string | null) => void;
   readonly onSubstep: (index: number) => void;
 }) {
@@ -234,6 +239,7 @@ export function GuideDetails({
           groups={guide.inventory}
           required={step === undefined ? undefined : highlightedIds}
           checked={checked}
+          canCheckParts={canCheckParts}
           onCheck={onCheck}
           onHover={onHover}
         />

@@ -52,7 +52,11 @@ export function BuildGuideScreen({ archetypeId }: { readonly archetypeId?: strin
 
   if (supported && state.kind === 'ready') {
     return (
-      <GuideWorkspace key={state.guide.manifestHash} bundle={state.bundle} guide={state.guide} />
+      <GuideWorkspace
+        key={`${state.guide.manifestHash}-v${state.guide.schemaVersion}`}
+        bundle={state.bundle}
+        guide={state.guide}
+      />
     );
   }
 
