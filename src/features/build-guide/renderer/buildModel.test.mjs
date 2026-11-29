@@ -90,7 +90,7 @@ test('one mesh carries its mat pose and material through rotation, alignment, an
     applyBuildFrame(model, {
       installedIds: new Set(),
       dimmedIds: new Set(),
-      placement: { track, progress },
+      placement: { batch: { kind: 'single', tracks: [track] }, progress },
     });
     model.pieces.updateMatrixWorld(true);
     assert.equal(lower.object.children[0], mesh);
@@ -149,7 +149,10 @@ test('under-deck access lifts every attached mesh together, then rests the seate
   let relationship;
   const poses = [];
   for (let i = 0; i <= 100; i++) {
-    applyBuildFrame(model, { ...frame, placement: { track, progress: i / 100 } });
+    applyBuildFrame(model, {
+      ...frame,
+      placement: { batch: { kind: 'single', tracks: [track] }, progress: i / 100 },
+    });
     model.pieces.updateMatrixWorld(true);
     const relative = plate.children[0].matrixWorld
       .clone()
@@ -171,4 +174,57 @@ test('under-deck access lifts every attached mesh together, then rests the seate
   near(poses[89].support - poses[100].support, 0.042);
   near(poses[100].bottom, 0);
   assert.deepEqual(holder.position.toArray(), plate.position.toArray());
+});
+
+test('simultaneous parts cross at separate heights and each reaches its own seat', () => {
+  const source = new THREE.Group();
+  const placements = [];
+  for (const [componentId, matZ, seatZ] of [
+    ['comp_left', -0.075, 0.075],
+    ['comp_right', 0.075, -0.075],
+  ]) {
+    const mesh = new THREE.Mesh(
+      new THREE.BoxGeometry(0.04, 0.03, 0.04),
+      new THREE.MeshStandardMaterial(),
+    );
+    mesh.position.set(0, 0.015, seatZ);
+    mesh.userData.componentId = componentId;
+    source.add(mesh);
+    placements.push({ componentId, xMeters: -0.3, zMeters: matZ, rotationDeg: 0 });
+  }
+  const model = bindBuildModel(source, { placements });
+  model.assembly.position.x = 0.3;
+  const parts = [...model.parts.values()];
+  const tracks = placements.map(({ componentId }) => ({
+    componentId,
+    insertionAxis: [0, -1, 0],
+    approachMeters: 0.035,
+  }));
+  const batch = { kind: 'group', label: 'Motor arms', tracks };
+  const sample = (progress) => {
+    applyBuildFrame(model, {
+      installedIds: new Set(),
+      dimmedIds: new Set(),
+      placement: { batch, progress },
+    });
+    model.pieces.updateMatrixWorld(true);
+    const [left, right] = parts.map(({ object }) => new THREE.Box3().setFromObject(object, true));
+    assert.ok(!left.intersectsBox(right), 'translated meshes overlap at ' + progress);
+    assert.ok(left.min.y >= -1e-9 && right.min.y >= -1e-9);
+    return [left, right].map((bounds) => bounds.getCenter(new THREE.Vector3()));
+  };
+  const first = sample(0);
+  near(first[0].z, -0.075);
+  near(first[1].z, 0.075);
+  for (let index = 1; index < 100; index++) sample(index / 100);
+  const crossing = sample(0.35);
+  near(crossing[0].z, 0);
+  near(crossing[1].z, 0);
+  near(crossing[0].x, crossing[1].x);
+  assert.ok(crossing[1].y - crossing[0].y > 0.03);
+  const seated = sample(1);
+  near(seated[0].x, 0.3);
+  near(seated[1].x, 0.3);
+  near(seated[0].z, 0.075);
+  near(seated[1].z, -0.075);
 });

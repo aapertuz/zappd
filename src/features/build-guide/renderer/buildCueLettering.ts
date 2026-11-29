@@ -1,3 +1,12 @@
+import type { BuildPlacementBatch } from './types';
+
+export function formatBuildGroupLabel({
+  label,
+  tracks,
+}: Extract<BuildPlacementBatch, { kind: 'group' }>): string {
+  return `${label} ×${tracks.length}`;
+}
+
 type Point = { readonly x: number; readonly y: number };
 type Stroke = readonly Point[];
 type Glyph = { readonly advance: number; readonly strokes: readonly Stroke[] };

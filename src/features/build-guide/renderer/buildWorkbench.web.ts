@@ -143,7 +143,7 @@ export function createBuildWorkbench(
         : undefined;
     if (supported) {
       let height = supported.bounds.min.y + support;
-      if (frame.placement?.track.componentId === holderId) {
+      if (frame.placement?.batch.tracks[0].componentId === holderId) {
         const lowest = Math.min(
           ...[...frame.installedIds].map((id) => model.parts.get(id)?.bounds.min.y ?? 0),
         );
@@ -171,13 +171,27 @@ export function createBuildWorkbench(
       ? 2 * contactDistance * Math.tan(halfFov)
       : Math.max(buildView.y + pad, buildView.x / aspect) * 1.16;
     assemblyTarget.y = frame.undersideView ? Math.max(0.028, support - 0.02) : size.y * 0.32;
-    const incoming = frame.placement && model.parts.get(frame.placement.track.componentId);
-    const pickup = incoming?.footprint.getCenter(new THREE.Vector3()) ?? inventoryTarget;
-    const corridor = pickup.clone().lerp(assemblyTarget, 0.46);
+    const batch = frame.placement?.batch;
+    const grouped = batch?.kind === 'group';
+    const pickupBounds = new THREE.Box3();
+    for (const track of batch?.tracks ?? []) {
+      const part = model.parts.get(track.componentId);
+      if (part) pickupBounds.union(part.footprint);
+    }
+    const pickup = pickupBounds.isEmpty()
+      ? inventoryTarget
+      : pickupBounds.getCenter(new THREE.Vector3());
+    if (grouped && !pickupBounds.isEmpty()) {
+      pickup.x = pickupBounds.min.x;
+    }
+    const corridor = pickup.clone().lerp(assemblyTarget, grouped ? 0.5 : 0.46);
     corridor.y = size.y * 0.65;
     const span = pickup.distanceTo(assemblyTarget);
+    const approach = grouped
+      ? Math.max(...batch.tracks.map(({ approachMeters }) => approachMeters))
+      : 0;
     const corridorHeight = Math.max(
-      (span + size.x * 1.25) / aspect,
+      (span + size.x * (grouped ? 1.55 : 1.25) + approach) / aspect,
       size.y * 3.3,
       depthMeters * 0.92,
     );

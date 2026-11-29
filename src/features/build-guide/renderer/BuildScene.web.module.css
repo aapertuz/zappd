@@ -36,7 +36,7 @@
   height: 100%;
 }
 
-.cueRing,
+.cueRings path,
 .cueLettering {
   fill: none;
   stroke: #f4bc55;
@@ -44,7 +44,7 @@
   stroke-linejoin: round;
 }
 
-.cueRing {
+.cueRings path {
   stroke-width: 2px;
   filter: drop-shadow(0 1px 2px #21150b);
 }

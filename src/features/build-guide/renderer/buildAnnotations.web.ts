@@ -3,15 +3,15 @@ import * as THREE from 'three';
 import type { VerifiedProjectAssembly } from '@/shared/domain';
 
 import {
-  buildCueRing,
+  buildCueGeometry,
   CUE_LABEL_MARGIN,
   positionBuildCueLabel,
   projectBuildFootprint,
   type ScreenBox,
 } from './buildCueGeometry';
-import { drawStrokeText, layoutStrokeText } from './buildCueLettering';
+import { drawStrokeText, formatBuildGroupLabel, layoutStrokeText } from './buildCueLettering';
 import type { BuildWorkbench } from './buildWorkbench';
-import type { BuildSceneFrame, BuildSceneProps } from './types';
+import type { BuildPlacementBatch, BuildSceneFrame, BuildSceneProps } from './types';
 
 function overlaps(a: ScreenBox, b: ScreenBox): boolean {
   return a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top;
@@ -166,12 +166,14 @@ export function createBuildCueAnnotations(
   layer: SVGSVGElement,
   nodes: VerifiedProjectAssembly['nodes'],
 ) {
-  const ring = layer.querySelector<SVGPathElement>('[data-workbench-cue-ring]');
+  const rings = layer.querySelector<SVGGElement>('[data-workbench-cue-rings]');
   const label = layer.querySelector<SVGGElement>('[data-workbench-cue-label]');
   const backdrop = layer.querySelector<SVGRectElement>('[data-workbench-cue-backdrop]');
   const lettering = layer.querySelector<SVGPathElement>('[data-workbench-cue-lettering]');
   const fallback = layer.querySelector<SVGTextElement>('[data-workbench-cue-fallback]');
   const names = new Map(nodes.map(({ id, name }) => [id, name]));
+  let drawnBatch: BuildPlacementBatch | null = null;
+  let drawnRings: readonly SVGPathElement[] = [];
   let lastLabel: {
     readonly name: string;
     readonly space: number;
@@ -185,24 +187,70 @@ export function createBuildCueAnnotations(
     width: number,
     height: number,
   ): void => {
-    if (!ring || !label || !backdrop || !lettering || !fallback) return;
+    if (!rings || !label || !backdrop || !lettering || !fallback) return;
 
-    const part = cue === null ? undefined : workbench.model.parts.get(cue.componentId);
-    const name = cue === null ? undefined : names.get(cue.componentId);
+    const batch = cue?.batch;
+    const name =
+      batch?.kind === 'group'
+        ? formatBuildGroupLabel(batch)
+        : batch && names.get(batch.tracks[0].componentId);
     const viewport = { width, height };
-    const projected = part && projectBuildFootprint(part.footprint, workbench.project, viewport);
+    const projected =
+      batch?.tracks.flatMap(({ componentId }) => {
+        const part = workbench.model.parts.get(componentId);
+        return part
+          ? [
+              {
+                componentId,
+                box: projectBuildFootprint(part.footprint, workbench.project, viewport),
+              },
+            ]
+          : [];
+      }) ?? [];
+    const [first, ...others] = projected;
     const visible = { left: 0, top: 0, right: width, bottom: height };
-    if (cue === null || !name || !projected || !overlaps(projected, visible)) {
+    if (
+      cue === null ||
+      batch === undefined ||
+      !name ||
+      !first ||
+      !projected.some(({ box }) => overlaps(box, visible))
+    ) {
       layer.style.display = 'none';
       delete layer.dataset.componentId;
+      delete layer.dataset.label;
+      if (cue === null && drawnBatch !== null) {
+        drawnBatch = null;
+        drawnRings = [];
+        rings.replaceChildren();
+      }
       return;
     }
 
     layer.style.display = 'block';
-    layer.dataset.componentId = cue.componentId;
-    ring.setAttribute('d', buildCueRing(projected));
-    ring.setAttribute('stroke-dashoffset', String(1 - cue.ring));
-    ring.style.display = cue.ring > 0 ? 'inline' : 'none';
+    if (batch.kind === 'single') layer.dataset.componentId = batch.tracks[0].componentId;
+    else delete layer.dataset.componentId;
+    layer.dataset.label = name;
+    if (drawnBatch !== batch) {
+      drawnRings = projected.map(({ componentId }) => {
+        const ring = layer.ownerDocument.createElementNS('http://www.w3.org/2000/svg', 'path');
+        ring.dataset.workbenchCueRing = '';
+        ring.dataset.componentId = componentId;
+        ring.setAttribute('pathLength', '1');
+        ring.setAttribute('stroke-dasharray', '1');
+        return ring;
+      });
+      rings.replaceChildren(...drawnRings);
+      drawnBatch = batch;
+    }
+    const { anchor, ringPaths } = buildCueGeometry([first.box, ...others.map(({ box }) => box)]);
+    for (const [index, path] of ringPaths.entries()) {
+      const ring = drawnRings[index];
+      if (!ring) continue;
+      ring.setAttribute('d', path);
+      ring.setAttribute('stroke-dashoffset', String(1 - cue.ring));
+    }
+    rings.style.display = cue.ring > 0 ? 'inline' : 'none';
     label.style.opacity = cue.writing > 0 ? '1' : '0';
 
     const space = Math.max(0, width - 2 * (CUE_LABEL_MARGIN + LABEL_PADDING));
@@ -230,7 +278,7 @@ export function createBuildCueAnnotations(
     }
     const { dimensions, layout } = lastLabel;
     fallback.style.visibility = cue.writing === 1 ? 'visible' : 'hidden';
-    const { x, y } = positionBuildCueLabel(projected, dimensions, viewport);
+    const { x, y } = positionBuildCueLabel(anchor, dimensions, viewport, batch.kind === 'group');
     label.setAttribute('transform', `translate(${x} ${y})`);
     lettering.setAttribute('d', layout ? drawStrokeText(layout, cue.writing) : '');
   };

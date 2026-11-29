@@ -65,7 +65,7 @@ export function BuildScene(props: BuildSceneProps) {
         lastFrame.undersideView !== frame.undersideView ||
         lastFrame.installedIds !== frame.installedIds ||
         lastFrame.dimmedIds !== frame.dimmedIds ||
-        lastFrame.placement?.track !== frame.placement?.track ||
+        lastFrame.placement?.batch !== frame.placement?.batch ||
         lastFrame.placement?.progress !== frame.placement?.progress;
       if (needsDraw) workbench.draw(frame, width / height, state.zoom);
       if (
@@ -77,7 +77,7 @@ export function BuildScene(props: BuildSceneProps) {
       }
       if (
         needsDraw ||
-        lastFrame?.cue?.componentId !== frame.cue?.componentId ||
+        lastFrame?.cue?.batch !== frame.cue?.batch ||
         lastFrame?.cue?.ring !== frame.cue?.ring ||
         lastFrame?.cue?.writing !== frame.cue?.writing
       ) {
@@ -196,12 +196,7 @@ export function BuildScene(props: BuildSceneProps) {
         ))}
       </div>
       <svg ref={cues} className={styles.cues} data-workbench-cue="" aria-hidden="true">
-        <path
-          className={styles.cueRing}
-          data-workbench-cue-ring=""
-          pathLength={1}
-          strokeDasharray={1}
-        />
+        <g className={styles.cueRings} data-workbench-cue-rings="" />
         <g data-workbench-cue-label="">
           <rect className={styles.cueBackdrop} data-workbench-cue-backdrop="" rx={4} />
           <path

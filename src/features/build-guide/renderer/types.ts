@@ -5,6 +5,14 @@ import type {
   VerifiedProjectAssembly,
 } from '@/shared/domain';
 
+export type BuildPlacementBatch =
+  | { readonly kind: 'single'; readonly tracks: readonly [BuildGuideTrack] }
+  | {
+      readonly kind: 'group';
+      readonly label: string;
+      readonly tracks: readonly [BuildGuideTrack, BuildGuideTrack, ...BuildGuideTrack[]];
+    };
+
 export type BuildSceneFrame = {
   readonly stage: 'inventory' | 'highlight' | 'tilt' | 'assembly';
   readonly cameraBlend: number;
@@ -13,9 +21,9 @@ export type BuildSceneFrame = {
   readonly installedIds: ReadonlySet<ComponentId>;
   readonly dimmedIds: ReadonlySet<ComponentId>;
   readonly highlightedIds: ReadonlySet<ComponentId>;
-  readonly placement: { readonly track: BuildGuideTrack; readonly progress: number } | null;
+  readonly placement: { readonly batch: BuildPlacementBatch; readonly progress: number } | null;
   readonly cue: {
-    readonly componentId: ComponentId;
+    readonly batch: BuildPlacementBatch;
     readonly ring: number;
     readonly writing: number;
   } | null;

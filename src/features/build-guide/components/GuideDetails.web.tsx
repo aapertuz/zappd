@@ -1,11 +1,8 @@
-import type {
-  BuildGuide,
-  BuildGuideTrack,
-  ComponentId,
-  VerifiedProjectAssembly,
-} from '@/shared/domain';
+import type { BuildGuide, ComponentId, VerifiedProjectAssembly } from '@/shared/domain';
 
 import classes from './GuideWorkspace.module.css';
+import { formatBuildGroupLabel } from '../renderer/buildCueLettering';
+import type { BuildPlacementBatch } from '../renderer/types';
 
 type GuideStep = BuildGuide['steps'][number];
 type GuideText = GuideStep['title'];
@@ -187,7 +184,7 @@ export function GuideDetails({
   order,
   highlightedIds,
   activeSubstep,
-  activeTrack,
+  activeBatch,
   checked,
   canCheckParts,
   onCheck,
@@ -200,14 +197,22 @@ export function GuideDetails({
   readonly order: number;
   readonly highlightedIds: ReadonlySet<ComponentId>;
   readonly activeSubstep: number;
-  readonly activeTrack: BuildGuideTrack | undefined;
+  readonly activeBatch: BuildPlacementBatch | undefined;
   readonly checked: ReadonlySet<string>;
   readonly canCheckParts: boolean;
   readonly onCheck: (id: string, checked: boolean) => void;
   readonly onHover: (id: string | null) => void;
   readonly onSubstep: (index: number) => void;
 }) {
+  const activeTrack = activeBatch?.kind === 'single' ? activeBatch.tracks[0] : undefined;
   const activeName = assembly.nodes.find((node) => node.id === activeTrack?.componentId)?.name;
+  const groupReviewReasons = new Set(
+    activeBatch?.kind === 'group'
+      ? activeBatch.tracks.flatMap(({ clearance }) =>
+          clearance.kind === 'illustrative' ? [clearance.reason] : [],
+        )
+      : [],
+  );
   return (
     <>
       <p className={classes.meta}>
@@ -279,7 +284,18 @@ export function GuideDetails({
               ))}
             </aside>
           ) : null}
-          {activeTrack ? (
+          {activeBatch?.kind === 'group' ? (
+            <aside className={classes.warning}>
+              <h2>{formatBuildGroupLabel(activeBatch)}</h2>
+              <p>
+                The group motion is illustrative. The guide’s CAD checks cover individual
+                approaches.
+              </p>
+              {[...groupReviewReasons].map((reason) => (
+                <p key={reason}>{reason}</p>
+              ))}
+            </aside>
+          ) : activeTrack ? (
             <aside
               className={
                 activeTrack.clearance.kind === 'illustrative'

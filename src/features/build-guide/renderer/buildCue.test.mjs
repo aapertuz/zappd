@@ -4,11 +4,12 @@ import { test } from 'node:test';
 import { Box3, PerspectiveCamera, Vector3 } from 'three';
 
 import {
+  buildCueGeometry,
   buildCueRing,
   positionBuildCueLabel,
   projectBuildFootprint,
 } from './buildCueGeometry.web.ts';
-import { drawStrokeText, layoutStrokeText } from './buildCueLettering.ts';
+import { drawStrokeText, formatBuildGroupLabel, layoutStrokeText } from './buildCueLettering.ts';
 
 test('the ring encloses the projected part at a tilted camera angle in one closed stroke', () => {
   const camera = new PerspectiveCamera(34, 1.5, 0.01, 10);
@@ -95,4 +96,47 @@ test('published guide names with digits and punctuation can be written', () => {
     assert.ok(partial.length > 0);
     assert.ok(partial.length < drawStrokeText(layout, 1).length);
   }
+});
+
+test('eight pins get individual rings and one count label clear of the full pin envelope', () => {
+  const pins = Array.from({ length: 8 }, (_, index) => ({
+    left: 110 + (index % 4) * 18,
+    right: 120 + (index % 4) * 18,
+    top: 4 + Math.floor(index / 4) * 18,
+    bottom: 14 + Math.floor(index / 4) * 18,
+  }));
+  const { anchor, ringPaths } = buildCueGeometry(pins);
+  assert.deepEqual(anchor, { left: 110, right: 174, top: 4, bottom: 32 });
+  assert.equal(ringPaths.length, 8);
+  assert.ok(ringPaths[0].includes('Q 122.5 1.5'));
+  assert.ok(ringPaths[1].includes('Q 125.5 16.5'));
+  assert.equal(new Set(ringPaths).size, 8);
+
+  const label = formatBuildGroupLabel({
+    kind: 'group',
+    label: 'Frame standoff pins',
+    tracks: pins,
+  });
+  assert.equal(label, 'Frame standoff pins ×8');
+  const layout = layoutStrokeText(label, 110);
+  assert.ok(layout);
+  assert.ok(drawStrokeText(layout, 1).length > drawStrokeText(layout, 0.5).length);
+
+  const viewport = { width: 240, height: 180 };
+  const dimensions = { width: layout.width * 1.85 + 12, height: layout.height * 1.85 + 12 };
+  const { x, y } = positionBuildCueLabel(anchor, dimensions, viewport, true);
+  assert.ok(y > Math.max(...pins.map(({ bottom }) => bottom)));
+  assert.ok(y + dimensions.height <= viewport.height - 6);
+  assert.ok(x >= 6 && x + dimensions.width <= viewport.width - 6);
+});
+
+test('the group label can sit beside a cluster that fills the height of the viewport', () => {
+  const anchor = { left: 140, right: 180, top: 4, bottom: 206 };
+  const label = { width: 110, height: 29 };
+  const viewport = { width: 350, height: 210 };
+  const { x, y } = positionBuildCueLabel(anchor, label, viewport, true);
+
+  assert.ok(x >= 6);
+  assert.ok(x + label.width < anchor.left);
+  assert.ok(y > anchor.top && y + label.height < anchor.bottom);
 });

@@ -1,6 +1,6 @@
 import type { BuildGuide, BuildGuideTrack, ComponentId } from '@/shared/domain';
 
-import type { BuildSceneFrame } from '../renderer/types';
+import type { BuildPlacementBatch, BuildSceneFrame } from '../renderer/types';
 
 export const PARTS_SLUG = 'parts';
 
@@ -10,10 +10,17 @@ const READ_MS = 750;
 const TILT_MS = 700;
 const RETURN_MS = 800;
 const PICKUP_MS = RING_MS + WRITING_MS + READ_MS + TILT_MS;
+const GROUPED_FAMILY_IDS = new Set([
+  'motor-arms',
+  'frame-standoffs',
+  'brushless-motors',
+  'propellers',
+  'hub-covers',
+]);
 const EMPTY_IDS: ReadonlySet<ComponentId> = new Set();
 
 type TrackWindow = {
-  readonly track: BuildGuideTrack;
+  readonly batch: BuildPlacementBatch;
   readonly installedIds: ReadonlySet<ComponentId>;
   readonly startMs: number;
   readonly cueMs: number;
@@ -41,7 +48,44 @@ function smooth(value: number): number {
   return value * value * (3 - 2 * value);
 }
 
+type InventoryFamily = BuildGuide['inventory'][number];
+
+function groupPlacements(
+  tracks: readonly BuildGuideTrack[],
+  families: ReadonlyMap<ComponentId, InventoryFamily>,
+): readonly BuildPlacementBatch[] {
+  const runs: {
+    family: InventoryFamily | undefined;
+    tracks: [BuildGuideTrack, ...BuildGuideTrack[]];
+  }[] = [];
+  for (const track of tracks) {
+    const family = families.get(track.componentId);
+    const run = runs.at(-1);
+    const previous = run?.tracks.at(-1);
+    if (
+      family &&
+      run?.family === family &&
+      previous &&
+      track.startMs === previous.startMs + previous.durationMs
+    ) {
+      run.tracks.push(track);
+    } else {
+      runs.push({ family, tracks: [track] });
+    }
+  }
+  return runs.map(({ family, tracks: [first, second, ...rest] }) =>
+    family && second
+      ? { kind: 'group', label: family.label.text, tracks: [first, second, ...rest] }
+      : { kind: 'single', tracks: [first] },
+  );
+}
+
 export function createBuildTimeline(guide: BuildGuide): BuildTimeline {
+  const families = new Map<ComponentId, InventoryFamily>();
+  for (const family of guide.inventory) {
+    if (!GROUPED_FAMILY_IDS.has(family.id)) continue;
+    for (const id of family.componentIds) families.set(id, family);
+  }
   const builtIds = new Set<ComponentId>();
   const steps = new Map<string, TimelineStep>();
   for (const step of guide.steps) {
@@ -52,20 +96,24 @@ export function createBuildTimeline(guide: BuildGuide): BuildTimeline {
     for (const substep of step.substeps) {
       substepStartsMs.push(cursor + (windows.length ? RETURN_MS : 0));
       let previousTrackEnd = 0;
-      for (const track of substep.tracks) {
+      for (const batch of groupPlacements(substep.tracks, families)) {
         const startMs = cursor;
-        const cueMs = startMs + (windows.length ? RETURN_MS : 0) + track.startMs - previousTrackEnd;
+        const cueMs =
+          startMs + (windows.length ? RETURN_MS : 0) + batch.tracks[0].startMs - previousTrackEnd;
         const pickupMs = cueMs + PICKUP_MS;
-        const endMs = pickupMs + 2700 + track.durationMs;
-        windows.push({ track, installedIds: new Set(builtIds), startMs, cueMs, pickupMs, endMs });
-        builtIds.add(track.componentId);
-        previousTrackEnd = track.startMs + track.durationMs;
+        const endMs = pickupMs + 2700 + Math.max(...batch.tracks.map((track) => track.durationMs));
+        windows.push({ batch, installedIds: new Set(builtIds), startMs, cueMs, pickupMs, endMs });
+        for (const track of batch.tracks) builtIds.add(track.componentId);
+        const lastTrack = batch.tracks.at(-1) ?? batch.tracks[0];
+        previousTrackEnd = lastTrack.startMs + lastTrack.durationMs;
         cursor = endMs;
       }
     }
     steps.set(step.slug, {
       builtIds: previous,
-      highlightedIds: new Set(windows.map(({ track }) => track.componentId)),
+      highlightedIds: new Set(
+        windows.flatMap(({ batch }) => batch.tracks.map(({ componentId }) => componentId)),
+      ),
       windows,
       substepStartsMs,
       endMs: cursor,
@@ -162,15 +210,15 @@ export function sampleBuildTimeline(
       stage: elapsedMs >= window.pickupMs ? 'assembly' : tilt || returning ? 'tilt' : 'highlight',
       cameraBlend: Math.max(returning, tilt),
       cameraTravel,
-      undersideView: step.windows.some(({ track }) => track.insertionAxis[1] > 0.9),
+      undersideView: window.batch.tracks.some(({ insertionAxis }) => insertionAxis[1] > 0.9),
       installedIds: window.installedIds,
       highlightedIds: step.highlightedIds,
       dimmedIds: showLayers || playback.kind === 'complete' ? EMPTY_IDS : step.builtIds,
-      placement: { track: window.track, progress },
+      placement: { batch: window.batch, progress },
       cue:
         elapsedMs >= window.cueMs && elapsedMs < window.pickupMs
           ? {
-              componentId: window.track.componentId,
+              batch: window.batch,
               ring: reducedMotion ? 1 : unitInterval(cueTime / RING_MS),
               writing: reducedMotion ? 1 : unitInterval((cueTime - RING_MS) / WRITING_MS),
             }

@@ -145,6 +145,30 @@ function layerOpacity(part: BuildPart, multiplier: number) {
   }
 }
 
+type Carry = {
+  readonly pickup: THREE.Vector3;
+  readonly entry: THREE.Vector3;
+  readonly halfSize: THREE.Vector3;
+  readonly bottom: number;
+};
+
+function pathsCross(first: Carry, second: Carry): boolean {
+  const extents = first.halfSize.clone().add(second.halfSize);
+  const overlap = new THREE.Box3(
+    new THREE.Vector3(-extents.x, -1, -extents.z),
+    new THREE.Vector3(extents.x, 1, extents.z),
+  );
+  const from = first.pickup.clone().sub(second.pickup).setY(0);
+  const to = first.entry.clone().sub(second.entry).setY(0);
+  if (overlap.containsPoint(from) || overlap.containsPoint(to)) return true;
+  const delta = to.sub(from);
+  const hit = new THREE.Ray(from, delta.clone().normalize()).intersectBox(
+    overlap,
+    new THREE.Vector3(),
+  );
+  return hit !== null && from.distanceToSquared(hit) < delta.lengthSq();
+}
+
 export function applyBuildFrame(model: BuildModel, frame: BuildSceneFrame) {
   model.assembly.updateWorldMatrix(true, false);
   const assemblyMatrix = model.assembly.matrixWorld;
@@ -157,58 +181,86 @@ export function applyBuildFrame(model: BuildModel, frame: BuildSceneFrame) {
     if (part) installed.union(bounds.copy(part.bounds).applyMatrix4(assemblyMatrix));
   }
   const active = frame.placement;
-  const incoming = active && model.parts.get(active.track.componentId);
+  const incoming = (active?.batch.tracks ?? []).flatMap((track) => {
+    const part = model.parts.get(track.componentId);
+    if (!part) return [];
+    return [
+      {
+        part,
+        bounds: part.bounds.clone().applyMatrix4(assemblyMatrix),
+        offset: new THREE.Vector3(...track.insertionAxis)
+          .applyQuaternion(orientation)
+          .multiplyScalar(-track.approachMeters),
+      },
+    ];
+  });
   let support = installed.isEmpty() ? 0 : -installed.min.y;
-  if (incoming && active) {
-    const { track, progress } = active;
-    const destination = incoming.center.clone().applyMatrix4(assemblyMatrix);
-    const finalBounds = incoming.bounds.clone().applyMatrix4(assemblyMatrix);
-    const offset = new THREE.Vector3(...track.insertionAxis)
-      .applyQuaternion(orientation)
-      .multiplyScalar(-track.approachMeters);
-    if (installed.isEmpty()) support = -finalBounds.min.y;
-    const resting = Math.max(support, -finalBounds.min.y);
-    const underside = offset.y < -0.000001;
-    const elevated = Math.max(resting, -finalBounds.min.y - offset.y + (underside ? 0.002 : 0));
+  if (active && incoming.length > 0) {
+    const { progress } = active;
+    const incomingRest = Math.max(...incoming.map(({ bounds: finalBounds }) => -finalBounds.min.y));
+    if (installed.isEmpty()) support = incomingRest;
+    const resting = Math.max(support, incomingRest);
+    const elevated = Math.max(
+      resting,
+      ...incoming.map(
+        ({ bounds: finalBounds, offset }) =>
+          -finalBounds.min.y - offset.y + (offset.y < -0.000001 ? 0.002 : 0),
+      ),
+    );
     support = THREE.MathUtils.lerp(support, elevated, ease(progress, 0, 0.15));
     support = THREE.MathUtils.lerp(support, resting, ease(progress, 0.89, 1));
-    destination.y += elevated;
-    const aligned = destination.clone().add(offset);
-    const pickup = incoming.center
-      .clone()
-      .applyQuaternion(incoming.matRotation)
-      .add(incoming.matPosition);
-    const halfHeight = destination.y - elevated - finalBounds.min.y;
-    const transitHeight =
-      Math.max(
-        model.inventoryTop,
-        installed.isEmpty() ? 0 : installed.max.y + elevated,
-        aligned.y - halfHeight,
-      ) +
-      halfHeight +
-      0.012;
-    const lifted = pickup.clone();
-    lifted.y = Math.max(pickup.y, transitHeight);
-    const entry = aligned.clone();
-    if (underside && !installed.isEmpty()) {
-      entry.x = installed.min.x - (finalBounds.max.x - destination.x) - 0.012;
-    }
-    const aboveEntry = entry.clone();
-    aboveEntry.y = lifted.y;
-    const current = pickup.clone().lerp(lifted, ease(progress, 0, 0.15));
-    current.lerp(aboveEntry, ease(progress, 0.15, 0.55));
-    current.lerp(entry, ease(progress, 0.55, 0.65));
-    current.lerp(aligned, ease(progress, 0.65, 0.76));
-    current.lerp(destination, ease(progress, 0.76, 0.89));
-    current.y += (resting - elevated) * ease(progress, 0.89, 1);
-    incoming.object.quaternion.slerpQuaternions(
-      incoming.matRotation,
-      orientation,
-      ease(progress, 0.15, 0.52),
+
+    const carries: Carry[] = [];
+    const clearHeight = Math.max(
+      model.inventoryTop,
+      installed.isEmpty() ? 0 : installed.max.y + elevated,
     );
-    incoming.object.position
-      .copy(current)
-      .sub(incoming.center.clone().applyQuaternion(incoming.object.quaternion));
+    for (const { part, bounds: finalBounds, offset } of incoming) {
+      const destination = part.center.clone().applyMatrix4(assemblyMatrix);
+      destination.y += elevated;
+      const aligned = destination.clone().add(offset);
+      const pickup = part.center.clone().applyQuaternion(part.matRotation).add(part.matPosition);
+      const entry = aligned.clone();
+      if (offset.y < -0.000001 && !installed.isEmpty()) {
+        entry.x = installed.min.x - (finalBounds.max.x - destination.x) - 0.012;
+      }
+      const halfSize = finalBounds.getSize(new THREE.Vector3()).multiplyScalar(0.5);
+      halfSize.max(part.footprint.getSize(new THREE.Vector3()).multiplyScalar(0.5));
+      if (part.matRotation.angleTo(orientation) > 0.000001) {
+        halfSize.x = halfSize.z = Math.hypot(halfSize.x, halfSize.z);
+      }
+      const carry: Carry = {
+        pickup,
+        entry,
+        halfSize,
+        bottom: Math.max(clearHeight, aligned.y - halfSize.y) + 0.012,
+      };
+      let bottom = carry.bottom;
+      for (const other of carries) {
+        if (pathsCross(carry, other))
+          bottom = Math.max(bottom, other.bottom + other.halfSize.y * 2 + 0.002);
+      }
+      carries.push({ ...carry, bottom });
+
+      const lifted = pickup.clone();
+      lifted.y = Math.max(pickup.y, bottom + halfSize.y);
+      const aboveEntry = entry.clone();
+      aboveEntry.y = lifted.y;
+      const current = pickup.clone().lerp(lifted, ease(progress, 0, 0.15));
+      current.lerp(aboveEntry, ease(progress, 0.15, 0.55));
+      current.lerp(entry, ease(progress, 0.55, 0.65));
+      current.lerp(aligned, ease(progress, 0.65, 0.76));
+      current.lerp(destination, ease(progress, 0.76, 0.89));
+      current.y += (resting - elevated) * ease(progress, 0.89, 1);
+      part.object.quaternion.slerpQuaternions(
+        part.matRotation,
+        orientation,
+        ease(progress, 0.15, 0.52),
+      );
+      part.object.position
+        .copy(current)
+        .sub(part.center.clone().applyQuaternion(part.object.quaternion));
+    }
   }
 
   for (const [id, part] of model.parts) {
@@ -216,7 +268,7 @@ export function applyBuildFrame(model: BuildModel, frame: BuildSceneFrame) {
       part.object.position.copy(origin);
       part.object.position.y += support;
       part.object.quaternion.copy(orientation);
-    } else if (part !== incoming) {
+    } else if (!incoming.some((placement) => placement.part === part)) {
       part.object.position.copy(part.matPosition);
       part.object.quaternion.copy(part.matRotation);
     }

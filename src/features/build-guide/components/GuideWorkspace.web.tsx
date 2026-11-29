@@ -394,7 +394,7 @@ export function GuideWorkspace({ bundle, guide }: WorkspaceProps) {
               order={stepIndex + 2}
               highlightedIds={frame.highlightedIds}
               activeSubstep={activeSubstep}
-              activeTrack={frame.placement?.track}
+              activeBatch={frame.placement?.batch}
               checked={guideProgress.checkedParts}
               canCheckParts={guideProgress.canCheckParts}
               onCheck={guideProgress.checkPart}
