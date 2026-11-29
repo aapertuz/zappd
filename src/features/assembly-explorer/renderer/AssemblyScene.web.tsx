@@ -1807,6 +1807,7 @@ export function AssemblyScene({
             <summary className={classes.inspectionSummary}>Follower circuit</summary>
             <FollowerCircuitControls
               circuit={followerCircuit}
+              nodes={assembly.nodes}
               selectedComponentId={state.selectedComponentId}
               onSelectComponent={(componentId) => {
                 exitPartFocus();
@@ -1819,6 +1820,11 @@ export function AssemblyScene({
               </a>
               <a className={classes.inspectionLink} href={followerCircuit.buildGuide.url}>
                 Pinned build guide
+              </a>
+              <a
+                className={classes.inspectionLink}
+                href={followerCircuit.proposedLayout.controllerReferenceUrl}>
+                Waveshare adapter reference
               </a>
             </div>
           </details>

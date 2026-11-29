@@ -56,6 +56,12 @@ const circuitLocationSchema = z.strictObject({
   urdfJoint: z.string().min(1),
   driveHornComponentId: z.custom<ComponentId>(isComponentId),
   motorCaseComponentId: z.custom<ComponentId>(isComponentId),
+  incomingCableComponentId: z.custom<ComponentId>(isComponentId),
+});
+
+const circuitSideComponentsSchema = z.strictObject({
+  left: z.custom<ComponentId>(isComponentId),
+  right: z.custom<ComponentId>(isComponentId),
 });
 
 const followerCircuitSchema = z.strictObject({
@@ -63,9 +69,10 @@ const followerCircuitSchema = z.strictObject({
   buildGuide: circuitSourceSchema,
   servoModel: z.string().min(1),
   nominalServoVoltageV: z.number().positive(),
-  controllerArmIds: z.strictObject({
-    left: z.custom<ComponentId>(isComponentId),
-    right: z.custom<ComponentId>(isComponentId),
+  controllerArmIds: circuitSideComponentsSchema,
+  proposedLayout: z.strictObject({
+    controllerComponentIds: circuitSideComponentsSchema,
+    controllerReferenceUrl: z.url().startsWith('https://'),
   }),
   servos: z
     .array(

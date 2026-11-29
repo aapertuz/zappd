@@ -22,11 +22,17 @@ export function getFollowerCircuitSelection(
   componentId: ComponentId | null,
 ): FollowerCircuitSelection | undefined {
   for (const side of FOLLOWER_CONTROLLERS) {
-    if (circuit.controllerArmIds[side] === componentId) return { kind: 'controller', side };
+    if (
+      circuit.proposedLayout.controllerComponentIds[side] === componentId ||
+      circuit.controllerArmIds[side] === componentId
+    ) {
+      return { kind: 'controller', side };
+    }
     const servo = circuit.servos.find(
       (entry) =>
         entry[side].driveHornComponentId === componentId ||
-        entry[side].motorCaseComponentId === componentId,
+        entry[side].motorCaseComponentId === componentId ||
+        entry[side].incomingCableComponentId === componentId,
     );
     if (servo !== undefined) return { kind: 'servo', side, servo };
   }
@@ -43,11 +49,20 @@ export function getFollowerCircuitHighlightIds(
   const { side } = selection;
   const servos = selection.kind === 'controller' ? circuit.servos : [selection.servo];
   const cadLocations = new Set(
-    servos.flatMap(({ [side]: { driveHornComponentId, motorCaseComponentId } }) => [
-      driveHornComponentId,
-      motorCaseComponentId,
-    ]),
+    servos.flatMap(
+      ({ [side]: { driveHornComponentId, motorCaseComponentId, incomingCableComponentId } }) => [
+        driveHornComponentId,
+        motorCaseComponentId,
+        incomingCableComponentId,
+      ],
+    ),
   );
+  if (selection.kind === 'controller') {
+    cadLocations.add(circuit.proposedLayout.controllerComponentIds[side]);
+  } else {
+    const nextServo = circuit.servos[selection.servo.busId];
+    if (nextServo !== undefined) cadLocations.add(nextServo[side].incomingCableComponentId);
+  }
   return new Set(
     assembly.nodes
       .filter(({ geometry, id }) => geometry?.kind === 'available' && cadLocations.has(id))

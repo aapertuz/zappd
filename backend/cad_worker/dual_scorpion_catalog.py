@@ -13,6 +13,7 @@ from typing import Any
 from xml.etree import ElementTree
 
 from ingest_upstream_catalog import center_and_write_step, exact_bounds_mm
+from dual_scorpion_electronics import apply_follower_electronics, prepare_controller_fixtures
 from OCP.BRepCheck import BRepCheck_Analyzer
 from OCP.IFSelect import IFSelect_RetDone
 from OCP.STEPControl import STEPControl_Reader
@@ -455,7 +456,8 @@ def _build_catalog_from_archive(
             "semantics": "source_inspection",
             "archetypeId": ARCHETYPE_ID,
             "title": "Dual Scorpion source CAD inspection",
-            "summary": "Pinned Dual Scorpion follower STEP parts organized by URDF link. Geometry is imported from source CAD; engineering validation and assembly instructions are not established.",
+            "commercialName": "Dual Scorpion",
+            "summary": "Pinned Dual Scorpion follower STEP parts organized by URDF link, with a proposed electronics layout. Engineering validation and assembly instructions are not established.",
             "keywords": ["dual scorpion", "dual_scorpion", "bimanual robot", "bimanual", "dual arm", "scorpion"],
             "rootNodeId": ROOT_ID,
             "followerCircuit": follower_circuit,
@@ -477,6 +479,12 @@ def _build_catalog_from_archive(
                 "maximumAcceptedErrorMm": MAX_URDF_ALIGNMENT_ERROR_MM,
             },
         }
+        catalog = apply_follower_electronics(catalog, cache_dir)
+        fixture_hashes.update({
+            node["stepFixtureName"]: node["expectedStepSha256"]
+            for node in catalog["nodes"]
+            if node["origin"] == "procedural_harness"
+        })
         return catalog, fixture_hashes
     finally:
         archive.close()
@@ -572,7 +580,7 @@ def prepare_pinned_source(
         source_files = {
             node["specifications"]["sourceOccurrencePath"]: node
             for node in catalog["nodes"]
-            if node["level"] == "component"
+            if node["level"] == "component" and node["origin"] == "open_step_catalog"
         }
         archived_parts = {
             member[len(prefix):]: member
@@ -633,8 +641,9 @@ def prepare_pinned_source(
 
     for node in catalog["nodes"]:
         fixture_name = node["stepFixtureName"]
-        if fixture_name is not None:
+        if fixture_name in fixture_hashes:
             node["expectedStepSha256"] = fixture_hashes[fixture_name]
+    prepare_controller_fixtures(catalog, cache_dir)
     return catalog
 
 
@@ -655,6 +664,9 @@ def main() -> int:
     parser.add_argument("--cache-dir", default=str(REPO_ROOT / "backend" / "data" / "open_step_cache"))
     args = parser.parse_args()
     catalog, _ = _build_catalog_from_archive(Path(args.archive), Path(args.cache_dir))
+    if Path(args.catalog_out).resolve() == CATALOG_PATH:
+        fields = json.loads(CATALOG_PATH.read_text(encoding="utf-8")).keys()
+        catalog = {field: catalog[field] for field in fields}
     catalog_path = Path(args.catalog_out)
     catalog_path.parent.mkdir(parents=True, exist_ok=True)
     catalog_path.write_text(json.dumps(catalog, indent=2) + "\n", encoding="utf-8")

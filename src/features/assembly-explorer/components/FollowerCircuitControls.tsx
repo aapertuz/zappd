@@ -1,6 +1,6 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
-import { type ComponentId } from '@/shared/domain/assembly';
+import { type AssemblyNode, type ComponentId } from '@/shared/domain/assembly';
 import { type FollowerCircuit } from '@/shared/domain/catalog';
 
 import {
@@ -12,17 +12,26 @@ const ARM_NAME = { left: 'Left', right: 'Right' };
 
 type FollowerCircuitControlsProps = {
   readonly circuit: FollowerCircuit;
+  readonly nodes: readonly AssemblyNode[];
   readonly selectedComponentId: ComponentId | null;
   readonly onSelectComponent: (id: ComponentId | null) => void;
 };
 
 export function FollowerCircuitControls({
   circuit,
+  nodes,
   selectedComponentId,
   onSelectComponent,
 }: FollowerCircuitControlsProps) {
   const selection = getFollowerCircuitSelection(circuit, selectedComponentId);
   const side = selection?.side ?? 'left';
+  const controllerId = (controller: (typeof FOLLOWER_CONTROLLERS)[number]) => {
+    const boardId = circuit.proposedLayout.controllerComponentIds[controller];
+    return nodes.some(({ id, geometry }) => id === boardId && geometry?.kind === 'available')
+      ? boardId
+      : circuit.controllerArmIds[controller];
+  };
+  const hasProposedLayout = controllerId(side) !== circuit.controllerArmIds[side];
 
   return (
     <View style={styles.panel}>
@@ -39,7 +48,7 @@ export function FollowerCircuitControls({
               selected: selection?.kind === 'controller' && selection.side === controller,
             }}
             style={[styles.button, side === controller && styles.activeController]}
-            onPress={() => onSelectComponent(circuit.controllerArmIds[controller])}>
+            onPress={() => onSelectComponent(controllerId(controller))}>
             <Text style={styles.buttonText}>{ARM_NAME[controller]} controller</Text>
           </Pressable>
         ))}
@@ -66,7 +75,8 @@ export function FollowerCircuitControls({
       </View>
       {selection?.kind === 'servo' ? (
         <Text style={styles.description}>
-          URDF joint {selection.servo[side].urdfJoint} · highlighted at the drive horn
+          URDF joint {selection.servo[side].urdfJoint} ·{' '}
+          {hasProposedLayout ? 'drive horn and adjacent bus cables' : 'drive horn'}
         </Text>
       ) : null}
       {selection !== undefined ? (
@@ -75,8 +85,9 @@ export function FollowerCircuitControls({
         </Pressable>
       ) : null}
       <Text style={styles.description}>
-        Controller and wiring CAD are unavailable. Servo IDs are addresses. Cable order and
-        controller ratings are undocumented here.
+        {hasProposedLayout
+          ? 'Proposed controller placement and cable paths. Red is servo power, black is ground, and gold is TTL data. Actual hardware, routing, supply, and current capacity are unverified.'
+          : 'This cached model shows servo locations and addresses. Controller boards and cables are available in the current model.'}
       </Text>
     </View>
   );

@@ -8,7 +8,7 @@ import {
 } from '../model/dualScorpionFollowerCircuit.ts';
 import { computeCircuitComponentIds } from '../model/explorerState.ts';
 
-const priorExport = JSON.parse(
+const measuredExport = JSON.parse(
   readFileSync(
     new URL(
       '../../../../backend/orchestrator/tests/fixtures/dual-scorpion-pipeline-result.json',
@@ -17,6 +17,11 @@ const priorExport = JSON.parse(
     'utf8',
   ),
 );
+const priorExport = {
+  ...measuredExport,
+  nodes: measuredExport.nodes.filter((node) => node.provenance.origin === 'open_step_catalog'),
+  relationships: [],
+};
 
 it('highlights each controller’s 8 joint locations in existing inspection exports', () => {
   assert.equal(priorExport.verificationStatus, 'unverified');
@@ -69,4 +74,38 @@ it('resolves each gripper separately and highlights its real mounting location',
   assert.equal(getDualScorpionFollowerCircuit('poppy_humanoid_v1'), undefined);
   assert.equal(computeCircuitComponentIds(priorExport, 'dual_scorpion_part_base').size, 0);
   assert.equal(computeCircuitComponentIds(priorExport, null).size, 0);
+});
+
+it('selects the modeled board and cable runs by their stable IDs', () => {
+  const assembly = measuredExport;
+  const circuit = getDualScorpionFollowerCircuit(assembly.archetypeId);
+  assert.ok(circuit);
+  for (const side of ['left', 'right']) {
+    const board = circuit.proposedLayout.controllerComponentIds[side];
+    const wiring = circuit.servos.map((servo) => servo[side].incomingCableComponentId);
+    const oppositeSide = side === 'left' ? 'right' : 'left';
+    assert.deepEqual(getFollowerCircuitSelection(circuit, board), { kind: 'controller', side });
+    const highlightedBus = computeCircuitComponentIds(assembly, board);
+    assert.ok(highlightedBus.has(board));
+    assert.ok(wiring.every((id) => highlightedBus.has(id)));
+    assert.ok(!highlightedBus.has(circuit.proposedLayout.controllerComponentIds[oppositeSide]));
+    assert.ok(
+      circuit.servos.every(
+        (servo) => !highlightedBus.has(servo[oppositeSide].incomingCableComponentId),
+      ),
+    );
+
+    const elbow = circuit.servos[3];
+    const cable = elbow[side].incomingCableComponentId;
+    assert.deepEqual(getFollowerCircuitSelection(circuit, cable), {
+      kind: 'servo',
+      side,
+      servo: elbow,
+    });
+    const highlightedServo = computeCircuitComponentIds(assembly, cable);
+    assert.ok(highlightedServo.has(cable));
+    assert.ok(highlightedServo.has(elbow[side].driveHornComponentId));
+    assert.ok(highlightedServo.has(circuit.servos[4][side].incomingCableComponentId));
+    assert.ok(!highlightedServo.has(board));
+  }
 });

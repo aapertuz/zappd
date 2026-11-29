@@ -139,6 +139,7 @@ export function NativeAssemblyScene({
             </Text>
             <FollowerCircuitControls
               circuit={followerCircuit}
+              nodes={assembly.nodes}
               selectedComponentId={state.selectedComponentId}
               onSelectComponent={(componentId) => {
                 onExitPartFocus();

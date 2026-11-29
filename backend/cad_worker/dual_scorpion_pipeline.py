@@ -4,8 +4,10 @@ import json
 from pathlib import Path
 from typing import Any
 
+from dual_scorpion_electronics import ELECTRICAL_LIMITS
 from geometry_pipeline import run_cad_pipeline
 from poppy_interference import analyze
+from validation_checks import electrical_failures
 
 
 def run_dual_scorpion_pipeline(
@@ -40,7 +42,12 @@ def run_dual_scorpion_pipeline(
         if source_node["geometry"]["kind"] == "unavailable":
             node["provenance"]["stepSha256"] = source_node["specifications"]["sourceSha256"]
 
-    interference = analyze(spec, cache_dir)
+    interference_path = output_dir / "interference.json"
+    try:
+        previous_interference = json.loads(interference_path.read_text())
+    except (FileNotFoundError, json.JSONDecodeError):
+        previous_interference = None
+    interference = analyze(spec, cache_dir, previous_report=previous_interference)
     validation = result["validation"]
     validation["interferenceCheck"] = "partial"
     validation["interferenceCount"] = interference["intersectionCount"]
@@ -54,7 +61,16 @@ def run_dual_scorpion_pipeline(
         validation["failures"].append(
             "Source interference report contains overlaps or unresolved pairs"
         )
-    (output_dir / "interference.json").write_text(json.dumps(interference, indent=2))
+    interference_path.write_text(json.dumps(interference, indent=2))
+
+    has_proposed_layout = "proposedLayout" in spec.get("followerCircuit", {})
+    if has_proposed_layout:
+        electrical = [*electrical_failures(spec["nodes"], spec["relationships"]), *ELECTRICAL_LIMITS]
+        validation["connectivityValid"] = False
+        validation["electricalValid"] = False
+        validation["electricalFailures"] = electrical
+        validation["failures"].append("Proposed controller attachment and servo connector fit are unverified.")
+        validation["failures"].extend(electrical)
 
     unavailable_ids = sorted(
         node["id"] for node in spec["nodes"] if node["geometry"]["kind"] == "unavailable"
@@ -94,8 +110,9 @@ def run_dual_scorpion_pipeline(
     result["verificationStatus"] = "unverified"
     validation["valid"] = False
     validation["sourceInspection"] = True
+    scope = "Source CAD inspection with proposed electronics" if has_proposed_layout else "Source CAD inspection"
     validation["failures"].append(
-        "Source CAD inspection only; engineering validation and assembly instructions are not established"
+        f"{scope}. Engineering validation and assembly instructions are not established."
     )
     (output_dir / "pipeline_result.json").write_text(json.dumps(result, indent=2))
     return result

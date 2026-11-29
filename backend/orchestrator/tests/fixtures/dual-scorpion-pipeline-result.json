@@ -31,7 +31,7 @@
         "spdxLicense": "Apache-2.0",
         "sourceUrl": "https://raw.githubusercontent.com/momoiorg-repository/dual_scorpion/cc5b46ca9611ea5568b017bc5bff9f01945d25a3/dual_scorpion_Full_urdf/urdf/scorpion.urdf",
         "sourceName": "Momoi Open Source Organization, Dual Scorpion at cc5b46ca9611ea5568b017bc5bff9f01945d25a3",
-        "stepSha256": "7148c6581880761d0cdaadc1e0d7470084c9ef359aa93f6abe2d00993c70719b"
+        "stepSha256": "d9a07a9de894afa2587e888f5a309e5222cf63c01b787486ed28416831defdfc"
       },
       "glbNodeName": "dual_scorpion_assembly",
       "usdzPrimPath": "/World/dual_scorpion_assembly"
@@ -65,7 +65,7 @@
         "spdxLicense": "Apache-2.0",
         "sourceUrl": "https://raw.githubusercontent.com/momoiorg-repository/dual_scorpion/cc5b46ca9611ea5568b017bc5bff9f01945d25a3/dual_scorpion_Full_urdf/urdf/scorpion.urdf",
         "sourceName": "Momoi Open Source Organization, Dual Scorpion at cc5b46ca9611ea5568b017bc5bff9f01945d25a3",
-        "stepSha256": "7148c6581880761d0cdaadc1e0d7470084c9ef359aa93f6abe2d00993c70719b"
+        "stepSha256": "d9a07a9de894afa2587e888f5a309e5222cf63c01b787486ed28416831defdfc"
       },
       "glbNodeName": "dual_scorpion_right_arm",
       "usdzPrimPath": "/World/dual_scorpion_assembly/dual_scorpion_right_arm"
@@ -99,7 +99,7 @@
         "spdxLicense": "Apache-2.0",
         "sourceUrl": "https://raw.githubusercontent.com/momoiorg-repository/dual_scorpion/cc5b46ca9611ea5568b017bc5bff9f01945d25a3/dual_scorpion_Full_urdf/urdf/scorpion.urdf",
         "sourceName": "Momoi Open Source Organization, Dual Scorpion at cc5b46ca9611ea5568b017bc5bff9f01945d25a3",
-        "stepSha256": "7148c6581880761d0cdaadc1e0d7470084c9ef359aa93f6abe2d00993c70719b"
+        "stepSha256": "d9a07a9de894afa2587e888f5a309e5222cf63c01b787486ed28416831defdfc"
       },
       "glbNodeName": "dual_scorpion_left_arm",
       "usdzPrimPath": "/World/dual_scorpion_assembly/dual_scorpion_left_arm"
@@ -133,7 +133,7 @@
         "spdxLicense": "Apache-2.0",
         "sourceUrl": "https://raw.githubusercontent.com/momoiorg-repository/dual_scorpion/cc5b46ca9611ea5568b017bc5bff9f01945d25a3/dual_scorpion_Full_urdf/urdf/scorpion.urdf",
         "sourceName": "Momoi Open Source Organization, Dual Scorpion at cc5b46ca9611ea5568b017bc5bff9f01945d25a3",
-        "stepSha256": "7148c6581880761d0cdaadc1e0d7470084c9ef359aa93f6abe2d00993c70719b"
+        "stepSha256": "d9a07a9de894afa2587e888f5a309e5222cf63c01b787486ed28416831defdfc"
       },
       "glbNodeName": "dual_scorpion_base_link",
       "usdzPrimPath": "/World/dual_scorpion_assembly/dual_scorpion_base_link"
@@ -167,7 +167,7 @@
         "spdxLicense": "Apache-2.0",
         "sourceUrl": "https://raw.githubusercontent.com/momoiorg-repository/dual_scorpion/cc5b46ca9611ea5568b017bc5bff9f01945d25a3/dual_scorpion_Full_urdf/urdf/scorpion.urdf",
         "sourceName": "Momoi Open Source Organization, Dual Scorpion at cc5b46ca9611ea5568b017bc5bff9f01945d25a3",
-        "stepSha256": "7148c6581880761d0cdaadc1e0d7470084c9ef359aa93f6abe2d00993c70719b"
+        "stepSha256": "d9a07a9de894afa2587e888f5a309e5222cf63c01b787486ed28416831defdfc"
       },
       "glbNodeName": "dual_scorpion_l_link_1",
       "usdzPrimPath": "/World/dual_scorpion_assembly/dual_scorpion_left_arm/dual_scorpion_l_link_1"
@@ -201,7 +201,7 @@
         "spdxLicense": "Apache-2.0",
         "sourceUrl": "https://raw.githubusercontent.com/momoiorg-repository/dual_scorpion/cc5b46ca9611ea5568b017bc5bff9f01945d25a3/dual_scorpion_Full_urdf/urdf/scorpion.urdf",
         "sourceName": "Momoi Open Source Organization, Dual Scorpion at cc5b46ca9611ea5568b017bc5bff9f01945d25a3",
-        "stepSha256": "7148c6581880761d0cdaadc1e0d7470084c9ef359aa93f6abe2d00993c70719b"
+        "stepSha256": "d9a07a9de894afa2587e888f5a309e5222cf63c01b787486ed28416831defdfc"
       },
       "glbNodeName": "dual_scorpion_l_link_2",
       "usdzPrimPath": "/World/dual_scorpion_assembly/dual_scorpion_left_arm/dual_scorpion_l_link_2"
@@ -235,7 +235,7 @@
         "spdxLicense": "Apache-2.0",
         "sourceUrl": "https://raw.githubusercontent.com/momoiorg-repository/dual_scorpion/cc5b46ca9611ea5568b017bc5bff9f01945d25a3/dual_scorpion_Full_urdf/urdf/scorpion.urdf",
         "sourceName": "Momoi Open Source Organization, Dual Scorpion at cc5b46ca9611ea5568b017bc5bff9f01945d25a3",
-        "stepSha256": "7148c6581880761d0cdaadc1e0d7470084c9ef359aa93f6abe2d00993c70719b"
+        "stepSha256": "d9a07a9de894afa2587e888f5a309e5222cf63c01b787486ed28416831defdfc"
       },
       "glbNodeName": "dual_scorpion_l_link_3",
       "usdzPrimPath": "/World/dual_scorpion_assembly/dual_scorpion_left_arm/dual_scorpion_l_link_3"
@@ -269,7 +269,7 @@
         "spdxLicense": "Apache-2.0",
         "sourceUrl": "https://raw.githubusercontent.com/momoiorg-repository/dual_scorpion/cc5b46ca9611ea5568b017bc5bff9f01945d25a3/dual_scorpion_Full_urdf/urdf/scorpion.urdf",
         "sourceName": "Momoi Open Source Organization, Dual Scorpion at cc5b46ca9611ea5568b017bc5bff9f01945d25a3",
-        "stepSha256": "7148c6581880761d0cdaadc1e0d7470084c9ef359aa93f6abe2d00993c70719b"
+        "stepSha256": "d9a07a9de894afa2587e888f5a309e5222cf63c01b787486ed28416831defdfc"
       },
       "glbNodeName": "dual_scorpion_l_link_4",
       "usdzPrimPath": "/World/dual_scorpion_assembly/dual_scorpion_left_arm/dual_scorpion_l_link_4"
@@ -303,7 +303,7 @@
         "spdxLicense": "Apache-2.0",
         "sourceUrl": "https://raw.githubusercontent.com/momoiorg-repository/dual_scorpion/cc5b46ca9611ea5568b017bc5bff9f01945d25a3/dual_scorpion_Full_urdf/urdf/scorpion.urdf",
         "sourceName": "Momoi Open Source Organization, Dual Scorpion at cc5b46ca9611ea5568b017bc5bff9f01945d25a3",
-        "stepSha256": "7148c6581880761d0cdaadc1e0d7470084c9ef359aa93f6abe2d00993c70719b"
+        "stepSha256": "d9a07a9de894afa2587e888f5a309e5222cf63c01b787486ed28416831defdfc"
       },
       "glbNodeName": "dual_scorpion_l_link_5",
       "usdzPrimPath": "/World/dual_scorpion_assembly/dual_scorpion_left_arm/dual_scorpion_l_link_5"
@@ -337,7 +337,7 @@
         "spdxLicense": "Apache-2.0",
         "sourceUrl": "https://raw.githubusercontent.com/momoiorg-repository/dual_scorpion/cc5b46ca9611ea5568b017bc5bff9f01945d25a3/dual_scorpion_Full_urdf/urdf/scorpion.urdf",
         "sourceName": "Momoi Open Source Organization, Dual Scorpion at cc5b46ca9611ea5568b017bc5bff9f01945d25a3",
-        "stepSha256": "7148c6581880761d0cdaadc1e0d7470084c9ef359aa93f6abe2d00993c70719b"
+        "stepSha256": "d9a07a9de894afa2587e888f5a309e5222cf63c01b787486ed28416831defdfc"
       },
       "glbNodeName": "dual_scorpion_l_link_6",
       "usdzPrimPath": "/World/dual_scorpion_assembly/dual_scorpion_left_arm/dual_scorpion_l_link_6"
@@ -371,7 +371,7 @@
         "spdxLicense": "Apache-2.0",
         "sourceUrl": "https://raw.githubusercontent.com/momoiorg-repository/dual_scorpion/cc5b46ca9611ea5568b017bc5bff9f01945d25a3/dual_scorpion_Full_urdf/urdf/scorpion.urdf",
         "sourceName": "Momoi Open Source Organization, Dual Scorpion at cc5b46ca9611ea5568b017bc5bff9f01945d25a3",
-        "stepSha256": "7148c6581880761d0cdaadc1e0d7470084c9ef359aa93f6abe2d00993c70719b"
+        "stepSha256": "d9a07a9de894afa2587e888f5a309e5222cf63c01b787486ed28416831defdfc"
       },
       "glbNodeName": "dual_scorpion_l_link_7",
       "usdzPrimPath": "/World/dual_scorpion_assembly/dual_scorpion_left_arm/dual_scorpion_l_link_7"
@@ -405,7 +405,7 @@
         "spdxLicense": "Apache-2.0",
         "sourceUrl": "https://raw.githubusercontent.com/momoiorg-repository/dual_scorpion/cc5b46ca9611ea5568b017bc5bff9f01945d25a3/dual_scorpion_Full_urdf/urdf/scorpion.urdf",
         "sourceName": "Momoi Open Source Organization, Dual Scorpion at cc5b46ca9611ea5568b017bc5bff9f01945d25a3",
-        "stepSha256": "7148c6581880761d0cdaadc1e0d7470084c9ef359aa93f6abe2d00993c70719b"
+        "stepSha256": "d9a07a9de894afa2587e888f5a309e5222cf63c01b787486ed28416831defdfc"
       },
       "glbNodeName": "dual_scorpion_l_link_8",
       "usdzPrimPath": "/World/dual_scorpion_assembly/dual_scorpion_left_arm/dual_scorpion_l_link_8"
@@ -439,7 +439,7 @@
         "spdxLicense": "Apache-2.0",
         "sourceUrl": "https://raw.githubusercontent.com/momoiorg-repository/dual_scorpion/cc5b46ca9611ea5568b017bc5bff9f01945d25a3/dual_scorpion_Full_urdf/urdf/scorpion.urdf",
         "sourceName": "Momoi Open Source Organization, Dual Scorpion at cc5b46ca9611ea5568b017bc5bff9f01945d25a3",
-        "stepSha256": "7148c6581880761d0cdaadc1e0d7470084c9ef359aa93f6abe2d00993c70719b"
+        "stepSha256": "d9a07a9de894afa2587e888f5a309e5222cf63c01b787486ed28416831defdfc"
       },
       "glbNodeName": "dual_scorpion_r_link_1",
       "usdzPrimPath": "/World/dual_scorpion_assembly/dual_scorpion_right_arm/dual_scorpion_r_link_1"
@@ -473,7 +473,7 @@
         "spdxLicense": "Apache-2.0",
         "sourceUrl": "https://raw.githubusercontent.com/momoiorg-repository/dual_scorpion/cc5b46ca9611ea5568b017bc5bff9f01945d25a3/dual_scorpion_Full_urdf/urdf/scorpion.urdf",
         "sourceName": "Momoi Open Source Organization, Dual Scorpion at cc5b46ca9611ea5568b017bc5bff9f01945d25a3",
-        "stepSha256": "7148c6581880761d0cdaadc1e0d7470084c9ef359aa93f6abe2d00993c70719b"
+        "stepSha256": "d9a07a9de894afa2587e888f5a309e5222cf63c01b787486ed28416831defdfc"
       },
       "glbNodeName": "dual_scorpion_r_link_2",
       "usdzPrimPath": "/World/dual_scorpion_assembly/dual_scorpion_right_arm/dual_scorpion_r_link_2"
@@ -507,7 +507,7 @@
         "spdxLicense": "Apache-2.0",
         "sourceUrl": "https://raw.githubusercontent.com/momoiorg-repository/dual_scorpion/cc5b46ca9611ea5568b017bc5bff9f01945d25a3/dual_scorpion_Full_urdf/urdf/scorpion.urdf",
         "sourceName": "Momoi Open Source Organization, Dual Scorpion at cc5b46ca9611ea5568b017bc5bff9f01945d25a3",
-        "stepSha256": "7148c6581880761d0cdaadc1e0d7470084c9ef359aa93f6abe2d00993c70719b"
+        "stepSha256": "d9a07a9de894afa2587e888f5a309e5222cf63c01b787486ed28416831defdfc"
       },
       "glbNodeName": "dual_scorpion_r_link_3",
       "usdzPrimPath": "/World/dual_scorpion_assembly/dual_scorpion_right_arm/dual_scorpion_r_link_3"
@@ -541,7 +541,7 @@
         "spdxLicense": "Apache-2.0",
         "sourceUrl": "https://raw.githubusercontent.com/momoiorg-repository/dual_scorpion/cc5b46ca9611ea5568b017bc5bff9f01945d25a3/dual_scorpion_Full_urdf/urdf/scorpion.urdf",
         "sourceName": "Momoi Open Source Organization, Dual Scorpion at cc5b46ca9611ea5568b017bc5bff9f01945d25a3",
-        "stepSha256": "7148c6581880761d0cdaadc1e0d7470084c9ef359aa93f6abe2d00993c70719b"
+        "stepSha256": "d9a07a9de894afa2587e888f5a309e5222cf63c01b787486ed28416831defdfc"
       },
       "glbNodeName": "dual_scorpion_r_link_4",
       "usdzPrimPath": "/World/dual_scorpion_assembly/dual_scorpion_right_arm/dual_scorpion_r_link_4"
@@ -575,7 +575,7 @@
         "spdxLicense": "Apache-2.0",
         "sourceUrl": "https://raw.githubusercontent.com/momoiorg-repository/dual_scorpion/cc5b46ca9611ea5568b017bc5bff9f01945d25a3/dual_scorpion_Full_urdf/urdf/scorpion.urdf",
         "sourceName": "Momoi Open Source Organization, Dual Scorpion at cc5b46ca9611ea5568b017bc5bff9f01945d25a3",
-        "stepSha256": "7148c6581880761d0cdaadc1e0d7470084c9ef359aa93f6abe2d00993c70719b"
+        "stepSha256": "d9a07a9de894afa2587e888f5a309e5222cf63c01b787486ed28416831defdfc"
       },
       "glbNodeName": "dual_scorpion_r_link_5",
       "usdzPrimPath": "/World/dual_scorpion_assembly/dual_scorpion_right_arm/dual_scorpion_r_link_5"
@@ -609,7 +609,7 @@
         "spdxLicense": "Apache-2.0",
         "sourceUrl": "https://raw.githubusercontent.com/momoiorg-repository/dual_scorpion/cc5b46ca9611ea5568b017bc5bff9f01945d25a3/dual_scorpion_Full_urdf/urdf/scorpion.urdf",
         "sourceName": "Momoi Open Source Organization, Dual Scorpion at cc5b46ca9611ea5568b017bc5bff9f01945d25a3",
-        "stepSha256": "7148c6581880761d0cdaadc1e0d7470084c9ef359aa93f6abe2d00993c70719b"
+        "stepSha256": "d9a07a9de894afa2587e888f5a309e5222cf63c01b787486ed28416831defdfc"
       },
       "glbNodeName": "dual_scorpion_r_link_6",
       "usdzPrimPath": "/World/dual_scorpion_assembly/dual_scorpion_right_arm/dual_scorpion_r_link_6"
@@ -643,7 +643,7 @@
         "spdxLicense": "Apache-2.0",
         "sourceUrl": "https://raw.githubusercontent.com/momoiorg-repository/dual_scorpion/cc5b46ca9611ea5568b017bc5bff9f01945d25a3/dual_scorpion_Full_urdf/urdf/scorpion.urdf",
         "sourceName": "Momoi Open Source Organization, Dual Scorpion at cc5b46ca9611ea5568b017bc5bff9f01945d25a3",
-        "stepSha256": "7148c6581880761d0cdaadc1e0d7470084c9ef359aa93f6abe2d00993c70719b"
+        "stepSha256": "d9a07a9de894afa2587e888f5a309e5222cf63c01b787486ed28416831defdfc"
       },
       "glbNodeName": "dual_scorpion_r_link_7",
       "usdzPrimPath": "/World/dual_scorpion_assembly/dual_scorpion_right_arm/dual_scorpion_r_link_7"
@@ -677,7 +677,7 @@
         "spdxLicense": "Apache-2.0",
         "sourceUrl": "https://raw.githubusercontent.com/momoiorg-repository/dual_scorpion/cc5b46ca9611ea5568b017bc5bff9f01945d25a3/dual_scorpion_Full_urdf/urdf/scorpion.urdf",
         "sourceName": "Momoi Open Source Organization, Dual Scorpion at cc5b46ca9611ea5568b017bc5bff9f01945d25a3",
-        "stepSha256": "7148c6581880761d0cdaadc1e0d7470084c9ef359aa93f6abe2d00993c70719b"
+        "stepSha256": "d9a07a9de894afa2587e888f5a309e5222cf63c01b787486ed28416831defdfc"
       },
       "glbNodeName": "dual_scorpion_r_link_8",
       "usdzPrimPath": "/World/dual_scorpion_assembly/dual_scorpion_right_arm/dual_scorpion_r_link_8"
@@ -716,7 +716,7 @@
         "spdxLicense": "Apache-2.0",
         "sourceUrl": "https://raw.githubusercontent.com/momoiorg-repository/dual_scorpion/cc5b46ca9611ea5568b017bc5bff9f01945d25a3/STEP/follower/Joint0_mount_L.step",
         "sourceName": "Momoi Open Source Organization, Dual Scorpion at cc5b46ca9611ea5568b017bc5bff9f01945d25a3",
-        "stepSha256": "25ab5af57c1a717e4e76f4a7bfc6a0ebd7e1287bcce903c3f6e81a0c5b3ded89"
+        "stepSha256": "114b6177d674659deae0eaaeb6ff677ebc5846c735086e8da2cbe42070d3202b"
       },
       "glbNodeName": "dual_scorpion_part_joint0_mount_l",
       "usdzPrimPath": "/World/dual_scorpion_assembly/dual_scorpion_base_link/dual_scorpion_part_joint0_mount_l"
@@ -755,7 +755,7 @@
         "spdxLicense": "Apache-2.0",
         "sourceUrl": "https://raw.githubusercontent.com/momoiorg-repository/dual_scorpion/cc5b46ca9611ea5568b017bc5bff9f01945d25a3/STEP/follower/Joint0_mount_R.step",
         "sourceName": "Momoi Open Source Organization, Dual Scorpion at cc5b46ca9611ea5568b017bc5bff9f01945d25a3",
-        "stepSha256": "068882352f0f70aeb4f0d2a132e08f359c73bba2ec4439bf264dd89894d25a40"
+        "stepSha256": "95ad893e9a614791cdd922c6b4a93f2cb43d39015e9f48bccb7069fba428b813"
       },
       "glbNodeName": "dual_scorpion_part_joint0_mount_r",
       "usdzPrimPath": "/World/dual_scorpion_assembly/dual_scorpion_base_link/dual_scorpion_part_joint0_mount_r"
@@ -794,7 +794,7 @@
         "spdxLicense": "Apache-2.0",
         "sourceUrl": "https://raw.githubusercontent.com/momoiorg-repository/dual_scorpion/cc5b46ca9611ea5568b017bc5bff9f01945d25a3/STEP/follower/base.step",
         "sourceName": "Momoi Open Source Organization, Dual Scorpion at cc5b46ca9611ea5568b017bc5bff9f01945d25a3",
-        "stepSha256": "0c73358fa04a97fc6282c3b350591f2fd23be050850e18bd4b944070dfe38df4"
+        "stepSha256": "a2397a475562ef89f1414053c019dd26025a7a0c689f2d863aa8999126fe8df0"
       },
       "glbNodeName": "dual_scorpion_part_base",
       "usdzPrimPath": "/World/dual_scorpion_assembly/dual_scorpion_base_link/dual_scorpion_part_base"
@@ -833,7 +833,7 @@
         "spdxLicense": "Apache-2.0",
         "sourceUrl": "https://raw.githubusercontent.com/momoiorg-repository/dual_scorpion/cc5b46ca9611ea5568b017bc5bff9f01945d25a3/STEP/follower/body.step",
         "sourceName": "Momoi Open Source Organization, Dual Scorpion at cc5b46ca9611ea5568b017bc5bff9f01945d25a3",
-        "stepSha256": "51710c3b2b1808a04025f47b18c429f988fe7cf4f46b399e597b45ae6e302b49"
+        "stepSha256": "0b65e5a2d9ed19a026ee863a24f02247e48dfc813182369600fe217a35c47cad"
       },
       "glbNodeName": "dual_scorpion_part_body",
       "usdzPrimPath": "/World/dual_scorpion_assembly/dual_scorpion_base_link/dual_scorpion_part_body"
@@ -872,7 +872,7 @@
         "spdxLicense": "Apache-2.0",
         "sourceUrl": "https://raw.githubusercontent.com/momoiorg-repository/dual_scorpion/cc5b46ca9611ea5568b017bc5bff9f01945d25a3/STEP/follower/joint0_horn_drive_L.step",
         "sourceName": "Momoi Open Source Organization, Dual Scorpion at cc5b46ca9611ea5568b017bc5bff9f01945d25a3",
-        "stepSha256": "5e2836b629aca1c43b4e8f11258673c14bc220a5ef7d6cbd2db95e7f6a40bd52"
+        "stepSha256": "1f1957f31aaf3e8f4fc609c2cab2e8d2dc1bbe8b1d7a9ea01acf3a1760c5016c"
       },
       "glbNodeName": "dual_scorpion_part_joint0_horn_drive_l",
       "usdzPrimPath": "/World/dual_scorpion_assembly/dual_scorpion_left_arm/dual_scorpion_l_link_1/dual_scorpion_part_joint0_horn_drive_l"
@@ -911,7 +911,7 @@
         "spdxLicense": "Apache-2.0",
         "sourceUrl": "https://raw.githubusercontent.com/momoiorg-repository/dual_scorpion/cc5b46ca9611ea5568b017bc5bff9f01945d25a3/STEP/follower/joint0_horn_drive_R.step",
         "sourceName": "Momoi Open Source Organization, Dual Scorpion at cc5b46ca9611ea5568b017bc5bff9f01945d25a3",
-        "stepSha256": "10998b05a81a066511cea57e456b2e4e5df75a95c3d0f52d2bb5713c773e2ff4"
+        "stepSha256": "9528a7e1570e5042623230756cc7e2b4a465b5f8f922c46e92a51573dc8167d7"
       },
       "glbNodeName": "dual_scorpion_part_joint0_horn_drive_r",
       "usdzPrimPath": "/World/dual_scorpion_assembly/dual_scorpion_right_arm/dual_scorpion_r_link_1/dual_scorpion_part_joint0_horn_drive_r"
@@ -950,7 +950,7 @@
         "spdxLicense": "Apache-2.0",
         "sourceUrl": "https://raw.githubusercontent.com/momoiorg-repository/dual_scorpion/cc5b46ca9611ea5568b017bc5bff9f01945d25a3/STEP/follower/joint0_horn_opposite_L.step",
         "sourceName": "Momoi Open Source Organization, Dual Scorpion at cc5b46ca9611ea5568b017bc5bff9f01945d25a3",
-        "stepSha256": "939309cd71292427054f1f56df13b2f7d1ea18fb140caf10337a186d8ca52ae2"
+        "stepSha256": "bab9ced8cf3b10ec7505cbd8580e56a0bf1ab08995374552de417f2715523259"
       },
       "glbNodeName": "dual_scorpion_part_joint0_horn_opposite_l",
       "usdzPrimPath": "/World/dual_scorpion_assembly/dual_scorpion_left_arm/dual_scorpion_l_link_1/dual_scorpion_part_joint0_horn_opposite_l"
@@ -989,7 +989,7 @@
         "spdxLicense": "Apache-2.0",
         "sourceUrl": "https://raw.githubusercontent.com/momoiorg-repository/dual_scorpion/cc5b46ca9611ea5568b017bc5bff9f01945d25a3/STEP/follower/joint0_horn_opposite_R.step",
         "sourceName": "Momoi Open Source Organization, Dual Scorpion at cc5b46ca9611ea5568b017bc5bff9f01945d25a3",
-        "stepSha256": "a6c1d5d2a95a9b3930e9c7eff21020da4dfd6c4acb350d5ad9a25baf09d777eb"
+        "stepSha256": "aafaa2ab590efea34c575b21ce2a7c2c037eba2dd7451bce856f2b9bab215d08"
       },
       "glbNodeName": "dual_scorpion_part_joint0_horn_opposite_r",
       "usdzPrimPath": "/World/dual_scorpion_assembly/dual_scorpion_right_arm/dual_scorpion_r_link_1/dual_scorpion_part_joint0_horn_opposite_r"
@@ -1016,8 +1016,32 @@
         "engineeringValidation": "Not established by source import",
         "brepFaces": 907,
         "geometryStatus": "available",
-        "geometryDetail": "solid"
+        "geometryDetail": "solid",
+        "servoBusAddress": 1,
+        "servoPortPlacement": "Proposed connector positions at the exterior of the motor mount"
       },
+      "ports": [
+        {
+          "portId": "port_servo_bus_in",
+          "label": "Proposed incoming servo bus",
+          "connectorType": "Proposed 3-pin TTL servo connection",
+          "busKind": "ttl_serial",
+          "role": "bidirectional",
+          "nominalVoltageV": 7.4,
+          "localPositionMeters": [0.0, 0.006, 0.032],
+          "exitDirection": [0, 0, 1]
+        },
+        {
+          "portId": "port_servo_bus_out",
+          "label": "Proposed outgoing servo bus",
+          "connectorType": "Proposed 3-pin TTL servo connection",
+          "busKind": "ttl_serial",
+          "role": "bidirectional",
+          "nominalVoltageV": 7.4,
+          "localPositionMeters": [0.0, -0.006, 0.032],
+          "exitDirection": [0, 0, 1]
+        }
+      ],
       "geometry": {
         "kind": "available",
         "role": "solid"
@@ -1028,7 +1052,7 @@
         "spdxLicense": "Apache-2.0",
         "sourceUrl": "https://raw.githubusercontent.com/momoiorg-repository/dual_scorpion/cc5b46ca9611ea5568b017bc5bff9f01945d25a3/STEP/follower/joint0_motor_case_L.step",
         "sourceName": "Momoi Open Source Organization, Dual Scorpion at cc5b46ca9611ea5568b017bc5bff9f01945d25a3",
-        "stepSha256": "cfe7f0920344d7de007d7e7eb8c97d95d545911c425f93d681f03b7cf5291047"
+        "stepSha256": "2ebf13695343d70c75f505515d84b1d27ee5c84adae3632540dd2fa68b451f91"
       },
       "glbNodeName": "dual_scorpion_part_joint0_motor_case_l",
       "usdzPrimPath": "/World/dual_scorpion_assembly/dual_scorpion_base_link/dual_scorpion_part_joint0_motor_case_l"
@@ -1055,8 +1079,32 @@
         "engineeringValidation": "Not established by source import",
         "brepFaces": 907,
         "geometryStatus": "unavailable",
-        "geometryDetail": "Source STEP BRep topology validation failed"
+        "geometryDetail": "Source STEP BRep topology validation failed",
+        "servoBusAddress": 1,
+        "servoPortPlacement": "Proposed connector positions at the exterior of the motor mount"
       },
+      "ports": [
+        {
+          "portId": "port_servo_bus_in",
+          "label": "Proposed incoming servo bus",
+          "connectorType": "Proposed 3-pin TTL servo connection",
+          "busKind": "ttl_serial",
+          "role": "bidirectional",
+          "nominalVoltageV": 7.4,
+          "localPositionMeters": [0.0, 0.006, 0.032],
+          "exitDirection": [0, 0, 1]
+        },
+        {
+          "portId": "port_servo_bus_out",
+          "label": "Proposed outgoing servo bus",
+          "connectorType": "Proposed 3-pin TTL servo connection",
+          "busKind": "ttl_serial",
+          "role": "bidirectional",
+          "nominalVoltageV": 7.4,
+          "localPositionMeters": [0.0, -0.006, 0.032],
+          "exitDirection": [0, 0, 1]
+        }
+      ],
       "geometry": {
         "kind": "unavailable",
         "reason": "Source STEP BRep topology validation failed"
@@ -1106,7 +1154,7 @@
         "spdxLicense": "Apache-2.0",
         "sourceUrl": "https://raw.githubusercontent.com/momoiorg-repository/dual_scorpion/cc5b46ca9611ea5568b017bc5bff9f01945d25a3/STEP/follower/joint0_motor_mount_L.step",
         "sourceName": "Momoi Open Source Organization, Dual Scorpion at cc5b46ca9611ea5568b017bc5bff9f01945d25a3",
-        "stepSha256": "6a8a3f04b7c4fb5a4cd660063f81db43f8af9f87dd72a31adceb5ba6f996dd10"
+        "stepSha256": "81245c5965afe059de8e8d3843394804aa54577cafa06f65065f8e0fcd32c353"
       },
       "glbNodeName": "dual_scorpion_part_joint0_motor_mount_l",
       "usdzPrimPath": "/World/dual_scorpion_assembly/dual_scorpion_base_link/dual_scorpion_part_joint0_motor_mount_l"
@@ -1145,7 +1193,7 @@
         "spdxLicense": "Apache-2.0",
         "sourceUrl": "https://raw.githubusercontent.com/momoiorg-repository/dual_scorpion/cc5b46ca9611ea5568b017bc5bff9f01945d25a3/STEP/follower/joint0_motor_mount_R.step",
         "sourceName": "Momoi Open Source Organization, Dual Scorpion at cc5b46ca9611ea5568b017bc5bff9f01945d25a3",
-        "stepSha256": "abe0a7b4c95d41385b4740b35d59615018ef8a1f4946b1d8a6dc653709b859ef"
+        "stepSha256": "5f71310f097dd071055519df5499743105f92ea1bf246c442c1b2995579774b5"
       },
       "glbNodeName": "dual_scorpion_part_joint0_motor_mount_r",
       "usdzPrimPath": "/World/dual_scorpion_assembly/dual_scorpion_base_link/dual_scorpion_part_joint0_motor_mount_r"
@@ -1184,7 +1232,7 @@
         "spdxLicense": "Apache-2.0",
         "sourceUrl": "https://raw.githubusercontent.com/momoiorg-repository/dual_scorpion/cc5b46ca9611ea5568b017bc5bff9f01945d25a3/STEP/follower/joint1_L.step",
         "sourceName": "Momoi Open Source Organization, Dual Scorpion at cc5b46ca9611ea5568b017bc5bff9f01945d25a3",
-        "stepSha256": "a5a004f5f986d753f38fc95e5ec35773f6e9bfe0309bb261b93d3df96a184c92"
+        "stepSha256": "12de455c021bf1d2bafc8ddf8e6ada7c63aced07a9620193cbd7dcd76fe8dc85"
       },
       "glbNodeName": "dual_scorpion_part_joint1_l",
       "usdzPrimPath": "/World/dual_scorpion_assembly/dual_scorpion_left_arm/dual_scorpion_l_link_1/dual_scorpion_part_joint1_l"
@@ -1223,7 +1271,7 @@
         "spdxLicense": "Apache-2.0",
         "sourceUrl": "https://raw.githubusercontent.com/momoiorg-repository/dual_scorpion/cc5b46ca9611ea5568b017bc5bff9f01945d25a3/STEP/follower/joint1_R.step",
         "sourceName": "Momoi Open Source Organization, Dual Scorpion at cc5b46ca9611ea5568b017bc5bff9f01945d25a3",
-        "stepSha256": "5bb293fe866b388501e0edb97ebce9dee5ed97a962a606d695eca033befbfdb0"
+        "stepSha256": "2e66223e0200ffb0a5576d638d8d4d72951edb9e15ec3b954ccae0c977ef1d0e"
       },
       "glbNodeName": "dual_scorpion_part_joint1_r",
       "usdzPrimPath": "/World/dual_scorpion_assembly/dual_scorpion_right_arm/dual_scorpion_r_link_1/dual_scorpion_part_joint1_r"
@@ -1262,7 +1310,7 @@
         "spdxLicense": "Apache-2.0",
         "sourceUrl": "https://raw.githubusercontent.com/momoiorg-repository/dual_scorpion/cc5b46ca9611ea5568b017bc5bff9f01945d25a3/STEP/follower/joint1_horn_drive_L.step",
         "sourceName": "Momoi Open Source Organization, Dual Scorpion at cc5b46ca9611ea5568b017bc5bff9f01945d25a3",
-        "stepSha256": "738bfa75cf4b41ec1a8958524d71b86a492518686beecd334069584dba17a6df"
+        "stepSha256": "7b6590b18f24b5d8e4b4d6800f7fbb28255ee3b8d883963ea748a0da3dbb68ca"
       },
       "glbNodeName": "dual_scorpion_part_joint1_horn_drive_l",
       "usdzPrimPath": "/World/dual_scorpion_assembly/dual_scorpion_left_arm/dual_scorpion_l_link_2/dual_scorpion_part_joint1_horn_drive_l"
@@ -1301,7 +1349,7 @@
         "spdxLicense": "Apache-2.0",
         "sourceUrl": "https://raw.githubusercontent.com/momoiorg-repository/dual_scorpion/cc5b46ca9611ea5568b017bc5bff9f01945d25a3/STEP/follower/joint1_horn_drive_R.step",
         "sourceName": "Momoi Open Source Organization, Dual Scorpion at cc5b46ca9611ea5568b017bc5bff9f01945d25a3",
-        "stepSha256": "05a6da11ac50e67a206036d79650099424dcf34ec6d167e0736c1df7d46451b4"
+        "stepSha256": "8b4120617faf3a11ff27d625d56ce35b5314ba7a79051be5b3ff63802404f0e8"
       },
       "glbNodeName": "dual_scorpion_part_joint1_horn_drive_r",
       "usdzPrimPath": "/World/dual_scorpion_assembly/dual_scorpion_right_arm/dual_scorpion_r_link_2/dual_scorpion_part_joint1_horn_drive_r"
@@ -1328,8 +1376,32 @@
         "engineeringValidation": "Not established by source import",
         "brepFaces": 907,
         "geometryStatus": "unavailable",
-        "geometryDetail": "Source STEP BRep topology validation failed"
+        "geometryDetail": "Source STEP BRep topology validation failed",
+        "servoBusAddress": 2,
+        "servoPortPlacement": "Proposed connector positions at the exterior of the motor mount"
       },
+      "ports": [
+        {
+          "portId": "port_servo_bus_in",
+          "label": "Proposed incoming servo bus",
+          "connectorType": "Proposed 3-pin TTL servo connection",
+          "busKind": "ttl_serial",
+          "role": "bidirectional",
+          "nominalVoltageV": 7.4,
+          "localPositionMeters": [0.0, 0.006, 0.0215],
+          "exitDirection": [0, 0, 1]
+        },
+        {
+          "portId": "port_servo_bus_out",
+          "label": "Proposed outgoing servo bus",
+          "connectorType": "Proposed 3-pin TTL servo connection",
+          "busKind": "ttl_serial",
+          "role": "bidirectional",
+          "nominalVoltageV": 7.4,
+          "localPositionMeters": [0.0, -0.006, 0.0215],
+          "exitDirection": [0, 0, 1]
+        }
+      ],
       "geometry": {
         "kind": "unavailable",
         "reason": "Source STEP BRep topology validation failed"
@@ -1367,8 +1439,32 @@
         "engineeringValidation": "Not established by source import",
         "brepFaces": 907,
         "geometryStatus": "unavailable",
-        "geometryDetail": "Source STEP BRep topology validation failed"
+        "geometryDetail": "Source STEP BRep topology validation failed",
+        "servoBusAddress": 2,
+        "servoPortPlacement": "Proposed connector positions at the exterior of the motor mount"
       },
+      "ports": [
+        {
+          "portId": "port_servo_bus_in",
+          "label": "Proposed incoming servo bus",
+          "connectorType": "Proposed 3-pin TTL servo connection",
+          "busKind": "ttl_serial",
+          "role": "bidirectional",
+          "nominalVoltageV": 7.4,
+          "localPositionMeters": [0.0, 0.006, 0.0215],
+          "exitDirection": [0, 0, 1]
+        },
+        {
+          "portId": "port_servo_bus_out",
+          "label": "Proposed outgoing servo bus",
+          "connectorType": "Proposed 3-pin TTL servo connection",
+          "busKind": "ttl_serial",
+          "role": "bidirectional",
+          "nominalVoltageV": 7.4,
+          "localPositionMeters": [0.0, -0.006, 0.0215],
+          "exitDirection": [0, 0, 1]
+        }
+      ],
       "geometry": {
         "kind": "unavailable",
         "reason": "Source STEP BRep topology validation failed"
@@ -1418,7 +1514,7 @@
         "spdxLicense": "Apache-2.0",
         "sourceUrl": "https://raw.githubusercontent.com/momoiorg-repository/dual_scorpion/cc5b46ca9611ea5568b017bc5bff9f01945d25a3/STEP/follower/joint2_holder_L.step",
         "sourceName": "Momoi Open Source Organization, Dual Scorpion at cc5b46ca9611ea5568b017bc5bff9f01945d25a3",
-        "stepSha256": "43bd7e0b13baf2a689fede1a07bb4005c1e415341a921c6b76bc72d4d6a9cbb6"
+        "stepSha256": "e25ea7fc932c4f3142bf89ecf624a440231181e6bce936383ad543e582c616aa"
       },
       "glbNodeName": "dual_scorpion_part_joint2_holder_l",
       "usdzPrimPath": "/World/dual_scorpion_assembly/dual_scorpion_left_arm/dual_scorpion_l_link_2/dual_scorpion_part_joint2_holder_l"
@@ -1457,7 +1553,7 @@
         "spdxLicense": "Apache-2.0",
         "sourceUrl": "https://raw.githubusercontent.com/momoiorg-repository/dual_scorpion/cc5b46ca9611ea5568b017bc5bff9f01945d25a3/STEP/follower/joint2_holder_R.step",
         "sourceName": "Momoi Open Source Organization, Dual Scorpion at cc5b46ca9611ea5568b017bc5bff9f01945d25a3",
-        "stepSha256": "ab5436e35b5546a199b132d800339b9d7b6e2033f3bc67f2149fd507e2e1e5dc"
+        "stepSha256": "4012d417fe43b458c06cd25026bd43ad43563051a75ea58168a431d713e5863f"
       },
       "glbNodeName": "dual_scorpion_part_joint2_holder_r",
       "usdzPrimPath": "/World/dual_scorpion_assembly/dual_scorpion_right_arm/dual_scorpion_r_link_2/dual_scorpion_part_joint2_holder_r"
@@ -1496,7 +1592,7 @@
         "spdxLicense": "Apache-2.0",
         "sourceUrl": "https://raw.githubusercontent.com/momoiorg-repository/dual_scorpion/cc5b46ca9611ea5568b017bc5bff9f01945d25a3/STEP/follower/joint2_horn_drive_L.step",
         "sourceName": "Momoi Open Source Organization, Dual Scorpion at cc5b46ca9611ea5568b017bc5bff9f01945d25a3",
-        "stepSha256": "e327eb4fcf14dd3c37555f4f3d9d9b1ff1cf84649cd3eebe6afe8f8e8287a88b"
+        "stepSha256": "eb3a64ab24f8181201284db679c0de4e7319f96e936dc4bc3bdcf5e6dde46019"
       },
       "glbNodeName": "dual_scorpion_part_joint2_horn_drive_l",
       "usdzPrimPath": "/World/dual_scorpion_assembly/dual_scorpion_left_arm/dual_scorpion_l_link_3/dual_scorpion_part_joint2_horn_drive_l"
@@ -1535,7 +1631,7 @@
         "spdxLicense": "Apache-2.0",
         "sourceUrl": "https://raw.githubusercontent.com/momoiorg-repository/dual_scorpion/cc5b46ca9611ea5568b017bc5bff9f01945d25a3/STEP/follower/joint2_horn_drive_R.step",
         "sourceName": "Momoi Open Source Organization, Dual Scorpion at cc5b46ca9611ea5568b017bc5bff9f01945d25a3",
-        "stepSha256": "f2fc464e8b9d9f301c87c79ce4ba14f1b9b02ce56bf6d6c06a4449998ce4faad"
+        "stepSha256": "2dda048fc9fe096041f7c13e203442fa8991c625a1f91be2f211cec8edc8a2b6"
       },
       "glbNodeName": "dual_scorpion_part_joint2_horn_drive_r",
       "usdzPrimPath": "/World/dual_scorpion_assembly/dual_scorpion_right_arm/dual_scorpion_r_link_3/dual_scorpion_part_joint2_horn_drive_r"
@@ -1574,7 +1670,7 @@
         "spdxLicense": "Apache-2.0",
         "sourceUrl": "https://raw.githubusercontent.com/momoiorg-repository/dual_scorpion/cc5b46ca9611ea5568b017bc5bff9f01945d25a3/STEP/follower/joint2_horn_opposite_L.step",
         "sourceName": "Momoi Open Source Organization, Dual Scorpion at cc5b46ca9611ea5568b017bc5bff9f01945d25a3",
-        "stepSha256": "dc91baa9f43541e32aec1b9f12586a04f9740442add34680c95d66fe5c6f609b"
+        "stepSha256": "fc1c90c25bdda37394436e18967f8902816e4272acc13e5276c3e0c8c8cced1d"
       },
       "glbNodeName": "dual_scorpion_part_joint2_horn_opposite_l",
       "usdzPrimPath": "/World/dual_scorpion_assembly/dual_scorpion_left_arm/dual_scorpion_l_link_3/dual_scorpion_part_joint2_horn_opposite_l"
@@ -1613,7 +1709,7 @@
         "spdxLicense": "Apache-2.0",
         "sourceUrl": "https://raw.githubusercontent.com/momoiorg-repository/dual_scorpion/cc5b46ca9611ea5568b017bc5bff9f01945d25a3/STEP/follower/joint2_horn_opposite_R.step",
         "sourceName": "Momoi Open Source Organization, Dual Scorpion at cc5b46ca9611ea5568b017bc5bff9f01945d25a3",
-        "stepSha256": "ff14b2f509a0849aed0fa24089c3981b22b46b4834f8cc53e2ad2525332f6317"
+        "stepSha256": "2a95a571ee6975ea886c8f9c2997b7ba7d9fd03560d48ba280f34c7eb6e76779"
       },
       "glbNodeName": "dual_scorpion_part_joint2_horn_opposite_r",
       "usdzPrimPath": "/World/dual_scorpion_assembly/dual_scorpion_right_arm/dual_scorpion_r_link_3/dual_scorpion_part_joint2_horn_opposite_r"
@@ -1640,8 +1736,32 @@
         "engineeringValidation": "Not established by source import",
         "brepFaces": 907,
         "geometryStatus": "unavailable",
-        "geometryDetail": "Source STEP BRep topology validation failed"
+        "geometryDetail": "Source STEP BRep topology validation failed",
+        "servoBusAddress": 3,
+        "servoPortPlacement": "Proposed connector positions at the exterior of the motor mount"
       },
+      "ports": [
+        {
+          "portId": "port_servo_bus_in",
+          "label": "Proposed incoming servo bus",
+          "connectorType": "Proposed 3-pin TTL servo connection",
+          "busKind": "ttl_serial",
+          "role": "bidirectional",
+          "nominalVoltageV": 7.4,
+          "localPositionMeters": [0.0, 0.006, 0.024],
+          "exitDirection": [0, 0, 1]
+        },
+        {
+          "portId": "port_servo_bus_out",
+          "label": "Proposed outgoing servo bus",
+          "connectorType": "Proposed 3-pin TTL servo connection",
+          "busKind": "ttl_serial",
+          "role": "bidirectional",
+          "nominalVoltageV": 7.4,
+          "localPositionMeters": [0.0, -0.006, 0.024],
+          "exitDirection": [0, 0, 1]
+        }
+      ],
       "geometry": {
         "kind": "unavailable",
         "reason": "Source STEP BRep topology validation failed"
@@ -1679,8 +1799,32 @@
         "engineeringValidation": "Not established by source import",
         "brepFaces": 907,
         "geometryStatus": "unavailable",
-        "geometryDetail": "Source STEP BRep topology validation failed"
+        "geometryDetail": "Source STEP BRep topology validation failed",
+        "servoBusAddress": 3,
+        "servoPortPlacement": "Proposed connector positions at the exterior of the motor mount"
       },
+      "ports": [
+        {
+          "portId": "port_servo_bus_in",
+          "label": "Proposed incoming servo bus",
+          "connectorType": "Proposed 3-pin TTL servo connection",
+          "busKind": "ttl_serial",
+          "role": "bidirectional",
+          "nominalVoltageV": 7.4,
+          "localPositionMeters": [0.0, 0.006, 0.024],
+          "exitDirection": [0, 0, 1]
+        },
+        {
+          "portId": "port_servo_bus_out",
+          "label": "Proposed outgoing servo bus",
+          "connectorType": "Proposed 3-pin TTL servo connection",
+          "busKind": "ttl_serial",
+          "role": "bidirectional",
+          "nominalVoltageV": 7.4,
+          "localPositionMeters": [0.0, -0.006, 0.024],
+          "exitDirection": [0, 0, 1]
+        }
+      ],
       "geometry": {
         "kind": "unavailable",
         "reason": "Source STEP BRep topology validation failed"
@@ -1730,7 +1874,7 @@
         "spdxLicense": "Apache-2.0",
         "sourceUrl": "https://raw.githubusercontent.com/momoiorg-repository/dual_scorpion/cc5b46ca9611ea5568b017bc5bff9f01945d25a3/STEP/follower/joint2_new_L.step",
         "sourceName": "Momoi Open Source Organization, Dual Scorpion at cc5b46ca9611ea5568b017bc5bff9f01945d25a3",
-        "stepSha256": "f88cfd4b12a41fd662521d4fea17c9740dd9fffbf7116cd758d289c062badc92"
+        "stepSha256": "f2b217ebc84a0114eb4fa102789a576c61523bffd524ceab5f854ec7e78fb330"
       },
       "glbNodeName": "dual_scorpion_part_joint2_new_l",
       "usdzPrimPath": "/World/dual_scorpion_assembly/dual_scorpion_left_arm/dual_scorpion_l_link_2/dual_scorpion_part_joint2_new_l"
@@ -1769,7 +1913,7 @@
         "spdxLicense": "Apache-2.0",
         "sourceUrl": "https://raw.githubusercontent.com/momoiorg-repository/dual_scorpion/cc5b46ca9611ea5568b017bc5bff9f01945d25a3/STEP/follower/joint2_new_R.step",
         "sourceName": "Momoi Open Source Organization, Dual Scorpion at cc5b46ca9611ea5568b017bc5bff9f01945d25a3",
-        "stepSha256": "75d9e614dc0b043f342992da0867726e8288288ca51ac4955c7f1a8fbeea9b92"
+        "stepSha256": "b59dd6db0b86d25cd9dfcecc944705040823e91c3f42f5a2e30e0b8df3c9d121"
       },
       "glbNodeName": "dual_scorpion_part_joint2_new_r",
       "usdzPrimPath": "/World/dual_scorpion_assembly/dual_scorpion_right_arm/dual_scorpion_r_link_2/dual_scorpion_part_joint2_new_r"
@@ -1808,7 +1952,7 @@
         "spdxLicense": "Apache-2.0",
         "sourceUrl": "https://raw.githubusercontent.com/momoiorg-repository/dual_scorpion/cc5b46ca9611ea5568b017bc5bff9f01945d25a3/STEP/follower/joint3_holder_L.step",
         "sourceName": "Momoi Open Source Organization, Dual Scorpion at cc5b46ca9611ea5568b017bc5bff9f01945d25a3",
-        "stepSha256": "3148879e8ad87f712c6720c5cadb4eca83e88fd1885966975a7fe5fd5fde98e7"
+        "stepSha256": "2ef5761b1c6b71551fd3426958539152ee00ed150a97d628e84cba7b6bab2057"
       },
       "glbNodeName": "dual_scorpion_part_joint3_holder_l",
       "usdzPrimPath": "/World/dual_scorpion_assembly/dual_scorpion_left_arm/dual_scorpion_l_link_3/dual_scorpion_part_joint3_holder_l"
@@ -1847,7 +1991,7 @@
         "spdxLicense": "Apache-2.0",
         "sourceUrl": "https://raw.githubusercontent.com/momoiorg-repository/dual_scorpion/cc5b46ca9611ea5568b017bc5bff9f01945d25a3/STEP/follower/joint3_holder_R.step",
         "sourceName": "Momoi Open Source Organization, Dual Scorpion at cc5b46ca9611ea5568b017bc5bff9f01945d25a3",
-        "stepSha256": "932f529c5f9e3f3410597498d5e229ea2b7089171cfe37d81e1d936bd8cf5d8d"
+        "stepSha256": "aafc3a9b56e54d51bb585149d9f05196d58838b7a9568868436266f37a67fe1f"
       },
       "glbNodeName": "dual_scorpion_part_joint3_holder_r",
       "usdzPrimPath": "/World/dual_scorpion_assembly/dual_scorpion_right_arm/dual_scorpion_r_link_3/dual_scorpion_part_joint3_holder_r"
@@ -1886,7 +2030,7 @@
         "spdxLicense": "Apache-2.0",
         "sourceUrl": "https://raw.githubusercontent.com/momoiorg-repository/dual_scorpion/cc5b46ca9611ea5568b017bc5bff9f01945d25a3/STEP/follower/joint3_horn_drive_L.step",
         "sourceName": "Momoi Open Source Organization, Dual Scorpion at cc5b46ca9611ea5568b017bc5bff9f01945d25a3",
-        "stepSha256": "fbbb3417490278a4438fdaa75c82184e50b26e2e3daa8a94878bcb47ca37f5d2"
+        "stepSha256": "4377b04e243f9f136f29f20fe81aabab9926a568bb96b9071f1704fefb96b648"
       },
       "glbNodeName": "dual_scorpion_part_joint3_horn_drive_l",
       "usdzPrimPath": "/World/dual_scorpion_assembly/dual_scorpion_left_arm/dual_scorpion_l_link_4/dual_scorpion_part_joint3_horn_drive_l"
@@ -1925,7 +2069,7 @@
         "spdxLicense": "Apache-2.0",
         "sourceUrl": "https://raw.githubusercontent.com/momoiorg-repository/dual_scorpion/cc5b46ca9611ea5568b017bc5bff9f01945d25a3/STEP/follower/joint3_horn_drive_R.step",
         "sourceName": "Momoi Open Source Organization, Dual Scorpion at cc5b46ca9611ea5568b017bc5bff9f01945d25a3",
-        "stepSha256": "8509ad90fa4b825a64661140c06491390ede6c4ccf38c582b7102e505a791a7f"
+        "stepSha256": "31645c68921a30a8d5130c93023d2073d359d3b23810370ab97195844b32049a"
       },
       "glbNodeName": "dual_scorpion_part_joint3_horn_drive_r",
       "usdzPrimPath": "/World/dual_scorpion_assembly/dual_scorpion_right_arm/dual_scorpion_r_link_4/dual_scorpion_part_joint3_horn_drive_r"
@@ -1964,7 +2108,7 @@
         "spdxLicense": "Apache-2.0",
         "sourceUrl": "https://raw.githubusercontent.com/momoiorg-repository/dual_scorpion/cc5b46ca9611ea5568b017bc5bff9f01945d25a3/STEP/follower/joint3_horn_opposite_L.step",
         "sourceName": "Momoi Open Source Organization, Dual Scorpion at cc5b46ca9611ea5568b017bc5bff9f01945d25a3",
-        "stepSha256": "e64e169bf41e04713629f9b7662f4427cfe8100ac8186abaef17022293e44328"
+        "stepSha256": "28eb8d704d08bc23c7ea336e1fb24c8e684f3b9ceb5892ee82d81e0b4eccf070"
       },
       "glbNodeName": "dual_scorpion_part_joint3_horn_opposite_l",
       "usdzPrimPath": "/World/dual_scorpion_assembly/dual_scorpion_left_arm/dual_scorpion_l_link_4/dual_scorpion_part_joint3_horn_opposite_l"
@@ -2003,7 +2147,7 @@
         "spdxLicense": "Apache-2.0",
         "sourceUrl": "https://raw.githubusercontent.com/momoiorg-repository/dual_scorpion/cc5b46ca9611ea5568b017bc5bff9f01945d25a3/STEP/follower/joint3_horn_opposite_R.step",
         "sourceName": "Momoi Open Source Organization, Dual Scorpion at cc5b46ca9611ea5568b017bc5bff9f01945d25a3",
-        "stepSha256": "35e3f4e145df656518e3786aa816bffdb9a69a4d24c833208525c3521ea425fb"
+        "stepSha256": "d0cb10699722e400cce354a60b114e386fc5eabfad56b0ded274890c7c85fe70"
       },
       "glbNodeName": "dual_scorpion_part_joint3_horn_opposite_r",
       "usdzPrimPath": "/World/dual_scorpion_assembly/dual_scorpion_right_arm/dual_scorpion_r_link_4/dual_scorpion_part_joint3_horn_opposite_r"
@@ -2030,8 +2174,32 @@
         "engineeringValidation": "Not established by source import",
         "brepFaces": 907,
         "geometryStatus": "available",
-        "geometryDetail": "solid"
+        "geometryDetail": "solid",
+        "servoBusAddress": 4,
+        "servoPortPlacement": "Proposed connector positions at the exterior of the motor mount"
       },
+      "ports": [
+        {
+          "portId": "port_servo_bus_in",
+          "label": "Proposed incoming servo bus",
+          "connectorType": "Proposed 3-pin TTL servo connection",
+          "busKind": "ttl_serial",
+          "role": "bidirectional",
+          "nominalVoltageV": 7.4,
+          "localPositionMeters": [0.0, 0.006, 0.0225],
+          "exitDirection": [0, 0, 1]
+        },
+        {
+          "portId": "port_servo_bus_out",
+          "label": "Proposed outgoing servo bus",
+          "connectorType": "Proposed 3-pin TTL servo connection",
+          "busKind": "ttl_serial",
+          "role": "bidirectional",
+          "nominalVoltageV": 7.4,
+          "localPositionMeters": [0.0, -0.006, 0.0225],
+          "exitDirection": [0, 0, 1]
+        }
+      ],
       "geometry": {
         "kind": "available",
         "role": "solid"
@@ -2042,7 +2210,7 @@
         "spdxLicense": "Apache-2.0",
         "sourceUrl": "https://raw.githubusercontent.com/momoiorg-repository/dual_scorpion/cc5b46ca9611ea5568b017bc5bff9f01945d25a3/STEP/follower/joint3_motor_case_L.step",
         "sourceName": "Momoi Open Source Organization, Dual Scorpion at cc5b46ca9611ea5568b017bc5bff9f01945d25a3",
-        "stepSha256": "e929005a190467719639728307e5ac8f8b65059116e0c2b581f9af62f8312fe0"
+        "stepSha256": "9ef7044c7df43f3232cbe9278b8290168b2594275d247b4aad31d3ba98c37f92"
       },
       "glbNodeName": "dual_scorpion_part_joint3_motor_case_l",
       "usdzPrimPath": "/World/dual_scorpion_assembly/dual_scorpion_left_arm/dual_scorpion_l_link_3/dual_scorpion_part_joint3_motor_case_l"
@@ -2069,8 +2237,32 @@
         "engineeringValidation": "Not established by source import",
         "brepFaces": 907,
         "geometryStatus": "unavailable",
-        "geometryDetail": "Source STEP BRep topology validation failed"
+        "geometryDetail": "Source STEP BRep topology validation failed",
+        "servoBusAddress": 4,
+        "servoPortPlacement": "Proposed connector positions at the exterior of the motor mount"
       },
+      "ports": [
+        {
+          "portId": "port_servo_bus_in",
+          "label": "Proposed incoming servo bus",
+          "connectorType": "Proposed 3-pin TTL servo connection",
+          "busKind": "ttl_serial",
+          "role": "bidirectional",
+          "nominalVoltageV": 7.4,
+          "localPositionMeters": [0.0, 0.006, 0.0225],
+          "exitDirection": [0, 0, 1]
+        },
+        {
+          "portId": "port_servo_bus_out",
+          "label": "Proposed outgoing servo bus",
+          "connectorType": "Proposed 3-pin TTL servo connection",
+          "busKind": "ttl_serial",
+          "role": "bidirectional",
+          "nominalVoltageV": 7.4,
+          "localPositionMeters": [0.0, -0.006, 0.0225],
+          "exitDirection": [0, 0, 1]
+        }
+      ],
       "geometry": {
         "kind": "unavailable",
         "reason": "Source STEP BRep topology validation failed"
@@ -2120,7 +2312,7 @@
         "spdxLicense": "Apache-2.0",
         "sourceUrl": "https://raw.githubusercontent.com/momoiorg-repository/dual_scorpion/cc5b46ca9611ea5568b017bc5bff9f01945d25a3/STEP/follower/joint3_under_arm_L.step",
         "sourceName": "Momoi Open Source Organization, Dual Scorpion at cc5b46ca9611ea5568b017bc5bff9f01945d25a3",
-        "stepSha256": "deddb7158840b74035b0ad6653b4b2426690d6440cec5acd1de3043c583ec1fc"
+        "stepSha256": "d8e5dc3598585e6a01d90b79238b57107108558b9f7f743257d41440e6560936"
       },
       "glbNodeName": "dual_scorpion_part_joint3_under_arm_l",
       "usdzPrimPath": "/World/dual_scorpion_assembly/dual_scorpion_left_arm/dual_scorpion_l_link_3/dual_scorpion_part_joint3_under_arm_l"
@@ -2159,7 +2351,7 @@
         "spdxLicense": "Apache-2.0",
         "sourceUrl": "https://raw.githubusercontent.com/momoiorg-repository/dual_scorpion/cc5b46ca9611ea5568b017bc5bff9f01945d25a3/STEP/follower/joint3_under_arm_R.step",
         "sourceName": "Momoi Open Source Organization, Dual Scorpion at cc5b46ca9611ea5568b017bc5bff9f01945d25a3",
-        "stepSha256": "8784b11562ccaa96dfe833a042747c84c031844190251fd52529b576931270cd"
+        "stepSha256": "2fd62ebb3c0e273d7e2fdbe657d677395af623e7abdd6cc5cc915f0c75c365de"
       },
       "glbNodeName": "dual_scorpion_part_joint3_under_arm_r",
       "usdzPrimPath": "/World/dual_scorpion_assembly/dual_scorpion_right_arm/dual_scorpion_r_link_3/dual_scorpion_part_joint3_under_arm_r"
@@ -2198,7 +2390,7 @@
         "spdxLicense": "Apache-2.0",
         "sourceUrl": "https://raw.githubusercontent.com/momoiorg-repository/dual_scorpion/cc5b46ca9611ea5568b017bc5bff9f01945d25a3/STEP/follower/joint4_L.step",
         "sourceName": "Momoi Open Source Organization, Dual Scorpion at cc5b46ca9611ea5568b017bc5bff9f01945d25a3",
-        "stepSha256": "f025e027b23b7b5b1e05bfafc12c920fd879f199b8d01d2c7a6049eeeb31066c"
+        "stepSha256": "2521a721cb836a4f654d6365497f386a4703ca61037396a8e09674e75cc7b603"
       },
       "glbNodeName": "dual_scorpion_part_joint4_l",
       "usdzPrimPath": "/World/dual_scorpion_assembly/dual_scorpion_left_arm/dual_scorpion_l_link_4/dual_scorpion_part_joint4_l"
@@ -2237,7 +2429,7 @@
         "spdxLicense": "Apache-2.0",
         "sourceUrl": "https://raw.githubusercontent.com/momoiorg-repository/dual_scorpion/cc5b46ca9611ea5568b017bc5bff9f01945d25a3/STEP/follower/joint4_R.step",
         "sourceName": "Momoi Open Source Organization, Dual Scorpion at cc5b46ca9611ea5568b017bc5bff9f01945d25a3",
-        "stepSha256": "0b613f244e44c5ce2d7ef1f18eef1fdc2eb3703bbc9f59137769bda0529866de"
+        "stepSha256": "2ad331a585a46813b5f5de59c659d1da4f9d06e19ea785f9556094baaac5ea97"
       },
       "glbNodeName": "dual_scorpion_part_joint4_r",
       "usdzPrimPath": "/World/dual_scorpion_assembly/dual_scorpion_right_arm/dual_scorpion_r_link_4/dual_scorpion_part_joint4_r"
@@ -2276,7 +2468,7 @@
         "spdxLicense": "Apache-2.0",
         "sourceUrl": "https://raw.githubusercontent.com/momoiorg-repository/dual_scorpion/cc5b46ca9611ea5568b017bc5bff9f01945d25a3/STEP/follower/joint4_horn_drive_L.step",
         "sourceName": "Momoi Open Source Organization, Dual Scorpion at cc5b46ca9611ea5568b017bc5bff9f01945d25a3",
-        "stepSha256": "0c247200069cc6906c593d1b50baa0469141cc0c8ebcfde69b6ac555487e2d34"
+        "stepSha256": "ae744748ba24f358678de36466df5f4958c90fe2c5565316eeb4a846c65583e9"
       },
       "glbNodeName": "dual_scorpion_part_joint4_horn_drive_l",
       "usdzPrimPath": "/World/dual_scorpion_assembly/dual_scorpion_left_arm/dual_scorpion_l_link_5/dual_scorpion_part_joint4_horn_drive_l"
@@ -2315,7 +2507,7 @@
         "spdxLicense": "Apache-2.0",
         "sourceUrl": "https://raw.githubusercontent.com/momoiorg-repository/dual_scorpion/cc5b46ca9611ea5568b017bc5bff9f01945d25a3/STEP/follower/joint4_horn_drive_R.step",
         "sourceName": "Momoi Open Source Organization, Dual Scorpion at cc5b46ca9611ea5568b017bc5bff9f01945d25a3",
-        "stepSha256": "cae5c1afa356d9de4e9e6e12bf0ad38efdfc09c6840e71367e4d4460af038214"
+        "stepSha256": "11c49dc403f16f8fe5480be16d25bafd773bb5a1a1b7c4f0879f65e51885dc65"
       },
       "glbNodeName": "dual_scorpion_part_joint4_horn_drive_r",
       "usdzPrimPath": "/World/dual_scorpion_assembly/dual_scorpion_right_arm/dual_scorpion_r_link_5/dual_scorpion_part_joint4_horn_drive_r"
@@ -2342,8 +2534,32 @@
         "engineeringValidation": "Not established by source import",
         "brepFaces": 907,
         "geometryStatus": "unavailable",
-        "geometryDetail": "Source STEP BRep topology validation failed"
+        "geometryDetail": "Source STEP BRep topology validation failed",
+        "servoBusAddress": 5,
+        "servoPortPlacement": "Proposed connector positions at the exterior of the motor mount"
       },
+      "ports": [
+        {
+          "portId": "port_servo_bus_in",
+          "label": "Proposed incoming servo bus",
+          "connectorType": "Proposed 3-pin TTL servo connection",
+          "busKind": "ttl_serial",
+          "role": "bidirectional",
+          "nominalVoltageV": 7.4,
+          "localPositionMeters": [0.0, 0.027, 0.006],
+          "exitDirection": [0, 1, 0]
+        },
+        {
+          "portId": "port_servo_bus_out",
+          "label": "Proposed outgoing servo bus",
+          "connectorType": "Proposed 3-pin TTL servo connection",
+          "busKind": "ttl_serial",
+          "role": "bidirectional",
+          "nominalVoltageV": 7.4,
+          "localPositionMeters": [0.0, 0.027, -0.006],
+          "exitDirection": [0, 1, 0]
+        }
+      ],
       "geometry": {
         "kind": "unavailable",
         "reason": "Source STEP BRep topology validation failed"
@@ -2381,8 +2597,32 @@
         "engineeringValidation": "Not established by source import",
         "brepFaces": 907,
         "geometryStatus": "unavailable",
-        "geometryDetail": "Source STEP BRep topology validation failed"
+        "geometryDetail": "Source STEP BRep topology validation failed",
+        "servoBusAddress": 5,
+        "servoPortPlacement": "Proposed connector positions at the exterior of the motor mount"
       },
+      "ports": [
+        {
+          "portId": "port_servo_bus_in",
+          "label": "Proposed incoming servo bus",
+          "connectorType": "Proposed 3-pin TTL servo connection",
+          "busKind": "ttl_serial",
+          "role": "bidirectional",
+          "nominalVoltageV": 7.4,
+          "localPositionMeters": [0.0, 0.027, 0.006],
+          "exitDirection": [0, 1, 0]
+        },
+        {
+          "portId": "port_servo_bus_out",
+          "label": "Proposed outgoing servo bus",
+          "connectorType": "Proposed 3-pin TTL servo connection",
+          "busKind": "ttl_serial",
+          "role": "bidirectional",
+          "nominalVoltageV": 7.4,
+          "localPositionMeters": [0.0, 0.027, -0.006],
+          "exitDirection": [0, 1, 0]
+        }
+      ],
       "geometry": {
         "kind": "unavailable",
         "reason": "Source STEP BRep topology validation failed"
@@ -2432,7 +2672,7 @@
         "spdxLicense": "Apache-2.0",
         "sourceUrl": "https://raw.githubusercontent.com/momoiorg-repository/dual_scorpion/cc5b46ca9611ea5568b017bc5bff9f01945d25a3/STEP/follower/joint5_holder_L.step",
         "sourceName": "Momoi Open Source Organization, Dual Scorpion at cc5b46ca9611ea5568b017bc5bff9f01945d25a3",
-        "stepSha256": "d949d09c56526287464211efcf2e68a998872b4e2f91d4eda5508af78135267e"
+        "stepSha256": "ffeaf0e4ec0f226b81724755305de344fc0ecd0c910e1109bcfa38cffce00498"
       },
       "glbNodeName": "dual_scorpion_part_joint5_holder_l",
       "usdzPrimPath": "/World/dual_scorpion_assembly/dual_scorpion_left_arm/dual_scorpion_l_link_5/dual_scorpion_part_joint5_holder_l"
@@ -2471,7 +2711,7 @@
         "spdxLicense": "Apache-2.0",
         "sourceUrl": "https://raw.githubusercontent.com/momoiorg-repository/dual_scorpion/cc5b46ca9611ea5568b017bc5bff9f01945d25a3/STEP/follower/joint5_holder_R.step",
         "sourceName": "Momoi Open Source Organization, Dual Scorpion at cc5b46ca9611ea5568b017bc5bff9f01945d25a3",
-        "stepSha256": "24b73df608e8c48c48257e58583046e8091000af1174212eb2e44655dd706d4f"
+        "stepSha256": "86c8cd6be191610f178d0dd75ac654163c14fe6c8052f2bdb702d7f176e99ce4"
       },
       "glbNodeName": "dual_scorpion_part_joint5_holder_r",
       "usdzPrimPath": "/World/dual_scorpion_assembly/dual_scorpion_right_arm/dual_scorpion_r_link_5/dual_scorpion_part_joint5_holder_r"
@@ -2510,7 +2750,7 @@
         "spdxLicense": "Apache-2.0",
         "sourceUrl": "https://raw.githubusercontent.com/momoiorg-repository/dual_scorpion/cc5b46ca9611ea5568b017bc5bff9f01945d25a3/STEP/follower/joint5_horn_drive_L.step",
         "sourceName": "Momoi Open Source Organization, Dual Scorpion at cc5b46ca9611ea5568b017bc5bff9f01945d25a3",
-        "stepSha256": "5af811f28c7e02a1fb9ed19622aae0bcd0da419e419d5d5e38802cebd22683ad"
+        "stepSha256": "a83c01f63c21865707f5a6ea3a789d9b6a02d96059fb8b48ecda577fc7aca929"
       },
       "glbNodeName": "dual_scorpion_part_joint5_horn_drive_l",
       "usdzPrimPath": "/World/dual_scorpion_assembly/dual_scorpion_left_arm/dual_scorpion_l_link_6/dual_scorpion_part_joint5_horn_drive_l"
@@ -2549,7 +2789,7 @@
         "spdxLicense": "Apache-2.0",
         "sourceUrl": "https://raw.githubusercontent.com/momoiorg-repository/dual_scorpion/cc5b46ca9611ea5568b017bc5bff9f01945d25a3/STEP/follower/joint5_horn_drive_R.step",
         "sourceName": "Momoi Open Source Organization, Dual Scorpion at cc5b46ca9611ea5568b017bc5bff9f01945d25a3",
-        "stepSha256": "554e777924905989dfcc990fafcbf86f554de7533057df8a97ce106e22a36290"
+        "stepSha256": "b21f834a009e6d09f3d45245624a473c0c48f00bd50d572464e8557711dff159"
       },
       "glbNodeName": "dual_scorpion_part_joint5_horn_drive_r",
       "usdzPrimPath": "/World/dual_scorpion_assembly/dual_scorpion_right_arm/dual_scorpion_r_link_6/dual_scorpion_part_joint5_horn_drive_r"
@@ -2588,7 +2828,7 @@
         "spdxLicense": "Apache-2.0",
         "sourceUrl": "https://raw.githubusercontent.com/momoiorg-repository/dual_scorpion/cc5b46ca9611ea5568b017bc5bff9f01945d25a3/STEP/follower/joint5_horn_opposite_L.step",
         "sourceName": "Momoi Open Source Organization, Dual Scorpion at cc5b46ca9611ea5568b017bc5bff9f01945d25a3",
-        "stepSha256": "7f2233299f66ecf11b3e6ca4d914101b2c6a4dc9e9577c94a2e3e26fdafd853c"
+        "stepSha256": "2791703a1294e48955dee60e17c5d7abe59ada63a1a46d9aab56989f5155dcda"
       },
       "glbNodeName": "dual_scorpion_part_joint5_horn_opposite_l",
       "usdzPrimPath": "/World/dual_scorpion_assembly/dual_scorpion_left_arm/dual_scorpion_l_link_6/dual_scorpion_part_joint5_horn_opposite_l"
@@ -2627,7 +2867,7 @@
         "spdxLicense": "Apache-2.0",
         "sourceUrl": "https://raw.githubusercontent.com/momoiorg-repository/dual_scorpion/cc5b46ca9611ea5568b017bc5bff9f01945d25a3/STEP/follower/joint5_horn_opposite_R.step",
         "sourceName": "Momoi Open Source Organization, Dual Scorpion at cc5b46ca9611ea5568b017bc5bff9f01945d25a3",
-        "stepSha256": "9590152759f6d68b1e4fd67ce8918e26130cdcea0970ad9e18fa4e07620dc401"
+        "stepSha256": "a556c5bbff58c35e4b3e92ba51d959879fb1444bf370701787acec7922aab0dc"
       },
       "glbNodeName": "dual_scorpion_part_joint5_horn_opposite_r",
       "usdzPrimPath": "/World/dual_scorpion_assembly/dual_scorpion_right_arm/dual_scorpion_r_link_6/dual_scorpion_part_joint5_horn_opposite_r"
@@ -2654,8 +2894,32 @@
         "engineeringValidation": "Not established by source import",
         "brepFaces": 907,
         "geometryStatus": "unavailable",
-        "geometryDetail": "Source STEP BRep topology validation failed"
+        "geometryDetail": "Source STEP BRep topology validation failed",
+        "servoBusAddress": 6,
+        "servoPortPlacement": "Proposed connector positions at the exterior of the motor mount"
       },
+      "ports": [
+        {
+          "portId": "port_servo_bus_in",
+          "label": "Proposed incoming servo bus",
+          "connectorType": "Proposed 3-pin TTL servo connection",
+          "busKind": "ttl_serial",
+          "role": "bidirectional",
+          "nominalVoltageV": 7.4,
+          "localPositionMeters": [0.0, 0.029, 0.006],
+          "exitDirection": [0, 1, 0]
+        },
+        {
+          "portId": "port_servo_bus_out",
+          "label": "Proposed outgoing servo bus",
+          "connectorType": "Proposed 3-pin TTL servo connection",
+          "busKind": "ttl_serial",
+          "role": "bidirectional",
+          "nominalVoltageV": 7.4,
+          "localPositionMeters": [0.0, 0.029, -0.006],
+          "exitDirection": [0, 1, 0]
+        }
+      ],
       "geometry": {
         "kind": "unavailable",
         "reason": "Source STEP BRep topology validation failed"
@@ -2693,8 +2957,32 @@
         "engineeringValidation": "Not established by source import",
         "brepFaces": 907,
         "geometryStatus": "unavailable",
-        "geometryDetail": "Source STEP BRep topology validation failed"
+        "geometryDetail": "Source STEP BRep topology validation failed",
+        "servoBusAddress": 6,
+        "servoPortPlacement": "Proposed connector positions at the exterior of the motor mount"
       },
+      "ports": [
+        {
+          "portId": "port_servo_bus_in",
+          "label": "Proposed incoming servo bus",
+          "connectorType": "Proposed 3-pin TTL servo connection",
+          "busKind": "ttl_serial",
+          "role": "bidirectional",
+          "nominalVoltageV": 7.4,
+          "localPositionMeters": [0.0, 0.029, 0.006],
+          "exitDirection": [0, 1, 0]
+        },
+        {
+          "portId": "port_servo_bus_out",
+          "label": "Proposed outgoing servo bus",
+          "connectorType": "Proposed 3-pin TTL servo connection",
+          "busKind": "ttl_serial",
+          "role": "bidirectional",
+          "nominalVoltageV": 7.4,
+          "localPositionMeters": [0.0, 0.029, -0.006],
+          "exitDirection": [0, 1, 0]
+        }
+      ],
       "geometry": {
         "kind": "unavailable",
         "reason": "Source STEP BRep topology validation failed"
@@ -2744,7 +3032,7 @@
         "spdxLicense": "Apache-2.0",
         "sourceUrl": "https://raw.githubusercontent.com/momoiorg-repository/dual_scorpion/cc5b46ca9611ea5568b017bc5bff9f01945d25a3/STEP/follower/joint5_new_L.step",
         "sourceName": "Momoi Open Source Organization, Dual Scorpion at cc5b46ca9611ea5568b017bc5bff9f01945d25a3",
-        "stepSha256": "8857b17c58d8dd7f361a3f7b4e36fccae3a84a991808859185a0ab05fb293757"
+        "stepSha256": "5a4a7a739a5c215a4f69b4aeb33cf337f432b16ccc112ffb7852119d7d6b0f29"
       },
       "glbNodeName": "dual_scorpion_part_joint5_new_l",
       "usdzPrimPath": "/World/dual_scorpion_assembly/dual_scorpion_left_arm/dual_scorpion_l_link_5/dual_scorpion_part_joint5_new_l"
@@ -2783,7 +3071,7 @@
         "spdxLicense": "Apache-2.0",
         "sourceUrl": "https://raw.githubusercontent.com/momoiorg-repository/dual_scorpion/cc5b46ca9611ea5568b017bc5bff9f01945d25a3/STEP/follower/joint5_new_R.step",
         "sourceName": "Momoi Open Source Organization, Dual Scorpion at cc5b46ca9611ea5568b017bc5bff9f01945d25a3",
-        "stepSha256": "2f4c8fa77c4b5e9ea222dec4e64399972741a8d9e703a1739fd742ffdddf99a1"
+        "stepSha256": "04fbbc80c37ef022e855cd15333ea5410864d69ed450f8d1ffbff33303f65f73"
       },
       "glbNodeName": "dual_scorpion_part_joint5_new_r",
       "usdzPrimPath": "/World/dual_scorpion_assembly/dual_scorpion_right_arm/dual_scorpion_r_link_5/dual_scorpion_part_joint5_new_r"
@@ -2822,7 +3110,7 @@
         "spdxLicense": "Apache-2.0",
         "sourceUrl": "https://raw.githubusercontent.com/momoiorg-repository/dual_scorpion/cc5b46ca9611ea5568b017bc5bff9f01945d25a3/STEP/follower/joint6_L.step",
         "sourceName": "Momoi Open Source Organization, Dual Scorpion at cc5b46ca9611ea5568b017bc5bff9f01945d25a3",
-        "stepSha256": "8f1098090bc2bc4c139417e05af9b21941cfde8aab4b7235b0c7344d6012a22e"
+        "stepSha256": "d7096a5a6e9fe2a311edf276fa5d648fde603c4c47160812198dec62b628e26e"
       },
       "glbNodeName": "dual_scorpion_part_joint6_l",
       "usdzPrimPath": "/World/dual_scorpion_assembly/dual_scorpion_left_arm/dual_scorpion_l_link_6/dual_scorpion_part_joint6_l"
@@ -2861,7 +3149,7 @@
         "spdxLicense": "Apache-2.0",
         "sourceUrl": "https://raw.githubusercontent.com/momoiorg-repository/dual_scorpion/cc5b46ca9611ea5568b017bc5bff9f01945d25a3/STEP/follower/joint6_R.step",
         "sourceName": "Momoi Open Source Organization, Dual Scorpion at cc5b46ca9611ea5568b017bc5bff9f01945d25a3",
-        "stepSha256": "91ac9489b753ffa72084fb3467df88e35ce7895bed389b2fd78d64b3f5694b49"
+        "stepSha256": "f23fb62de740b6da6c6f5a0e6ce24c6618db5c1b0ad04839fb10c52b71260cc3"
       },
       "glbNodeName": "dual_scorpion_part_joint6_r",
       "usdzPrimPath": "/World/dual_scorpion_assembly/dual_scorpion_right_arm/dual_scorpion_r_link_6/dual_scorpion_part_joint6_r"
@@ -2900,7 +3188,7 @@
         "spdxLicense": "Apache-2.0",
         "sourceUrl": "https://raw.githubusercontent.com/momoiorg-repository/dual_scorpion/cc5b46ca9611ea5568b017bc5bff9f01945d25a3/STEP/follower/joint6_horn_drive_L.step",
         "sourceName": "Momoi Open Source Organization, Dual Scorpion at cc5b46ca9611ea5568b017bc5bff9f01945d25a3",
-        "stepSha256": "13e1fe7e180aa41f6179e9753071e75b320e82991ddf51f43543a7dc6725f685"
+        "stepSha256": "f040f9b3a0e23d9d74a244d181d4413c7e534edc3ba076cbf6eab6d156e0bf3d"
       },
       "glbNodeName": "dual_scorpion_part_joint6_horn_drive_l",
       "usdzPrimPath": "/World/dual_scorpion_assembly/dual_scorpion_left_arm/dual_scorpion_l_link_7/dual_scorpion_part_joint6_horn_drive_l"
@@ -2939,7 +3227,7 @@
         "spdxLicense": "Apache-2.0",
         "sourceUrl": "https://raw.githubusercontent.com/momoiorg-repository/dual_scorpion/cc5b46ca9611ea5568b017bc5bff9f01945d25a3/STEP/follower/joint6_horn_drive_R.step",
         "sourceName": "Momoi Open Source Organization, Dual Scorpion at cc5b46ca9611ea5568b017bc5bff9f01945d25a3",
-        "stepSha256": "308a2f26639dc314dac6f40d8faaa7bcad7e793ed4a40a7b7b6dd9d2cbce450b"
+        "stepSha256": "278d781e8722dc4ef9814279c8daa3707e77898653744258cb728e22161918d0"
       },
       "glbNodeName": "dual_scorpion_part_joint6_horn_drive_r",
       "usdzPrimPath": "/World/dual_scorpion_assembly/dual_scorpion_right_arm/dual_scorpion_r_link_7/dual_scorpion_part_joint6_horn_drive_r"
@@ -2966,8 +3254,32 @@
         "engineeringValidation": "Not established by source import",
         "brepFaces": 907,
         "geometryStatus": "unavailable",
-        "geometryDetail": "Source STEP BRep topology validation failed"
+        "geometryDetail": "Source STEP BRep topology validation failed",
+        "servoBusAddress": 7,
+        "servoPortPlacement": "Proposed connector positions at the exterior of the motor mount"
       },
+      "ports": [
+        {
+          "portId": "port_servo_bus_in",
+          "label": "Proposed incoming servo bus",
+          "connectorType": "Proposed 3-pin TTL servo connection",
+          "busKind": "ttl_serial",
+          "role": "bidirectional",
+          "nominalVoltageV": 7.4,
+          "localPositionMeters": [0.0, 0.024, 0.006],
+          "exitDirection": [0, 1, 0]
+        },
+        {
+          "portId": "port_servo_bus_out",
+          "label": "Proposed outgoing servo bus",
+          "connectorType": "Proposed 3-pin TTL servo connection",
+          "busKind": "ttl_serial",
+          "role": "bidirectional",
+          "nominalVoltageV": 7.4,
+          "localPositionMeters": [0.0, 0.024, -0.006],
+          "exitDirection": [0, 1, 0]
+        }
+      ],
       "geometry": {
         "kind": "unavailable",
         "reason": "Source STEP BRep topology validation failed"
@@ -3005,8 +3317,32 @@
         "engineeringValidation": "Not established by source import",
         "brepFaces": 907,
         "geometryStatus": "unavailable",
-        "geometryDetail": "Source STEP BRep topology validation failed"
+        "geometryDetail": "Source STEP BRep topology validation failed",
+        "servoBusAddress": 7,
+        "servoPortPlacement": "Proposed connector positions at the exterior of the motor mount"
       },
+      "ports": [
+        {
+          "portId": "port_servo_bus_in",
+          "label": "Proposed incoming servo bus",
+          "connectorType": "Proposed 3-pin TTL servo connection",
+          "busKind": "ttl_serial",
+          "role": "bidirectional",
+          "nominalVoltageV": 7.4,
+          "localPositionMeters": [0.0, 0.024, 0.006],
+          "exitDirection": [0, 1, 0]
+        },
+        {
+          "portId": "port_servo_bus_out",
+          "label": "Proposed outgoing servo bus",
+          "connectorType": "Proposed 3-pin TTL servo connection",
+          "busKind": "ttl_serial",
+          "role": "bidirectional",
+          "nominalVoltageV": 7.4,
+          "localPositionMeters": [0.0, 0.024, -0.006],
+          "exitDirection": [0, 1, 0]
+        }
+      ],
       "geometry": {
         "kind": "unavailable",
         "reason": "Source STEP BRep topology validation failed"
@@ -3056,7 +3392,7 @@
         "spdxLicense": "Apache-2.0",
         "sourceUrl": "https://raw.githubusercontent.com/momoiorg-repository/dual_scorpion/cc5b46ca9611ea5568b017bc5bff9f01945d25a3/STEP/follower/joint7_L.step",
         "sourceName": "Momoi Open Source Organization, Dual Scorpion at cc5b46ca9611ea5568b017bc5bff9f01945d25a3",
-        "stepSha256": "2408090ec9213a8ef84cb34d6604f8f83cbcd5ec7c621034574226ae67cbe6aa"
+        "stepSha256": "0b88728e14f0304994848cb1bfaf38e98dbf4a2820562e731433b645fbab0ed7"
       },
       "glbNodeName": "dual_scorpion_part_joint7_l",
       "usdzPrimPath": "/World/dual_scorpion_assembly/dual_scorpion_left_arm/dual_scorpion_l_link_7/dual_scorpion_part_joint7_l"
@@ -3095,7 +3431,7 @@
         "spdxLicense": "Apache-2.0",
         "sourceUrl": "https://raw.githubusercontent.com/momoiorg-repository/dual_scorpion/cc5b46ca9611ea5568b017bc5bff9f01945d25a3/STEP/follower/joint7_R.step",
         "sourceName": "Momoi Open Source Organization, Dual Scorpion at cc5b46ca9611ea5568b017bc5bff9f01945d25a3",
-        "stepSha256": "10f14b41ee563c73f16484e7b2aef7f374e6d5a6d013550b74986529ef66cc24"
+        "stepSha256": "3f6eb71cfc14e07e3247f34a117db9cec398d9afb24c4d24c48aaef57e744fda"
       },
       "glbNodeName": "dual_scorpion_part_joint7_r",
       "usdzPrimPath": "/World/dual_scorpion_assembly/dual_scorpion_right_arm/dual_scorpion_r_link_7/dual_scorpion_part_joint7_r"
@@ -3134,7 +3470,7 @@
         "spdxLicense": "Apache-2.0",
         "sourceUrl": "https://raw.githubusercontent.com/momoiorg-repository/dual_scorpion/cc5b46ca9611ea5568b017bc5bff9f01945d25a3/STEP/follower/joint7_horn_drive_L.step",
         "sourceName": "Momoi Open Source Organization, Dual Scorpion at cc5b46ca9611ea5568b017bc5bff9f01945d25a3",
-        "stepSha256": "8290b006cb28654e5271bb99b98140ef2513a72a51b3a64fffba710044101926"
+        "stepSha256": "f0929a92d36e0ba99cc783cbd0282b9c3f659b3c34a6e3f65c8b6d91474283a9"
       },
       "glbNodeName": "dual_scorpion_part_joint7_horn_drive_l",
       "usdzPrimPath": "/World/dual_scorpion_assembly/dual_scorpion_left_arm/dual_scorpion_l_link_8/dual_scorpion_part_joint7_horn_drive_l"
@@ -3173,7 +3509,7 @@
         "spdxLicense": "Apache-2.0",
         "sourceUrl": "https://raw.githubusercontent.com/momoiorg-repository/dual_scorpion/cc5b46ca9611ea5568b017bc5bff9f01945d25a3/STEP/follower/joint7_horn_drive_R.step",
         "sourceName": "Momoi Open Source Organization, Dual Scorpion at cc5b46ca9611ea5568b017bc5bff9f01945d25a3",
-        "stepSha256": "d5a7aaa4312c0e3a7b574f12ed05f765d7e1a4d00b88f892c2d68a64de70ea9c"
+        "stepSha256": "321aab1c4b0e81e8a5945cb8807c15dd49712bd077ac7f8e2b428e7c80d4640d"
       },
       "glbNodeName": "dual_scorpion_part_joint7_horn_drive_r",
       "usdzPrimPath": "/World/dual_scorpion_assembly/dual_scorpion_right_arm/dual_scorpion_r_link_8/dual_scorpion_part_joint7_horn_drive_r"
@@ -3212,7 +3548,7 @@
         "spdxLicense": "Apache-2.0",
         "sourceUrl": "https://raw.githubusercontent.com/momoiorg-repository/dual_scorpion/cc5b46ca9611ea5568b017bc5bff9f01945d25a3/STEP/follower/joint7_horn_opposite_L.step",
         "sourceName": "Momoi Open Source Organization, Dual Scorpion at cc5b46ca9611ea5568b017bc5bff9f01945d25a3",
-        "stepSha256": "dd9cf0213a233f165dda7efa29dada50cea03316924e00986edc5dd61af653cb"
+        "stepSha256": "6f9bfea529b1fc30e468e8060b13a7c983cb05c5e64ae2f9ac2d6c7d759e9507"
       },
       "glbNodeName": "dual_scorpion_part_joint7_horn_opposite_l",
       "usdzPrimPath": "/World/dual_scorpion_assembly/dual_scorpion_left_arm/dual_scorpion_l_link_8/dual_scorpion_part_joint7_horn_opposite_l"
@@ -3251,7 +3587,7 @@
         "spdxLicense": "Apache-2.0",
         "sourceUrl": "https://raw.githubusercontent.com/momoiorg-repository/dual_scorpion/cc5b46ca9611ea5568b017bc5bff9f01945d25a3/STEP/follower/joint7_horn_opposite_R.step",
         "sourceName": "Momoi Open Source Organization, Dual Scorpion at cc5b46ca9611ea5568b017bc5bff9f01945d25a3",
-        "stepSha256": "ea612b58d79d375301dda2ec7987104c9b7f0b9190c35b9ef027e66e79874efa"
+        "stepSha256": "78001a26ba0f317f77058242db81e499674e4af6796ff545ad654e3f0fb0abf4"
       },
       "glbNodeName": "dual_scorpion_part_joint7_horn_opposite_r",
       "usdzPrimPath": "/World/dual_scorpion_assembly/dual_scorpion_right_arm/dual_scorpion_r_link_8/dual_scorpion_part_joint7_horn_opposite_r"
@@ -3278,8 +3614,22 @@
         "engineeringValidation": "Not established by source import",
         "brepFaces": 907,
         "geometryStatus": "available",
-        "geometryDetail": "solid"
+        "geometryDetail": "solid",
+        "servoBusAddress": 8,
+        "servoPortPlacement": "Proposed connector positions at the exterior of the motor mount"
       },
+      "ports": [
+        {
+          "portId": "port_servo_bus_in",
+          "label": "Proposed incoming servo bus",
+          "connectorType": "Proposed 3-pin TTL servo connection",
+          "busKind": "ttl_serial",
+          "role": "bidirectional",
+          "nominalVoltageV": 7.4,
+          "localPositionMeters": [0.0, 0.035, 0.006],
+          "exitDirection": [0, 1, 0]
+        }
+      ],
       "geometry": {
         "kind": "available",
         "role": "solid"
@@ -3290,7 +3640,7 @@
         "spdxLicense": "Apache-2.0",
         "sourceUrl": "https://raw.githubusercontent.com/momoiorg-repository/dual_scorpion/cc5b46ca9611ea5568b017bc5bff9f01945d25a3/STEP/follower/joint7_motor_case_L.step",
         "sourceName": "Momoi Open Source Organization, Dual Scorpion at cc5b46ca9611ea5568b017bc5bff9f01945d25a3",
-        "stepSha256": "ebe99ab53c62f799209cd39538866fc187272d1e72d40d64c487f2763ed8094e"
+        "stepSha256": "5659794bfb2b87cf23d42a6c3866f92fc521fb10715e51c87b1107068e1fa54d"
       },
       "glbNodeName": "dual_scorpion_part_joint7_motor_case_l",
       "usdzPrimPath": "/World/dual_scorpion_assembly/dual_scorpion_left_arm/dual_scorpion_l_link_7/dual_scorpion_part_joint7_motor_case_l"
@@ -3317,8 +3667,22 @@
         "engineeringValidation": "Not established by source import",
         "brepFaces": 907,
         "geometryStatus": "unavailable",
-        "geometryDetail": "Source STEP BRep topology validation failed"
+        "geometryDetail": "Source STEP BRep topology validation failed",
+        "servoBusAddress": 8,
+        "servoPortPlacement": "Proposed connector positions at the exterior of the motor mount"
       },
+      "ports": [
+        {
+          "portId": "port_servo_bus_in",
+          "label": "Proposed incoming servo bus",
+          "connectorType": "Proposed 3-pin TTL servo connection",
+          "busKind": "ttl_serial",
+          "role": "bidirectional",
+          "nominalVoltageV": 7.4,
+          "localPositionMeters": [0.0, 0.035, 0.006],
+          "exitDirection": [0, 1, 0]
+        }
+      ],
       "geometry": {
         "kind": "unavailable",
         "reason": "Source STEP BRep topology validation failed"
@@ -3368,7 +3732,7 @@
         "spdxLicense": "Apache-2.0",
         "sourceUrl": "https://raw.githubusercontent.com/momoiorg-repository/dual_scorpion/cc5b46ca9611ea5568b017bc5bff9f01945d25a3/STEP/follower/joint8_EE_L.step",
         "sourceName": "Momoi Open Source Organization, Dual Scorpion at cc5b46ca9611ea5568b017bc5bff9f01945d25a3",
-        "stepSha256": "faf61a6ea191c451f75e91af5ceac33a3ff7d422688604eb849b3d76d57652ba"
+        "stepSha256": "b9e663c340babe6a35a0508049c44017b706164b971d59cea6f93855311be0d7"
       },
       "glbNodeName": "dual_scorpion_part_joint8_ee_l",
       "usdzPrimPath": "/World/dual_scorpion_assembly/dual_scorpion_left_arm/dual_scorpion_l_link_8/dual_scorpion_part_joint8_ee_l"
@@ -3407,39 +3771,1042 @@
         "spdxLicense": "Apache-2.0",
         "sourceUrl": "https://raw.githubusercontent.com/momoiorg-repository/dual_scorpion/cc5b46ca9611ea5568b017bc5bff9f01945d25a3/STEP/follower/joint8_EE_R.step",
         "sourceName": "Momoi Open Source Organization, Dual Scorpion at cc5b46ca9611ea5568b017bc5bff9f01945d25a3",
-        "stepSha256": "d096a35f8be0ff30c53719cc89bc1608ecbd0d7ba30c68ce6355af4419a13675"
+        "stepSha256": "1caaaaacac850ecccd05cd711a156fd954e268b58205bb8b22f5b065a72e808c"
       },
       "glbNodeName": "dual_scorpion_part_joint8_ee_r",
       "usdzPrimPath": "/World/dual_scorpion_assembly/dual_scorpion_right_arm/dual_scorpion_r_link_8/dual_scorpion_part_joint8_ee_r"
+    },
+    {
+      "id": "dual_scorpion_left_follower_controller",
+      "parentId": "dual_scorpion_left_arm",
+      "name": "Proposed left follower controller",
+      "level": "component",
+      "depth": 2,
+      "category": "electronics",
+      "colorHex": "#247052",
+      "dimensionsMm": [44.0, 34.475, 14.6],
+      "restPositionMeters": [-0.152, 0.433, 0.0368],
+      "explodeDirection": [0, 0, 1],
+      "explodeDistanceMeters": 0.04,
+      "materialHint": "fr4_pcb",
+      "specifications": {
+        "pcbWidthMm": 44,
+        "pcbLengthMm": 34,
+        "pcbThicknessMm": 1.6,
+        "brepFaces": 1878,
+        "xcafColors": 10,
+        "referenceLayout": true,
+        "electricalLayout": "Proposed Zappd reference placement",
+        "servoRailTargetV": 7.4,
+        "controllerRating": "Unverified",
+        "pcbFunction": "Mechanical layout only. Netlist and power distribution are unspecified."
+      },
+      "ports": [
+        {
+          "portId": "port_host",
+          "label": "Host USB data",
+          "connectorType": "USB-C",
+          "busKind": "usb_data",
+          "role": "bidirectional",
+          "localPositionMeters": [0.008, -0.0172375, -0.00175],
+          "exitDirection": [0.0, -1.0, 0.0]
+        },
+        {
+          "portId": "port_servo_power",
+          "label": "Proposed external servo power input",
+          "connectorType": "DC barrel jack",
+          "busKind": "dc_power",
+          "role": "sink",
+          "localPositionMeters": [-0.0188, -0.0047625, 0.003],
+          "exitDirection": [-1.0, 0.0, -0.0]
+        },
+        {
+          "portId": "port_servo_bus",
+          "label": "Proposed TTL servo bus",
+          "connectorType": "JST-PH 3-pin",
+          "busKind": "ttl_serial",
+          "role": "source",
+          "wireColorsHex": ["#dc3939", "#222428", "#f4c452"],
+          "localPositionMeters": [-0.007, 0.0087375, 0.0026],
+          "exitDirection": [0.0, 0.0, 1.0]
+        }
+      ],
+      "mountingInterfaces": [
+        {
+          "interfaceId": "mount_board",
+          "label": "Proposed four-hole PCB mount",
+          "kind": "m2_5_standoff",
+          "holeDiameterMm": 2.5,
+          "boltPitchMm": [37, 27],
+          "localPositionMeters": [0, 0, 0],
+          "normalDirection": [0, 0, 1]
+        }
+      ],
+      "geometry": {
+        "kind": "available",
+        "role": "solid"
+      },
+      "provenance": {
+        "origin": "kicad_pcb_step",
+        "verificationStatus": "unverified",
+        "spdxLicense": "CC-BY-SA-4.0",
+        "sourceUrl": "kicad://zappd/kicad_dual_scorpion_follower_controller",
+        "sourceName": "Zappd kicad_dual_scorpion_follower_controller.kicad_pcb with KiCad kicad-packages3D models",
+        "stepSha256": "111f40524d8bb9175f5418974e720b73a955f546645a25105e77639d382ccea2"
+      },
+      "glbNodeName": "dual_scorpion_left_follower_controller",
+      "usdzPrimPath": "/World/dual_scorpion_assembly/dual_scorpion_left_arm/dual_scorpion_left_follower_controller"
+    },
+    {
+      "id": "dual_scorpion_left_bus_to_servo_1",
+      "parentId": "dual_scorpion_left_arm",
+      "name": "Proposed left bus cable to ID 1",
+      "level": "component",
+      "depth": 2,
+      "category": "wiring",
+      "colorHex": "#f4c452",
+      "dimensionsMm": [28.6162345820249, 54.11448702059823, 26.782497409712242],
+      "restPositionMeters": [-0.1709228230733654, 0.41542535462891655, 0.04553624014281554],
+      "explodeDirection": [-1, 0, 0],
+      "explodeDistanceMeters": 0.04,
+      "materialHint": "silicone_wire",
+      "specifications": {
+        "relationshipId": "rel_dual_scorpion_left_bus_to_servo_1",
+        "electricalLayout": "Proposed unverified cable route",
+        "toServoAddress": 1,
+        "conductorCount": 3,
+        "brepFaces": 48
+      },
+      "geometry": {
+        "kind": "available",
+        "role": "solid"
+      },
+      "provenance": {
+        "origin": "procedural_harness",
+        "verificationStatus": "unverified",
+        "spdxLicense": "Apache-2.0",
+        "sourceUrl": "harness://zappd/dual_scorpion_v1/rel_dual_scorpion_left_bus_to_servo_1",
+        "sourceName": "Zappd proposed Dual Scorpion follower routing",
+        "stepSha256": "402908b4c377414b82279b5e32b331894a62d84619b55f7415509ac5f5b51ae7"
+      },
+      "glbNodeName": "dual_scorpion_left_bus_to_servo_1",
+      "usdzPrimPath": "/World/dual_scorpion_assembly/dual_scorpion_left_arm/dual_scorpion_left_bus_to_servo_1"
+    },
+    {
+      "id": "dual_scorpion_left_bus_to_servo_2",
+      "parentId": "dual_scorpion_left_arm",
+      "name": "Proposed left bus cable to ID 2",
+      "level": "component",
+      "depth": 2,
+      "category": "wiring",
+      "colorHex": "#f4c452",
+      "dimensionsMm": [17.720111061411643, 43.98865061439079, 17.640575208162872],
+      "restPositionMeters": [-0.17683044051531407, 0.35591862667453394, 0.03118976111386011],
+      "explodeDirection": [-1, 0, 0],
+      "explodeDistanceMeters": 0.04,
+      "materialHint": "silicone_wire",
+      "specifications": {
+        "relationshipId": "rel_dual_scorpion_left_bus_to_servo_2",
+        "electricalLayout": "Proposed unverified cable route",
+        "toServoAddress": 2,
+        "conductorCount": 3,
+        "brepFaces": 36
+      },
+      "geometry": {
+        "kind": "available",
+        "role": "solid"
+      },
+      "provenance": {
+        "origin": "procedural_harness",
+        "verificationStatus": "unverified",
+        "spdxLicense": "Apache-2.0",
+        "sourceUrl": "harness://zappd/dual_scorpion_v1/rel_dual_scorpion_left_bus_to_servo_2",
+        "sourceName": "Zappd proposed Dual Scorpion follower routing",
+        "stepSha256": "2ccbc4d328ec9978d5b8cd36c4247ea35b5bcda8fa3318363a6560188f2e2e7a"
+      },
+      "glbNodeName": "dual_scorpion_left_bus_to_servo_2",
+      "usdzPrimPath": "/World/dual_scorpion_assembly/dual_scorpion_left_arm/dual_scorpion_left_bus_to_servo_2"
+    },
+    {
+      "id": "dual_scorpion_left_bus_to_servo_3",
+      "parentId": "dual_scorpion_left_arm",
+      "name": "Proposed left bus cable to ID 3",
+      "level": "component",
+      "depth": 2,
+      "category": "wiring",
+      "colorHex": "#f4c452",
+      "dimensionsMm": [16.55907331690929, 55.60789557852644, 14.955917821720792],
+      "restPositionMeters": [-0.17605837734737645, 0.29596985701400047, 0.029708125508126806],
+      "explodeDirection": [-1, 0, 0],
+      "explodeDistanceMeters": 0.04,
+      "materialHint": "silicone_wire",
+      "specifications": {
+        "relationshipId": "rel_dual_scorpion_left_bus_to_servo_3",
+        "electricalLayout": "Proposed unverified cable route",
+        "toServoAddress": 3,
+        "conductorCount": 3,
+        "brepFaces": 36
+      },
+      "geometry": {
+        "kind": "available",
+        "role": "solid"
+      },
+      "provenance": {
+        "origin": "procedural_harness",
+        "verificationStatus": "unverified",
+        "spdxLicense": "Apache-2.0",
+        "sourceUrl": "harness://zappd/dual_scorpion_v1/rel_dual_scorpion_left_bus_to_servo_3",
+        "sourceName": "Zappd proposed Dual Scorpion follower routing",
+        "stepSha256": "25e3a83efce1c2d42b0dc00e5bb052cec5b92881898aa20b464524a74bb495c9"
+      },
+      "glbNodeName": "dual_scorpion_left_bus_to_servo_3",
+      "usdzPrimPath": "/World/dual_scorpion_assembly/dual_scorpion_left_arm/dual_scorpion_left_bus_to_servo_3"
+    },
+    {
+      "id": "dual_scorpion_left_bus_to_servo_4",
+      "parentId": "dual_scorpion_left_arm",
+      "name": "Proposed left bus cable to ID 4",
+      "level": "component",
+      "depth": 2,
+      "category": "wiring",
+      "colorHex": "#f4c452",
+      "dimensionsMm": [10.707129280743203, 122.72614849841716, 13.479197904273803],
+      "restPositionMeters": [-0.1849742698408491, 0.19590252693404267, 0.035004319082679106],
+      "explodeDirection": [-1, 0, 0],
+      "explodeDistanceMeters": 0.04,
+      "materialHint": "silicone_wire",
+      "specifications": {
+        "relationshipId": "rel_dual_scorpion_left_bus_to_servo_4",
+        "electricalLayout": "Proposed unverified cable route",
+        "toServoAddress": 4,
+        "conductorCount": 3,
+        "brepFaces": 36
+      },
+      "geometry": {
+        "kind": "available",
+        "role": "solid"
+      },
+      "provenance": {
+        "origin": "procedural_harness",
+        "verificationStatus": "unverified",
+        "spdxLicense": "Apache-2.0",
+        "sourceUrl": "harness://zappd/dual_scorpion_v1/rel_dual_scorpion_left_bus_to_servo_4",
+        "sourceName": "Zappd proposed Dual Scorpion follower routing",
+        "stepSha256": "f96d840e7f09902ffaa8c849fbe7e868321d7f84df18361c52b04325ffa70a54"
+      },
+      "glbNodeName": "dual_scorpion_left_bus_to_servo_4",
+      "usdzPrimPath": "/World/dual_scorpion_assembly/dual_scorpion_left_arm/dual_scorpion_left_bus_to_servo_4"
+    },
+    {
+      "id": "dual_scorpion_left_bus_to_servo_5",
+      "parentId": "dual_scorpion_left_arm",
+      "name": "Proposed left bus cable to ID 5",
+      "level": "component",
+      "depth": 2,
+      "category": "wiring",
+      "colorHex": "#f4c452",
+      "dimensionsMm": [55.65513507994831, 38.786209302064734, 71.11851821900154],
+      "restPositionMeters": [-0.19857179000435266, 0.14165225189437658, 0.007819120364215539],
+      "explodeDirection": [-1, 0, 0],
+      "explodeDistanceMeters": 0.04,
+      "materialHint": "silicone_wire",
+      "specifications": {
+        "relationshipId": "rel_dual_scorpion_left_bus_to_servo_5",
+        "electricalLayout": "Proposed unverified cable route",
+        "toServoAddress": 5,
+        "conductorCount": 3,
+        "brepFaces": 72
+      },
+      "geometry": {
+        "kind": "available",
+        "role": "solid"
+      },
+      "provenance": {
+        "origin": "procedural_harness",
+        "verificationStatus": "unverified",
+        "spdxLicense": "Apache-2.0",
+        "sourceUrl": "harness://zappd/dual_scorpion_v1/rel_dual_scorpion_left_bus_to_servo_5",
+        "sourceName": "Zappd proposed Dual Scorpion follower routing",
+        "stepSha256": "85dd9dea38f85bab1a3a9a829017f64709d50bb88af12fb4c2489677dfd61cbc"
+      },
+      "glbNodeName": "dual_scorpion_left_bus_to_servo_5",
+      "usdzPrimPath": "/World/dual_scorpion_assembly/dual_scorpion_left_arm/dual_scorpion_left_bus_to_servo_5"
+    },
+    {
+      "id": "dual_scorpion_left_bus_to_servo_6",
+      "parentId": "dual_scorpion_left_arm",
+      "name": "Proposed left bus cable to ID 6",
+      "level": "component",
+      "depth": 2,
+      "category": "wiring",
+      "colorHex": "#f4c452",
+      "dimensionsMm": [16.611919010287295, 9.88545460427622, 56.942846422171435],
+      "restPositionMeters": [-0.17752650642927123, 0.1468764677257917, -0.06615445116485937],
+      "explodeDirection": [-1, 0, 0],
+      "explodeDistanceMeters": 0.04,
+      "materialHint": "silicone_wire",
+      "specifications": {
+        "relationshipId": "rel_dual_scorpion_left_bus_to_servo_6",
+        "electricalLayout": "Proposed unverified cable route",
+        "toServoAddress": 6,
+        "conductorCount": 3,
+        "brepFaces": 36
+      },
+      "geometry": {
+        "kind": "available",
+        "role": "solid"
+      },
+      "provenance": {
+        "origin": "procedural_harness",
+        "verificationStatus": "unverified",
+        "spdxLicense": "Apache-2.0",
+        "sourceUrl": "harness://zappd/dual_scorpion_v1/rel_dual_scorpion_left_bus_to_servo_6",
+        "sourceName": "Zappd proposed Dual Scorpion follower routing",
+        "stepSha256": "4cf6dd48befd6b4065db5672f448a5be4e077c2147faeb746a75f3dd1224d32d"
+      },
+      "glbNodeName": "dual_scorpion_left_bus_to_servo_6",
+      "usdzPrimPath": "/World/dual_scorpion_assembly/dual_scorpion_left_arm/dual_scorpion_left_bus_to_servo_6"
+    },
+    {
+      "id": "dual_scorpion_left_bus_to_servo_7",
+      "parentId": "dual_scorpion_left_arm",
+      "name": "Proposed left bus cable to ID 7",
+      "level": "component",
+      "depth": 2,
+      "category": "wiring",
+      "colorHex": "#f4c452",
+      "dimensionsMm": [16.11736492011093, 13.847862655491838, 43.46023823290268],
+      "restPositionMeters": [-0.1891961386657274, 0.14373296428865934, -0.12699002752405217],
+      "explodeDirection": [-1, 0, 0],
+      "explodeDistanceMeters": 0.04,
+      "materialHint": "silicone_wire",
+      "specifications": {
+        "relationshipId": "rel_dual_scorpion_left_bus_to_servo_7",
+        "electricalLayout": "Proposed unverified cable route",
+        "toServoAddress": 7,
+        "conductorCount": 3,
+        "brepFaces": 36
+      },
+      "geometry": {
+        "kind": "available",
+        "role": "solid"
+      },
+      "provenance": {
+        "origin": "procedural_harness",
+        "verificationStatus": "unverified",
+        "spdxLicense": "Apache-2.0",
+        "sourceUrl": "harness://zappd/dual_scorpion_v1/rel_dual_scorpion_left_bus_to_servo_7",
+        "sourceName": "Zappd proposed Dual Scorpion follower routing",
+        "stepSha256": "dbd3636bee3dbdf5a026bbd6145cb54e80ad8056bce982686053e2fdaf8f5a38"
+      },
+      "glbNodeName": "dual_scorpion_left_bus_to_servo_7",
+      "usdzPrimPath": "/World/dual_scorpion_assembly/dual_scorpion_left_arm/dual_scorpion_left_bus_to_servo_7"
+    },
+    {
+      "id": "dual_scorpion_left_bus_to_servo_8",
+      "parentId": "dual_scorpion_left_arm",
+      "name": "Proposed left bus cable to ID 8",
+      "level": "component",
+      "depth": 2,
+      "category": "wiring",
+      "colorHex": "#f4c452",
+      "dimensionsMm": [10.992559033411453, 16.782243055209022, 32.23343342349699],
+      "restPositionMeters": [-0.1913685932336753, 0.145589688379451, -0.17538326053236666],
+      "explodeDirection": [-1, 0, 0],
+      "explodeDistanceMeters": 0.04,
+      "materialHint": "silicone_wire",
+      "specifications": {
+        "relationshipId": "rel_dual_scorpion_left_bus_to_servo_8",
+        "electricalLayout": "Proposed unverified cable route",
+        "toServoAddress": 8,
+        "conductorCount": 3,
+        "brepFaces": 36
+      },
+      "geometry": {
+        "kind": "available",
+        "role": "solid"
+      },
+      "provenance": {
+        "origin": "procedural_harness",
+        "verificationStatus": "unverified",
+        "spdxLicense": "Apache-2.0",
+        "sourceUrl": "harness://zappd/dual_scorpion_v1/rel_dual_scorpion_left_bus_to_servo_8",
+        "sourceName": "Zappd proposed Dual Scorpion follower routing",
+        "stepSha256": "b7340e7d2105d554a48923a9c92da5e2aa21252cafefa52c8ca3744f5b80c69a"
+      },
+      "glbNodeName": "dual_scorpion_left_bus_to_servo_8",
+      "usdzPrimPath": "/World/dual_scorpion_assembly/dual_scorpion_left_arm/dual_scorpion_left_bus_to_servo_8"
+    },
+    {
+      "id": "dual_scorpion_right_follower_controller",
+      "parentId": "dual_scorpion_right_arm",
+      "name": "Proposed right follower controller",
+      "level": "component",
+      "depth": 2,
+      "category": "electronics",
+      "colorHex": "#247052",
+      "dimensionsMm": [44.0, 34.475, 14.6],
+      "restPositionMeters": [0.152, 0.433, 0.0368],
+      "explodeDirection": [0, 0, 1],
+      "explodeDistanceMeters": 0.04,
+      "materialHint": "fr4_pcb",
+      "specifications": {
+        "pcbWidthMm": 44,
+        "pcbLengthMm": 34,
+        "pcbThicknessMm": 1.6,
+        "brepFaces": 1878,
+        "xcafColors": 10,
+        "referenceLayout": true,
+        "electricalLayout": "Proposed Zappd reference placement",
+        "servoRailTargetV": 7.4,
+        "controllerRating": "Unverified",
+        "pcbFunction": "Mechanical layout only. Netlist and power distribution are unspecified."
+      },
+      "ports": [
+        {
+          "portId": "port_host",
+          "label": "Host USB data",
+          "connectorType": "USB-C",
+          "busKind": "usb_data",
+          "role": "bidirectional",
+          "localPositionMeters": [0.008, -0.0172375, -0.00175],
+          "exitDirection": [0.0, -1.0, 0.0]
+        },
+        {
+          "portId": "port_servo_power",
+          "label": "Proposed external servo power input",
+          "connectorType": "DC barrel jack",
+          "busKind": "dc_power",
+          "role": "sink",
+          "localPositionMeters": [-0.0188, -0.0047625, 0.003],
+          "exitDirection": [-1.0, 0.0, -0.0]
+        },
+        {
+          "portId": "port_servo_bus",
+          "label": "Proposed TTL servo bus",
+          "connectorType": "JST-PH 3-pin",
+          "busKind": "ttl_serial",
+          "role": "source",
+          "wireColorsHex": ["#dc3939", "#222428", "#f4c452"],
+          "localPositionMeters": [-0.007, 0.0087375, 0.0026],
+          "exitDirection": [0.0, 0.0, 1.0]
+        }
+      ],
+      "mountingInterfaces": [
+        {
+          "interfaceId": "mount_board",
+          "label": "Proposed four-hole PCB mount",
+          "kind": "m2_5_standoff",
+          "holeDiameterMm": 2.5,
+          "boltPitchMm": [37, 27],
+          "localPositionMeters": [0, 0, 0],
+          "normalDirection": [0, 0, 1]
+        }
+      ],
+      "geometry": {
+        "kind": "available",
+        "role": "solid"
+      },
+      "provenance": {
+        "origin": "kicad_pcb_step",
+        "verificationStatus": "unverified",
+        "spdxLicense": "CC-BY-SA-4.0",
+        "sourceUrl": "kicad://zappd/kicad_dual_scorpion_follower_controller",
+        "sourceName": "Zappd kicad_dual_scorpion_follower_controller.kicad_pcb with KiCad kicad-packages3D models",
+        "stepSha256": "111f40524d8bb9175f5418974e720b73a955f546645a25105e77639d382ccea2"
+      },
+      "glbNodeName": "dual_scorpion_right_follower_controller",
+      "usdzPrimPath": "/World/dual_scorpion_assembly/dual_scorpion_right_arm/dual_scorpion_right_follower_controller"
+    },
+    {
+      "id": "dual_scorpion_right_bus_to_servo_1",
+      "parentId": "dual_scorpion_right_arm",
+      "name": "Proposed right bus cable to ID 1",
+      "level": "component",
+      "depth": 2,
+      "category": "wiring",
+      "colorHex": "#f4c452",
+      "dimensionsMm": [41.80848582020906, 54.26993227845452, 28.078668102432264],
+      "restPositionMeters": [0.16351894869245748, 0.4153476319999885, 0.045700733412319304],
+      "explodeDirection": [1, 0, 0],
+      "explodeDistanceMeters": 0.04,
+      "materialHint": "silicone_wire",
+      "specifications": {
+        "relationshipId": "rel_dual_scorpion_right_bus_to_servo_1",
+        "electricalLayout": "Proposed unverified cable route",
+        "toServoAddress": 1,
+        "conductorCount": 3,
+        "brepFaces": 48
+      },
+      "geometry": {
+        "kind": "available",
+        "role": "solid"
+      },
+      "provenance": {
+        "origin": "procedural_harness",
+        "verificationStatus": "unverified",
+        "spdxLicense": "Apache-2.0",
+        "sourceUrl": "harness://zappd/dual_scorpion_v1/rel_dual_scorpion_right_bus_to_servo_1",
+        "sourceName": "Zappd proposed Dual Scorpion follower routing",
+        "stepSha256": "98ac087f909b42465329c0c28cdfaf03ed7e2bb76577051cf9c19b60f390762f"
+      },
+      "glbNodeName": "dual_scorpion_right_bus_to_servo_1",
+      "usdzPrimPath": "/World/dual_scorpion_assembly/dual_scorpion_right_arm/dual_scorpion_right_bus_to_servo_1"
+    },
+    {
+      "id": "dual_scorpion_right_bus_to_servo_2",
+      "parentId": "dual_scorpion_right_arm",
+      "name": "Proposed right bus cable to ID 2",
+      "level": "component",
+      "depth": 2,
+      "category": "wiring",
+      "colorHex": "#f4c452",
+      "dimensionsMm": [17.720321991373595, 43.989126489917, 17.640684521707904],
+      "restPositionMeters": [0.17683058110675012, 0.35591881113225793, 0.031189779191220852],
+      "explodeDirection": [1, 0, 0],
+      "explodeDistanceMeters": 0.04,
+      "materialHint": "silicone_wire",
+      "specifications": {
+        "relationshipId": "rel_dual_scorpion_right_bus_to_servo_2",
+        "electricalLayout": "Proposed unverified cable route",
+        "toServoAddress": 2,
+        "conductorCount": 3,
+        "brepFaces": 36
+      },
+      "geometry": {
+        "kind": "available",
+        "role": "solid"
+      },
+      "provenance": {
+        "origin": "procedural_harness",
+        "verificationStatus": "unverified",
+        "spdxLicense": "Apache-2.0",
+        "sourceUrl": "harness://zappd/dual_scorpion_v1/rel_dual_scorpion_right_bus_to_servo_2",
+        "sourceName": "Zappd proposed Dual Scorpion follower routing",
+        "stepSha256": "cbb48699afc1d60c57b7d78c67647c30578336295835052bf87a991276b02f2c"
+      },
+      "glbNodeName": "dual_scorpion_right_bus_to_servo_2",
+      "usdzPrimPath": "/World/dual_scorpion_assembly/dual_scorpion_right_arm/dual_scorpion_right_bus_to_servo_2"
+    },
+    {
+      "id": "dual_scorpion_right_bus_to_servo_3",
+      "parentId": "dual_scorpion_right_arm",
+      "name": "Proposed right bus cable to ID 3",
+      "level": "component",
+      "depth": 2,
+      "category": "wiring",
+      "colorHex": "#f4c452",
+      "dimensionsMm": [16.559073316909263, 55.607895578526495, 14.955917821720814],
+      "restPositionMeters": [0.17605837734737645, 0.29596985701400036, 0.029708125508126813],
+      "explodeDirection": [1, 0, 0],
+      "explodeDistanceMeters": 0.04,
+      "materialHint": "silicone_wire",
+      "specifications": {
+        "relationshipId": "rel_dual_scorpion_right_bus_to_servo_3",
+        "electricalLayout": "Proposed unverified cable route",
+        "toServoAddress": 3,
+        "conductorCount": 3,
+        "brepFaces": 36
+      },
+      "geometry": {
+        "kind": "available",
+        "role": "solid"
+      },
+      "provenance": {
+        "origin": "procedural_harness",
+        "verificationStatus": "unverified",
+        "spdxLicense": "Apache-2.0",
+        "sourceUrl": "harness://zappd/dual_scorpion_v1/rel_dual_scorpion_right_bus_to_servo_3",
+        "sourceName": "Zappd proposed Dual Scorpion follower routing",
+        "stepSha256": "a1ffcd5be00af8e2b022ba902bbe2a1b9d3b092050adb1531cdd6fc8266403f5"
+      },
+      "glbNodeName": "dual_scorpion_right_bus_to_servo_3",
+      "usdzPrimPath": "/World/dual_scorpion_assembly/dual_scorpion_right_arm/dual_scorpion_right_bus_to_servo_3"
+    },
+    {
+      "id": "dual_scorpion_right_bus_to_servo_4",
+      "parentId": "dual_scorpion_right_arm",
+      "name": "Proposed right bus cable to ID 4",
+      "level": "component",
+      "depth": 2,
+      "category": "wiring",
+      "colorHex": "#f4c452",
+      "dimensionsMm": [10.707129348002354, 122.72660557553257, 13.479198992041376],
+      "restPositionMeters": [0.18497426987447868, 0.195902298395485, 0.03500431962656289],
+      "explodeDirection": [1, 0, 0],
+      "explodeDistanceMeters": 0.04,
+      "materialHint": "silicone_wire",
+      "specifications": {
+        "relationshipId": "rel_dual_scorpion_right_bus_to_servo_4",
+        "electricalLayout": "Proposed unverified cable route",
+        "toServoAddress": 4,
+        "conductorCount": 3,
+        "brepFaces": 36
+      },
+      "geometry": {
+        "kind": "available",
+        "role": "solid"
+      },
+      "provenance": {
+        "origin": "procedural_harness",
+        "verificationStatus": "unverified",
+        "spdxLicense": "Apache-2.0",
+        "sourceUrl": "harness://zappd/dual_scorpion_v1/rel_dual_scorpion_right_bus_to_servo_4",
+        "sourceName": "Zappd proposed Dual Scorpion follower routing",
+        "stepSha256": "1af2ecc6b40bf7b39d201dd513cacd9a7c86e2f75e85c06d19f9d77b14e58f08"
+      },
+      "glbNodeName": "dual_scorpion_right_bus_to_servo_4",
+      "usdzPrimPath": "/World/dual_scorpion_assembly/dual_scorpion_right_arm/dual_scorpion_right_bus_to_servo_4"
+    },
+    {
+      "id": "dual_scorpion_right_bus_to_servo_5",
+      "parentId": "dual_scorpion_right_arm",
+      "name": "Proposed right bus cable to ID 5",
+      "level": "component",
+      "depth": 2,
+      "category": "wiring",
+      "colorHex": "#f4c452",
+      "dimensionsMm": [55.655135441489875, 38.786241663461524, 71.11851892472286],
+      "restPositionMeters": [0.19857179052356377, 0.1416522354541959, 0.007819120081373605],
+      "explodeDirection": [1, 0, 0],
+      "explodeDistanceMeters": 0.04,
+      "materialHint": "silicone_wire",
+      "specifications": {
+        "relationshipId": "rel_dual_scorpion_right_bus_to_servo_5",
+        "electricalLayout": "Proposed unverified cable route",
+        "toServoAddress": 5,
+        "conductorCount": 3,
+        "brepFaces": 72
+      },
+      "geometry": {
+        "kind": "available",
+        "role": "solid"
+      },
+      "provenance": {
+        "origin": "procedural_harness",
+        "verificationStatus": "unverified",
+        "spdxLicense": "Apache-2.0",
+        "sourceUrl": "harness://zappd/dual_scorpion_v1/rel_dual_scorpion_right_bus_to_servo_5",
+        "sourceName": "Zappd proposed Dual Scorpion follower routing",
+        "stepSha256": "2b7b8f802112fd81179e761781b4a844242c467b8cdf91022d77e235a5cfee79"
+      },
+      "glbNodeName": "dual_scorpion_right_bus_to_servo_5",
+      "usdzPrimPath": "/World/dual_scorpion_assembly/dual_scorpion_right_arm/dual_scorpion_right_bus_to_servo_5"
+    },
+    {
+      "id": "dual_scorpion_right_bus_to_servo_6",
+      "parentId": "dual_scorpion_right_arm",
+      "name": "Proposed right bus cable to ID 6",
+      "level": "component",
+      "depth": 2,
+      "category": "wiring",
+      "colorHex": "#f4c452",
+      "dimensionsMm": [16.611919010287295, 9.88545460427622, 56.94284642217145],
+      "restPositionMeters": [0.17752650642927123, 0.1468764677257917, -0.06615445116485938],
+      "explodeDirection": [1, 0, 0],
+      "explodeDistanceMeters": 0.04,
+      "materialHint": "silicone_wire",
+      "specifications": {
+        "relationshipId": "rel_dual_scorpion_right_bus_to_servo_6",
+        "electricalLayout": "Proposed unverified cable route",
+        "toServoAddress": 6,
+        "conductorCount": 3,
+        "brepFaces": 36
+      },
+      "geometry": {
+        "kind": "available",
+        "role": "solid"
+      },
+      "provenance": {
+        "origin": "procedural_harness",
+        "verificationStatus": "unverified",
+        "spdxLicense": "Apache-2.0",
+        "sourceUrl": "harness://zappd/dual_scorpion_v1/rel_dual_scorpion_right_bus_to_servo_6",
+        "sourceName": "Zappd proposed Dual Scorpion follower routing",
+        "stepSha256": "95d87e60f485127d3e9405df32418a6f76433f0d1b9b943504c96325d5483f87"
+      },
+      "glbNodeName": "dual_scorpion_right_bus_to_servo_6",
+      "usdzPrimPath": "/World/dual_scorpion_assembly/dual_scorpion_right_arm/dual_scorpion_right_bus_to_servo_6"
+    },
+    {
+      "id": "dual_scorpion_right_bus_to_servo_7",
+      "parentId": "dual_scorpion_right_arm",
+      "name": "Proposed right bus cable to ID 7",
+      "level": "component",
+      "depth": 2,
+      "category": "wiring",
+      "colorHex": "#f4c452",
+      "dimensionsMm": [16.11736492011093, 13.847862655491838, 43.460238232902654],
+      "restPositionMeters": [0.1891961386657274, 0.14373296428865934, -0.12699002752405214],
+      "explodeDirection": [1, 0, 0],
+      "explodeDistanceMeters": 0.04,
+      "materialHint": "silicone_wire",
+      "specifications": {
+        "relationshipId": "rel_dual_scorpion_right_bus_to_servo_7",
+        "electricalLayout": "Proposed unverified cable route",
+        "toServoAddress": 7,
+        "conductorCount": 3,
+        "brepFaces": 36
+      },
+      "geometry": {
+        "kind": "available",
+        "role": "solid"
+      },
+      "provenance": {
+        "origin": "procedural_harness",
+        "verificationStatus": "unverified",
+        "spdxLicense": "Apache-2.0",
+        "sourceUrl": "harness://zappd/dual_scorpion_v1/rel_dual_scorpion_right_bus_to_servo_7",
+        "sourceName": "Zappd proposed Dual Scorpion follower routing",
+        "stepSha256": "f2870561c2db40e1075c40cb682d5e3627ae5dd7aa555aaee3c385d3eea75b26"
+      },
+      "glbNodeName": "dual_scorpion_right_bus_to_servo_7",
+      "usdzPrimPath": "/World/dual_scorpion_assembly/dual_scorpion_right_arm/dual_scorpion_right_bus_to_servo_7"
+    },
+    {
+      "id": "dual_scorpion_right_bus_to_servo_8",
+      "parentId": "dual_scorpion_right_arm",
+      "name": "Proposed right bus cable to ID 8",
+      "level": "component",
+      "depth": 2,
+      "category": "wiring",
+      "colorHex": "#f4c452",
+      "dimensionsMm": [10.99250329843133, 16.78223850150991, 32.23363261279775],
+      "restPositionMeters": [0.1913686211011654, 0.14558968610260142, -0.17538336012701705],
+      "explodeDirection": [1, 0, 0],
+      "explodeDistanceMeters": 0.04,
+      "materialHint": "silicone_wire",
+      "specifications": {
+        "relationshipId": "rel_dual_scorpion_right_bus_to_servo_8",
+        "electricalLayout": "Proposed unverified cable route",
+        "toServoAddress": 8,
+        "conductorCount": 3,
+        "brepFaces": 36
+      },
+      "geometry": {
+        "kind": "available",
+        "role": "solid"
+      },
+      "provenance": {
+        "origin": "procedural_harness",
+        "verificationStatus": "unverified",
+        "spdxLicense": "Apache-2.0",
+        "sourceUrl": "harness://zappd/dual_scorpion_v1/rel_dual_scorpion_right_bus_to_servo_8",
+        "sourceName": "Zappd proposed Dual Scorpion follower routing",
+        "stepSha256": "f3b37312393478a8052ba1efa9ff3a3f8bd8599f338692ac38be9bdcc98d7a75"
+      },
+      "glbNodeName": "dual_scorpion_right_bus_to_servo_8",
+      "usdzPrimPath": "/World/dual_scorpion_assembly/dual_scorpion_right_arm/dual_scorpion_right_bus_to_servo_8"
     }
   ],
-  "relationships": [],
+  "relationships": [
+    {
+      "id": "rel_dual_scorpion_left_follower_controller_placement",
+      "fromComponentId": "dual_scorpion_part_joint0_mount_l",
+      "toComponentId": "dual_scorpion_left_follower_controller",
+      "connectionType": "assembly_mount",
+      "howConnected": "Proposed placement at the front of the shoulder bracket. Attachment is unspecified.",
+      "whyConnected": "Shows where a dedicated follower controller could sit."
+    },
+    {
+      "id": "rel_dual_scorpion_left_bus_to_servo_1",
+      "fromComponentId": "dual_scorpion_left_follower_controller",
+      "fromPortId": "port_servo_bus",
+      "toComponentId": "dual_scorpion_part_joint0_motor_case_l",
+      "toPortId": "port_servo_bus_in",
+      "connectionType": "electrical_bus",
+      "howConnected": "Proposed three-conductor route for servo power, ground, and TTL data.",
+      "whyConnected": "Carries the left bus to joint0 at address 1.",
+      "routingStyle": "filleted_polyline",
+      "routingWaypointsMeters": [
+        [-0.159, 0.4417375, 0.0514],
+        [-0.165, 0.428, 0.058],
+        [-0.179, 0.409, 0.047]
+      ],
+      "wireBundleDiameterMm": 3.8
+    },
+    {
+      "id": "rel_dual_scorpion_left_bus_to_servo_2",
+      "fromComponentId": "dual_scorpion_part_joint0_motor_case_l",
+      "fromPortId": "port_servo_bus_out",
+      "toComponentId": "dual_scorpion_part_joint1_motor_case_l",
+      "toPortId": "port_servo_bus_in",
+      "connectionType": "electrical_bus",
+      "howConnected": "Proposed three-conductor route for servo power, ground, and TTL data.",
+      "whyConnected": "Carries the left bus to joint1 at address 2.",
+      "routingStyle": "filleted_polyline",
+      "routingWaypointsMeters": [
+        [-0.183, 0.365, 0.039],
+        [-0.172, 0.345, 0.039]
+      ],
+      "wireBundleDiameterMm": 3.8
+    },
+    {
+      "id": "rel_dual_scorpion_left_bus_to_servo_3",
+      "fromComponentId": "dual_scorpion_part_joint1_motor_case_l",
+      "fromPortId": "port_servo_bus_out",
+      "toComponentId": "dual_scorpion_part_joint2_motor_case_l",
+      "toPortId": "port_servo_bus_in",
+      "connectionType": "electrical_bus",
+      "howConnected": "Proposed three-conductor route for servo power, ground, and TTL data.",
+      "whyConnected": "Carries the left bus to joint2 at address 3.",
+      "routingStyle": "filleted_polyline",
+      "routingWaypointsMeters": [
+        [-0.172, 0.307, 0.036],
+        [-0.181, 0.284, 0.036]
+      ],
+      "wireBundleDiameterMm": 3.8
+    },
+    {
+      "id": "rel_dual_scorpion_left_bus_to_servo_4",
+      "fromComponentId": "dual_scorpion_part_joint2_motor_case_l",
+      "fromPortId": "port_servo_bus_out",
+      "toComponentId": "dual_scorpion_part_joint3_motor_case_l",
+      "toPortId": "port_servo_bus_in",
+      "connectionType": "electrical_bus",
+      "howConnected": "Proposed three-conductor route for servo power, ground, and TTL data.",
+      "whyConnected": "Carries the left bus to joint3 at address 4.",
+      "routingStyle": "filleted_polyline",
+      "routingWaypointsMeters": [
+        [-0.182, 0.243, 0.039],
+        [-0.188, 0.154, 0.041]
+      ],
+      "wireBundleDiameterMm": 3.8
+    },
+    {
+      "id": "rel_dual_scorpion_left_bus_to_servo_5",
+      "fromComponentId": "dual_scorpion_part_joint3_motor_case_l",
+      "fromPortId": "port_servo_bus_out",
+      "toComponentId": "dual_scorpion_part_joint4_motor_case_l",
+      "toPortId": "port_servo_bus_in",
+      "connectionType": "electrical_bus",
+      "howConnected": "Proposed three-conductor route for servo power, ground, and TTL data.",
+      "whyConnected": "Carries the left bus to joint4 at address 5.",
+      "routingStyle": "filleted_polyline",
+      "routingWaypointsMeters": [
+        [-0.204, 0.123, 0.041],
+        [-0.225, 0.132, 0.041],
+        [-0.225, 0.156, 0.019],
+        [-0.222, 0.159, -0.014],
+        [-0.191, 0.154, -0.02]
+      ],
+      "wireBundleDiameterMm": 3.8
+    },
+    {
+      "id": "rel_dual_scorpion_left_bus_to_servo_6",
+      "fromComponentId": "dual_scorpion_part_joint4_motor_case_l",
+      "fromPortId": "port_servo_bus_out",
+      "toComponentId": "dual_scorpion_part_joint5_motor_case_l",
+      "toPortId": "port_servo_bus_in",
+      "connectionType": "electrical_bus",
+      "howConnected": "Proposed three-conductor route for servo power, ground, and TTL data.",
+      "whyConnected": "Carries the left bus to joint5 at address 6.",
+      "routingStyle": "filleted_polyline",
+      "routingWaypointsMeters": [
+        [-0.172, 0.151, -0.047],
+        [-0.181, 0.15, -0.079]
+      ],
+      "wireBundleDiameterMm": 3.8
+    },
+    {
+      "id": "rel_dual_scorpion_left_bus_to_servo_7",
+      "fromComponentId": "dual_scorpion_part_joint5_motor_case_l",
+      "fromPortId": "port_servo_bus_out",
+      "toComponentId": "dual_scorpion_part_joint6_motor_case_l",
+      "toPortId": "port_servo_bus_in",
+      "connectionType": "electrical_bus",
+      "howConnected": "Proposed three-conductor route for servo power, ground, and TTL data.",
+      "whyConnected": "Carries the left bus to joint6 at address 7.",
+      "routingStyle": "filleted_polyline",
+      "routingWaypointsMeters": [
+        [-0.185, 0.15, -0.116],
+        [-0.195, 0.147, -0.139]
+      ],
+      "wireBundleDiameterMm": 3.8
+    },
+    {
+      "id": "rel_dual_scorpion_left_bus_to_servo_8",
+      "fromComponentId": "dual_scorpion_part_joint6_motor_case_l",
+      "fromPortId": "port_servo_bus_out",
+      "toComponentId": "dual_scorpion_part_joint7_motor_case_l",
+      "toPortId": "port_servo_bus_in",
+      "connectionType": "electrical_bus",
+      "howConnected": "Proposed three-conductor route for servo power, ground, and TTL data.",
+      "whyConnected": "Carries the left bus to gripper at address 8.",
+      "routingStyle": "filleted_polyline",
+      "routingWaypointsMeters": [
+        [-0.194, 0.152, -0.171],
+        [-0.188, 0.153, -0.182]
+      ],
+      "wireBundleDiameterMm": 3.8
+    },
+    {
+      "id": "rel_dual_scorpion_right_follower_controller_placement",
+      "fromComponentId": "dual_scorpion_part_joint0_mount_r",
+      "toComponentId": "dual_scorpion_right_follower_controller",
+      "connectionType": "assembly_mount",
+      "howConnected": "Proposed placement at the front of the shoulder bracket. Attachment is unspecified.",
+      "whyConnected": "Shows where a dedicated follower controller could sit."
+    },
+    {
+      "id": "rel_dual_scorpion_right_bus_to_servo_1",
+      "fromComponentId": "dual_scorpion_right_follower_controller",
+      "fromPortId": "port_servo_bus",
+      "toComponentId": "dual_scorpion_part_joint0_motor_case_r",
+      "toPortId": "port_servo_bus_in",
+      "connectionType": "electrical_bus",
+      "howConnected": "Proposed three-conductor route for servo power, ground, and TTL data.",
+      "whyConnected": "Carries the right bus to joint0 at address 1.",
+      "routingStyle": "filleted_polyline",
+      "routingWaypointsMeters": [
+        [0.145, 0.4417375, 0.0514],
+        [0.165, 0.428, 0.058],
+        [0.179, 0.409, 0.047]
+      ],
+      "wireBundleDiameterMm": 3.8
+    },
+    {
+      "id": "rel_dual_scorpion_right_bus_to_servo_2",
+      "fromComponentId": "dual_scorpion_part_joint0_motor_case_r",
+      "fromPortId": "port_servo_bus_out",
+      "toComponentId": "dual_scorpion_part_joint1_motor_case_r",
+      "toPortId": "port_servo_bus_in",
+      "connectionType": "electrical_bus",
+      "howConnected": "Proposed three-conductor route for servo power, ground, and TTL data.",
+      "whyConnected": "Carries the right bus to joint1 at address 2.",
+      "routingStyle": "filleted_polyline",
+      "routingWaypointsMeters": [
+        [0.183, 0.365, 0.039],
+        [0.172, 0.345, 0.039]
+      ],
+      "wireBundleDiameterMm": 3.8
+    },
+    {
+      "id": "rel_dual_scorpion_right_bus_to_servo_3",
+      "fromComponentId": "dual_scorpion_part_joint1_motor_case_r",
+      "fromPortId": "port_servo_bus_out",
+      "toComponentId": "dual_scorpion_part_joint2_motor_case_r",
+      "toPortId": "port_servo_bus_in",
+      "connectionType": "electrical_bus",
+      "howConnected": "Proposed three-conductor route for servo power, ground, and TTL data.",
+      "whyConnected": "Carries the right bus to joint2 at address 3.",
+      "routingStyle": "filleted_polyline",
+      "routingWaypointsMeters": [
+        [0.172, 0.307, 0.036],
+        [0.181, 0.284, 0.036]
+      ],
+      "wireBundleDiameterMm": 3.8
+    },
+    {
+      "id": "rel_dual_scorpion_right_bus_to_servo_4",
+      "fromComponentId": "dual_scorpion_part_joint2_motor_case_r",
+      "fromPortId": "port_servo_bus_out",
+      "toComponentId": "dual_scorpion_part_joint3_motor_case_r",
+      "toPortId": "port_servo_bus_in",
+      "connectionType": "electrical_bus",
+      "howConnected": "Proposed three-conductor route for servo power, ground, and TTL data.",
+      "whyConnected": "Carries the right bus to joint3 at address 4.",
+      "routingStyle": "filleted_polyline",
+      "routingWaypointsMeters": [
+        [0.182, 0.243, 0.039],
+        [0.188, 0.154, 0.041]
+      ],
+      "wireBundleDiameterMm": 3.8
+    },
+    {
+      "id": "rel_dual_scorpion_right_bus_to_servo_5",
+      "fromComponentId": "dual_scorpion_part_joint3_motor_case_r",
+      "fromPortId": "port_servo_bus_out",
+      "toComponentId": "dual_scorpion_part_joint4_motor_case_r",
+      "toPortId": "port_servo_bus_in",
+      "connectionType": "electrical_bus",
+      "howConnected": "Proposed three-conductor route for servo power, ground, and TTL data.",
+      "whyConnected": "Carries the right bus to joint4 at address 5.",
+      "routingStyle": "filleted_polyline",
+      "routingWaypointsMeters": [
+        [0.204, 0.123, 0.041],
+        [0.225, 0.132, 0.041],
+        [0.225, 0.156, 0.019],
+        [0.222, 0.159, -0.014],
+        [0.191, 0.154, -0.02]
+      ],
+      "wireBundleDiameterMm": 3.8
+    },
+    {
+      "id": "rel_dual_scorpion_right_bus_to_servo_6",
+      "fromComponentId": "dual_scorpion_part_joint4_motor_case_r",
+      "fromPortId": "port_servo_bus_out",
+      "toComponentId": "dual_scorpion_part_joint5_motor_case_r",
+      "toPortId": "port_servo_bus_in",
+      "connectionType": "electrical_bus",
+      "howConnected": "Proposed three-conductor route for servo power, ground, and TTL data.",
+      "whyConnected": "Carries the right bus to joint5 at address 6.",
+      "routingStyle": "filleted_polyline",
+      "routingWaypointsMeters": [
+        [0.172, 0.151, -0.047],
+        [0.181, 0.15, -0.079]
+      ],
+      "wireBundleDiameterMm": 3.8
+    },
+    {
+      "id": "rel_dual_scorpion_right_bus_to_servo_7",
+      "fromComponentId": "dual_scorpion_part_joint5_motor_case_r",
+      "fromPortId": "port_servo_bus_out",
+      "toComponentId": "dual_scorpion_part_joint6_motor_case_r",
+      "toPortId": "port_servo_bus_in",
+      "connectionType": "electrical_bus",
+      "howConnected": "Proposed three-conductor route for servo power, ground, and TTL data.",
+      "whyConnected": "Carries the right bus to joint6 at address 7.",
+      "routingStyle": "filleted_polyline",
+      "routingWaypointsMeters": [
+        [0.185, 0.15, -0.116],
+        [0.195, 0.147, -0.139]
+      ],
+      "wireBundleDiameterMm": 3.8
+    },
+    {
+      "id": "rel_dual_scorpion_right_bus_to_servo_8",
+      "fromComponentId": "dual_scorpion_part_joint6_motor_case_r",
+      "fromPortId": "port_servo_bus_out",
+      "toComponentId": "dual_scorpion_part_joint7_motor_case_r",
+      "toPortId": "port_servo_bus_in",
+      "connectionType": "electrical_bus",
+      "howConnected": "Proposed three-conductor route for servo power, ground, and TTL data.",
+      "whyConnected": "Carries the right bus to gripper at address 8.",
+      "routingStyle": "filleted_polyline",
+      "routingWaypointsMeters": [
+        [0.194, 0.152, -0.171],
+        [0.188, 0.153, -0.182]
+      ],
+      "wireBundleDiameterMm": 3.8
+    }
+  ],
   "assemblySteps": [],
   "manifest": {
-    "manifestHash": "d846c6b5bb05c27583b8891122b562945eaad335c0aa47dd2cc281431de68527",
+    "manifestHash": "97d8e66185adc6c07f201559f4504c2e985157125474260ed011ea789157328c",
     "archetypeId": "dual_scorpion_v1",
-    "generatedAtIso": "2026-11-28T06:44:12.527120Z",
+    "generatedAtIso": "2026-11-29T08:29:02.706332Z",
     "files": {
       "step": {
         "format": "step",
-        "storagePath": "assemblies/d846c6b5bb05c27583b8891122b562945eaad335c0aa47dd2cc281431de68527/model.step",
-        "publicUrl": "/assemblies/d846c6b5bb05c27583b8891122b562945eaad335c0aa47dd2cc281431de68527/model.step",
-        "sha256": "7148c6581880761d0cdaadc1e0d7470084c9ef359aa93f6abe2d00993c70719b",
-        "sizeBytes": 91984020
+        "storagePath": "assemblies/97d8e66185adc6c07f201559f4504c2e985157125474260ed011ea789157328c/model.step",
+        "publicUrl": "/assemblies/97d8e66185adc6c07f201559f4504c2e985157125474260ed011ea789157328c/model.step",
+        "sha256": "d9a07a9de894afa2587e888f5a309e5222cf63c01b787486ed28416831defdfc",
+        "sizeBytes": 109545372
       },
       "glb": {
         "format": "glb",
-        "storagePath": "assemblies/d846c6b5bb05c27583b8891122b562945eaad335c0aa47dd2cc281431de68527/model.glb",
-        "publicUrl": "/assemblies/d846c6b5bb05c27583b8891122b562945eaad335c0aa47dd2cc281431de68527/model.glb",
-        "sha256": "9a499409c852d858563fa54a6389eb1fa2d3609404940525d6a34f200b4526c5",
-        "sizeBytes": 12804604
+        "storagePath": "assemblies/97d8e66185adc6c07f201559f4504c2e985157125474260ed011ea789157328c/model.glb",
+        "publicUrl": "/assemblies/97d8e66185adc6c07f201559f4504c2e985157125474260ed011ea789157328c/model.glb",
+        "sha256": "7bf4d194a3599240fe34307bd8dbe070e6bdc1d13273e40eed3a1be7124b1ac5",
+        "sizeBytes": 23366096
       },
       "usdz": {
         "format": "usdz",
-        "storagePath": "assemblies/d846c6b5bb05c27583b8891122b562945eaad335c0aa47dd2cc281431de68527/model.usdz",
-        "publicUrl": "/assemblies/d846c6b5bb05c27583b8891122b562945eaad335c0aa47dd2cc281431de68527/model.usdz",
-        "sha256": "f9cf3555c23d7431476448018223dcd7610d6cae4307ac861fa6ccc09b52d26e",
-        "sizeBytes": 30924856
+        "storagePath": "assemblies/97d8e66185adc6c07f201559f4504c2e985157125474260ed011ea789157328c/model.usdz",
+        "publicUrl": "/assemblies/97d8e66185adc6c07f201559f4504c2e985157125474260ed011ea789157328c/model.usdz",
+        "sha256": "e72ef86191452ecc2bd98cfca9f2d8f496761c1fa4115099ea4d062e7661be16",
+        "sizeBytes": 58286277
       }
     }
   },
@@ -3450,7 +4817,7 @@
     "maxDimensionalErrorMm": 0.03209,
     "nodeMappingComplete": true,
     "unitSystem": "meters_y_up",
-    "checkedAtIso": "2026-11-28T06:44:12.527120Z",
+    "checkedAtIso": "2026-11-29T08:29:02.706332Z",
     "failures": [
       "Component dual_scorpion_part_joint0_motor_case_r has unavailable CAD geometry and cannot be verified",
       "Component dual_scorpion_part_joint1_motor_case_l has unavailable CAD geometry and cannot be verified",
@@ -3466,23 +4833,29 @@
       "Component dual_scorpion_part_joint6_motor_case_r has unavailable CAD geometry and cannot be verified",
       "Component dual_scorpion_part_joint7_motor_case_r has unavailable CAD geometry and cannot be verified",
       "Source interference report contains overlaps or unresolved pairs",
-      "Source CAD inspection only; engineering validation and assembly instructions are not established"
+      "Proposed controller attachment and servo connector fit are unverified.",
+      "Installed controller revision and power supply are undocumented for the follower.",
+      "Servo load, current capacity, connector locations, and cable routing are unverified.",
+      "Source CAD inspection with proposed electronics. Engineering validation and assembly instructions are not established."
     ],
-    "connectivityValid": true,
+    "connectivityValid": false,
     "floatingComponentIds": [],
-    "electricalValid": true,
-    "electricalFailures": [],
+    "electricalValid": false,
+    "electricalFailures": [
+      "Installed controller revision and power supply are undocumented for the follower.",
+      "Servo load, current capacity, connector locations, and cable routing are unverified."
+    ],
     "repairAttempts": 0,
     "visualRenderPaths": [],
     "buildTimingMs": {
-      "totalMs": 57233.959,
-      "cacheMode": "cold_step"
+      "totalMs": 57780.308,
+      "cacheMode": "xbf_disk"
     },
     "interferenceCheck": "partial",
     "sourceInterferenceReport": {
       "status": "partial",
       "method": "source placement AABB then OCCT common",
-      "solidCount": 57,
+      "solidCount": 75,
       "excludedComponents": [
         {
           "componentId": "dual_scorpion_part_joint0_motor_case_r",
@@ -3580,348 +4953,456 @@
         {
           "componentId": "dual_scorpion_part_joint0_mount_l",
           "fixture": "dual_scorpion_joint0_mount_l.step",
-          "sha256": "25ab5af57c1a717e4e76f4a7bfc6a0ebd7e1287bcce903c3f6e81a0c5b3ded89",
+          "sha256": "114b6177d674659deae0eaaeb6ff677ebc5846c735086e8da2cbe42070d3202b",
           "restPositionMeters": [-0.150906, 0.417978, 0.001548]
         },
         {
           "componentId": "dual_scorpion_part_joint0_mount_r",
           "fixture": "dual_scorpion_joint0_mount_r.step",
-          "sha256": "068882352f0f70aeb4f0d2a132e08f359c73bba2ec4439bf264dd89894d25a40",
+          "sha256": "95ad893e9a614791cdd922c6b4a93f2cb43d39015e9f48bccb7069fba428b813",
           "restPositionMeters": [0.150906, 0.417978, 0.001548]
         },
         {
           "componentId": "dual_scorpion_part_base",
           "fixture": "dual_scorpion_base.step",
-          "sha256": "0c73358fa04a97fc6282c3b350591f2fd23be050850e18bd4b944070dfe38df4",
+          "sha256": "a2397a475562ef89f1414053c019dd26025a7a0c689f2d863aa8999126fe8df0",
           "restPositionMeters": [-0.000646, 0.010686, 0.001696]
         },
         {
           "componentId": "dual_scorpion_part_body",
           "fixture": "dual_scorpion_body.step",
-          "sha256": "51710c3b2b1808a04025f47b18c429f988fe7cf4f46b399e597b45ae6e302b49",
+          "sha256": "0b65e5a2d9ed19a026ee863a24f02247e48dfc813182369600fe217a35c47cad",
           "restPositionMeters": [-0.010589, 0.241085, 0.000437]
         },
         {
           "componentId": "dual_scorpion_part_joint0_horn_drive_l",
           "fixture": "dual_scorpion_joint0_horn_drive_l.step",
-          "sha256": "5e2836b629aca1c43b4e8f11258673c14bc220a5ef7d6cbd2db95e7f6a40bd52",
+          "sha256": "1f1957f31aaf3e8f4fc609c2cab2e8d2dc1bbe8b1d7a9ea01acf3a1760c5016c",
           "restPositionMeters": [-0.165889, 0.371312, 0.001548]
         },
         {
           "componentId": "dual_scorpion_part_joint0_horn_drive_r",
           "fixture": "dual_scorpion_joint0_horn_drive_r.step",
-          "sha256": "10998b05a81a066511cea57e456b2e4e5df75a95c3d0f52d2bb5713c773e2ff4",
+          "sha256": "9528a7e1570e5042623230756cc7e2b4a465b5f8f922c46e92a51573dc8167d7",
           "restPositionMeters": [0.165889, 0.371312, 0.001548]
         },
         {
           "componentId": "dual_scorpion_part_joint0_horn_opposite_l",
           "fixture": "dual_scorpion_joint0_horn_opposite_l.step",
-          "sha256": "939309cd71292427054f1f56df13b2f7d1ea18fb140caf10337a186d8ca52ae2",
+          "sha256": "bab9ced8cf3b10ec7505cbd8580e56a0bf1ab08995374552de417f2715523259",
           "restPositionMeters": [-0.199253, 0.371008, 0.001548]
         },
         {
           "componentId": "dual_scorpion_part_joint0_horn_opposite_r",
           "fixture": "dual_scorpion_joint0_horn_opposite_r.step",
-          "sha256": "a6c1d5d2a95a9b3930e9c7eff21020da4dfd6c4acb350d5ad9a25baf09d777eb",
+          "sha256": "aafaa2ab590efea34c575b21ce2a7c2c037eba2dd7451bce856f2b9bab215d08",
           "restPositionMeters": [0.199253, 0.371008, 0.001548]
         },
         {
           "componentId": "dual_scorpion_part_joint0_motor_case_l",
           "fixture": "dual_scorpion_joint0_motor_case_l.step",
-          "sha256": "cfe7f0920344d7de007d7e7eb8c97d95d545911c425f93d681f03b7cf5291047",
+          "sha256": "2ebf13695343d70c75f505515d84b1d27ee5c84adae3632540dd2fa68b451f91",
           "restPositionMeters": [-0.183308, 0.383617, 0.001548]
         },
         {
           "componentId": "dual_scorpion_part_joint0_motor_mount_l",
           "fixture": "dual_scorpion_joint0_motor_mount_l.step",
-          "sha256": "6a8a3f04b7c4fb5a4cd660063f81db43f8af9f87dd72a31adceb5ba6f996dd10",
+          "sha256": "81245c5965afe059de8e8d3843394804aa54577cafa06f65065f8e0fcd32c353",
           "restPositionMeters": [-0.181163, 0.402478, 0.001548]
         },
         {
           "componentId": "dual_scorpion_part_joint0_motor_mount_r",
           "fixture": "dual_scorpion_joint0_motor_mount_r.step",
-          "sha256": "abe0a7b4c95d41385b4740b35d59615018ef8a1f4946b1d8a6dc653709b859ef",
+          "sha256": "5f71310f097dd071055519df5499743105f92ea1bf246c442c1b2995579774b5",
           "restPositionMeters": [0.181163, 0.402478, 0.001548]
         },
         {
           "componentId": "dual_scorpion_part_joint1_l",
           "fixture": "dual_scorpion_joint1_l.step",
-          "sha256": "a5a004f5f986d753f38fc95e5ec35773f6e9bfe0309bb261b93d3df96a184c92",
+          "sha256": "12de455c021bf1d2bafc8ddf8e6ada7c63aced07a9620193cbd7dcd76fe8dc85",
           "restPositionMeters": [-0.178519, 0.344392, -0.000622]
         },
         {
           "componentId": "dual_scorpion_part_joint1_r",
           "fixture": "dual_scorpion_joint1_r.step",
-          "sha256": "5bb293fe866b388501e0edb97ebce9dee5ed97a962a606d695eca033befbfdb0",
+          "sha256": "2e66223e0200ffb0a5576d638d8d4d72951edb9e15ec3b954ccae0c977ef1d0e",
           "restPositionMeters": [0.178519, 0.344392, -0.000622]
         },
         {
           "componentId": "dual_scorpion_part_joint1_horn_drive_l",
           "fixture": "dual_scorpion_joint1_horn_drive_l.step",
-          "sha256": "738bfa75cf4b41ec1a8958524d71b86a492518686beecd334069584dba17a6df",
+          "sha256": "7b6590b18f24b5d8e4b4d6800f7fbb28255ee3b8d883963ea748a0da3dbb68ca",
           "restPositionMeters": [-0.18245, 0.311888, 0.001548]
         },
         {
           "componentId": "dual_scorpion_part_joint1_horn_drive_r",
           "fixture": "dual_scorpion_joint1_horn_drive_r.step",
-          "sha256": "05a6da11ac50e67a206036d79650099424dcf34ec6d167e0736c1df7d46451b4",
+          "sha256": "8b4120617faf3a11ff27d625d56ce35b5314ba7a79051be5b3ff63802404f0e8",
           "restPositionMeters": [0.18245, 0.311888, 0.001548]
         },
         {
           "componentId": "dual_scorpion_part_joint2_holder_l",
           "fixture": "dual_scorpion_joint2_holder_l.step",
-          "sha256": "43bd7e0b13baf2a689fede1a07bb4005c1e415341a921c6b76bc72d4d6a9cbb6",
+          "sha256": "e25ea7fc932c4f3142bf89ecf624a440231181e6bce936383ad543e582c616aa",
           "restPositionMeters": [-0.180488, 0.279239, 0.006165]
         },
         {
           "componentId": "dual_scorpion_part_joint2_holder_r",
           "fixture": "dual_scorpion_joint2_holder_r.step",
-          "sha256": "ab5436e35b5546a199b132d800339b9d7b6e2033f3bc67f2149fd507e2e1e5dc",
+          "sha256": "4012d417fe43b458c06cd25026bd43ad43563051a75ea58168a431d713e5863f",
           "restPositionMeters": [0.180488, 0.279239, 0.006165]
         },
         {
           "componentId": "dual_scorpion_part_joint2_horn_drive_l",
           "fixture": "dual_scorpion_joint2_horn_drive_l.step",
-          "sha256": "e327eb4fcf14dd3c37555f4f3d9d9b1ff1cf84649cd3eebe6afe8f8e8287a88b",
+          "sha256": "eb3a64ab24f8181201284db679c0de4e7319f96e936dc4bc3bdcf5e6dde46019",
           "restPositionMeters": [-0.199487, 0.25052, 0.004877]
         },
         {
           "componentId": "dual_scorpion_part_joint2_horn_drive_r",
           "fixture": "dual_scorpion_joint2_horn_drive_r.step",
-          "sha256": "f2fc464e8b9d9f301c87c79ce4ba14f1b9b02ce56bf6d6c06a4449998ce4faad",
+          "sha256": "2dda048fc9fe096041f7c13e203442fa8991c625a1f91be2f211cec8edc8a2b6",
           "restPositionMeters": [0.199487, 0.25052, 0.004877]
         },
         {
           "componentId": "dual_scorpion_part_joint2_horn_opposite_l",
           "fixture": "dual_scorpion_joint2_horn_opposite_l.step",
-          "sha256": "dc91baa9f43541e32aec1b9f12586a04f9740442add34680c95d66fe5c6f609b",
+          "sha256": "fc1c90c25bdda37394436e18967f8902816e4272acc13e5276c3e0c8c8cced1d",
           "restPositionMeters": [-0.166123, 0.250216, 0.004877]
         },
         {
           "componentId": "dual_scorpion_part_joint2_horn_opposite_r",
           "fixture": "dual_scorpion_joint2_horn_opposite_r.step",
-          "sha256": "ff14b2f509a0849aed0fa24089c3981b22b46b4834f8cc53e2ad2525332f6317",
+          "sha256": "2a95a571ee6975ea886c8f9c2997b7ba7d9fd03560d48ba280f34c7eb6e76779",
           "restPositionMeters": [0.166123, 0.250216, 0.004877]
         },
         {
           "componentId": "dual_scorpion_part_joint2_new_l",
           "fixture": "dual_scorpion_joint2_new_l.step",
-          "sha256": "f88cfd4b12a41fd662521d4fea17c9740dd9fffbf7116cd758d289c062badc92",
+          "sha256": "f2b217ebc84a0114eb4fa102789a576c61523bffd524ceab5f854ec7e78fb330",
           "restPositionMeters": [-0.182382, 0.287894, 0.00066]
         },
         {
           "componentId": "dual_scorpion_part_joint2_new_r",
           "fixture": "dual_scorpion_joint2_new_r.step",
-          "sha256": "75d9e614dc0b043f342992da0867726e8288288ca51ac4955c7f1a8fbeea9b92",
+          "sha256": "b59dd6db0b86d25cd9dfcecc944705040823e91c3f42f5a2e30e0b8df3c9d121",
           "restPositionMeters": [0.182382, 0.287894, 0.00066]
         },
         {
           "componentId": "dual_scorpion_part_joint3_holder_l",
           "fixture": "dual_scorpion_joint3_holder_l.step",
-          "sha256": "3148879e8ad87f712c6720c5cadb4eca83e88fd1885966975a7fe5fd5fde98e7",
+          "sha256": "2ef5761b1c6b71551fd3426958539152ee00ed150a97d628e84cba7b6bab2057",
           "restPositionMeters": [-0.186322, 0.14568, 0.008327]
         },
         {
           "componentId": "dual_scorpion_part_joint3_holder_r",
           "fixture": "dual_scorpion_joint3_holder_r.step",
-          "sha256": "932f529c5f9e3f3410597498d5e229ea2b7089171cfe37d81e1d936bd8cf5d8d",
+          "sha256": "aafc3a9b56e54d51bb585149d9f05196d58838b7a9568868436266f37a67fe1f",
           "restPositionMeters": [0.186322, 0.14568, 0.008327]
         },
         {
           "componentId": "dual_scorpion_part_joint3_horn_drive_l",
           "fixture": "dual_scorpion_joint3_horn_drive_l.step",
-          "sha256": "fbbb3417490278a4438fdaa75c82184e50b26e2e3daa8a94878bcb47ca37f5d2",
+          "sha256": "4377b04e243f9f136f29f20fe81aabab9926a568bb96b9071f1704fefb96b648",
           "restPositionMeters": [-0.167873, 0.116753, 0.009616]
         },
         {
           "componentId": "dual_scorpion_part_joint3_horn_drive_r",
           "fixture": "dual_scorpion_joint3_horn_drive_r.step",
-          "sha256": "8509ad90fa4b825a64661140c06491390ede6c4ccf38c582b7102e505a791a7f",
+          "sha256": "31645c68921a30a8d5130c93023d2073d359d3b23810370ab97195844b32049a",
           "restPositionMeters": [0.167873, 0.116753, 0.009616]
         },
         {
           "componentId": "dual_scorpion_part_joint3_horn_opposite_l",
           "fixture": "dual_scorpion_joint3_horn_opposite_l.step",
-          "sha256": "e64e169bf41e04713629f9b7662f4427cfe8100ac8186abaef17022293e44328",
+          "sha256": "28eb8d704d08bc23c7ea336e1fb24c8e684f3b9ceb5892ee82d81e0b4eccf070",
           "restPositionMeters": [-0.201238, 0.116448, 0.009616]
         },
         {
           "componentId": "dual_scorpion_part_joint3_horn_opposite_r",
           "fixture": "dual_scorpion_joint3_horn_opposite_r.step",
-          "sha256": "35e3f4e145df656518e3786aa816bffdb9a69a4d24c833208525c3521ea425fb",
+          "sha256": "d0cb10699722e400cce354a60b114e386fc5eabfad56b0ded274890c7c85fe70",
           "restPositionMeters": [0.201238, 0.116448, 0.009616]
         },
         {
           "componentId": "dual_scorpion_part_joint3_motor_case_l",
           "fixture": "dual_scorpion_joint3_motor_case_l.step",
-          "sha256": "e929005a190467719639728307e5ac8f8b65059116e0c2b581f9af62f8312fe0",
+          "sha256": "9ef7044c7df43f3232cbe9278b8290168b2594275d247b4aad31d3ba98c37f92",
           "restPositionMeters": [-0.185293, 0.129058, 0.009616]
         },
         {
           "componentId": "dual_scorpion_part_joint3_under_arm_l",
           "fixture": "dual_scorpion_joint3_under_arm_l.step",
-          "sha256": "deddb7158840b74035b0ad6653b4b2426690d6440cec5acd1de3043c583ec1fc",
+          "sha256": "d8e5dc3598585e6a01d90b79238b57107108558b9f7f743257d41440e6560936",
           "restPositionMeters": [-0.185679, 0.197017, 0.004877]
         },
         {
           "componentId": "dual_scorpion_part_joint3_under_arm_r",
           "fixture": "dual_scorpion_joint3_under_arm_r.step",
-          "sha256": "8784b11562ccaa96dfe833a042747c84c031844190251fd52529b576931270cd",
+          "sha256": "2fd62ebb3c0e273d7e2fdbe657d677395af623e7abdd6cc5cc915f0c75c365de",
           "restPositionMeters": [0.185679, 0.197017, 0.004877]
         },
         {
           "componentId": "dual_scorpion_part_joint4_l",
           "fixture": "dual_scorpion_joint4_l.step",
-          "sha256": "f025e027b23b7b5b1e05bfafc12c920fd879f199b8d01d2c7a6049eeeb31066c",
+          "sha256": "2521a721cb836a4f654d6365497f386a4703ca61037396a8e09674e75cc7b603",
           "restPositionMeters": [-0.179675, 0.118782, -0.017298]
         },
         {
           "componentId": "dual_scorpion_part_joint4_r",
           "fixture": "dual_scorpion_joint4_r.step",
-          "sha256": "0b613f244e44c5ce2d7ef1f18eef1fdc2eb3703bbc9f59137769bda0529866de",
+          "sha256": "2ad331a585a46813b5f5de59c659d1da4f9d06e19ea785f9556094baaac5ea97",
           "restPositionMeters": [0.179675, 0.118782, -0.017298]
         },
         {
           "componentId": "dual_scorpion_part_joint4_horn_drive_l",
           "fixture": "dual_scorpion_joint4_horn_drive_l.step",
-          "sha256": "0c247200069cc6906c593d1b50baa0469141cc0c8ebcfde69b6ac555487e2d34",
+          "sha256": "ae744748ba24f358678de36466df5f4958c90fe2c5565316eeb4a846c65583e9",
           "restPositionMeters": [-0.18411, 0.116602, -0.049634]
         },
         {
           "componentId": "dual_scorpion_part_joint4_horn_drive_r",
           "fixture": "dual_scorpion_joint4_horn_drive_r.step",
-          "sha256": "cae5c1afa356d9de4e9e6e12bf0ad38efdfc09c6840e71367e4d4460af038214",
+          "sha256": "11c49dc403f16f8fe5480be16d25bafd773bb5a1a1b7c4f0879f65e51885dc65",
           "restPositionMeters": [0.18411, 0.116602, -0.049634]
         },
         {
           "componentId": "dual_scorpion_part_joint5_holder_l",
           "fixture": "dual_scorpion_joint5_holder_l.step",
-          "sha256": "d949d09c56526287464211efcf2e68a998872b4e2f91d4eda5508af78135267e",
+          "sha256": "ffeaf0e4ec0f226b81724755305de344fc0ecd0c910e1109bcfa38cffce00498",
           "restPositionMeters": [-0.182347, 0.112008, -0.082051]
         },
         {
           "componentId": "dual_scorpion_part_joint5_holder_r",
           "fixture": "dual_scorpion_joint5_holder_r.step",
-          "sha256": "24b73df608e8c48c48257e58583046e8091000af1174212eb2e44655dd706d4f",
+          "sha256": "86c8cd6be191610f178d0dd75ac654163c14fe6c8052f2bdb702d7f176e99ce4",
           "restPositionMeters": [0.182347, 0.112008, -0.082051]
         },
         {
           "componentId": "dual_scorpion_part_joint5_horn_drive_l",
           "fixture": "dual_scorpion_joint5_horn_drive_l.step",
-          "sha256": "5af811f28c7e02a1fb9ed19622aae0bcd0da419e419d5d5e38802cebd22683ad",
+          "sha256": "a83c01f63c21865707f5a6ea3a789d9b6a02d96059fb8b48ecda577fc7aca929",
           "restPositionMeters": [-0.200936, 0.113422, -0.112443]
         },
         {
           "componentId": "dual_scorpion_part_joint5_horn_drive_r",
           "fixture": "dual_scorpion_joint5_horn_drive_r.step",
-          "sha256": "554e777924905989dfcc990fafcbf86f554de7533057df8a97ce106e22a36290",
+          "sha256": "b21f834a009e6d09f3d45245624a473c0c48f00bd50d572464e8557711dff159",
           "restPositionMeters": [0.200936, 0.113422, -0.112443]
         },
         {
           "componentId": "dual_scorpion_part_joint5_horn_opposite_l",
           "fixture": "dual_scorpion_joint5_horn_opposite_l.step",
-          "sha256": "7f2233299f66ecf11b3e6ca4d914101b2c6a4dc9e9577c94a2e3e26fdafd853c",
+          "sha256": "2791703a1294e48955dee60e17c5d7abe59ada63a1a46d9aab56989f5155dcda",
           "restPositionMeters": [-0.167536, 0.114032, -0.112443]
         },
         {
           "componentId": "dual_scorpion_part_joint5_horn_opposite_r",
           "fixture": "dual_scorpion_joint5_horn_opposite_r.step",
-          "sha256": "9590152759f6d68b1e4fd67ce8918e26130cdcea0970ad9e18fa4e07620dc401",
+          "sha256": "a556c5bbff58c35e4b3e92ba51d959879fb1444bf370701787acec7922aab0dc",
           "restPositionMeters": [0.167536, 0.114032, -0.112443]
         },
         {
           "componentId": "dual_scorpion_part_joint5_new_l",
           "fixture": "dual_scorpion_joint5_new_l.step",
-          "sha256": "8857b17c58d8dd7f361a3f7b4e36fccae3a84a991808859185a0ab05fb293757",
+          "sha256": "5a4a7a739a5c215a4f69b4aeb33cf337f432b16ccc112ffb7852119d7d6b0f29",
           "restPositionMeters": [-0.184081, 0.11743, -0.073564]
         },
         {
           "componentId": "dual_scorpion_part_joint5_new_r",
           "fixture": "dual_scorpion_joint5_new_r.step",
-          "sha256": "2f4c8fa77c4b5e9ea222dec4e64399972741a8d9e703a1739fd742ffdddf99a1",
+          "sha256": "04fbbc80c37ef022e855cd15333ea5410864d69ed450f8d1ffbff33303f65f73",
           "restPositionMeters": [0.184081, 0.11743, -0.073564]
         },
         {
           "componentId": "dual_scorpion_part_joint6_l",
           "fixture": "dual_scorpion_joint6_l.step",
-          "sha256": "8f1098090bc2bc4c139417e05af9b21941cfde8aab4b7235b0c7344d6012a22e",
+          "sha256": "d7096a5a6e9fe2a311edf276fa5d648fde603c4c47160812198dec62b628e26e",
           "restPositionMeters": [-0.186621, 0.111591, -0.138976]
         },
         {
           "componentId": "dual_scorpion_part_joint6_r",
           "fixture": "dual_scorpion_joint6_r.step",
-          "sha256": "91ac9489b753ffa72084fb3467df88e35ce7895bed389b2fd78d64b3f5694b49",
+          "sha256": "f23fb62de740b6da6c6f5a0e6ce24c6618db5c1b0ad04839fb10c52b71260cc3",
           "restPositionMeters": [0.186621, 0.111591, -0.138976]
         },
         {
           "componentId": "dual_scorpion_part_joint6_horn_drive_l",
           "fixture": "dual_scorpion_joint6_horn_drive_l.step",
-          "sha256": "13e1fe7e180aa41f6179e9753071e75b320e82991ddf51f43543a7dc6725f685",
+          "sha256": "f040f9b3a0e23d9d74a244d181d4413c7e534edc3ba076cbf6eab6d156e0bf3d",
           "restPositionMeters": [-0.181637, 0.113776, -0.171365]
         },
         {
           "componentId": "dual_scorpion_part_joint6_horn_drive_r",
           "fixture": "dual_scorpion_joint6_horn_drive_r.step",
-          "sha256": "308a2f26639dc314dac6f40d8faaa7bcad7e793ed4a40a7b7b6dd9d2cbce450b",
+          "sha256": "278d781e8722dc4ef9814279c8daa3707e77898653744258cb728e22161918d0",
           "restPositionMeters": [0.181637, 0.113776, -0.171365]
         },
         {
           "componentId": "dual_scorpion_part_joint7_l",
           "fixture": "dual_scorpion_joint7_l.step",
-          "sha256": "2408090ec9213a8ef84cb34d6604f8f83cbcd5ec7c621034574226ae67cbe6aa",
+          "sha256": "0b88728e14f0304994848cb1bfaf38e98dbf4a2820562e731433b645fbab0ed7",
           "restPositionMeters": [-0.179032, 0.115577, -0.22529]
         },
         {
           "componentId": "dual_scorpion_part_joint7_r",
           "fixture": "dual_scorpion_joint7_r.step",
-          "sha256": "10f14b41ee563c73f16484e7b2aef7f374e6d5a6d013550b74986529ef66cc24",
+          "sha256": "3f6eb71cfc14e07e3247f34a117db9cec398d9afb24c4d24c48aaef57e744fda",
           "restPositionMeters": [0.179032, 0.115577, -0.22529]
         },
         {
           "componentId": "dual_scorpion_part_joint7_horn_drive_l",
           "fixture": "dual_scorpion_joint7_horn_drive_l.step",
-          "sha256": "8290b006cb28654e5271bb99b98140ef2513a72a51b3a64fffba710044101926",
+          "sha256": "f0929a92d36e0ba99cc783cbd0282b9c3f659b3c34a6e3f65c8b6d91474283a9",
           "restPositionMeters": [-0.201642, 0.130551, -0.197019]
         },
         {
           "componentId": "dual_scorpion_part_joint7_horn_drive_r",
           "fixture": "dual_scorpion_joint7_horn_drive_r.step",
-          "sha256": "d5a7aaa4312c0e3a7b574f12ed05f765d7e1a4d00b88f892c2d68a64de70ea9c",
+          "sha256": "321aab1c4b0e81e8a5945cb8807c15dd49712bd077ac7f8e2b428e7c80d4640d",
           "restPositionMeters": [0.201642, 0.130551, -0.197019]
         },
         {
           "componentId": "dual_scorpion_part_joint7_horn_opposite_l",
           "fixture": "dual_scorpion_joint7_horn_opposite_l.step",
-          "sha256": "dd9cf0213a233f165dda7efa29dada50cea03316924e00986edc5dd61af653cb",
+          "sha256": "6f9bfea529b1fc30e468e8060b13a7c983cb05c5e64ae2f9ac2d6c7d759e9507",
           "restPositionMeters": [-0.201337, 0.097187, -0.197019]
         },
         {
           "componentId": "dual_scorpion_part_joint7_horn_opposite_r",
           "fixture": "dual_scorpion_joint7_horn_opposite_r.step",
-          "sha256": "ea612b58d79d375301dda2ec7987104c9b7f0b9190c35b9ef027e66e79874efa",
+          "sha256": "78001a26ba0f317f77058242db81e499674e4af6796ff545ad654e3f0fb0abf4",
           "restPositionMeters": [0.201337, 0.097187, -0.197019]
         },
         {
           "componentId": "dual_scorpion_part_joint7_motor_case_l",
           "fixture": "dual_scorpion_joint7_motor_case_l.step",
-          "sha256": "ebe99ab53c62f799209cd39538866fc187272d1e72d40d64c487f2763ed8094e",
+          "sha256": "5659794bfb2b87cf23d42a6c3866f92fc521fb10715e51c87b1107068e1fa54d",
           "restPositionMeters": [-0.188947, 0.113132, -0.197019]
         },
         {
           "componentId": "dual_scorpion_part_joint8_ee_l",
           "fixture": "dual_scorpion_joint8_ee_l.step",
-          "sha256": "faf61a6ea191c451f75e91af5ceac33a3ff7d422688604eb849b3d76d57652ba",
+          "sha256": "b9e663c340babe6a35a0508049c44017b706164b971d59cea6f93855311be0d7",
           "restPositionMeters": [-0.200408, 0.112379, -0.233019]
         },
         {
           "componentId": "dual_scorpion_part_joint8_ee_r",
           "fixture": "dual_scorpion_joint8_ee_r.step",
-          "sha256": "d096a35f8be0ff30c53719cc89bc1608ecbd0d7ba30c68ce6355af4419a13675",
+          "sha256": "1caaaaacac850ecccd05cd711a156fd954e268b58205bb8b22f5b065a72e808c",
           "restPositionMeters": [0.200408, 0.112379, -0.233019]
+        },
+        {
+          "componentId": "dual_scorpion_left_follower_controller",
+          "fixture": "kicad_dual_scorpion_follower_controller.step",
+          "sha256": "111f40524d8bb9175f5418974e720b73a955f546645a25105e77639d382ccea2",
+          "restPositionMeters": [-0.152, 0.433, 0.0368]
+        },
+        {
+          "componentId": "dual_scorpion_left_bus_to_servo_1",
+          "fixture": "dual_scorpion_left_bus_to_servo_1.step",
+          "sha256": "402908b4c377414b82279b5e32b331894a62d84619b55f7415509ac5f5b51ae7",
+          "restPositionMeters": [-0.1709228230733654, 0.41542535462891655, 0.04553624014281554]
+        },
+        {
+          "componentId": "dual_scorpion_left_bus_to_servo_2",
+          "fixture": "dual_scorpion_left_bus_to_servo_2.step",
+          "sha256": "2ccbc4d328ec9978d5b8cd36c4247ea35b5bcda8fa3318363a6560188f2e2e7a",
+          "restPositionMeters": [-0.17683044051531407, 0.35591862667453394, 0.03118976111386011]
+        },
+        {
+          "componentId": "dual_scorpion_left_bus_to_servo_3",
+          "fixture": "dual_scorpion_left_bus_to_servo_3.step",
+          "sha256": "25e3a83efce1c2d42b0dc00e5bb052cec5b92881898aa20b464524a74bb495c9",
+          "restPositionMeters": [-0.17605837734737645, 0.29596985701400047, 0.029708125508126806]
+        },
+        {
+          "componentId": "dual_scorpion_left_bus_to_servo_4",
+          "fixture": "dual_scorpion_left_bus_to_servo_4.step",
+          "sha256": "f96d840e7f09902ffaa8c849fbe7e868321d7f84df18361c52b04325ffa70a54",
+          "restPositionMeters": [-0.1849742698408491, 0.19590252693404267, 0.035004319082679106]
+        },
+        {
+          "componentId": "dual_scorpion_left_bus_to_servo_5",
+          "fixture": "dual_scorpion_left_bus_to_servo_5.step",
+          "sha256": "85dd9dea38f85bab1a3a9a829017f64709d50bb88af12fb4c2489677dfd61cbc",
+          "restPositionMeters": [-0.19857179000435266, 0.14165225189437658, 0.007819120364215539]
+        },
+        {
+          "componentId": "dual_scorpion_left_bus_to_servo_6",
+          "fixture": "dual_scorpion_left_bus_to_servo_6.step",
+          "sha256": "4cf6dd48befd6b4065db5672f448a5be4e077c2147faeb746a75f3dd1224d32d",
+          "restPositionMeters": [-0.17752650642927123, 0.1468764677257917, -0.06615445116485937]
+        },
+        {
+          "componentId": "dual_scorpion_left_bus_to_servo_7",
+          "fixture": "dual_scorpion_left_bus_to_servo_7.step",
+          "sha256": "dbd3636bee3dbdf5a026bbd6145cb54e80ad8056bce982686053e2fdaf8f5a38",
+          "restPositionMeters": [-0.1891961386657274, 0.14373296428865934, -0.12699002752405217]
+        },
+        {
+          "componentId": "dual_scorpion_left_bus_to_servo_8",
+          "fixture": "dual_scorpion_left_bus_to_servo_8.step",
+          "sha256": "b7340e7d2105d554a48923a9c92da5e2aa21252cafefa52c8ca3744f5b80c69a",
+          "restPositionMeters": [-0.1913685932336753, 0.145589688379451, -0.17538326053236666]
+        },
+        {
+          "componentId": "dual_scorpion_right_follower_controller",
+          "fixture": "kicad_dual_scorpion_follower_controller.step",
+          "sha256": "111f40524d8bb9175f5418974e720b73a955f546645a25105e77639d382ccea2",
+          "restPositionMeters": [0.152, 0.433, 0.0368]
+        },
+        {
+          "componentId": "dual_scorpion_right_bus_to_servo_1",
+          "fixture": "dual_scorpion_right_bus_to_servo_1.step",
+          "sha256": "98ac087f909b42465329c0c28cdfaf03ed7e2bb76577051cf9c19b60f390762f",
+          "restPositionMeters": [0.16351894869245748, 0.4153476319999885, 0.045700733412319304]
+        },
+        {
+          "componentId": "dual_scorpion_right_bus_to_servo_2",
+          "fixture": "dual_scorpion_right_bus_to_servo_2.step",
+          "sha256": "cbb48699afc1d60c57b7d78c67647c30578336295835052bf87a991276b02f2c",
+          "restPositionMeters": [0.17683058110675012, 0.35591881113225793, 0.031189779191220852]
+        },
+        {
+          "componentId": "dual_scorpion_right_bus_to_servo_3",
+          "fixture": "dual_scorpion_right_bus_to_servo_3.step",
+          "sha256": "a1ffcd5be00af8e2b022ba902bbe2a1b9d3b092050adb1531cdd6fc8266403f5",
+          "restPositionMeters": [0.17605837734737645, 0.29596985701400036, 0.029708125508126813]
+        },
+        {
+          "componentId": "dual_scorpion_right_bus_to_servo_4",
+          "fixture": "dual_scorpion_right_bus_to_servo_4.step",
+          "sha256": "1af2ecc6b40bf7b39d201dd513cacd9a7c86e2f75e85c06d19f9d77b14e58f08",
+          "restPositionMeters": [0.18497426987447868, 0.195902298395485, 0.03500431962656289]
+        },
+        {
+          "componentId": "dual_scorpion_right_bus_to_servo_5",
+          "fixture": "dual_scorpion_right_bus_to_servo_5.step",
+          "sha256": "2b7b8f802112fd81179e761781b4a844242c467b8cdf91022d77e235a5cfee79",
+          "restPositionMeters": [0.19857179052356377, 0.1416522354541959, 0.007819120081373605]
+        },
+        {
+          "componentId": "dual_scorpion_right_bus_to_servo_6",
+          "fixture": "dual_scorpion_right_bus_to_servo_6.step",
+          "sha256": "95d87e60f485127d3e9405df32418a6f76433f0d1b9b943504c96325d5483f87",
+          "restPositionMeters": [0.17752650642927123, 0.1468764677257917, -0.06615445116485938]
+        },
+        {
+          "componentId": "dual_scorpion_right_bus_to_servo_7",
+          "fixture": "dual_scorpion_right_bus_to_servo_7.step",
+          "sha256": "f2870561c2db40e1075c40cb682d5e3627ae5dd7aa555aaee3c385d3eea75b26",
+          "restPositionMeters": [0.1891961386657274, 0.14373296428865934, -0.12699002752405214]
+        },
+        {
+          "componentId": "dual_scorpion_right_bus_to_servo_8",
+          "fixture": "dual_scorpion_right_bus_to_servo_8.step",
+          "sha256": "f3b37312393478a8052ba1efa9ff3a3f8bd8599f338692ac38be9bdcc98d7a75",
+          "restPositionMeters": [0.1913686211011654, 0.14558968610260142, -0.17538336012701705]
         }
       ],
-      "possiblePairCount": 1596,
-      "candidatePairCount": 85,
+      "possiblePairCount": 2775,
+      "candidatePairCount": 107,
       "volumeThresholdMm3": 0.001,
       "aabbToleranceMm": 1e-7,
       "timeoutSecondsPerPair": 30,
@@ -3975,6 +5456,15 @@
           "error": null
         },
         {
+          "componentIds": [
+            "dual_scorpion_part_joint0_mount_l",
+            "dual_scorpion_left_bus_to_servo_2"
+          ],
+          "status": "contact_or_below_threshold",
+          "volumeMm3": 0.0,
+          "error": null
+        },
+        {
           "componentIds": ["dual_scorpion_part_joint0_mount_r", "dual_scorpion_part_body"],
           "status": "intersection",
           "volumeMm3": 450.78532270334085,
@@ -4009,6 +5499,15 @@
         },
         {
           "componentIds": ["dual_scorpion_part_joint0_mount_r", "dual_scorpion_part_joint1_r"],
+          "status": "contact_or_below_threshold",
+          "volumeMm3": 0.0,
+          "error": null
+        },
+        {
+          "componentIds": [
+            "dual_scorpion_part_joint0_mount_r",
+            "dual_scorpion_right_bus_to_servo_2"
+          ],
           "status": "contact_or_below_threshold",
           "volumeMm3": 0.0,
           "error": null
@@ -4051,6 +5550,24 @@
         },
         {
           "componentIds": ["dual_scorpion_part_body", "dual_scorpion_part_joint4_l"],
+          "status": "contact_or_below_threshold",
+          "volumeMm3": 0.0,
+          "error": null
+        },
+        {
+          "componentIds": ["dual_scorpion_part_body", "dual_scorpion_left_follower_controller"],
+          "status": "contact_or_below_threshold",
+          "volumeMm3": 0.0,
+          "error": null
+        },
+        {
+          "componentIds": ["dual_scorpion_part_body", "dual_scorpion_left_bus_to_servo_1"],
+          "status": "contact_or_below_threshold",
+          "volumeMm3": 0.0,
+          "error": null
+        },
+        {
+          "componentIds": ["dual_scorpion_part_body", "dual_scorpion_right_follower_controller"],
           "status": "contact_or_below_threshold",
           "volumeMm3": 0.0,
           "error": null
@@ -4167,7 +5684,25 @@
           "error": null
         },
         {
+          "componentIds": [
+            "dual_scorpion_part_joint2_holder_l",
+            "dual_scorpion_left_bus_to_servo_3"
+          ],
+          "status": "contact_or_below_threshold",
+          "volumeMm3": 0.0,
+          "error": null
+        },
+        {
           "componentIds": ["dual_scorpion_part_joint2_holder_r", "dual_scorpion_part_joint2_new_r"],
+          "status": "contact_or_below_threshold",
+          "volumeMm3": 0.0,
+          "error": null
+        },
+        {
+          "componentIds": [
+            "dual_scorpion_part_joint2_holder_r",
+            "dual_scorpion_right_bus_to_servo_3"
+          ],
           "status": "contact_or_below_threshold",
           "volumeMm3": 0.0,
           "error": null
@@ -4234,6 +5769,15 @@
         },
         {
           "componentIds": [
+            "dual_scorpion_part_joint3_holder_l",
+            "dual_scorpion_left_bus_to_servo_5"
+          ],
+          "status": "contact_or_below_threshold",
+          "volumeMm3": 0.0,
+          "error": null
+        },
+        {
+          "componentIds": [
             "dual_scorpion_part_joint3_holder_r",
             "dual_scorpion_part_joint3_under_arm_r"
           ],
@@ -4243,6 +5787,15 @@
         },
         {
           "componentIds": ["dual_scorpion_part_joint3_holder_r", "dual_scorpion_part_joint4_r"],
+          "status": "contact_or_below_threshold",
+          "volumeMm3": 0.0,
+          "error": null
+        },
+        {
+          "componentIds": [
+            "dual_scorpion_part_joint3_holder_r",
+            "dual_scorpion_right_bus_to_servo_5"
+          ],
           "status": "contact_or_below_threshold",
           "volumeMm3": 0.0,
           "error": null
@@ -4288,11 +5841,29 @@
         },
         {
           "componentIds": [
+            "dual_scorpion_part_joint3_horn_opposite_l",
+            "dual_scorpion_left_bus_to_servo_5"
+          ],
+          "status": "contact_or_below_threshold",
+          "volumeMm3": 0.0,
+          "error": null
+        },
+        {
+          "componentIds": [
             "dual_scorpion_part_joint3_horn_opposite_r",
             "dual_scorpion_part_joint4_r"
           ],
           "status": "intersection",
           "volumeMm3": 158.7137504917087,
+          "error": null
+        },
+        {
+          "componentIds": [
+            "dual_scorpion_part_joint3_horn_opposite_r",
+            "dual_scorpion_right_bus_to_servo_5"
+          ],
+          "status": "contact_or_below_threshold",
+          "volumeMm3": 0.0,
           "error": null
         },
         {
@@ -4311,13 +5882,40 @@
           "error": null
         },
         {
+          "componentIds": [
+            "dual_scorpion_part_joint3_motor_case_l",
+            "dual_scorpion_left_bus_to_servo_5"
+          ],
+          "status": "contact_or_below_threshold",
+          "volumeMm3": 0.0,
+          "error": null
+        },
+        {
           "componentIds": ["dual_scorpion_part_joint3_under_arm_l", "dual_scorpion_part_joint4_l"],
           "status": "contact_or_below_threshold",
           "volumeMm3": 0.0,
           "error": null
         },
         {
+          "componentIds": [
+            "dual_scorpion_part_joint3_under_arm_l",
+            "dual_scorpion_left_bus_to_servo_5"
+          ],
+          "status": "contact_or_below_threshold",
+          "volumeMm3": 0.0,
+          "error": null
+        },
+        {
           "componentIds": ["dual_scorpion_part_joint3_under_arm_r", "dual_scorpion_part_joint4_r"],
+          "status": "contact_or_below_threshold",
+          "volumeMm3": 0.0,
+          "error": null
+        },
+        {
+          "componentIds": [
+            "dual_scorpion_part_joint3_under_arm_r",
+            "dual_scorpion_right_bus_to_servo_5"
+          ],
           "status": "contact_or_below_threshold",
           "volumeMm3": 0.0,
           "error": null
@@ -4335,6 +5933,12 @@
           "error": null
         },
         {
+          "componentIds": ["dual_scorpion_part_joint4_l", "dual_scorpion_left_bus_to_servo_5"],
+          "status": "contact_or_below_threshold",
+          "volumeMm3": 0.0,
+          "error": null
+        },
+        {
           "componentIds": ["dual_scorpion_part_joint4_r", "dual_scorpion_part_joint4_horn_drive_r"],
           "status": "contact_or_below_threshold",
           "volumeMm3": 0.0,
@@ -4342,6 +5946,12 @@
         },
         {
           "componentIds": ["dual_scorpion_part_joint4_r", "dual_scorpion_part_joint5_new_r"],
+          "status": "contact_or_below_threshold",
+          "volumeMm3": 0.0,
+          "error": null
+        },
+        {
+          "componentIds": ["dual_scorpion_part_joint4_r", "dual_scorpion_right_bus_to_servo_5"],
           "status": "contact_or_below_threshold",
           "volumeMm3": 0.0,
           "error": null
@@ -4470,6 +6080,12 @@
           "error": null
         },
         {
+          "componentIds": ["dual_scorpion_part_joint7_l", "dual_scorpion_left_bus_to_servo_8"],
+          "status": "contact_or_below_threshold",
+          "volumeMm3": 0.0,
+          "error": null
+        },
+        {
           "componentIds": ["dual_scorpion_part_joint7_r", "dual_scorpion_part_joint7_horn_drive_r"],
           "status": "contact_or_below_threshold",
           "volumeMm3": 0.0,
@@ -4486,6 +6102,12 @@
         },
         {
           "componentIds": ["dual_scorpion_part_joint7_r", "dual_scorpion_part_joint8_ee_r"],
+          "status": "contact_or_below_threshold",
+          "volumeMm3": 0.0,
+          "error": null
+        },
+        {
+          "componentIds": ["dual_scorpion_part_joint7_r", "dual_scorpion_right_bus_to_servo_8"],
           "status": "contact_or_below_threshold",
           "volumeMm3": 0.0,
           "error": null
@@ -4552,6 +6174,42 @@
           "status": "contact_or_below_threshold",
           "volumeMm3": 0.0,
           "error": null
+        },
+        {
+          "componentIds": [
+            "dual_scorpion_left_follower_controller",
+            "dual_scorpion_left_bus_to_servo_1"
+          ],
+          "status": "contact_or_below_threshold",
+          "volumeMm3": 0.0,
+          "error": null
+        },
+        {
+          "componentIds": [
+            "dual_scorpion_left_bus_to_servo_4",
+            "dual_scorpion_left_bus_to_servo_5"
+          ],
+          "status": "contact_or_below_threshold",
+          "volumeMm3": 0.0,
+          "error": null
+        },
+        {
+          "componentIds": [
+            "dual_scorpion_right_follower_controller",
+            "dual_scorpion_right_bus_to_servo_1"
+          ],
+          "status": "contact_or_below_threshold",
+          "volumeMm3": 0.0,
+          "error": null
+        },
+        {
+          "componentIds": [
+            "dual_scorpion_right_bus_to_servo_4",
+            "dual_scorpion_right_bus_to_servo_5"
+          ],
+          "status": "contact_or_below_threshold",
+          "volumeMm3": 0.0,
+          "error": null
         }
       ],
       "intersectionCount": 24,
@@ -4562,7 +6220,7 @@
         "Materials, manufacturing tolerances, loads and assembly constraints are not verified"
       ]
     },
-    "availableGeometryCount": 57,
+    "availableGeometryCount": 75,
     "unavailableComponentIds": [
       "dual_scorpion_part_joint0_motor_case_r",
       "dual_scorpion_part_joint1_motor_case_l",
@@ -4682,7 +6340,25 @@
     "dual_scorpion_part_joint7_horn_opposite_r",
     "dual_scorpion_part_joint7_motor_case_l",
     "dual_scorpion_part_joint8_ee_l",
-    "dual_scorpion_part_joint8_ee_r"
+    "dual_scorpion_part_joint8_ee_r",
+    "dual_scorpion_left_follower_controller",
+    "dual_scorpion_left_bus_to_servo_1",
+    "dual_scorpion_left_bus_to_servo_2",
+    "dual_scorpion_left_bus_to_servo_3",
+    "dual_scorpion_left_bus_to_servo_4",
+    "dual_scorpion_left_bus_to_servo_5",
+    "dual_scorpion_left_bus_to_servo_6",
+    "dual_scorpion_left_bus_to_servo_7",
+    "dual_scorpion_left_bus_to_servo_8",
+    "dual_scorpion_right_follower_controller",
+    "dual_scorpion_right_bus_to_servo_1",
+    "dual_scorpion_right_bus_to_servo_2",
+    "dual_scorpion_right_bus_to_servo_3",
+    "dual_scorpion_right_bus_to_servo_4",
+    "dual_scorpion_right_bus_to_servo_5",
+    "dual_scorpion_right_bus_to_servo_6",
+    "dual_scorpion_right_bus_to_servo_7",
+    "dual_scorpion_right_bus_to_servo_8"
   ],
   "usdzPrimPaths": [
     "/World/dual_scorpion_assembly/dual_scorpion_base_link/dual_scorpion_part_joint0_mount_l",
@@ -4741,7 +6417,25 @@
     "/World/dual_scorpion_assembly/dual_scorpion_right_arm/dual_scorpion_r_link_8/dual_scorpion_part_joint7_horn_opposite_r",
     "/World/dual_scorpion_assembly/dual_scorpion_left_arm/dual_scorpion_l_link_7/dual_scorpion_part_joint7_motor_case_l",
     "/World/dual_scorpion_assembly/dual_scorpion_left_arm/dual_scorpion_l_link_8/dual_scorpion_part_joint8_ee_l",
-    "/World/dual_scorpion_assembly/dual_scorpion_right_arm/dual_scorpion_r_link_8/dual_scorpion_part_joint8_ee_r"
+    "/World/dual_scorpion_assembly/dual_scorpion_right_arm/dual_scorpion_r_link_8/dual_scorpion_part_joint8_ee_r",
+    "/World/dual_scorpion_assembly/dual_scorpion_left_arm/dual_scorpion_left_follower_controller",
+    "/World/dual_scorpion_assembly/dual_scorpion_left_arm/dual_scorpion_left_bus_to_servo_1",
+    "/World/dual_scorpion_assembly/dual_scorpion_left_arm/dual_scorpion_left_bus_to_servo_2",
+    "/World/dual_scorpion_assembly/dual_scorpion_left_arm/dual_scorpion_left_bus_to_servo_3",
+    "/World/dual_scorpion_assembly/dual_scorpion_left_arm/dual_scorpion_left_bus_to_servo_4",
+    "/World/dual_scorpion_assembly/dual_scorpion_left_arm/dual_scorpion_left_bus_to_servo_5",
+    "/World/dual_scorpion_assembly/dual_scorpion_left_arm/dual_scorpion_left_bus_to_servo_6",
+    "/World/dual_scorpion_assembly/dual_scorpion_left_arm/dual_scorpion_left_bus_to_servo_7",
+    "/World/dual_scorpion_assembly/dual_scorpion_left_arm/dual_scorpion_left_bus_to_servo_8",
+    "/World/dual_scorpion_assembly/dual_scorpion_right_arm/dual_scorpion_right_follower_controller",
+    "/World/dual_scorpion_assembly/dual_scorpion_right_arm/dual_scorpion_right_bus_to_servo_1",
+    "/World/dual_scorpion_assembly/dual_scorpion_right_arm/dual_scorpion_right_bus_to_servo_2",
+    "/World/dual_scorpion_assembly/dual_scorpion_right_arm/dual_scorpion_right_bus_to_servo_3",
+    "/World/dual_scorpion_assembly/dual_scorpion_right_arm/dual_scorpion_right_bus_to_servo_4",
+    "/World/dual_scorpion_assembly/dual_scorpion_right_arm/dual_scorpion_right_bus_to_servo_5",
+    "/World/dual_scorpion_assembly/dual_scorpion_right_arm/dual_scorpion_right_bus_to_servo_6",
+    "/World/dual_scorpion_assembly/dual_scorpion_right_arm/dual_scorpion_right_bus_to_servo_7",
+    "/World/dual_scorpion_assembly/dual_scorpion_right_arm/dual_scorpion_right_bus_to_servo_8"
   ],
   "engineeringReport": {
     "status": "unverified",

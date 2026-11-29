@@ -5,6 +5,7 @@ import json
 import math
 import re
 import subprocess
+from collections.abc import Iterable
 from dataclasses import dataclass, replace
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -28,6 +29,7 @@ from OCP.gp import gp_Ax1, gp_Dir, gp_Identity, gp_Pnt, gp_Translation, gp_Trsf,
 from catalog_ingestor import (
     REPO_COTS_LIBRARY_DIR,
     read_and_validate_step,
+    read_step_digest,
     read_xcaf_document,
     read_xcaf_face_colors,
     stabilize_step_presentation,
@@ -524,10 +526,9 @@ def upstream_ports(step_path: Path, layout: dict) -> list[dict]:
     return ports
 
 
-def main() -> None:
-    models, boards, upstream_parts = load_cots_specs()
+def load_pinned_footprints(models: Iterable[Model]) -> dict[Model, str]:
     footprints = {}
-    for model in models.values():
+    for model in models:
         fetch_library_file(
             "kicad-packages3D", model.step_path, model.step_sha256, model.model_revision,
             REPO_COTS_LIBRARY_DIR / "kicad_3d" / model.step_path,
@@ -536,6 +537,29 @@ def main() -> None:
             "kicad-footprints", model.footprint_path, model.footprint_sha256, model.footprint_revision,
             REPO_COTS_LIBRARY_DIR / "kicad_footprints" / model.footprint_path,
         ).decode("utf-8")
+    return footprints
+
+
+def build_pinned_board_fixture(board_id: str, destination: Path, expected_sha256: str) -> None:
+    _, boards, _ = load_cots_specs()
+    board = next((entry for entry in boards if entry.id == board_id), None)
+    if board is None:
+        raise ValueError(f"No KiCad board specification for {board_id}")
+    models = dict.fromkeys(part.model for part in board.footprints if part.model is not None)
+    footprints = load_pinned_footprints(models)
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    with TemporaryDirectory(prefix="cots-build-", dir=destination.parent) as directory:
+        work = Path(directory)
+        (work / "centered").mkdir()
+        fixture = build_board(board, footprints, work)
+        staged = work / "centered" / fixture["stepFixtureName"]
+        read_step_digest(staged, expected_sha256)
+        staged.replace(destination)
+
+
+def main() -> None:
+    models, boards, upstream_parts = load_cots_specs()
+    footprints = load_pinned_footprints(models.values())
 
     with TemporaryDirectory(prefix="cots-build-", dir=REPO_COTS_LIBRARY_DIR) as directory:
         work = Path(directory)

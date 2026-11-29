@@ -94,6 +94,20 @@ def test_follower_circuit_maps_the_pinned_driver_and_urdf() -> None:
             )
 
 
+def test_proposed_layout_rebuilds_the_pinned_three_conductor_cables(tmp_path: Path) -> None:
+    from cable_router import route_harness_for_node
+    from dual_scorpion_catalog import CATALOG_PATH as ASSEMBLY_PATH
+
+    catalog = json.loads(ASSEMBLY_PATH.read_text())
+    cables = [node for node in catalog["nodes"] if node["origin"] == "procedural_harness"]
+    assert len(cables) == 16
+    for cable in cables:
+        routed = route_harness_for_node(cable, catalog, tmp_path)
+        assert routed["sha256"] == cable["expectedStepSha256"]
+        assert len(routed["conductorColors"]) == 3
+        assert routed["restPositionMeters"] == pytest.approx(cable["restPositionMeters"])
+
+
 def test_cli_persists_pipeline_wrapper_metadata_for_cached_inspection(
     tmp_path: Path, monkeypatch
 ) -> None:
