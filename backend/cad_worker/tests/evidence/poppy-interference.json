@@ -1212,67 +1212,71 @@
       "componentId": "comp_poppy_usb2ax_upper",
       "fixture": "kicad_poppy_usb2ax.step",
       "sha256": "49ff1a64ccb7bad6bd397133395a40f6d0da4f41901402833cfb2da13dee2f3f",
-      "restPositionMeters": [-0.02125, 0.29125, -0.065]
+      "restPositionMeters": [0.018, 0.355, 0.004],
+      "restRotationDeg": [0, 0, -90]
     },
     {
       "componentId": "comp_poppy_usb2ax_lower",
       "fixture": "kicad_poppy_usb2ax.step",
       "sha256": "49ff1a64ccb7bad6bd397133395a40f6d0da4f41901402833cfb2da13dee2f3f",
-      "restPositionMeters": [0.01625, 0.29625, -0.0725]
+      "restPositionMeters": [0.0, 0.301, -0.031],
+      "restRotationDeg": [0, 90, 90]
     },
     {
       "componentId": "comp_poppy_upper_3p_hub",
       "fixture": "kicad_poppy_upper_3p_hub.step",
       "sha256": "5710c2fbffa5c35f170a64687eefea5fd5de17e65f84458906b3707b30981599",
-      "restPositionMeters": [0.0, 0.255, -0.0625]
+      "restPositionMeters": [0.0, 0.135, -0.038]
     },
     {
       "componentId": "comp_poppy_battery",
       "fixture": "cots_battery_3s_18650.step",
       "sha256": "2447b23136e63ef600e444d6d1cda79b3e6b0405f8e6f5667f069647d5d4b611",
-      "restPositionMeters": [0.0, 0.138, -0.108]
+      "restPositionMeters": [0.0, 0.161, -0.066],
+      "restRotationDeg": [90, 180, 90]
     },
     {
       "componentId": "comp_poppy_power_dist",
       "fixture": "kicad_poppy_power_dist.step",
       "sha256": "a2b367b8903d3bffa393157e06ea24a0b31adfee11e2115ec356400e4880d220",
-      "restPositionMeters": [0.0, 0.171, -0.062]
+      "restPositionMeters": [0.0, 0.162, -0.036]
     },
     {
       "componentId": "comp_poppy_5v_buck",
       "fixture": "kicad_poppy_5v_buck.step",
       "sha256": "1375d1459e130d6d3313f6d4edc2ee307394eeede8c96c131a5cc91a33ea08b7",
-      "restPositionMeters": [0.037, 0.269, -0.082]
+      "restPositionMeters": [0.0, 0.214, -0.052]
     },
     {
       "componentId": "comp_poppy_audio_amp",
       "fixture": "kicad_poppy_audio_amp.step",
       "sha256": "5c8d5e849e82c7be9c73dfd168f881c207e4f2cfce6c01a244c8916cb34bdaf6",
-      "restPositionMeters": [0.0, 0.375, -0.057]
+      "restPositionMeters": [-0.018, 0.355, 0.004],
+      "restRotationDeg": [0, 180, 0]
     },
     {
       "componentId": "comp_poppy_cable_usb_upper",
       "fixture": "comp_poppy_cable_usb_upper.step",
-      "sha256": "179cceedbd2bda6ed7b89eb33c20f0de6b81721a32ea2ae0640387733097cac0",
-      "restPositionMeters": [-0.029995850124506795, 0.3185125000500001, -0.06753140854370486]
+      "sha256": "9593b35706e4817f476fd23c5fbe470cd6e63196edf84c3a272e9d6ed11588d8",
+      "restPositionMeters": [-2.4131136311012824e-5, 0.33410498991468285, -0.032347026524444135]
     },
     {
       "componentId": "comp_poppy_cable_ttl_upper",
       "fixture": "comp_poppy_cable_ttl_upper.step",
-      "sha256": "b4e080a3f561aab8e0ed3ac082ea870b435c51da0fc25784fdb84f9e26cb9348",
-      "restPositionMeters": [-0.02137405473059133, 0.26533272509599237, -0.07415066262219547]
+      "sha256": "849ff2043e07e61b676f120a968c92ebcc81cfab3ec4eaa8346d272f369953b6",
+      "restPositionMeters": [-0.007498822867881868, 0.24279470875285, -0.02536481288106838]
     },
     {
       "componentId": "comp_poppy_cable_power_upper",
       "fixture": "comp_poppy_cable_power_upper.step",
-      "sha256": "869a9acda6ecc396e5191becff04d1dd65079a0e52100f494984844e3ab0675b",
-      "restPositionMeters": [-0.002478763006513634, 0.24738946333779516, -0.05813085101899543]
+      "sha256": "b08fd01519d35c1c09f0532e2fa641b57f148d295f97487244108bd3a98e50e0",
+      "restPositionMeters": [-0.007402044827603927, 0.18964933500656617, -0.04656522933269033]
     },
     {
       "componentId": "comp_poppy_cable_head_z",
       "fixture": "comp_poppy_cable_head_z.step",
-      "sha256": "87536da8fc80356ab5078f77da3a3efc3e4f49dc504829bebc308a0920baebea",
-      "restPositionMeters": [-0.009030958215853797, 0.21722316991083995, -0.03226686812801547]
+      "sha256": "def36c1b8683877d97db53e41e65a66cf7c9c24198ea6db730ba430b3f38251d",
+      "restPositionMeters": [-0.011503153647496496, 0.18851874995000004, -0.018890213532167747]
     },
     {
       "componentId": "comp_poppy_cable_head_y",
@@ -1283,14 +1287,14 @@
     {
       "componentId": "comp_poppy_cable_bust_y",
       "fixture": "comp_poppy_cable_bust_y.step",
-      "sha256": "8e4a06fe12bc197bc8d385ff12c82ad000dc44fe88292895b9a8d0c665e59aa6",
-      "restPositionMeters": [-0.007611517593423795, 0.2177267951946348, -0.05175415103954129]
+      "sha256": "b5b9d08818308f94ba2020cf487eda2f955ec0bc67be244dbdd7f939e8535117",
+      "restPositionMeters": [-0.005998241337872976, 0.16063124995000003, -0.03875943756343148]
     },
     {
       "componentId": "comp_poppy_cable_bust_x",
       "fixture": "comp_poppy_cable_bust_x.step",
-      "sha256": "04a20c36340bceafd408700fdb889294296495fa6a089e814242fbfa8aab855f",
-      "restPositionMeters": [0.0003169003356483158, 0.17678424440487642, -0.011744669406040444]
+      "sha256": "cb47410966ec8e73291510b20845851491329b0dba09ba59bde95256304664ad",
+      "restPositionMeters": [0.00033794758694294114, 0.1774654475970488, -0.011651030539702211]
     },
     {
       "componentId": "comp_poppy_cable_abs_z",
@@ -1313,8 +1317,8 @@
     {
       "componentId": "comp_poppy_cable_l_shoulder_y",
       "fixture": "comp_poppy_cable_l_shoulder_y.step",
-      "sha256": "05fe18561d5f27f6803f1e906359e24142b581f2924491e36908ce665a008a3b",
-      "restPositionMeters": [0.03698656072731613, 0.24624819417204497, -0.042245994165907505]
+      "sha256": "eef2036aecaa6a1c927ba87455208092b8d3a5126779869650e0e38f99caa746",
+      "restPositionMeters": [0.03723496865855124, 0.18705518129963464, -0.02966416608858085]
     },
     {
       "componentId": "comp_poppy_cable_l_shoulder_x",
@@ -1337,8 +1341,8 @@
     {
       "componentId": "comp_poppy_cable_r_shoulder_y",
       "fixture": "comp_poppy_cable_r_shoulder_y.step",
-      "sha256": "dc2c92da94b0608fdc79060be4655269bec83c7ed9d64cb9fa360f96e63dc020",
-      "restPositionMeters": [-0.021942285584463466, 0.24898628882751825, -0.042534617784666745]
+      "sha256": "c62fedcc9d2d20d61bbe04a3c6508e80ca3ffabc5149b9d41b96f1d4a8122f24",
+      "restPositionMeters": [-0.021955940224351437, 0.19229879816356044, -0.030417875589876985]
     },
     {
       "componentId": "comp_poppy_cable_r_shoulder_x",
@@ -1361,20 +1365,20 @@
     {
       "componentId": "comp_poppy_cable_usb_lower",
       "fixture": "comp_poppy_cable_usb_lower.step",
-      "sha256": "7126a8bf1269cd474f09dcff06544cfac072f867b33c1f0b63d3afbffb8b483c",
-      "restPositionMeters": [0.003424933095655578, 0.3144773843240227, -0.0583654124977972]
+      "sha256": "bc0d7392a5ec056816cfd7b1d3e74648648f08302dd173444135c76a08a40cd0",
+      "restPositionMeters": [0.0006257873354711841, 0.31222163728547114, -0.04251864011297721]
     },
     {
       "componentId": "comp_poppy_cable_ttl_lower",
       "fixture": "comp_poppy_cable_ttl_lower.step",
-      "sha256": "e6f33a8e6d46f78fdf7916bfa50ca5fa517a46464836242abea492985f5d3dce",
-      "restPositionMeters": [0.0058836678160851825, 0.143945558134885, -0.05646745084060382]
+      "sha256": "a388c3c3b2eb1013517991e8a0ef7590586f1fb5693920471f70aeb746fb6427",
+      "restPositionMeters": [0.015019755625949245, 0.14873115159768818, -0.03730605014807827]
     },
     {
       "componentId": "comp_poppy_cable_power_lower",
       "fixture": "comp_poppy_cable_power_lower.step",
-      "sha256": "6dbf0669723a12f0a36095be47cded9e4196aa85c37290b6b8525673f179641e",
-      "restPositionMeters": [-0.0009921976587335265, 0.0344496395545961, -0.04777573766965493]
+      "sha256": "2c8daefdc58e584af68f29316aebdd0927b99f026715a82c658fd1dcd8af9262",
+      "restPositionMeters": [-0.000987419041638494, 0.03438499691439909, -0.045772788072852476]
     },
     {
       "componentId": "comp_poppy_cable_r_hip_x",
@@ -1439,8 +1443,8 @@
     {
       "componentId": "comp_poppy_cable_camera",
       "fixture": "comp_poppy_cable_camera.step",
-      "sha256": "d71cf4feb2d6e36d0bf1be782fb77fdb0f6a9f03363c3aade418f1e4fa0d03fe",
-      "restPositionMeters": [-0.011423880728270532, 0.35719056886403827, -0.028473687230277937]
+      "sha256": "30d30b1c3ee1420508c631901c08d8505b34d9016f734a4fcd8fd7f3a077de2a",
+      "restPositionMeters": [-0.011493467451712253, 0.35206396672906803, -0.03126970559460369]
     },
     {
       "componentId": "comp_poppy_cable_imu",
@@ -1451,66 +1455,66 @@
     {
       "componentId": "comp_poppy_cable_batt_main",
       "fixture": "comp_poppy_cable_batt_main.step",
-      "sha256": "1c7b3fc3bf019157d3a73824029cb4bffba0836383b291e7036e22bb521edda3",
-      "restPositionMeters": [-0.023960141874991844, 0.14760502596125274, -0.0814320588735294]
+      "sha256": "0218c8c67c24def6ef396c67e0543c61a18b23c54f9455ba102d9fe791a53281",
+      "restPositionMeters": [0.0034275000000000243, 0.18161999999999998, -0.049939999999999984]
     },
     {
       "componentId": "comp_poppy_cable_smps_upper_in",
       "fixture": "comp_poppy_cable_smps_upper_in.step",
-      "sha256": "bce268d185eb2eae703e4b4ce7c083121ea083645ff08e3cc3e6c69a8bb54995",
-      "restPositionMeters": [-0.015523905634723329, 0.17590379406764708, -0.05522584157251453]
+      "sha256": "ed71d27753d414c1259b6c61e1f88c372fe3244efa58238b0d74c746a34c494d",
+      "restPositionMeters": [-0.010534897409995246, 0.17140379406764708, -0.042697717244392995]
     },
     {
       "componentId": "comp_poppy_cable_smps_lower_in",
       "fixture": "comp_poppy_cable_smps_lower_in.step",
-      "sha256": "0ef344658e5bafe16fa8698af7f59ea4395f0739a7de68aae3cd14903668993a",
-      "restPositionMeters": [0.003494208802547212, 0.14133970593235293, -0.062016138300840185]
+      "sha256": "a259f27447074ff5d612a8c770cc0ae8c56f9de9d1a15f4780cd27b0264a7ce8",
+      "restPositionMeters": [0.003597949389650231, 0.1367057211153337, -0.046658810064371115]
     },
     {
       "componentId": "comp_poppy_cable_buck_in",
       "fixture": "comp_poppy_cable_buck_in.step",
-      "sha256": "498365d7785d013f8852073b9c15f4ef86741a52fcbb41853e2bf9caea667354",
-      "restPositionMeters": [0.02048954818497541, 0.21307879060556997, -0.07725296046192857]
+      "sha256": "feb637f3da858674eb377c4248dc5273e3becda7103c26079e5efbe200acd937",
+      "restPositionMeters": [0.002175698122929072, 0.18127445251344135, -0.048967076148753945]
     },
     {
       "componentId": "comp_poppy_cable_xu4_power",
       "fixture": "comp_poppy_cable_xu4_power.step",
-      "sha256": "5be59591a85eeadb05e31dc46fc25d36846c8e9c883581b88fff85c0547a2578",
-      "restPositionMeters": [0.023556817385699782, 0.2973069311291951, -0.061696442258132006]
+      "sha256": "0ccc07ececc435fe9c93a7fe8b2837703dfdac2f409884ab121b34397e790340",
+      "restPositionMeters": [0.022032676948336966, 0.26994236392740795, -0.04900107843351597]
     },
     {
       "componentId": "comp_poppy_cable_amp_power",
       "fixture": "comp_poppy_cable_amp_power.step",
-      "sha256": "3245f37b2da1844451bc42e7b63f2d3490e0546ef93e1227e434c74ea176a07e",
-      "restPositionMeters": [0.018622144796691092, 0.32074270640856595, -0.07732807627409816]
+      "sha256": "ec08c4cf8cf5b662f170fecdaed5f362e184702026f4dbdb3d00efcb69ad8eaa",
+      "restPositionMeters": [0.001019375497070782, 0.28310646768753883, -0.023694633891887758]
     },
     {
       "componentId": "comp_poppy_cable_audio_in",
       "fixture": "comp_poppy_cable_audio_in.step",
-      "sha256": "4483969f84097eab1b183db49d7a0b477605ca9872eb236f7d292bd9ea2e6e96",
-      "restPositionMeters": [-0.0051030153415990145, 0.3672955856553583, -0.03918560605487686]
+      "sha256": "bb2fe97134f1913e6f1194577aded6381f8490449ad5bb4c93961768f4a9f68d",
+      "restPositionMeters": [-0.022147433643977355, 0.3562063808494143, -0.012139656256940246]
     },
     {
       "componentId": "comp_poppy_cable_spk_left",
       "fixture": "comp_poppy_cable_spk_left.step",
-      "sha256": "9cb236985aea2a8d6e01ddd8ae6ecca556a0878c7eccb2d8dfddc696703ddb8c",
-      "restPositionMeters": [-0.029703911714705888, 0.3613587871510192, -0.027446964456080355]
+      "sha256": "95ad031a143a92b08ba312a8cf1058fa5ab16a2448622b1b3c130b8f34d9e8dc",
+      "restPositionMeters": [-0.029703911714705884, 0.3451301479710927, 0.01237378857906318]
     },
     {
       "componentId": "comp_poppy_cable_spk_right",
       "fixture": "comp_poppy_cable_spk_right.step",
-      "sha256": "1e95b27f1ea1fe6ea7e26e51d603b16bfe21a10cb58f7ec22e6b7a50b4f0336a",
-      "restPositionMeters": [0.028703911714705887, 0.36126441815611227, -0.027379244547860955]
+      "sha256": "8008e1853d67945ce93708243d6b47cded87827052050b80b75641b4050b4a8d",
+      "restPositionMeters": [0.012703911714705883, 0.34517780481245236, 0.01360593117061102]
     },
     {
       "componentId": "comp_poppy_cable_display",
       "fixture": "comp_poppy_cable_display.step",
-      "sha256": "2220f4386b80c830a5e1d0a788f11c3b7e755a24144f6d502ca7e8a317b1d745",
-      "restPositionMeters": [-0.013903146367251346, 0.3672218993100158, -0.003786006103582675]
+      "sha256": "172f7d63d34e6e55b8c9c06890b0aa21771a1f5f53282cf0ea8e1c75ccaa32f6",
+      "restPositionMeters": [-0.053779951964099126, 0.35813248412426607, -0.0027314943911153477]
     }
   ],
   "possiblePairCount": 30876,
-  "candidatePairCount": 887,
+  "candidatePairCount": 978,
   "volumeThresholdMm3": 0.001,
   "aabbToleranceMm": 1e-7,
   "timeoutSecondsPerPair": 90,
@@ -3466,6 +3470,12 @@
       "error": null
     },
     {
+      "componentIds": ["poppy_1_14", "comp_poppy_cable_smps_lower_in"],
+      "status": "contact_or_below_threshold",
+      "volumeMm3": 0.0,
+      "error": null
+    },
+    {
       "componentIds": ["poppy_1_15_1_1", "poppy_1_15_1_2"],
       "status": "contact_or_below_threshold",
       "volumeMm3": 0.0,
@@ -3490,6 +3500,18 @@
       "error": null
     },
     {
+      "componentIds": ["poppy_1_15_1_1", "comp_poppy_cable_ttl_upper"],
+      "status": "contact_or_below_threshold",
+      "volumeMm3": 0.0,
+      "error": null
+    },
+    {
+      "componentIds": ["poppy_1_15_1_1", "comp_poppy_cable_head_z"],
+      "status": "contact_or_below_threshold",
+      "volumeMm3": 0.0,
+      "error": null
+    },
+    {
       "componentIds": ["poppy_1_15_1_1", "comp_poppy_cable_abs_z"],
       "status": "contact_or_below_threshold",
       "volumeMm3": 0.0,
@@ -3497,6 +3519,18 @@
     },
     {
       "componentIds": ["poppy_1_15_1_1", "comp_poppy_cable_abs_y"],
+      "status": "contact_or_below_threshold",
+      "volumeMm3": 0.0,
+      "error": null
+    },
+    {
+      "componentIds": ["poppy_1_15_1_1", "comp_poppy_cable_l_shoulder_y"],
+      "status": "contact_or_below_threshold",
+      "volumeMm3": 0.0,
+      "error": null
+    },
+    {
+      "componentIds": ["poppy_1_15_1_1", "comp_poppy_cable_r_shoulder_y"],
       "status": "contact_or_below_threshold",
       "volumeMm3": 0.0,
       "error": null
@@ -3604,6 +3638,12 @@
       "error": null
     },
     {
+      "componentIds": ["poppy_1_15_2", "comp_poppy_cable_ttl_upper"],
+      "status": "contact_or_below_threshold",
+      "volumeMm3": 0.0,
+      "error": null
+    },
+    {
       "componentIds": ["poppy_1_15_2", "comp_poppy_cable_head_z"],
       "status": "contact_or_below_threshold",
       "volumeMm3": 0.0,
@@ -3617,6 +3657,18 @@
     },
     {
       "componentIds": ["poppy_1_15_2", "comp_poppy_cable_abs_z"],
+      "status": "contact_or_below_threshold",
+      "volumeMm3": 0.0,
+      "error": null
+    },
+    {
+      "componentIds": ["poppy_1_15_2", "comp_poppy_cable_l_shoulder_y"],
+      "status": "contact_or_below_threshold",
+      "volumeMm3": 0.0,
+      "error": null
+    },
+    {
+      "componentIds": ["poppy_1_15_2", "comp_poppy_cable_r_shoulder_y"],
       "status": "contact_or_below_threshold",
       "volumeMm3": 0.0,
       "error": null
@@ -3707,6 +3759,12 @@
     },
     {
       "componentIds": ["poppy_1_16_1_1", "comp_poppy_cable_abs_z"],
+      "status": "contact_or_below_threshold",
+      "volumeMm3": 0.0,
+      "error": null
+    },
+    {
+      "componentIds": ["poppy_1_16_1_1", "comp_poppy_cable_amp_power"],
       "status": "contact_or_below_threshold",
       "volumeMm3": 0.0,
       "error": null
@@ -3856,6 +3914,12 @@
       "error": null
     },
     {
+      "componentIds": ["poppy_1_16_2_1", "comp_poppy_cable_ttl_upper"],
+      "status": "contact_or_below_threshold",
+      "volumeMm3": 0.0,
+      "error": null
+    },
+    {
       "componentIds": ["poppy_1_16_2_1", "comp_poppy_cable_head_z"],
       "status": "contact_or_below_threshold",
       "volumeMm3": 0.0,
@@ -3886,7 +3950,43 @@
       "error": null
     },
     {
+      "componentIds": ["poppy_1_16_2_1", "comp_poppy_cable_l_shoulder_y"],
+      "status": "contact_or_below_threshold",
+      "volumeMm3": 0.0,
+      "error": null
+    },
+    {
+      "componentIds": ["poppy_1_16_2_1", "comp_poppy_cable_r_shoulder_y"],
+      "status": "contact_or_below_threshold",
+      "volumeMm3": 0.0,
+      "error": null
+    },
+    {
       "componentIds": ["poppy_1_16_2_1", "comp_poppy_cable_ttl_lower"],
+      "status": "contact_or_below_threshold",
+      "volumeMm3": 0.0,
+      "error": null
+    },
+    {
+      "componentIds": ["poppy_1_16_2_1", "comp_poppy_cable_smps_upper_in"],
+      "status": "contact_or_below_threshold",
+      "volumeMm3": 0.0,
+      "error": null
+    },
+    {
+      "componentIds": ["poppy_1_16_2_1", "comp_poppy_cable_buck_in"],
+      "status": "contact_or_below_threshold",
+      "volumeMm3": 0.0,
+      "error": null
+    },
+    {
+      "componentIds": ["poppy_1_16_2_1", "comp_poppy_cable_xu4_power"],
+      "status": "contact_or_below_threshold",
+      "volumeMm3": 0.0,
+      "error": null
+    },
+    {
+      "componentIds": ["poppy_1_16_2_1", "comp_poppy_cable_amp_power"],
       "status": "contact_or_below_threshold",
       "volumeMm3": 0.0,
       "error": null
@@ -3910,6 +4010,12 @@
       "error": null
     },
     {
+      "componentIds": ["poppy_1_16_2_2", "comp_poppy_cable_ttl_upper"],
+      "status": "contact_or_below_threshold",
+      "volumeMm3": 0.0,
+      "error": null
+    },
+    {
       "componentIds": ["poppy_1_16_2_2", "comp_poppy_cable_head_z"],
       "status": "contact_or_below_threshold",
       "volumeMm3": 0.0,
@@ -3917,6 +4023,12 @@
     },
     {
       "componentIds": ["poppy_1_16_2_2", "comp_poppy_cable_bust_y"],
+      "status": "contact_or_below_threshold",
+      "volumeMm3": 0.0,
+      "error": null
+    },
+    {
+      "componentIds": ["poppy_1_16_2_2", "comp_poppy_cable_r_shoulder_y"],
       "status": "contact_or_below_threshold",
       "volumeMm3": 0.0,
       "error": null
@@ -3946,6 +4058,12 @@
       "error": null
     },
     {
+      "componentIds": ["poppy_1_16_2_3", "comp_poppy_cable_ttl_upper"],
+      "status": "contact_or_below_threshold",
+      "volumeMm3": 0.0,
+      "error": null
+    },
+    {
       "componentIds": ["poppy_1_16_2_3", "comp_poppy_cable_head_z"],
       "status": "contact_or_below_threshold",
       "volumeMm3": 0.0,
@@ -3958,7 +4076,25 @@
       "error": null
     },
     {
+      "componentIds": ["poppy_1_16_2_3", "comp_poppy_cable_r_shoulder_y"],
+      "status": "contact_or_below_threshold",
+      "volumeMm3": 0.0,
+      "error": null
+    },
+    {
       "componentIds": ["poppy_1_16_2_3", "comp_poppy_cable_ttl_lower"],
+      "status": "contact_or_below_threshold",
+      "volumeMm3": 0.0,
+      "error": null
+    },
+    {
+      "componentIds": ["poppy_1_16_2_3", "comp_poppy_cable_smps_upper_in"],
+      "status": "contact_or_below_threshold",
+      "volumeMm3": 0.0,
+      "error": null
+    },
+    {
+      "componentIds": ["poppy_1_16_2_3", "comp_poppy_cable_buck_in"],
       "status": "contact_or_below_threshold",
       "volumeMm3": 0.0,
       "error": null
@@ -3976,19 +4112,37 @@
       "error": null
     },
     {
+      "componentIds": ["poppy_1_16_2_4", "comp_poppy_cable_ttl_upper"],
+      "status": "contact_or_below_threshold",
+      "volumeMm3": 0.0,
+      "error": null
+    },
+    {
+      "componentIds": ["poppy_1_16_2_4", "comp_poppy_cable_power_upper"],
+      "status": "contact_or_below_threshold",
+      "volumeMm3": 0.0,
+      "error": null
+    },
+    {
       "componentIds": ["poppy_1_16_2_4", "comp_poppy_cable_head_z"],
       "status": "contact_or_below_threshold",
       "volumeMm3": 0.0,
       "error": null
     },
     {
-      "componentIds": ["poppy_1_16_2_4", "comp_poppy_cable_bust_y"],
+      "componentIds": ["poppy_1_16_2_4", "comp_poppy_cable_r_shoulder_y"],
       "status": "contact_or_below_threshold",
       "volumeMm3": 0.0,
       "error": null
     },
     {
       "componentIds": ["poppy_1_16_2_4", "comp_poppy_cable_ttl_lower"],
+      "status": "contact_or_below_threshold",
+      "volumeMm3": 0.0,
+      "error": null
+    },
+    {
+      "componentIds": ["poppy_1_16_2_4", "comp_poppy_cable_buck_in"],
       "status": "contact_or_below_threshold",
       "volumeMm3": 0.0,
       "error": null
@@ -4061,6 +4215,12 @@
     },
     {
       "componentIds": ["poppy_1_16_6", "poppy_1_17_1"],
+      "status": "contact_or_below_threshold",
+      "volumeMm3": 0.0,
+      "error": null
+    },
+    {
+      "componentIds": ["poppy_1_16_6", "comp_poppy_cable_ttl_upper"],
       "status": "contact_or_below_threshold",
       "volumeMm3": 0.0,
       "error": null
@@ -4156,7 +4316,19 @@
       "error": null
     },
     {
-      "componentIds": ["poppy_1_17_1", "comp_poppy_power_dist"],
+      "componentIds": ["poppy_1_17_1", "comp_poppy_battery"],
+      "status": "contact_or_below_threshold",
+      "volumeMm3": 0.0,
+      "error": null
+    },
+    {
+      "componentIds": ["poppy_1_17_1", "comp_poppy_5v_buck"],
+      "status": "contact_or_below_threshold",
+      "volumeMm3": 0.0,
+      "error": null
+    },
+    {
+      "componentIds": ["poppy_1_17_1", "comp_poppy_cable_ttl_upper"],
       "status": "contact_or_below_threshold",
       "volumeMm3": 0.0,
       "error": null
@@ -4222,13 +4394,31 @@
       "error": null
     },
     {
+      "componentIds": ["poppy_1_17_1", "comp_poppy_cable_batt_main"],
+      "status": "contact_or_below_threshold",
+      "volumeMm3": 0.0,
+      "error": null
+    },
+    {
       "componentIds": ["poppy_1_17_1", "comp_poppy_cable_smps_upper_in"],
       "status": "contact_or_below_threshold",
       "volumeMm3": 0.0,
       "error": null
     },
     {
+      "componentIds": ["poppy_1_17_1", "comp_poppy_cable_buck_in"],
+      "status": "contact_or_below_threshold",
+      "volumeMm3": 0.0,
+      "error": null
+    },
+    {
       "componentIds": ["poppy_1_17_1", "comp_poppy_cable_xu4_power"],
+      "status": "contact_or_below_threshold",
+      "volumeMm3": 0.0,
+      "error": null
+    },
+    {
+      "componentIds": ["poppy_1_17_1", "comp_poppy_cable_amp_power"],
       "status": "contact_or_below_threshold",
       "volumeMm3": 0.0,
       "error": null
@@ -4243,6 +4433,12 @@
       "componentIds": ["poppy_1_17_2_1", "poppy_1_17_2_3"],
       "status": "intersection",
       "volumeMm3": 14.564767153580956,
+      "error": null
+    },
+    {
+      "componentIds": ["poppy_1_17_2_1", "comp_poppy_cable_ttl_upper"],
+      "status": "contact_or_below_threshold",
+      "volumeMm3": 0.0,
       "error": null
     },
     {
@@ -4264,7 +4460,19 @@
       "error": null
     },
     {
+      "componentIds": ["poppy_1_17_2_1", "comp_poppy_cable_amp_power"],
+      "status": "contact_or_below_threshold",
+      "volumeMm3": 0.0,
+      "error": null
+    },
+    {
       "componentIds": ["poppy_1_17_2_2", "poppy_1_17_2_3"],
+      "status": "contact_or_below_threshold",
+      "volumeMm3": 0.0,
+      "error": null
+    },
+    {
+      "componentIds": ["poppy_1_17_2_2", "comp_poppy_cable_amp_power"],
       "status": "contact_or_below_threshold",
       "volumeMm3": 0.0,
       "error": null
@@ -4408,13 +4616,25 @@
       "error": null
     },
     {
-      "componentIds": ["poppy_1_18", "comp_poppy_cable_head_z"],
+      "componentIds": ["poppy_1_18", "comp_poppy_5v_buck"],
       "status": "contact_or_below_threshold",
       "volumeMm3": 0.0,
       "error": null
     },
     {
-      "componentIds": ["poppy_1_18", "comp_poppy_cable_bust_y"],
+      "componentIds": ["poppy_1_18", "comp_poppy_cable_ttl_upper"],
+      "status": "contact_or_below_threshold",
+      "volumeMm3": 0.0,
+      "error": null
+    },
+    {
+      "componentIds": ["poppy_1_18", "comp_poppy_cable_power_upper"],
+      "status": "contact_or_below_threshold",
+      "volumeMm3": 0.0,
+      "error": null
+    },
+    {
+      "componentIds": ["poppy_1_18", "comp_poppy_cable_head_z"],
       "status": "contact_or_below_threshold",
       "volumeMm3": 0.0,
       "error": null
@@ -4432,13 +4652,37 @@
       "error": null
     },
     {
-      "componentIds": ["poppy_1_19", "comp_poppy_cable_ttl_lower"],
+      "componentIds": ["poppy_1_18", "comp_poppy_cable_batt_main"],
+      "status": "contact_or_below_threshold",
+      "volumeMm3": 0.0,
+      "error": null
+    },
+    {
+      "componentIds": ["poppy_1_18", "comp_poppy_cable_buck_in"],
+      "status": "contact_or_below_threshold",
+      "volumeMm3": 0.0,
+      "error": null
+    },
+    {
+      "componentIds": ["poppy_1_18", "comp_poppy_cable_xu4_power"],
+      "status": "contact_or_below_threshold",
+      "volumeMm3": 0.0,
+      "error": null
+    },
+    {
+      "componentIds": ["poppy_1_18", "comp_poppy_cable_amp_power"],
       "status": "contact_or_below_threshold",
       "volumeMm3": 0.0,
       "error": null
     },
     {
       "componentIds": ["poppy_1_19", "comp_poppy_cable_power_lower"],
+      "status": "contact_or_below_threshold",
+      "volumeMm3": 0.0,
+      "error": null
+    },
+    {
+      "componentIds": ["poppy_1_19", "comp_poppy_cable_smps_lower_in"],
       "status": "contact_or_below_threshold",
       "volumeMm3": 0.0,
       "error": null
@@ -5662,7 +5906,25 @@
       "error": null
     },
     {
+      "componentIds": ["poppy_1_28_2_1", "comp_poppy_cable_usb_upper"],
+      "status": "contact_or_below_threshold",
+      "volumeMm3": 0.0,
+      "error": null
+    },
+    {
+      "componentIds": ["poppy_1_28_2_1", "comp_poppy_cable_ttl_upper"],
+      "status": "contact_or_below_threshold",
+      "volumeMm3": 0.0,
+      "error": null
+    },
+    {
       "componentIds": ["poppy_1_28_2_1", "comp_poppy_cable_head_y"],
+      "status": "contact_or_below_threshold",
+      "volumeMm3": 0.0,
+      "error": null
+    },
+    {
+      "componentIds": ["poppy_1_28_2_1", "comp_poppy_cable_amp_power"],
       "status": "contact_or_below_threshold",
       "volumeMm3": 0.0,
       "error": null
@@ -5687,6 +5949,12 @@
     },
     {
       "componentIds": ["poppy_1_28_3", "comp_poppy_cable_usb_upper"],
+      "status": "contact_or_below_threshold",
+      "volumeMm3": 0.0,
+      "error": null
+    },
+    {
+      "componentIds": ["poppy_1_28_3", "comp_poppy_cable_ttl_upper"],
       "status": "contact_or_below_threshold",
       "volumeMm3": 0.0,
       "error": null
@@ -5723,24 +5991,6 @@
     },
     {
       "componentIds": ["poppy_1_28_3", "comp_poppy_cable_audio_in"],
-      "status": "contact_or_below_threshold",
-      "volumeMm3": 0.0,
-      "error": null
-    },
-    {
-      "componentIds": ["poppy_1_28_3", "comp_poppy_cable_spk_left"],
-      "status": "contact_or_below_threshold",
-      "volumeMm3": 0.0,
-      "error": null
-    },
-    {
-      "componentIds": ["poppy_1_28_3", "comp_poppy_cable_spk_right"],
-      "status": "contact_or_below_threshold",
-      "volumeMm3": 0.0,
-      "error": null
-    },
-    {
-      "componentIds": ["poppy_1_28_3", "comp_poppy_cable_display"],
       "status": "contact_or_below_threshold",
       "volumeMm3": 0.0,
       "error": null
@@ -5807,6 +6057,18 @@
     },
     {
       "componentIds": ["poppy_1_28_4", "comp_poppy_cable_imu"],
+      "status": "contact_or_below_threshold",
+      "volumeMm3": 0.0,
+      "error": null
+    },
+    {
+      "componentIds": ["poppy_1_28_4", "comp_poppy_cable_amp_power"],
+      "status": "contact_or_below_threshold",
+      "volumeMm3": 0.0,
+      "error": null
+    },
+    {
+      "componentIds": ["poppy_1_28_4", "comp_poppy_cable_audio_in"],
       "status": "contact_or_below_threshold",
       "volumeMm3": 0.0,
       "error": null
@@ -5890,13 +6152,19 @@
       "error": null
     },
     {
-      "componentIds": ["poppy_1_28_6", "comp_poppy_cable_camera"],
+      "componentIds": ["poppy_1_28_6", "comp_poppy_cable_imu"],
       "status": "contact_or_below_threshold",
       "volumeMm3": 0.0,
       "error": null
     },
     {
-      "componentIds": ["poppy_1_28_6", "comp_poppy_cable_imu"],
+      "componentIds": ["poppy_1_28_6", "comp_poppy_cable_amp_power"],
+      "status": "contact_or_below_threshold",
+      "volumeMm3": 0.0,
+      "error": null
+    },
+    {
+      "componentIds": ["poppy_1_28_6", "comp_poppy_cable_audio_in"],
       "status": "contact_or_below_threshold",
       "volumeMm3": 0.0,
       "error": null
@@ -5962,6 +6230,30 @@
       "error": null
     },
     {
+      "componentIds": ["poppy_1_28_7", "comp_poppy_cable_amp_power"],
+      "status": "contact_or_below_threshold",
+      "volumeMm3": 0.0,
+      "error": null
+    },
+    {
+      "componentIds": ["poppy_1_28_7", "comp_poppy_cable_audio_in"],
+      "status": "contact_or_below_threshold",
+      "volumeMm3": 0.0,
+      "error": null
+    },
+    {
+      "componentIds": ["poppy_1_28_7", "comp_poppy_cable_spk_left"],
+      "status": "contact_or_below_threshold",
+      "volumeMm3": 0.0,
+      "error": null
+    },
+    {
+      "componentIds": ["poppy_1_28_7", "comp_poppy_cable_spk_right"],
+      "status": "contact_or_below_threshold",
+      "volumeMm3": 0.0,
+      "error": null
+    },
+    {
       "componentIds": ["poppy_1_28_7", "comp_poppy_cable_display"],
       "status": "contact_or_below_threshold",
       "volumeMm3": 0.0,
@@ -5992,49 +6284,7 @@
       "error": null
     },
     {
-      "componentIds": ["poppy_1_28_8_1", "comp_poppy_cable_camera"],
-      "status": "contact_or_below_threshold",
-      "volumeMm3": 0.0,
-      "error": null
-    },
-    {
-      "componentIds": ["poppy_1_28_8_1", "comp_poppy_cable_spk_left"],
-      "status": "contact_or_below_threshold",
-      "volumeMm3": 0.0,
-      "error": null
-    },
-    {
-      "componentIds": ["poppy_1_28_8_1", "comp_poppy_cable_spk_right"],
-      "status": "contact_or_below_threshold",
-      "volumeMm3": 0.0,
-      "error": null
-    },
-    {
-      "componentIds": ["poppy_1_28_8_1", "comp_poppy_cable_display"],
-      "status": "contact_or_below_threshold",
-      "volumeMm3": 0.0,
-      "error": null
-    },
-    {
       "componentIds": ["poppy_1_28_8_2", "poppy_1_28_9"],
-      "status": "contact_or_below_threshold",
-      "volumeMm3": 0.0,
-      "error": null
-    },
-    {
-      "componentIds": ["poppy_1_28_8_2", "comp_poppy_cable_camera"],
-      "status": "contact_or_below_threshold",
-      "volumeMm3": 0.0,
-      "error": null
-    },
-    {
-      "componentIds": ["poppy_1_28_8_2", "comp_poppy_cable_spk_left"],
-      "status": "contact_or_below_threshold",
-      "volumeMm3": 0.0,
-      "error": null
-    },
-    {
-      "componentIds": ["poppy_1_28_8_2", "comp_poppy_cable_display"],
       "status": "contact_or_below_threshold",
       "volumeMm3": 0.0,
       "error": null
@@ -6052,37 +6302,7 @@
       "error": null
     },
     {
-      "componentIds": ["poppy_1_28_8_3", "comp_poppy_cable_camera"],
-      "status": "contact_or_below_threshold",
-      "volumeMm3": 0.0,
-      "error": null
-    },
-    {
-      "componentIds": ["poppy_1_28_8_3", "comp_poppy_cable_display"],
-      "status": "contact_or_below_threshold",
-      "volumeMm3": 0.0,
-      "error": null
-    },
-    {
       "componentIds": ["poppy_1_28_8_4", "poppy_1_28_9"],
-      "status": "contact_or_below_threshold",
-      "volumeMm3": 0.0,
-      "error": null
-    },
-    {
-      "componentIds": ["poppy_1_28_8_4", "comp_poppy_cable_camera"],
-      "status": "contact_or_below_threshold",
-      "volumeMm3": 0.0,
-      "error": null
-    },
-    {
-      "componentIds": ["poppy_1_28_8_4", "comp_poppy_cable_spk_right"],
-      "status": "contact_or_below_threshold",
-      "volumeMm3": 0.0,
-      "error": null
-    },
-    {
-      "componentIds": ["poppy_1_28_8_4", "comp_poppy_cable_display"],
       "status": "contact_or_below_threshold",
       "volumeMm3": 0.0,
       "error": null
@@ -6094,19 +6314,7 @@
       "error": null
     },
     {
-      "componentIds": ["poppy_1_28_9", "comp_poppy_cable_spk_left"],
-      "status": "contact_or_below_threshold",
-      "volumeMm3": 0.0,
-      "error": null
-    },
-    {
-      "componentIds": ["poppy_1_28_9", "comp_poppy_cable_spk_right"],
-      "status": "contact_or_below_threshold",
-      "volumeMm3": 0.0,
-      "error": null
-    },
-    {
-      "componentIds": ["poppy_1_28_9", "comp_poppy_cable_display"],
+      "componentIds": ["poppy_1_28_9", "comp_poppy_cable_audio_in"],
       "status": "contact_or_below_threshold",
       "volumeMm3": 0.0,
       "error": null
@@ -6119,6 +6327,12 @@
     },
     {
       "componentIds": ["poppy_1_28_10", "comp_poppy_cable_spk_left"],
+      "status": "contact_or_below_threshold",
+      "volumeMm3": 0.0,
+      "error": null
+    },
+    {
+      "componentIds": ["poppy_1_28_10", "comp_poppy_cable_display"],
       "status": "contact_or_below_threshold",
       "volumeMm3": 0.0,
       "error": null
@@ -6148,6 +6362,18 @@
       "error": null
     },
     {
+      "componentIds": ["poppy_1_28_13", "comp_poppy_cable_display"],
+      "status": "contact_or_below_threshold",
+      "volumeMm3": 0.0,
+      "error": null
+    },
+    {
+      "componentIds": ["poppy_1_28_14", "comp_poppy_cable_usb_upper"],
+      "status": "contact_or_below_threshold",
+      "volumeMm3": 0.0,
+      "error": null
+    },
+    {
       "componentIds": ["poppy_1_28_14", "comp_poppy_cable_camera"],
       "status": "contact_or_below_threshold",
       "volumeMm3": 0.0,
@@ -6160,25 +6386,43 @@
       "error": null
     },
     {
-      "componentIds": ["comp_poppy_usb2ax_upper", "comp_poppy_cable_ttl_upper"],
+      "componentIds": ["poppy_1_28_14", "comp_poppy_cable_amp_power"],
       "status": "contact_or_below_threshold",
       "volumeMm3": 0.0,
       "error": null
     },
     {
-      "componentIds": ["comp_poppy_usb2ax_upper", "comp_poppy_cable_usb_lower"],
+      "componentIds": ["poppy_1_29", "comp_poppy_cable_amp_power"],
+      "status": "contact_or_below_threshold",
+      "volumeMm3": 0.0,
+      "error": null
+    },
+    {
+      "componentIds": ["comp_poppy_usb2ax_upper", "comp_poppy_cable_usb_upper"],
+      "status": "contact_or_below_threshold",
+      "volumeMm3": 0.0,
+      "error": null
+    },
+    {
+      "componentIds": ["comp_poppy_usb2ax_upper", "comp_poppy_cable_camera"],
+      "status": "contact_or_below_threshold",
+      "volumeMm3": 0.0,
+      "error": null
+    },
+    {
+      "componentIds": ["comp_poppy_usb2ax_upper", "comp_poppy_cable_amp_power"],
+      "status": "contact_or_below_threshold",
+      "volumeMm3": 0.0,
+      "error": null
+    },
+    {
+      "componentIds": ["comp_poppy_usb2ax_lower", "comp_poppy_cable_ttl_upper"],
       "status": "contact_or_below_threshold",
       "volumeMm3": 0.0,
       "error": null
     },
     {
       "componentIds": ["comp_poppy_usb2ax_lower", "comp_poppy_cable_usb_lower"],
-      "status": "contact_or_below_threshold",
-      "volumeMm3": 0.0,
-      "error": null
-    },
-    {
-      "componentIds": ["comp_poppy_usb2ax_lower", "comp_poppy_cable_ttl_lower"],
       "status": "contact_or_below_threshold",
       "volumeMm3": 0.0,
       "error": null
@@ -6220,6 +6464,12 @@
       "error": null
     },
     {
+      "componentIds": ["comp_poppy_upper_3p_hub", "comp_poppy_cable_abs_y"],
+      "status": "contact_or_below_threshold",
+      "volumeMm3": 0.0,
+      "error": null
+    },
+    {
       "componentIds": ["comp_poppy_upper_3p_hub", "comp_poppy_cable_l_shoulder_y"],
       "status": "contact_or_below_threshold",
       "volumeMm3": 0.0,
@@ -6238,31 +6488,31 @@
       "error": null
     },
     {
-      "componentIds": ["comp_poppy_upper_3p_hub", "comp_poppy_cable_buck_in"],
+      "componentIds": ["comp_poppy_upper_3p_hub", "comp_poppy_cable_smps_lower_in"],
       "status": "contact_or_below_threshold",
       "volumeMm3": 0.0,
       "error": null
     },
     {
-      "componentIds": ["comp_poppy_upper_3p_hub", "comp_poppy_cable_xu4_power"],
+      "componentIds": ["comp_poppy_battery", "comp_poppy_cable_smps_lower_in"],
       "status": "contact_or_below_threshold",
       "volumeMm3": 0.0,
       "error": null
     },
     {
-      "componentIds": ["comp_poppy_upper_3p_hub", "comp_poppy_cable_amp_power"],
+      "componentIds": ["comp_poppy_battery", "comp_poppy_cable_buck_in"],
       "status": "contact_or_below_threshold",
       "volumeMm3": 0.0,
       "error": null
     },
     {
-      "componentIds": ["comp_poppy_battery", "comp_poppy_cable_ttl_lower"],
+      "componentIds": ["comp_poppy_power_dist", "comp_poppy_cable_ttl_upper"],
       "status": "contact_or_below_threshold",
       "volumeMm3": 0.0,
       "error": null
     },
     {
-      "componentIds": ["comp_poppy_battery", "comp_poppy_cable_batt_main"],
+      "componentIds": ["comp_poppy_power_dist", "comp_poppy_cable_power_upper"],
       "status": "contact_or_below_threshold",
       "volumeMm3": 0.0,
       "error": null
@@ -6275,6 +6525,30 @@
     },
     {
       "componentIds": ["comp_poppy_power_dist", "comp_poppy_cable_bust_y"],
+      "status": "contact_or_below_threshold",
+      "volumeMm3": 0.0,
+      "error": null
+    },
+    {
+      "componentIds": ["comp_poppy_power_dist", "comp_poppy_cable_bust_x"],
+      "status": "contact_or_below_threshold",
+      "volumeMm3": 0.0,
+      "error": null
+    },
+    {
+      "componentIds": ["comp_poppy_power_dist", "comp_poppy_cable_abs_z"],
+      "status": "contact_or_below_threshold",
+      "volumeMm3": 0.0,
+      "error": null
+    },
+    {
+      "componentIds": ["comp_poppy_power_dist", "comp_poppy_cable_l_shoulder_y"],
+      "status": "contact_or_below_threshold",
+      "volumeMm3": 0.0,
+      "error": null
+    },
+    {
+      "componentIds": ["comp_poppy_power_dist", "comp_poppy_cable_r_shoulder_y"],
       "status": "contact_or_below_threshold",
       "volumeMm3": 0.0,
       "error": null
@@ -6304,6 +6578,36 @@
       "error": null
     },
     {
+      "componentIds": ["comp_poppy_5v_buck", "comp_poppy_cable_ttl_upper"],
+      "status": "contact_or_below_threshold",
+      "volumeMm3": 0.0,
+      "error": null
+    },
+    {
+      "componentIds": ["comp_poppy_5v_buck", "comp_poppy_cable_power_upper"],
+      "status": "contact_or_below_threshold",
+      "volumeMm3": 0.0,
+      "error": null
+    },
+    {
+      "componentIds": ["comp_poppy_5v_buck", "comp_poppy_cable_head_z"],
+      "status": "contact_or_below_threshold",
+      "volumeMm3": 0.0,
+      "error": null
+    },
+    {
+      "componentIds": ["comp_poppy_5v_buck", "comp_poppy_cable_r_shoulder_y"],
+      "status": "contact_or_below_threshold",
+      "volumeMm3": 0.0,
+      "error": null
+    },
+    {
+      "componentIds": ["comp_poppy_5v_buck", "comp_poppy_cable_ttl_lower"],
+      "status": "contact_or_below_threshold",
+      "volumeMm3": 0.0,
+      "error": null
+    },
+    {
       "componentIds": ["comp_poppy_5v_buck", "comp_poppy_cable_buck_in"],
       "status": "contact_or_below_threshold",
       "volumeMm3": 0.0,
@@ -6322,7 +6626,19 @@
       "error": null
     },
     {
+      "componentIds": ["comp_poppy_audio_amp", "comp_poppy_cable_usb_upper"],
+      "status": "contact_or_below_threshold",
+      "volumeMm3": 0.0,
+      "error": null
+    },
+    {
       "componentIds": ["comp_poppy_audio_amp", "comp_poppy_cable_camera"],
+      "status": "contact_or_below_threshold",
+      "volumeMm3": 0.0,
+      "error": null
+    },
+    {
+      "componentIds": ["comp_poppy_audio_amp", "comp_poppy_cable_amp_power"],
       "status": "contact_or_below_threshold",
       "volumeMm3": 0.0,
       "error": null
@@ -6334,13 +6650,13 @@
       "error": null
     },
     {
-      "componentIds": ["comp_poppy_audio_amp", "comp_poppy_cable_spk_left"],
+      "componentIds": ["comp_poppy_cable_usb_upper", "comp_poppy_cable_ttl_upper"],
       "status": "contact_or_below_threshold",
       "volumeMm3": 0.0,
       "error": null
     },
     {
-      "componentIds": ["comp_poppy_audio_amp", "comp_poppy_cable_spk_right"],
+      "componentIds": ["comp_poppy_cable_usb_upper", "comp_poppy_cable_usb_lower"],
       "status": "contact_or_below_threshold",
       "volumeMm3": 0.0,
       "error": null
@@ -6352,7 +6668,43 @@
       "error": null
     },
     {
+      "componentIds": ["comp_poppy_cable_usb_upper", "comp_poppy_cable_imu"],
+      "status": "contact_or_below_threshold",
+      "volumeMm3": 0.0,
+      "error": null
+    },
+    {
+      "componentIds": ["comp_poppy_cable_usb_upper", "comp_poppy_cable_xu4_power"],
+      "status": "contact_or_below_threshold",
+      "volumeMm3": 0.0,
+      "error": null
+    },
+    {
+      "componentIds": ["comp_poppy_cable_usb_upper", "comp_poppy_cable_amp_power"],
+      "status": "contact_or_below_threshold",
+      "volumeMm3": 0.0,
+      "error": null
+    },
+    {
+      "componentIds": ["comp_poppy_cable_usb_upper", "comp_poppy_cable_audio_in"],
+      "status": "contact_or_below_threshold",
+      "volumeMm3": 0.0,
+      "error": null
+    },
+    {
+      "componentIds": ["comp_poppy_cable_ttl_upper", "comp_poppy_cable_power_upper"],
+      "status": "contact_or_below_threshold",
+      "volumeMm3": 0.0,
+      "error": null
+    },
+    {
       "componentIds": ["comp_poppy_cable_ttl_upper", "comp_poppy_cable_head_z"],
+      "status": "contact_or_below_threshold",
+      "volumeMm3": 0.0,
+      "error": null
+    },
+    {
+      "componentIds": ["comp_poppy_cable_ttl_upper", "comp_poppy_cable_head_y"],
       "status": "contact_or_below_threshold",
       "volumeMm3": 0.0,
       "error": null
@@ -6364,7 +6716,85 @@
       "error": null
     },
     {
+      "componentIds": ["comp_poppy_cable_ttl_upper", "comp_poppy_cable_bust_x"],
+      "status": "contact_or_below_threshold",
+      "volumeMm3": 0.0,
+      "error": null
+    },
+    {
+      "componentIds": ["comp_poppy_cable_ttl_upper", "comp_poppy_cable_abs_z"],
+      "status": "contact_or_below_threshold",
+      "volumeMm3": 0.0,
+      "error": null
+    },
+    {
+      "componentIds": ["comp_poppy_cable_ttl_upper", "comp_poppy_cable_abs_y"],
+      "status": "contact_or_below_threshold",
+      "volumeMm3": 0.0,
+      "error": null
+    },
+    {
       "componentIds": ["comp_poppy_cable_ttl_upper", "comp_poppy_cable_r_shoulder_y"],
+      "status": "contact_or_below_threshold",
+      "volumeMm3": 0.0,
+      "error": null
+    },
+    {
+      "componentIds": ["comp_poppy_cable_ttl_upper", "comp_poppy_cable_usb_lower"],
+      "status": "contact_or_below_threshold",
+      "volumeMm3": 0.0,
+      "error": null
+    },
+    {
+      "componentIds": ["comp_poppy_cable_ttl_upper", "comp_poppy_cable_ttl_lower"],
+      "status": "contact_or_below_threshold",
+      "volumeMm3": 0.0,
+      "error": null
+    },
+    {
+      "componentIds": ["comp_poppy_cable_ttl_upper", "comp_poppy_cable_camera"],
+      "status": "contact_or_below_threshold",
+      "volumeMm3": 0.0,
+      "error": null
+    },
+    {
+      "componentIds": ["comp_poppy_cable_ttl_upper", "comp_poppy_cable_batt_main"],
+      "status": "contact_or_below_threshold",
+      "volumeMm3": 0.0,
+      "error": null
+    },
+    {
+      "componentIds": ["comp_poppy_cable_ttl_upper", "comp_poppy_cable_smps_upper_in"],
+      "status": "contact_or_below_threshold",
+      "volumeMm3": 0.0,
+      "error": null
+    },
+    {
+      "componentIds": ["comp_poppy_cable_ttl_upper", "comp_poppy_cable_smps_lower_in"],
+      "status": "contact_or_below_threshold",
+      "volumeMm3": 0.0,
+      "error": null
+    },
+    {
+      "componentIds": ["comp_poppy_cable_ttl_upper", "comp_poppy_cable_buck_in"],
+      "status": "contact_or_below_threshold",
+      "volumeMm3": 0.0,
+      "error": null
+    },
+    {
+      "componentIds": ["comp_poppy_cable_ttl_upper", "comp_poppy_cable_xu4_power"],
+      "status": "contact_or_below_threshold",
+      "volumeMm3": 0.0,
+      "error": null
+    },
+    {
+      "componentIds": ["comp_poppy_cable_ttl_upper", "comp_poppy_cable_amp_power"],
+      "status": "contact_or_below_threshold",
+      "volumeMm3": 0.0,
+      "error": null
+    },
+    {
+      "componentIds": ["comp_poppy_cable_ttl_upper", "comp_poppy_cable_audio_in"],
       "status": "contact_or_below_threshold",
       "volumeMm3": 0.0,
       "error": null
@@ -6389,6 +6819,42 @@
     },
     {
       "componentIds": ["comp_poppy_cable_power_upper", "comp_poppy_cable_ttl_lower"],
+      "status": "contact_or_below_threshold",
+      "volumeMm3": 0.0,
+      "error": null
+    },
+    {
+      "componentIds": ["comp_poppy_cable_power_upper", "comp_poppy_cable_batt_main"],
+      "status": "contact_or_below_threshold",
+      "volumeMm3": 0.0,
+      "error": null
+    },
+    {
+      "componentIds": ["comp_poppy_cable_power_upper", "comp_poppy_cable_smps_upper_in"],
+      "status": "contact_or_below_threshold",
+      "volumeMm3": 0.0,
+      "error": null
+    },
+    {
+      "componentIds": ["comp_poppy_cable_power_upper", "comp_poppy_cable_smps_lower_in"],
+      "status": "contact_or_below_threshold",
+      "volumeMm3": 0.0,
+      "error": null
+    },
+    {
+      "componentIds": ["comp_poppy_cable_power_upper", "comp_poppy_cable_buck_in"],
+      "status": "contact_or_below_threshold",
+      "volumeMm3": 0.0,
+      "error": null
+    },
+    {
+      "componentIds": ["comp_poppy_cable_power_upper", "comp_poppy_cable_xu4_power"],
+      "status": "contact_or_below_threshold",
+      "volumeMm3": 0.0,
+      "error": null
+    },
+    {
+      "componentIds": ["comp_poppy_cable_power_upper", "comp_poppy_cable_amp_power"],
       "status": "contact_or_below_threshold",
       "volumeMm3": 0.0,
       "error": null
@@ -6442,7 +6908,25 @@
       "error": null
     },
     {
-      "componentIds": ["comp_poppy_cable_head_y", "comp_poppy_cable_bust_y"],
+      "componentIds": ["comp_poppy_cable_head_z", "comp_poppy_cable_smps_lower_in"],
+      "status": "contact_or_below_threshold",
+      "volumeMm3": 0.0,
+      "error": null
+    },
+    {
+      "componentIds": ["comp_poppy_cable_head_z", "comp_poppy_cable_buck_in"],
+      "status": "contact_or_below_threshold",
+      "volumeMm3": 0.0,
+      "error": null
+    },
+    {
+      "componentIds": ["comp_poppy_cable_head_z", "comp_poppy_cable_xu4_power"],
+      "status": "contact_or_below_threshold",
+      "volumeMm3": 0.0,
+      "error": null
+    },
+    {
+      "componentIds": ["comp_poppy_cable_head_z", "comp_poppy_cable_amp_power"],
       "status": "contact_or_below_threshold",
       "volumeMm3": 0.0,
       "error": null
@@ -6466,7 +6950,7 @@
       "error": null
     },
     {
-      "componentIds": ["comp_poppy_cable_head_y", "comp_poppy_cable_xu4_power"],
+      "componentIds": ["comp_poppy_cable_head_y", "comp_poppy_cable_amp_power"],
       "status": "contact_or_below_threshold",
       "volumeMm3": 0.0,
       "error": null
@@ -6490,13 +6974,37 @@
       "error": null
     },
     {
+      "componentIds": ["comp_poppy_cable_bust_y", "comp_poppy_cable_batt_main"],
+      "status": "contact_or_below_threshold",
+      "volumeMm3": 0.0,
+      "error": null
+    },
+    {
       "componentIds": ["comp_poppy_cable_bust_y", "comp_poppy_cable_smps_upper_in"],
       "status": "contact_or_below_threshold",
       "volumeMm3": 0.0,
       "error": null
     },
     {
+      "componentIds": ["comp_poppy_cable_bust_y", "comp_poppy_cable_smps_lower_in"],
+      "status": "contact_or_below_threshold",
+      "volumeMm3": 0.0,
+      "error": null
+    },
+    {
+      "componentIds": ["comp_poppy_cable_bust_y", "comp_poppy_cable_buck_in"],
+      "status": "contact_or_below_threshold",
+      "volumeMm3": 0.0,
+      "error": null
+    },
+    {
       "componentIds": ["comp_poppy_cable_bust_x", "comp_poppy_cable_abs_z"],
+      "status": "contact_or_below_threshold",
+      "volumeMm3": 0.0,
+      "error": null
+    },
+    {
+      "componentIds": ["comp_poppy_cable_bust_x", "comp_poppy_cable_r_shoulder_y"],
       "status": "contact_or_below_threshold",
       "volumeMm3": 0.0,
       "error": null
@@ -6509,6 +7017,12 @@
     },
     {
       "componentIds": ["comp_poppy_cable_abs_z", "comp_poppy_cable_abs_y"],
+      "status": "contact_or_below_threshold",
+      "volumeMm3": 0.0,
+      "error": null
+    },
+    {
+      "componentIds": ["comp_poppy_cable_abs_z", "comp_poppy_cable_r_shoulder_y"],
       "status": "contact_or_below_threshold",
       "volumeMm3": 0.0,
       "error": null
@@ -6550,7 +7064,13 @@
       "error": null
     },
     {
-      "componentIds": ["comp_poppy_cable_l_shoulder_y", "comp_poppy_cable_buck_in"],
+      "componentIds": ["comp_poppy_cable_l_shoulder_y", "comp_poppy_cable_batt_main"],
+      "status": "contact_or_below_threshold",
+      "volumeMm3": 0.0,
+      "error": null
+    },
+    {
+      "componentIds": ["comp_poppy_cable_l_shoulder_y", "comp_poppy_cable_xu4_power"],
       "status": "contact_or_below_threshold",
       "volumeMm3": 0.0,
       "error": null
@@ -6568,7 +7088,37 @@
       "error": null
     },
     {
+      "componentIds": ["comp_poppy_cable_r_shoulder_y", "comp_poppy_cable_batt_main"],
+      "status": "contact_or_below_threshold",
+      "volumeMm3": 0.0,
+      "error": null
+    },
+    {
+      "componentIds": ["comp_poppy_cable_r_shoulder_y", "comp_poppy_cable_smps_upper_in"],
+      "status": "contact_or_below_threshold",
+      "volumeMm3": 0.0,
+      "error": null
+    },
+    {
+      "componentIds": ["comp_poppy_cable_r_shoulder_y", "comp_poppy_cable_smps_lower_in"],
+      "status": "contact_or_below_threshold",
+      "volumeMm3": 0.0,
+      "error": null
+    },
+    {
       "componentIds": ["comp_poppy_cable_r_shoulder_y", "comp_poppy_cable_buck_in"],
+      "status": "contact_or_below_threshold",
+      "volumeMm3": 0.0,
+      "error": null
+    },
+    {
+      "componentIds": ["comp_poppy_cable_r_shoulder_y", "comp_poppy_cable_xu4_power"],
+      "status": "contact_or_below_threshold",
+      "volumeMm3": 0.0,
+      "error": null
+    },
+    {
+      "componentIds": ["comp_poppy_cable_r_shoulder_y", "comp_poppy_cable_amp_power"],
       "status": "contact_or_below_threshold",
       "volumeMm3": 0.0,
       "error": null
@@ -6760,13 +7310,25 @@
       "error": null
     },
     {
-      "componentIds": ["comp_poppy_cable_camera", "comp_poppy_cable_spk_left"],
+      "componentIds": ["comp_poppy_cable_batt_main", "comp_poppy_cable_smps_upper_in"],
       "status": "contact_or_below_threshold",
       "volumeMm3": 0.0,
       "error": null
     },
     {
-      "componentIds": ["comp_poppy_cable_camera", "comp_poppy_cable_display"],
+      "componentIds": ["comp_poppy_cable_batt_main", "comp_poppy_cable_buck_in"],
+      "status": "contact_or_below_threshold",
+      "volumeMm3": 0.0,
+      "error": null
+    },
+    {
+      "componentIds": ["comp_poppy_cable_smps_upper_in", "comp_poppy_cable_buck_in"],
+      "status": "contact_or_below_threshold",
+      "volumeMm3": 0.0,
+      "error": null
+    },
+    {
+      "componentIds": ["comp_poppy_cable_smps_lower_in", "comp_poppy_cable_buck_in"],
       "status": "contact_or_below_threshold",
       "volumeMm3": 0.0,
       "error": null
@@ -6785,12 +7347,6 @@
     },
     {
       "componentIds": ["comp_poppy_cable_xu4_power", "comp_poppy_cable_amp_power"],
-      "status": "contact_or_below_threshold",
-      "volumeMm3": 0.0,
-      "error": null
-    },
-    {
-      "componentIds": ["comp_poppy_cable_amp_power", "comp_poppy_cable_audio_in"],
       "status": "contact_or_below_threshold",
       "volumeMm3": 0.0,
       "error": null
@@ -6820,19 +7376,13 @@
       "error": null
     },
     {
-      "componentIds": ["comp_poppy_cable_audio_in", "comp_poppy_cable_display"],
+      "componentIds": ["comp_poppy_cable_spk_left", "comp_poppy_cable_spk_right"],
       "status": "contact_or_below_threshold",
       "volumeMm3": 0.0,
       "error": null
     },
     {
       "componentIds": ["comp_poppy_cable_spk_left", "comp_poppy_cable_display"],
-      "status": "contact_or_below_threshold",
-      "volumeMm3": 0.0,
-      "error": null
-    },
-    {
-      "componentIds": ["comp_poppy_cable_spk_right", "comp_poppy_cable_display"],
       "status": "contact_or_below_threshold",
       "volumeMm3": 0.0,
       "error": null
@@ -6863,5 +7413,5 @@
       "algorithm": "OCCT BRepAlgoAPI_Common default settings; no fuzzy tolerance or geometry modification"
     }
   ],
-  "catalogSha256": "e396d809b1960a7fee7db11da1de8a21945474c98d0492ecdeee2122e19cda4d"
+  "catalogSha256": "dc1f3855b54d1198f5ca7b66464dc1b870f2fd76d375104aa80036e9a78135ff"
 }
