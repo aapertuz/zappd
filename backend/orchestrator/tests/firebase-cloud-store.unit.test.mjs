@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
-import { existsSync, mkdtempSync, rmSync } from 'node:fs';
+import { Buffer } from 'node:buffer';
+import { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { createServer } from 'node:http';
 import os from 'node:os';
 import { env } from 'node:process';
@@ -12,6 +13,7 @@ import { FirebaseEmulatorRepository } from '@/shared/firebase';
 import {
   createPointer,
   encodeFirestoreFields,
+  glbBytes,
   pipeline,
 } from '../../../src/shared/firebase/tests/catalogFixture.mjs';
 import {
@@ -152,38 +154,77 @@ describe('Firebase catalog REST reads', () => {
     });
   });
 
-  it('orchestrates a verified cloud catalog on a checkout without CAD files', async (test) => {
-    const { baseUrl, requests } = await serveCatalog(test);
-    const directory = mkdtempSync(path.join(os.tmpdir(), 'zappd-cloud-catalog-test-'));
-    const originalDirectory = process.cwd();
-    process.chdir(directory);
-    test.after(() => {
-      process.chdir(originalDirectory);
-      rmSync(directory, { recursive: true, force: true });
-    });
-    setEnv(test, 'GEMINI_API_KEY', undefined);
-    setEnv(test, 'ZAPPD_DISABLE_FIREBASE_CLOUD', undefined);
-    setEnv(test, 'EXPO_PUBLIC_FIREBASE_USE_EMULATORS', undefined);
-    setEnv(test, 'EXPO_PUBLIC_FIREBASE_PROJECT_ID', config.projectId);
-    setEnv(test, 'EXPO_PUBLIC_FIREBASE_STORAGE_BUCKET', config.storageBucket);
-    const request = globalThis.fetch;
-    test.mock.method(globalThis, 'fetch', (input, options) => {
-      const url = new URL(input);
-      assert.ok(
-        ['firestore.googleapis.com', 'firebasestorage.googleapis.com'].includes(url.hostname),
+  for (const { name, hasLocal, firestoreStatus, expectedSource } of [
+    {
+      name: 'loads a verified cloud catalog on a checkout without CAD files',
+      hasLocal: false,
+      firestoreStatus: 200,
+      expectedSource: 'cloud',
+    },
+    {
+      name: 'prefers a verified cloud catalog when a verified local export also exists',
+      hasLocal: true,
+      firestoreStatus: 200,
+      expectedSource: 'cloud',
+    },
+    {
+      name: 'uses a verified local export when the cloud catalog is missing',
+      hasLocal: true,
+      firestoreStatus: 404,
+      expectedSource: 'local',
+    },
+  ]) {
+    it(name, async (test) => {
+      const { baseUrl, requests } = await serveCatalog(test, { firestoreStatus });
+      const directory = mkdtempSync(path.join(os.tmpdir(), 'zappd-cloud-catalog-test-'));
+      const originalDirectory = process.cwd();
+      process.chdir(directory);
+      test.after(() => {
+        process.chdir(originalDirectory);
+        rmSync(directory, { recursive: true, force: true });
+      });
+      const localManifest = { ...pipeline.manifest, generatedAtIso: '2026-11-25T00:00:00.000Z' };
+      if (hasLocal) {
+        const exports = path.join(directory, 'backend/data/exports', pointer.archetypeId);
+        mkdirSync(exports, { recursive: true });
+        for (const format of Object.keys(localManifest.files)) {
+          writeFileSync(path.join(exports, `model.${format}`), glbBytes);
+        }
+        writeFileSync(path.join(exports, 'manifest.json'), JSON.stringify(localManifest));
+        writeFileSync(
+          path.join(exports, 'pipeline_result.json'),
+          JSON.stringify({ ...pipeline, manifest: localManifest }),
+        );
+      }
+      setEnv(test, 'GEMINI_API_KEY', undefined);
+      setEnv(test, 'ZAPPD_DISABLE_FIREBASE_CLOUD', undefined);
+      setEnv(test, 'EXPO_PUBLIC_FIREBASE_USE_EMULATORS', undefined);
+      setEnv(test, 'EXPO_PUBLIC_FIREBASE_PROJECT_ID', config.projectId);
+      setEnv(test, 'EXPO_PUBLIC_FIREBASE_STORAGE_BUCKET', config.storageBucket);
+      const request = globalThis.fetch;
+      test.mock.method(globalThis, 'fetch', (input, options) => {
+        const url = new URL(input);
+        assert.ok(
+          ['firestore.googleapis.com', 'firebasestorage.googleapis.com'].includes(url.hostname),
+        );
+        return request(new URL(url.pathname + url.search, baseUrl), options);
+      });
+      const repository = new FirebaseEmulatorRepository();
+      const assembly = await orchestrateProjectAssemblyCreation({
+        prompt: 'Build a quadcopter',
+        provider: 'gemini',
+        repository,
+      });
+      const usesCloud = expectedSource === 'cloud';
+      assert.deepEqual(assembly.manifest, usesCloud ? pipeline.manifest : localManifest);
+      assert.deepEqual(repository.getProjectAssembly(assembly.projectId), assembly);
+      const storedGlb = repository.readStorageObject(assembly.manifest.files.glb.storagePath);
+      assert.deepEqual(
+        storedGlb === null ? null : Buffer.from(storedGlb.bytes),
+        usesCloud ? null : glbBytes,
       );
-      return request(new URL(url.pathname + url.search, baseUrl), options);
+      assert.equal(existsSync(path.join(directory, 'public/assemblies')), !usesCloud);
+      assert.equal(requests.length, usesCloud ? 2 : 1);
     });
-    const repository = new FirebaseEmulatorRepository();
-    const assembly = await orchestrateProjectAssemblyCreation({
-      prompt: 'Build a quadcopter',
-      provider: 'gemini',
-      repository,
-    });
-    assert.equal(assembly.manifest.manifestHash, pointer.manifestHash);
-    assert.deepEqual(repository.getProjectAssembly(assembly.projectId), assembly);
-    assert.equal(repository.readStorageObject(assembly.manifest.files.glb.storagePath), null);
-    assert.equal(existsSync(path.join(directory, 'public/assemblies')), false);
-    assert.equal(requests.length, 2);
-  });
+  }
 });
