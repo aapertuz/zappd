@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 
-import type { BuildGuide, ComponentId } from '@/shared/domain';
+import { toComponentId, type BuildGuide, type ComponentId } from '@/shared/domain';
 import {
   addCadStudioLights,
   configureCadStudioRenderer,
@@ -13,6 +13,8 @@ import { createBuildMat } from './buildMat';
 import { applyBuildFrame, bindBuildModel } from './buildModel';
 import type { BuildSceneFrame } from './types';
 
+const plateId = toComponentId('comp_base_plate_lower');
+const holderId = toComponentId('comp_quad_battery_pack');
 const background = '#131212';
 const thumbnailWidth = 192;
 const thumbnailHeight = 108;
@@ -21,14 +23,22 @@ const assemblyRotation = new THREE.Quaternion().setFromEuler(
   new THREE.Euler(-0.64, 0.48, 0, 'YXZ'),
 );
 
+const corridorRotation = new THREE.Quaternion().setFromEuler(
+  new THREE.Euler(-0.54, -0.14, 0, 'YXZ'),
+);
+
 function thumbnailFrames(guide: BuildGuide): [string, BuildSceneFrame][] {
   const installedIds = new Set<ComponentId>();
   const inventory: BuildSceneFrame = {
     stage: 'inventory',
     cameraBlend: 0,
-    unbuiltIds: new Set(guide.workbench.placements.map(({ componentId }) => componentId)),
+    cameraTravel: 0,
+    undersideView: false,
+    installedIds: new Set(),
+    dimmedIds: new Set(),
     highlightedIds: new Set(),
-    poses: [],
+    placement: null,
+    cue: null,
   };
   const entries: [string, BuildSceneFrame][] = [['parts', inventory]];
   for (const { slug, substeps } of guide.steps) {
@@ -40,13 +50,13 @@ function thumbnailFrames(guide: BuildGuide): [string, BuildSceneFrame][] {
       {
         stage: 'assembly',
         cameraBlend: 1,
-        unbuiltIds: new Set(),
+        cameraTravel: 1,
+        undersideView: slug === 'battery',
+        installedIds: new Set(installedIds),
+        dimmedIds: new Set(),
         highlightedIds: new Set(),
-        poses: [...installedIds].map((componentId) => ({
-          componentId,
-          translationMeters: [0, 0, 0],
-          opacity: 1,
-        })),
+        placement: null,
+        cue: null,
       },
     ]);
   }
@@ -68,16 +78,20 @@ export function createBuildWorkbench(
   const inventoryMat = createBuildMat(widthMeters, depthMeters);
   const assemblyMat = createBuildMat(buildWidth, buildDepth);
   assemblyMat.position.x = tableSpacing;
-  model.assembly.position.set(
-    tableSpacing - center.x,
-    -model.assemblyBounds.min.y + 0.001,
-    -center.z,
-  );
+  model.assembly.position.set(tableSpacing - center.x, 0, -center.z);
   const assemblyTarget = new THREE.Vector3(tableSpacing, size.y * 0.32, 0);
   const inventoryTarget = new THREE.Vector3();
   const scene = new THREE.Scene();
   scene.background = new THREE.Color(background);
-  scene.add(inventoryMat, assemblyMat, model.inventory, model.assembly);
+  scene.add(inventoryMat, assemblyMat, model.pieces, model.assembly);
+  const plate = model.parts.get(plateId);
+  const holder = model.parts.get(holderId);
+  const rest = new THREE.Mesh(
+    new THREE.BoxGeometry(1, 1, 1),
+    new THREE.MeshStandardMaterial({ color: '#655a47', roughness: 1 }),
+  );
+  rest.receiveShadow = true;
+  scene.add(rest);
   configureCadStudioRenderer(renderer);
   const env = createCadStudioEnvironment(renderer);
   scene.environment = env.texture;
@@ -101,7 +115,7 @@ export function createBuildWorkbench(
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFShadowMap;
 
-  const camera = new THREE.PerspectiveCamera(19, 1, 0.001, radius * 16);
+  const camera = new THREE.PerspectiveCamera(19, 1, radius * 0.03, radius * 16);
   const target = new THREE.Vector3();
   const projection = new THREE.Vector3();
   const projectedBounds = new THREE.Box3();
@@ -120,15 +134,87 @@ export function createBuildWorkbench(
   const thumbnailContext = thumbnailCanvas.getContext('2d');
 
   function draw(frame: BuildSceneFrame, aspect: number, zoom: number) {
-    applyBuildFrame(model, frame);
-    inventoryMat.visible = model.inventory.visible;
-    assemblyMat.visible = model.assembly.visible;
+    const support = applyBuildFrame(model, frame);
+    rest.visible = false;
+    const supported = frame.installedIds.has(holderId)
+      ? holder
+      : frame.installedIds.has(plateId)
+        ? plate
+        : undefined;
+    if (supported) {
+      let height = supported.bounds.min.y + support;
+      if (frame.placement?.batch.tracks[0].componentId === holderId) {
+        const lowest = Math.min(
+          ...[...frame.installedIds].map((id) => model.parts.get(id)?.bounds.min.y ?? 0),
+        );
+        height =
+          (supported.bounds.min.y - lowest) *
+          (1 - THREE.MathUtils.smoothstep(frame.placement.progress, 0, 0.15));
+      }
+      if (height > 0.0001) {
+        const footprint = supported.bounds.getSize(new THREE.Vector3());
+        rest.visible = true;
+        rest.scale.set(footprint.x * 0.28, height, footprint.z * 0.28);
+        rest.position.set(
+          model.assembly.position.x + supported.center.x,
+          height / 2,
+          model.assembly.position.z + supported.center.z,
+        );
+      }
+    }
     const blend = frame.cameraBlend;
+    const pan = frame.cameraTravel;
     const inventoryHeight = Math.max(depthMeters, widthMeters / aspect) * 1.17;
-    const assemblyHeight = Math.max(buildView.y + pad, buildView.x / aspect) * 1.16;
-    const halfHeight = THREE.MathUtils.lerp(inventoryHeight, assemblyHeight, blend) / (2 * zoom);
-    target.lerpVectors(inventoryTarget, assemblyTarget, blend);
-    camera.quaternion.slerpQuaternions(inventoryRotation, assemblyRotation, blend);
+    const halfFov = THREE.MathUtils.degToRad(16);
+    const contactDistance = Math.max(0.345, (size.x * 1.2) / (2 * aspect * Math.tan(halfFov)));
+    const assemblyHeight = frame.undersideView
+      ? 2 * contactDistance * Math.tan(halfFov)
+      : Math.max(buildView.y + pad, buildView.x / aspect) * 1.16;
+    assemblyTarget.y = frame.undersideView ? Math.max(0.028, support - 0.02) : size.y * 0.32;
+    const batch = frame.placement?.batch;
+    const grouped = batch?.kind === 'group';
+    const pickupBounds = new THREE.Box3();
+    for (const track of batch?.tracks ?? []) {
+      const part = model.parts.get(track.componentId);
+      if (part) pickupBounds.union(part.footprint);
+    }
+    const pickup = pickupBounds.isEmpty()
+      ? inventoryTarget
+      : pickupBounds.getCenter(new THREE.Vector3());
+    if (grouped && !pickupBounds.isEmpty()) {
+      pickup.x = pickupBounds.min.x;
+    }
+    const corridor = pickup.clone().lerp(assemblyTarget, grouped ? 0.5 : 0.46);
+    corridor.y = size.y * 0.65;
+    const span = pickup.distanceTo(assemblyTarget);
+    const approach = grouped
+      ? Math.max(...batch.tracks.map(({ approachMeters }) => approachMeters))
+      : 0;
+    const corridorHeight = Math.max(
+      (span + size.x * (grouped ? 1.55 : 1.25) + approach) / aspect,
+      size.y * 3.3,
+      depthMeters * 0.92,
+    );
+    const halfHeight =
+      THREE.MathUtils.lerp(
+        THREE.MathUtils.lerp(inventoryHeight, corridorHeight, blend),
+        assemblyHeight,
+        pan,
+      ) /
+      (2 * zoom);
+    target.lerpVectors(inventoryTarget, corridor, blend).lerp(assemblyTarget, pan);
+    camera.quaternion.slerpQuaternions(inventoryRotation, corridorRotation, blend);
+    const contactRotation = frame.undersideView
+      ? new THREE.Quaternion().setFromEuler(
+          new THREE.Euler(
+            Math.asin(Math.min(1, (0.015 * zoom) / contactDistance)),
+            THREE.MathUtils.degToRad(-8),
+            0,
+            'YXZ',
+          ),
+        )
+      : assemblyRotation;
+    camera.quaternion.slerp(contactRotation, pan);
     camera.fov = THREE.MathUtils.lerp(19, 32, blend);
     camera.aspect = aspect;
     const distance = halfHeight / Math.tan(THREE.MathUtils.degToRad(camera.fov) / 2);

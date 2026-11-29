@@ -1,20 +1,32 @@
 import type {
   BuildGuide,
   ComponentId,
-  Vector3Tuple,
+  BuildGuideTrack,
   VerifiedProjectAssembly,
 } from '@/shared/domain';
+
+export type BuildPlacementBatch =
+  | { readonly kind: 'single'; readonly tracks: readonly [BuildGuideTrack] }
+  | {
+      readonly kind: 'group';
+      readonly label: string;
+      readonly tracks: readonly [BuildGuideTrack, BuildGuideTrack, ...BuildGuideTrack[]];
+    };
 
 export type BuildSceneFrame = {
   readonly stage: 'inventory' | 'highlight' | 'tilt' | 'assembly';
   readonly cameraBlend: number;
-  readonly unbuiltIds: ReadonlySet<ComponentId>;
+  readonly cameraTravel: number;
+  readonly undersideView: boolean;
+  readonly installedIds: ReadonlySet<ComponentId>;
+  readonly dimmedIds: ReadonlySet<ComponentId>;
   readonly highlightedIds: ReadonlySet<ComponentId>;
-  readonly poses: readonly {
-    readonly componentId: ComponentId;
-    readonly translationMeters: Vector3Tuple;
-    readonly opacity: number;
-  }[];
+  readonly placement: { readonly batch: BuildPlacementBatch; readonly progress: number } | null;
+  readonly cue: {
+    readonly batch: BuildPlacementBatch;
+    readonly ring: number;
+    readonly writing: number;
+  } | null;
 };
 
 export type BuildSceneProps = {
