@@ -608,6 +608,57 @@ describe('learning inference sequence', () => {
     });
   }
 
+  it('uses the current guide step as the only assembly step in both prompt paths', async () => {
+    const { offlineStorage } = await seedLearningRecords();
+    const scopedStep = {
+      ...assembly.assemblySteps[0],
+      title: 'Aero guide step context',
+      summary: 'The pins space the two chassis plates.',
+    };
+    let localPrompt = '';
+    const result = await runLearningRequest({
+      assembly,
+      componentId,
+      scopedStep,
+      request: { kind: 'question', question: 'What spaces the two chassis plates?' },
+      offlineStorage,
+      repository: offlineRepository,
+      localRunner: async ({ prompt }) => {
+        localPrompt = prompt;
+        return unavailable();
+      },
+      cloudRunner: async ({ context }) => {
+        assert.deepEqual(context.assemblySteps, [scopedStep]);
+        return cloudResponse;
+      },
+      isOnline: () => true,
+    });
+    assert.equal(result.inferenceSource, 'cloud');
+    assert.match(localPrompt, /Aero guide step context/);
+    for (const step of assembly.assemblySteps) {
+      assert.ok(!localPrompt.includes(step.title));
+    }
+  });
+
+  it('answers a guide question from the current step when both inference paths are unavailable', async () => {
+    const { offlineStorage } = await seedLearningRecords();
+    const result = await runLearningRequest({
+      assembly,
+      componentId: assembly.rootNodeId,
+      scopedStep: {
+        ...assembly.assemblySteps[0],
+        summary: 'The standoff pins space the two chassis plates. Align the arms with the corners.',
+      },
+      request: { kind: 'question', question: 'What spaces the two chassis plates?' },
+      offlineStorage,
+      repository: offlineRepository,
+      localRunner: unavailable,
+      isOnline: () => false,
+    });
+    assert.equal(result.inferenceSource, 'offline_cache');
+    assert.equal(result.text, 'The standoff pins space the two chassis plates.');
+  });
+
   it('answers recorded questions offline and declines missing facts without calling cloud', async () => {
     const { offlineStorage } = await seedLearningRecords();
     const options = {

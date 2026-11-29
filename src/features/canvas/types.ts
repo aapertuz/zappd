@@ -5,6 +5,7 @@ import { type CatalogArchetypeId } from '@/shared/domain';
 export type CanvasScreenProps = {
   readonly initialArchetypeId?: CatalogArchetypeId;
   readonly onBackToCatalog?: () => void;
+  readonly onOpenBuildGuide?: () => void;
   readonly onSubmitPrompt?: (prompt: string) => void;
 };
 
@@ -14,6 +15,7 @@ export type CanvasViewProps = {
   readonly canSubmit: boolean;
   readonly surfaceContent?: ReactNode;
   readonly onBackToCatalog?: () => void;
+  readonly onOpenBuildGuide?: () => void;
   readonly notice: string | null;
   readonly onDismissNotice: () => void;
   readonly onDraftChange: (text: string) => void;

@@ -101,7 +101,7 @@ export function createBuildWorkbench(
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFShadowMap;
 
-  const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.001, radius * 12);
+  const camera = new THREE.PerspectiveCamera(19, 1, 0.001, radius * 16);
   const target = new THREE.Vector3();
   const projection = new THREE.Vector3();
   const projectedBounds = new THREE.Box3();
@@ -129,14 +129,10 @@ export function createBuildWorkbench(
     const halfHeight = THREE.MathUtils.lerp(inventoryHeight, assemblyHeight, blend) / (2 * zoom);
     target.lerpVectors(inventoryTarget, assemblyTarget, blend);
     camera.quaternion.slerpQuaternions(inventoryRotation, assemblyRotation, blend);
-    camera.position
-      .set(0, 0, radius * 4)
-      .applyQuaternion(camera.quaternion)
-      .add(target);
-    camera.left = -halfHeight * aspect;
-    camera.right = halfHeight * aspect;
-    camera.top = halfHeight;
-    camera.bottom = -halfHeight;
+    camera.fov = THREE.MathUtils.lerp(19, 32, blend);
+    camera.aspect = aspect;
+    const distance = halfHeight / Math.tan(THREE.MathUtils.degToRad(camera.fov) / 2);
+    camera.position.set(0, 0, distance).applyQuaternion(camera.quaternion).add(target);
     camera.updateProjectionMatrix();
     renderer.render(scene, camera);
   }
