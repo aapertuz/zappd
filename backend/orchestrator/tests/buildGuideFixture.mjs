@@ -38,11 +38,11 @@ export function fixtureGuide(assembly, label = 'Place the modeled components.') 
         substeps: [
           {
             instruction: text,
-            tracks: componentIds.map((componentId) => ({
+            tracks: componentIds.map((componentId, index) => ({
               componentId,
               insertionAxis: [0, -1, 0],
               approachMeters: 0.05,
-              startMs: 0,
+              startMs: index * 400,
               durationMs: 400,
               phase: 'placement',
               clearance: { kind: 'illustrative', reason: 'Test path' },

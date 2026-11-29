@@ -22,7 +22,11 @@ import {
   type BuildGuideTrack,
 } from '@/shared/domain/buildGuide';
 
-import { createMultiProviderGenkitInstance, resolveProviderApiKey } from './aiProviders';
+import {
+  createMultiProviderGenkitInstance,
+  listConfiguredAiProviders,
+  resolveProviderApiKey,
+} from './aiProviders';
 
 const runFile = promisify(execFile);
 const cadTrack = z.object({
@@ -167,6 +171,26 @@ function planSteps(assembly: VerifiedProjectAssembly): StepPlan[] {
   ];
 }
 
+const batteryDisconnectNote = {
+  text: 'Disconnect the battery before installing the propellers.',
+  provenance: {
+    kind: 'upstream_doc' as const,
+    url: 'https://download.ardupilot.org/downloads/wiki/pdf_guides/APM2_Quad_Setup_3.pdf',
+  },
+};
+const safetyNotes: Readonly<Record<string, BuildGuide['steps'][number]['safetyNotes']>> = {
+  battery: [
+    {
+      text: 'Avoid buying or using loose 18650 lithium-ion cells.',
+      provenance: {
+        kind: 'upstream_doc',
+        url: 'https://www.cpsc.gov/Newsroom/News-Releases/2021/CPSC-Issues-Consumer-Safety-Warning-Serious-Injury-or-Death-Can-Occur-if-Lithium-Ion-Battery-Cells-Are-Separated-from-Battery-Packs-and-Used-to-Power-Devices',
+      },
+    },
+  ],
+  propellers: [batteryDisconnectNote],
+};
+
 const derived = (text: string) => ({ text, provenance: { kind: 'derived_from_spec' as const } });
 const upstreamSource = 'https://github.com/AnupAdhikari64/Drone-CAD#info-on-materials--components';
 const inventoryFamilies = [
@@ -291,8 +315,8 @@ export function applyGroundedBuildGuideProse(
 }
 
 async function withOptionalGenkitProse(guide: BuildGuide, assembly: VerifiedProjectAssembly) {
-  const geminiApiKey = resolveProviderApiKey('gemini');
-  if (geminiApiKey === undefined) return guide;
+  const [provider] = listConfiguredAiProviders();
+  if (provider === undefined) return guide;
   const evidence = Object.fromEntries(
     guide.steps.map((step) => [
       step.slug,
@@ -305,9 +329,13 @@ async function withOptionalGenkitProse(guide: BuildGuide, assembly: VerifiedProj
     ]),
   );
   try {
-    const ai = createMultiProviderGenkitInstance({ geminiApiKey });
+    const ai = createMultiProviderGenkitInstance({
+      geminiApiKey: resolveProviderApiKey('gemini'),
+      deepseekApiKey: resolveProviderApiKey('deepseek'),
+      openaiApiKey: resolveProviderApiKey('openai'),
+    });
     const response = await ai.generate({
-      model: getAiProviderDescriptor('gemini').modelId,
+      model: getAiProviderDescriptor(provider).modelId,
       prompt: [
         'Select a brief explanation for each Aero X4 animation step from the provided facts.',
         'Return a JSON object keyed by step slug. Each value is an array of one to three exact strings copied from that step.',
@@ -401,7 +429,7 @@ export async function generateAeroX4BuildGuide({
           ),
           tools: [],
           consumables: [],
-          safetyNotes: [],
+          safetyNotes: safetyNotes[plan.slug] ?? [],
           substeps: plan.groups
             .filter(({ ids }) => ids.length > 0)
             .map(({ ids, instruction }) => ({

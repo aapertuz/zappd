@@ -5,6 +5,8 @@ import {
   isCatalogArchetypeId,
   isComponentId,
   isRelationshipId,
+  type AssetChecksum,
+  type CatalogArchetypeId,
   type ComponentId,
   type RelationshipId,
   type VerifiedProjectAssembly,
@@ -14,7 +16,10 @@ export const BUILD_GUIDE_SCHEMA_VERSION = 1;
 export const AERO_X4_BUILD_GUIDE_ID = 'quadcopter_drone_v1';
 
 const text = z.string().trim().min(1);
-const slug = z.string().regex(/^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/);
+const slug = z
+  .string()
+  .max(74)
+  .regex(/^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/);
 const componentId = z.custom<ComponentId>(isComponentId);
 const vector3 = z.tuple([z.number(), z.number(), z.number()]);
 const provenance = z.discriminatedUnion('kind', [
@@ -48,10 +53,22 @@ export const buildGuideTrackSchema = z.strictObject({
   ]),
 });
 
-const substep = z.strictObject({
-  instruction: guideText,
-  tracks: z.tuple([buildGuideTrackSchema], buildGuideTrackSchema),
-});
+const substep = z
+  .strictObject({
+    instruction: guideText,
+    tracks: z.tuple([buildGuideTrackSchema], buildGuideTrackSchema),
+  })
+  .refine(
+    ({ tracks }) =>
+      tracks.slice(1).every((track, index) => {
+        const previous = tracks[index];
+        return previous !== undefined && track.startMs >= previous.startMs + previous.durationMs;
+      }),
+    {
+      path: ['tracks'],
+      message: 'Insertion tracks must play in CAD validation order without overlap',
+    },
+  );
 
 const buildStep = z.strictObject({
   slug: slug.refine((value) => value !== 'parts'),
@@ -66,8 +83,8 @@ const buildStep = z.strictObject({
 
 export const buildGuideSchema = z.strictObject({
   schemaVersion: z.literal(BUILD_GUIDE_SCHEMA_VERSION),
-  archetypeId: z.custom(isCatalogArchetypeId),
-  manifestHash: z.custom(isAssetChecksum),
+  archetypeId: z.custom<CatalogArchetypeId>(isCatalogArchetypeId),
+  manifestHash: z.custom<AssetChecksum>(isAssetChecksum),
   steps: z.tuple([buildStep], buildStep),
   inventory: z.tuple([partGroup], partGroup),
   workbench: z.strictObject({
@@ -154,6 +171,15 @@ export function parseBuildGuide(raw: unknown, assembly: SourceAssembly): BuildGu
   }
   if (new Set(guide.steps.map(({ slug }) => slug)).size !== guide.steps.length) {
     throw new Error('Build guide step slugs must be unique');
+  }
+  const { placements, widthMeters, depthMeters } = guide.workbench;
+  if (
+    placements.some(
+      ({ xMeters, zMeters }) =>
+        Math.abs(xMeters) > widthMeters / 2 || Math.abs(zMeters) > depthMeters / 2,
+    )
+  ) {
+    throw new Error('Build guide workbench contains a placement outside its mat');
   }
   const relationshipIds = new Set(assembly.relationships.map(({ id }) => id));
   if (guide.steps.some((step) => step.relationshipIds.some((id) => !relationshipIds.has(id)))) {

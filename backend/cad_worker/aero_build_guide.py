@@ -181,7 +181,7 @@ def path_report(nodes: dict, ordered_ids: list[str], occurrences: dict[str, Occu
             if occurrence is None or not occurrence.has_solid:
                 report["reason"] = "A complete solid STEP occurrence was unavailable."
             elif node["category"] == "wiring":
-                report["reason"] = "The animation moves the complete routed harness. Flexible routing and connector access were not checked."
+                report["reason"] = "The model shows the final harness shape. Flexible routing and connector access were not checked."
             elif len(remaining) != installed_count or any(not other.has_solid for other in remaining.values()):
                 report["reason"] = "One or more already placed components lack solid STEP geometry."
             else:
