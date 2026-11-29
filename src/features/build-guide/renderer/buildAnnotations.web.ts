@@ -1,14 +1,17 @@
 import * as THREE from 'three';
 
-import type { BuildWorkbench } from './buildWorkbench';
-import type { BuildSceneProps } from './types';
+import type { VerifiedProjectAssembly } from '@/shared/domain';
 
-type ScreenBox = {
-  readonly left: number;
-  readonly right: number;
-  readonly top: number;
-  readonly bottom: number;
-};
+import {
+  buildCueRing,
+  CUE_LABEL_MARGIN,
+  positionBuildCueLabel,
+  projectBuildFootprint,
+  type ScreenBox,
+} from './buildCueGeometry';
+import { drawStrokeText, layoutStrokeText } from './buildCueLettering';
+import type { BuildWorkbench } from './buildWorkbench';
+import type { BuildSceneFrame, BuildSceneProps } from './types';
 
 function overlaps(a: ScreenBox, b: ScreenBox): boolean {
   return a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top;
@@ -71,11 +74,10 @@ export function positionBuildAnnotations(
   width: number,
   height: number,
 ): void {
-  layer.hidden = frame.stage !== 'inventory' && frame.stage !== 'highlight';
+  layer.hidden = frame.stage !== 'inventory';
   if (layer.hidden) return;
 
   const viewport: ScreenBox = { left: 0, top: 0, right: width, bottom: height };
-  const visibleIds = frame.stage === 'highlight' ? frame.highlightedIds : frame.unbuiltIds;
   const items = layer.querySelectorAll<HTMLDivElement>('[data-workbench-group]');
   const visible = [];
   const occupied: ScreenBox[] = [];
@@ -85,7 +87,7 @@ export function positionBuildAnnotations(
     item.hidden = true;
     const footprints = group.componentIds.flatMap((id) => {
       const part = workbench.model.parts.get(id);
-      return part && visibleIds.has(id) ? [part.footprint] : [];
+      return part && !frame.installedIds.has(id) ? [part.footprint] : [];
     });
     const rows = inventoryRows(footprints)
       .map(({ min, max }) => {
@@ -98,7 +100,7 @@ export function positionBuildAnnotations(
       .filter((row) => overlaps(row, viewport));
     if (rows.length === 0) continue;
     occupied.push(...rows);
-    const marked = frame.stage === 'highlight' || hoveredGroupId === group.id;
+    const marked = hoveredGroupId === group.id;
     visible.push({ item, rows, marked, quantity: footprints.length });
   }
 
@@ -155,4 +157,81 @@ export function positionBuildAnnotations(
     );
     position(label, x, y);
   }
+}
+
+const LETTER_SCALE = 1.85;
+const LABEL_PADDING = 6;
+
+export function createBuildCueAnnotations(
+  layer: SVGSVGElement,
+  nodes: VerifiedProjectAssembly['nodes'],
+) {
+  const ring = layer.querySelector<SVGPathElement>('[data-workbench-cue-ring]');
+  const label = layer.querySelector<SVGGElement>('[data-workbench-cue-label]');
+  const backdrop = layer.querySelector<SVGRectElement>('[data-workbench-cue-backdrop]');
+  const lettering = layer.querySelector<SVGPathElement>('[data-workbench-cue-lettering]');
+  const fallback = layer.querySelector<SVGTextElement>('[data-workbench-cue-fallback]');
+  const names = new Map(nodes.map(({ id, name }) => [id, name]));
+  let lastLabel: {
+    readonly name: string;
+    readonly space: number;
+    readonly layout: ReturnType<typeof layoutStrokeText>;
+    readonly dimensions: { readonly width: number; readonly height: number };
+  } | null = null;
+
+  return (
+    workbench: BuildWorkbench,
+    cue: BuildSceneFrame['cue'],
+    width: number,
+    height: number,
+  ): void => {
+    if (!ring || !label || !backdrop || !lettering || !fallback) return;
+
+    const part = cue === null ? undefined : workbench.model.parts.get(cue.componentId);
+    const name = cue === null ? undefined : names.get(cue.componentId);
+    const viewport = { width, height };
+    const projected = part && projectBuildFootprint(part.footprint, workbench.project, viewport);
+    const visible = { left: 0, top: 0, right: width, bottom: height };
+    if (cue === null || !name || !projected || !overlaps(projected, visible)) {
+      layer.style.display = 'none';
+      delete layer.dataset.componentId;
+      return;
+    }
+
+    layer.style.display = 'block';
+    layer.dataset.componentId = cue.componentId;
+    ring.setAttribute('d', buildCueRing(projected));
+    ring.setAttribute('stroke-dashoffset', String(1 - cue.ring));
+    ring.style.display = cue.ring > 0 ? 'inline' : 'none';
+    label.style.opacity = cue.writing > 0 ? '1' : '0';
+
+    const space = Math.max(0, width - 2 * (CUE_LABEL_MARGIN + LABEL_PADDING));
+    if (lastLabel?.name !== name || lastLabel.space !== space) {
+      const scale = Math.min(LETTER_SCALE, space / 9);
+      const layout = layoutStrokeText(name, Math.max(9, space / LETTER_SCALE));
+      fallback.textContent = layout === null ? name : '';
+      fallback.style.display = layout === null ? 'inline' : 'none';
+      fallback.removeAttribute('textLength');
+      const textWidth = layout === null ? fallback.getComputedTextLength() : 0;
+      if (textWidth > space) fallback.setAttribute('textLength', String(space));
+      const dimensions = {
+        width: (layout ? layout.width * scale : Math.min(space, textWidth)) + 2 * LABEL_PADDING,
+        height: (layout ? layout.height * scale : 17) + 2 * LABEL_PADDING,
+      };
+      backdrop.setAttribute('width', String(dimensions.width));
+      backdrop.setAttribute('height', String(dimensions.height));
+      lettering.setAttribute(
+        'transform',
+        `translate(${LABEL_PADDING} ${LABEL_PADDING}) scale(${scale})`,
+      );
+      fallback.setAttribute('x', String(LABEL_PADDING));
+      fallback.setAttribute('y', String(LABEL_PADDING + 13));
+      lastLabel = { name, space, layout, dimensions };
+    }
+    const { dimensions, layout } = lastLabel;
+    fallback.style.visibility = cue.writing === 1 ? 'visible' : 'hidden';
+    const { x, y } = positionBuildCueLabel(projected, dimensions, viewport);
+    label.setAttribute('transform', `translate(${x} ${y})`);
+    lettering.setAttribute('d', layout ? drawStrokeText(layout, cue.writing) : '');
+  };
 }

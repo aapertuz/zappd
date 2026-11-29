@@ -1,4 +1,9 @@
-import type { BuildGuide, ComponentId, VerifiedProjectAssembly } from '@/shared/domain';
+import type {
+  BuildGuide,
+  BuildGuideTrack,
+  ComponentId,
+  VerifiedProjectAssembly,
+} from '@/shared/domain';
 
 import classes from './GuideWorkspace.module.css';
 
@@ -182,6 +187,7 @@ export function GuideDetails({
   order,
   highlightedIds,
   activeSubstep,
+  activeTrack,
   checked,
   canCheckParts,
   onCheck,
@@ -194,24 +200,14 @@ export function GuideDetails({
   readonly order: number;
   readonly highlightedIds: ReadonlySet<ComponentId>;
   readonly activeSubstep: number;
+  readonly activeTrack: BuildGuideTrack | undefined;
   readonly checked: ReadonlySet<string>;
   readonly canCheckParts: boolean;
   readonly onCheck: (id: string, checked: boolean) => void;
   readonly onHover: (id: string | null) => void;
   readonly onSubstep: (index: number) => void;
 }) {
-  const illustrative =
-    step === undefined
-      ? []
-      : [
-          ...new Set(
-            step.substeps.flatMap(({ tracks }) =>
-              tracks.flatMap(({ clearance }) =>
-                clearance.kind === 'illustrative' ? [clearance.reason] : [],
-              ),
-            ),
-          ),
-        ];
+  const activeName = assembly.nodes.find((node) => node.id === activeTrack?.componentId)?.name;
   return (
     <>
       <p className={classes.meta}>
@@ -283,13 +279,19 @@ export function GuideDetails({
               ))}
             </aside>
           ) : null}
-          {illustrative.length > 0 ? (
-            <aside className={classes.warning}>
-              <h2>Placement preview</h2>
-              <p>Parts with unproven clearance fade into their final positions.</p>
-              {illustrative.map((reason) => (
-                <p key={reason}>{reason}</p>
-              ))}
+          {activeTrack ? (
+            <aside
+              className={
+                activeTrack.clearance.kind === 'illustrative'
+                  ? classes.warning
+                  : classes.detailsSection
+              }>
+              <h2>{activeName}</h2>
+              <p>
+                {activeTrack.clearance.kind === 'illustrative'
+                  ? activeTrack.clearance.reason
+                  : `The guide’s CAD check covers the final straight ${Math.round(activeTrack.approachMeters * 1000)} mm of insertion.`}
+              </p>
             </aside>
           ) : null}
         </>

@@ -163,20 +163,30 @@ export function GuideWorkspace({ bundle, guide }: WorkspaceProps) {
   });
   const [hoveredGroup, setHoveredGroup] = useState<string | null>(null);
   const [zoom, setZoom] = useState(1);
-  const [layersSolid, setLayersSolid] = useState(false);
+  const [layersSolid, setLayersSolid] = useState(true);
   const [ready, setReady] = useState(false);
   const [thumbnails, setThumbnails] = useState(EMPTY_THUMBNAILS);
   const timing = timeline.steps.get(slug);
-  const [playback, setPlayback] = useState(() =>
-    initialBuildPlayback(timing, window.matchMedia('(prefers-reduced-motion: reduce)').matches),
-  );
+  const [motionPreference] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)'));
+  const [reducedMotion, setReducedMotion] = useState(motionPreference.matches);
+  const [playback, setPlayback] = useState(() => initialBuildPlayback(timing, reducedMotion));
+  useEffect(() => {
+    function changeMotion() {
+      setReducedMotion(motionPreference.matches);
+      if (motionPreference.matches) {
+        setPlayback((current) =>
+          current.kind === 'playing' ? { ...current, kind: 'paused' } : current,
+        );
+      }
+    }
+    motionPreference.addEventListener('change', changeMotion);
+    return () => motionPreference.removeEventListener('change', changeMotion);
+  }, [motionPreference]);
   const [playbackSlug, setPlaybackSlug] = useState(slug);
   if (playbackSlug !== slug) {
     setPlaybackSlug(slug);
     setHoveredGroup(null);
-    setPlayback(
-      initialBuildPlayback(timing, window.matchMedia('(prefers-reduced-motion: reduce)').matches),
-    );
+    setPlayback(initialBuildPlayback(timing, reducedMotion));
   }
   const { assembly, glbArrayBuffer } = bundle;
   const name = getCatalogArchetypeById(assembly.archetypeId)?.commercialName ?? assembly.title;
@@ -190,6 +200,7 @@ export function GuideWorkspace({ bundle, guide }: WorkspaceProps) {
     slug,
     playback,
     layersSolid,
+    reducedMotion,
   );
 
   useEffect(() => {
@@ -219,15 +230,22 @@ export function GuideWorkspace({ bundle, guide }: WorkspaceProps) {
     let frameId = 0;
     let lastTimestamp: number | undefined;
     function tick(timestamp: number) {
-      if (lastTimestamp !== undefined) {
-        const deltaMs = Math.min(80, timestamp - lastTimestamp);
+      if (!document.hidden && lastTimestamp !== undefined) {
+        const deltaMs = timestamp - lastTimestamp;
         setPlayback((current) => reduceBuildPlayback(timing, current, { type: 'tick', deltaMs }));
       }
       lastTimestamp = timestamp;
       frameId = requestAnimationFrame(tick);
     }
+    function resetTimestamp() {
+      lastTimestamp = undefined;
+    }
+    document.addEventListener('visibilitychange', resetTimestamp);
     frameId = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(frameId);
+    return () => {
+      document.removeEventListener('visibilitychange', resetTimestamp);
+      cancelAnimationFrame(frameId);
+    };
   }, [playing, timing]);
 
   function selectStep(target: string) {
@@ -376,6 +394,7 @@ export function GuideWorkspace({ bundle, guide }: WorkspaceProps) {
               order={stepIndex + 2}
               highlightedIds={frame.highlightedIds}
               activeSubstep={activeSubstep}
+              activeTrack={frame.placement?.track}
               checked={guideProgress.checkedParts}
               canCheckParts={guideProgress.canCheckParts}
               onCheck={guideProgress.checkPart}

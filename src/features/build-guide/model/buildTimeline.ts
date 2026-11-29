@@ -1,20 +1,28 @@
 import type { BuildGuide, BuildGuideTrack, ComponentId } from '@/shared/domain';
 
-import type { NodeAssemblyWindow } from '@/features/assembly-explorer';
-
 import type { BuildSceneFrame } from '../renderer/types';
 
 export const PARTS_SLUG = 'parts';
 
-const HIGHLIGHT_MS = 2400;
-const TILT_MS = 850;
-const ASSEMBLY_START_MS = HIGHLIGHT_MS + TILT_MS;
+const RING_MS = 600;
+const WRITING_MS = 1250;
+const READ_MS = 750;
+const TILT_MS = 700;
+const RETURN_MS = 800;
+const PICKUP_MS = RING_MS + WRITING_MS + READ_MS + TILT_MS;
+const EMPTY_IDS: ReadonlySet<ComponentId> = new Set();
 
-type TrackWindow = NodeAssemblyWindow & { readonly clearance: BuildGuideTrack['clearance'] };
+type TrackWindow = {
+  readonly track: BuildGuideTrack;
+  readonly installedIds: ReadonlySet<ComponentId>;
+  readonly startMs: number;
+  readonly cueMs: number;
+  readonly pickupMs: number;
+  readonly endMs: number;
+};
 
 type TimelineStep = {
   readonly builtIds: ReadonlySet<ComponentId>;
-  readonly unbuiltIds: ReadonlySet<ComponentId>;
   readonly highlightedIds: ReadonlySet<ComponentId>;
   readonly windows: readonly TrackWindow[];
   readonly substepStartsMs: readonly number[];
@@ -22,7 +30,6 @@ type TimelineStep = {
 };
 
 export type BuildTimeline = {
-  readonly inventoryIds: ReadonlySet<ComponentId>;
   readonly steps: ReadonlyMap<string, TimelineStep>;
 };
 
@@ -35,46 +42,36 @@ function smooth(value: number): number {
 }
 
 export function createBuildTimeline(guide: BuildGuide): BuildTimeline {
-  const inventoryIds = new Set(guide.inventory.flatMap(({ componentIds }) => componentIds));
   const builtIds = new Set<ComponentId>();
   const steps = new Map<string, TimelineStep>();
   for (const step of guide.steps) {
     const previous = new Set(builtIds);
-    const unbuiltIds = new Set([...inventoryIds].filter((id) => !builtIds.has(id)));
     const windows: TrackWindow[] = [];
     const substepStartsMs: number[] = [];
-    let startMs = ASSEMBLY_START_MS;
-    for (const [index, substep] of step.substeps.entries()) {
-      substepStartsMs.push(startMs);
-      let endMs = startMs;
+    let cursor = 0;
+    for (const substep of step.substeps) {
+      substepStartsMs.push(cursor + (windows.length ? RETURN_MS : 0));
+      let previousTrackEnd = 0;
       for (const track of substep.tracks) {
-        const [x, y, z] = track.insertionAxis;
-        const start = startMs + track.startMs;
-        const end = start + track.durationMs;
-        const distance = -track.approachMeters;
-        windows.push({
-          nodeId: track.componentId,
-          stepOrder: index + 1,
-          startSec: start / 1000,
-          endSec: end / 1000,
-          approachOffsetMeters: [x * distance, y * distance, z * distance],
-          clearance: track.clearance,
-        });
+        const startMs = cursor;
+        const cueMs = startMs + (windows.length ? RETURN_MS : 0) + track.startMs - previousTrackEnd;
+        const pickupMs = cueMs + PICKUP_MS;
+        const endMs = pickupMs + 2700 + track.durationMs;
+        windows.push({ track, installedIds: new Set(builtIds), startMs, cueMs, pickupMs, endMs });
         builtIds.add(track.componentId);
-        endMs = Math.max(endMs, end);
+        previousTrackEnd = track.startMs + track.durationMs;
+        cursor = endMs;
       }
-      startMs = endMs;
     }
     steps.set(step.slug, {
       builtIds: previous,
-      unbuiltIds,
-      highlightedIds: new Set(windows.map(({ nodeId }) => nodeId)),
+      highlightedIds: new Set(windows.map(({ track }) => track.componentId)),
       windows,
       substepStartsMs,
-      endMs: startMs,
+      endMs: cursor,
     });
   }
-  return { inventoryIds, steps };
+  return { steps };
 }
 
 export function resolveBuildSlug(slug: string, timeline: BuildTimeline): string {
@@ -96,7 +93,7 @@ export function initialBuildPlayback(
   reducedMotion: boolean,
 ): BuildPlayback {
   if (step === undefined) return { kind: 'parts' };
-  return reducedMotion ? { kind: 'complete' } : { kind: 'playing', elapsedMs: 0 };
+  return { kind: reducedMotion ? 'paused' : 'playing', elapsedMs: 0 };
 }
 
 export function reduceBuildPlayback(
@@ -131,6 +128,7 @@ export function sampleBuildTimeline(
   slug: string,
   playback: BuildPlayback,
   showLayers: boolean,
+  reducedMotion = false,
 ): { readonly frame: BuildSceneFrame; readonly activeSubstep: number; readonly progress: number } {
   const step = timeline.steps.get(slug);
   if (step === undefined || playback.kind === 'parts') {
@@ -138,53 +136,50 @@ export function sampleBuildTimeline(
       frame: {
         stage: 'inventory',
         cameraBlend: 0,
-        unbuiltIds: timeline.inventoryIds,
-        highlightedIds: new Set(),
-        poses: [],
+        cameraTravel: 0,
+        undersideView: false,
+        installedIds: EMPTY_IDS,
+        highlightedIds: EMPTY_IDS,
+        dimmedIds: EMPTY_IDS,
+        placement: null,
+        cue: null,
       },
       activeSubstep: 0,
       progress: 0,
     };
   }
-
   const elapsedMs = playback.kind === 'complete' ? step.endMs : playback.elapsedMs;
-  const timeSec = elapsedMs / 1000;
-  const cameraBlend = smooth(unitInterval((elapsedMs - HIGHLIGHT_MS) / TILT_MS));
-  const stage = elapsedMs < HIGHLIGHT_MS ? 'highlight' : cameraBlend < 1 ? 'tilt' : 'assembly';
-  const activeSubstep = Math.max(
-    0,
-    step.substepStartsMs.findLastIndex((start) => start <= elapsedMs),
-  );
-  const previousOpacity =
-    showLayers || stage !== 'assembly' || playback.kind === 'complete' ? 1 : 0.28;
-  const poses: BuildSceneFrame['poses'][number][] = [...step.builtIds].map((componentId) => ({
-    componentId,
-    translationMeters: [0, 0, 0],
-    opacity: previousOpacity,
-  }));
-  for (const window of step.windows) {
-    if (window.startSec > timeSec) continue;
-    const progress = unitInterval((timeSec - window.startSec) / (window.endSec - window.startSec));
-    const checked = window.clearance.kind === 'cad_checked';
-    const remaining = checked ? 1 - smooth(progress) : 0;
-    const [x, y, z] = window.approachOffsetMeters;
-    const opacity = checked ? 1 : smooth(progress);
-    poses.push({
-      componentId: window.nodeId,
-      translationMeters:
-        remaining === 0 ? [0, 0, 0] : [x * remaining, y * remaining, z * remaining],
-      opacity,
-    });
-  }
+  const window = step.windows.findLast(({ startMs }) => startMs <= elapsedMs) ?? step.windows[0];
+  if (!window) throw new Error('A guide step requires a placement');
+  const cueTime = elapsedMs - window.cueMs;
+  const tilt = smooth(unitInterval((cueTime - PICKUP_MS + TILT_MS) / TILT_MS));
+  const returning =
+    window.startMs === 0 ? 0 : 1 - smooth(unitInterval((elapsedMs - window.startMs) / RETURN_MS));
+  const progress = unitInterval((elapsedMs - window.pickupMs) / (window.endMs - window.pickupMs));
+  const cameraTravel = Math.max(returning, smooth(unitInterval((progress - 0.49) / 0.26)));
   return {
     frame: {
-      stage,
-      cameraBlend,
-      unbuiltIds: step.unbuiltIds,
+      stage: elapsedMs >= window.pickupMs ? 'assembly' : tilt || returning ? 'tilt' : 'highlight',
+      cameraBlend: Math.max(returning, tilt),
+      cameraTravel,
+      undersideView: step.windows.some(({ track }) => track.insertionAxis[1] > 0.9),
+      installedIds: window.installedIds,
       highlightedIds: step.highlightedIds,
-      poses,
+      dimmedIds: showLayers || playback.kind === 'complete' ? EMPTY_IDS : step.builtIds,
+      placement: { track: window.track, progress },
+      cue:
+        elapsedMs >= window.cueMs && elapsedMs < window.pickupMs
+          ? {
+              componentId: window.track.componentId,
+              ring: reducedMotion ? 1 : unitInterval(cueTime / RING_MS),
+              writing: reducedMotion ? 1 : unitInterval((cueTime - RING_MS) / WRITING_MS),
+            }
+          : null,
     },
-    activeSubstep,
+    activeSubstep: Math.max(
+      0,
+      step.substepStartsMs.findLastIndex((start) => start <= elapsedMs),
+    ),
     progress: elapsedMs / step.endMs,
   };
 }

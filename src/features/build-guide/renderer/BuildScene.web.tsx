@@ -4,17 +4,18 @@ import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 
 import { disposeObjectSubtree } from '@/shared/ui/cadStudio';
 
-import { positionBuildAnnotations } from './buildAnnotations';
+import { createBuildCueAnnotations, positionBuildAnnotations } from './buildAnnotations';
 import styles from './BuildScene.web.module.css';
 import { createBuildWorkbench, type BuildWorkbench } from './buildWorkbench';
 import type { BuildSceneProps } from './types';
 
 export function BuildScene(props: BuildSceneProps) {
-  const { glbArrayBuffer, guide } = props;
+  const { assembly, glbArrayBuffer, guide } = props;
   const latest = useRef(props);
   const root = useRef<HTMLDivElement>(null);
   const mount = useRef<HTMLDivElement>(null);
   const annotations = useRef<HTMLDivElement>(null);
+  const cues = useRef<SVGSVGElement>(null);
   const scheduleDraw = useRef<(() => void) | null>(null);
 
   useLayoutEffect(() => {
@@ -25,10 +26,12 @@ export function BuildScene(props: BuildSceneProps) {
   useEffect(() => {
     const host = mount.current;
     const overlay = annotations.current;
+    const cueLayer = cues.current;
     const container = root.current;
-    if (!host || !overlay || !container) return;
+    if (!host || !overlay || !cueLayer || !container) return;
     latest.current.onReadyChange(false);
     container.dataset.buildScene = 'loading';
+    const positionCue = createBuildCueAnnotations(cueLayer, assembly.nodes);
 
     let renderer: THREE.WebGLRenderer;
     try {
@@ -53,19 +56,32 @@ export function BuildScene(props: BuildSceneProps) {
       frameHandle = null;
       if (workbench === null || width === 0 || height === 0 || unavailable) return;
       const state = latest.current;
+      const { frame } = state;
+      const lastFrame = previous?.frame;
       const needsDraw =
         previous?.zoom !== state.zoom ||
-        previous.frame.cameraBlend !== state.frame.cameraBlend ||
-        previous.frame.unbuiltIds !== state.frame.unbuiltIds ||
-        (state.frame.cameraBlend > 0 && previous.frame.poses !== state.frame.poses);
-      if (needsDraw) workbench.draw(state.frame, width / height, state.zoom);
+        lastFrame?.cameraBlend !== frame.cameraBlend ||
+        lastFrame.cameraTravel !== frame.cameraTravel ||
+        lastFrame.undersideView !== frame.undersideView ||
+        lastFrame.installedIds !== frame.installedIds ||
+        lastFrame.dimmedIds !== frame.dimmedIds ||
+        lastFrame.placement?.track !== frame.placement?.track ||
+        lastFrame.placement?.progress !== frame.placement?.progress;
+      if (needsDraw) workbench.draw(frame, width / height, state.zoom);
       if (
         needsDraw ||
-        previous?.frame.stage !== state.frame.stage ||
-        previous.frame.highlightedIds !== state.frame.highlightedIds ||
-        previous.hoveredGroupId !== state.hoveredGroupId
+        lastFrame?.stage !== frame.stage ||
+        previous?.hoveredGroupId !== state.hoveredGroupId
       ) {
         positionBuildAnnotations(overlay, workbench, state, width, height);
+      }
+      if (
+        needsDraw ||
+        lastFrame?.cue?.componentId !== frame.cue?.componentId ||
+        lastFrame?.cue?.ring !== frame.cue?.ring ||
+        lastFrame?.cue?.writing !== frame.cue?.writing
+      ) {
+        positionCue(workbench, frame.cue, width, height);
       }
       previous = state;
     };
@@ -106,6 +122,7 @@ export function BuildScene(props: BuildSceneProps) {
     const fail = () => {
       unavailable = true;
       overlay.hidden = true;
+      cueLayer.style.display = 'none';
       canvas.hidden = true;
       container.dataset.buildScene = 'unavailable';
       latest.current.onReadyChange(false);
@@ -152,12 +169,13 @@ export function BuildScene(props: BuildSceneProps) {
       if (thumbnailTimer !== null) window.clearTimeout(thumbnailTimer);
       canvas.removeEventListener('webglcontextlost', contextLost);
       overlay.hidden = true;
+      cueLayer.style.display = 'none';
       workbench?.dispose();
       renderer.dispose();
       renderer.forceContextLoss();
       canvas.remove();
     };
-  }, [glbArrayBuffer, guide]);
+  }, [assembly.nodes, glbArrayBuffer, guide]);
 
   return (
     <div ref={root} className={styles.workbench} data-build-scene="loading">
@@ -177,6 +195,27 @@ export function BuildScene(props: BuildSceneProps) {
           </div>
         ))}
       </div>
+      <svg ref={cues} className={styles.cues} data-workbench-cue="" aria-hidden="true">
+        <path
+          className={styles.cueRing}
+          data-workbench-cue-ring=""
+          pathLength={1}
+          strokeDasharray={1}
+        />
+        <g data-workbench-cue-label="">
+          <rect className={styles.cueBackdrop} data-workbench-cue-backdrop="" rx={4} />
+          <path
+            className={styles.cueLettering}
+            data-workbench-cue-lettering=""
+            vectorEffect="non-scaling-stroke"
+          />
+          <text
+            className={styles.cueFallback}
+            data-workbench-cue-fallback=""
+            lengthAdjust="spacingAndGlyphs"
+          />
+        </g>
+      </svg>
       <p className={styles.notice} role="status">
         3D workbench unavailable
       </p>

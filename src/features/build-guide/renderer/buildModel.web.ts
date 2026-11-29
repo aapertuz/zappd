@@ -9,25 +9,25 @@ type MaterialState = {
   readonly opacity: number;
   readonly transparent: boolean;
   readonly depthWrite: boolean;
-  readonly emissive: THREE.Color | null;
-  readonly emissiveIntensity: number;
 };
 
 type BuildPart = {
-  readonly inventory: THREE.Group;
+  readonly object: THREE.Group;
+  readonly matPosition: THREE.Vector3;
+  readonly matRotation: THREE.Quaternion;
   readonly footprint: THREE.Box3;
-  readonly assembly: THREE.Group;
+  readonly bounds: THREE.Box3;
+  readonly center: THREE.Vector3;
   readonly materials: readonly MaterialState[];
 };
 
 export type BuildModel = {
-  readonly inventory: THREE.Group;
+  readonly pieces: THREE.Group;
   readonly assembly: THREE.Group;
   readonly assemblyBounds: THREE.Box3;
   readonly parts: ReadonlyMap<ComponentId, BuildPart>;
+  readonly inventoryTop: number;
 };
-
-const incomingGlow = new THREE.Color('#e5a149');
 
 function componentOwner(mesh: THREE.Mesh): ComponentId | undefined {
   let node: THREE.Object3D | null = mesh;
@@ -44,14 +44,11 @@ function isMesh(object: THREE.Object3D): object is THREE.Mesh {
 }
 
 function captureMaterial(material: THREE.Material): MaterialState {
-  const supportsEmissive = material instanceof THREE.MeshStandardMaterial;
   return {
     material,
     opacity: material.opacity,
     transparent: material.transparent,
     depthWrite: material.depthWrite,
-    emissive: supportsEmissive ? material.emissive.clone() : null,
-    emissiveIntensity: supportsEmissive ? material.emissiveIntensity : 0,
   };
 }
 
@@ -79,7 +76,8 @@ export function bindBuildModel(
     meshesById.set(owner, meshes);
   });
 
-  const inventory = new THREE.Group();
+  const pieces = new THREE.Group();
+  let inventoryTop = 0;
   const assembly = new THREE.Group();
   const assemblyBounds = new THREE.Box3();
   const parts = new Map<ComponentId, BuildPart>();
@@ -93,8 +91,7 @@ export function bindBuildModel(
   });
 
   for (const { componentId, xMeters, zMeters, rotationDeg, meshes } of placements) {
-    const laidOut = new THREE.Group();
-    const installed = new THREE.Group();
+    const object = new THREE.Group();
     const materialCopies = new Map<THREE.Material, MaterialState>();
     function cloneMaterial(original: THREE.Material) {
       const state = materialCopies.get(original) ?? captureMaterial(original.clone());
@@ -102,59 +99,128 @@ export function bindBuildModel(
       return state.material;
     }
     for (const mesh of meshes) {
-      laidOut.add(staticMesh(mesh, mesh.material));
       const material = Array.isArray(mesh.material)
         ? mesh.material.map(cloneMaterial)
         : cloneMaterial(mesh.material);
-      installed.add(staticMesh(mesh, material));
+      object.add(staticMesh(mesh, material));
     }
 
-    laidOut.rotation.y = THREE.MathUtils.degToRad(rotationDeg);
-    const footprint = new THREE.Box3().setFromObject(laidOut, true);
+    const bounds = new THREE.Box3().setFromObject(object, true);
+    assemblyBounds.union(bounds);
+    object.rotation.y = THREE.MathUtils.degToRad(rotationDeg);
+    object.updateMatrixWorld(true);
+    const footprint = new THREE.Box3().setFromObject(object, true);
     const center = footprint.getCenter(new THREE.Vector3());
-    laidOut.position.set(xMeters - center.x, 0.0004 - footprint.min.y, zMeters - center.z);
-    footprint.translate(laidOut.position);
-    laidOut.updateMatrixWorld(true);
-    assemblyBounds.union(new THREE.Box3().setFromObject(installed, true));
-    inventory.add(laidOut);
-    assembly.add(installed);
+    object.position.set(xMeters - center.x, 0.0004 - footprint.min.y, zMeters - center.z);
+    object.updateMatrixWorld(true);
+    footprint.translate(object.position);
+    inventoryTop = Math.max(inventoryTop, footprint.max.y);
+    pieces.add(object);
     parts.set(componentId, {
-      inventory: laidOut,
+      object,
+      matPosition: object.position.clone(),
+      matRotation: object.quaternion.clone(),
       footprint,
-      assembly: installed,
+      bounds,
+      center: bounds.getCenter(new THREE.Vector3()),
       materials: [...materialCopies.values()],
     });
   }
-
-  return { inventory, assembly, assemblyBounds, parts };
+  return { pieces, assembly, assemblyBounds, parts, inventoryTop };
 }
 
-export function applyBuildFrame(model: BuildModel, frame: BuildSceneFrame): void {
-  model.inventory.visible = frame.cameraBlend < 1;
-  model.assembly.visible = frame.cameraBlend > 0;
-  const poses = new Map(frame.poses.map((pose) => [pose.componentId, pose]));
-  for (const [id, part] of model.parts) {
-    part.inventory.visible = frame.unbuiltIds.has(id);
-    const pose = poses.get(id);
-    part.assembly.visible = Boolean(pose && pose.opacity > 0);
-    if (pose === undefined || pose.opacity === 0) continue;
+function ease(t: number, from: number, to: number): number {
+  return THREE.MathUtils.smoothstep(t, from, to);
+}
 
-    part.assembly.position.set(...pose.translationMeters);
-    const distance = part.assembly.position.length();
-    const glow = Math.min(distance * 28, 0.24);
-    for (const state of part.materials) {
-      const { material, opacity, transparent, depthWrite, emissive, emissiveIntensity } = state;
-      material.opacity = opacity * pose.opacity;
-      const nextTransparent = transparent || pose.opacity < 1;
-      if (material.transparent !== nextTransparent) {
-        material.transparent = nextTransparent;
-        material.needsUpdate = true;
-      }
-      material.depthWrite = depthWrite && pose.opacity === 1;
-      if (material instanceof THREE.MeshStandardMaterial && emissive) {
-        material.emissive.copy(emissive).lerp(incomingGlow, glow);
-        material.emissiveIntensity = emissiveIntensity + glow;
-      }
+function layerOpacity(part: BuildPart, multiplier: number) {
+  for (const { material, opacity, transparent, depthWrite } of part.materials) {
+    material.opacity = opacity * multiplier;
+    material.depthWrite = depthWrite && multiplier === 1;
+    const blend = transparent || multiplier < 1;
+    if (material.transparent !== blend) {
+      material.transparent = blend;
+      material.needsUpdate = true;
     }
   }
+}
+
+export function applyBuildFrame(model: BuildModel, frame: BuildSceneFrame) {
+  model.assembly.updateWorldMatrix(true, false);
+  const assemblyMatrix = model.assembly.matrixWorld;
+  const orientation = model.assembly.getWorldQuaternion(new THREE.Quaternion());
+  const origin = model.assembly.getWorldPosition(new THREE.Vector3());
+  const installed = new THREE.Box3();
+  const bounds = new THREE.Box3();
+  for (const id of frame.installedIds) {
+    const part = model.parts.get(id);
+    if (part) installed.union(bounds.copy(part.bounds).applyMatrix4(assemblyMatrix));
+  }
+  const active = frame.placement;
+  const incoming = active && model.parts.get(active.track.componentId);
+  let support = installed.isEmpty() ? 0 : -installed.min.y;
+  if (incoming && active) {
+    const { track, progress } = active;
+    const destination = incoming.center.clone().applyMatrix4(assemblyMatrix);
+    const finalBounds = incoming.bounds.clone().applyMatrix4(assemblyMatrix);
+    const offset = new THREE.Vector3(...track.insertionAxis)
+      .applyQuaternion(orientation)
+      .multiplyScalar(-track.approachMeters);
+    if (installed.isEmpty()) support = -finalBounds.min.y;
+    const resting = Math.max(support, -finalBounds.min.y);
+    const underside = offset.y < -0.000001;
+    const elevated = Math.max(resting, -finalBounds.min.y - offset.y + (underside ? 0.002 : 0));
+    support = THREE.MathUtils.lerp(support, elevated, ease(progress, 0, 0.15));
+    support = THREE.MathUtils.lerp(support, resting, ease(progress, 0.89, 1));
+    destination.y += elevated;
+    const aligned = destination.clone().add(offset);
+    const pickup = incoming.center
+      .clone()
+      .applyQuaternion(incoming.matRotation)
+      .add(incoming.matPosition);
+    const halfHeight = destination.y - elevated - finalBounds.min.y;
+    const transitHeight =
+      Math.max(
+        model.inventoryTop,
+        installed.isEmpty() ? 0 : installed.max.y + elevated,
+        aligned.y - halfHeight,
+      ) +
+      halfHeight +
+      0.012;
+    const lifted = pickup.clone();
+    lifted.y = Math.max(pickup.y, transitHeight);
+    const entry = aligned.clone();
+    if (underside && !installed.isEmpty()) {
+      entry.x = installed.min.x - (finalBounds.max.x - destination.x) - 0.012;
+    }
+    const aboveEntry = entry.clone();
+    aboveEntry.y = lifted.y;
+    const current = pickup.clone().lerp(lifted, ease(progress, 0, 0.15));
+    current.lerp(aboveEntry, ease(progress, 0.15, 0.55));
+    current.lerp(entry, ease(progress, 0.55, 0.65));
+    current.lerp(aligned, ease(progress, 0.65, 0.76));
+    current.lerp(destination, ease(progress, 0.76, 0.89));
+    current.y += (resting - elevated) * ease(progress, 0.89, 1);
+    incoming.object.quaternion.slerpQuaternions(
+      incoming.matRotation,
+      orientation,
+      ease(progress, 0.15, 0.52),
+    );
+    incoming.object.position
+      .copy(current)
+      .sub(incoming.center.clone().applyQuaternion(incoming.object.quaternion));
+  }
+
+  for (const [id, part] of model.parts) {
+    if (frame.installedIds.has(id)) {
+      part.object.position.copy(origin);
+      part.object.position.y += support;
+      part.object.quaternion.copy(orientation);
+    } else if (part !== incoming) {
+      part.object.position.copy(part.matPosition);
+      part.object.quaternion.copy(part.matRotation);
+    }
+    layerOpacity(part, frame.dimmedIds.has(id) ? 0.55 : 1);
+  }
+  return support;
 }
