@@ -497,14 +497,20 @@ describe('electrical circuits', () => {
         'comp_quad_flight_controller',
         'comp_quad_4in1_esc',
         'comp_quad_elrs_receiver',
+        'comp_quad_pdb_bec',
+        'comp_quad_gps_imu',
+        'comp_quad_telemetry_beacon',
         'comp_quad_cable_fc_esc',
         'comp_quad_cable_rx_fc',
+        'comp_quad_cable_pdb_fc_5v',
+        'comp_quad_cable_gps_fc',
+        'comp_quad_cable_telemetry_fc',
       ],
     ],
     [
       'quadcopter_drone_v1',
       'comp_quad_battery_pack',
-      ['comp_quad_battery_pack', 'comp_quad_4in1_esc', 'comp_quad_cable_battery_esc'],
+      ['comp_quad_battery_pack', 'comp_quad_pdb_bec', 'comp_quad_cable_battery_esc'],
     ],
     ['quadcopter_drone_v1', 'subcomp_standoff_1', []],
     [
@@ -521,7 +527,7 @@ describe('electrical circuits', () => {
     [
       'parametric_multirotor_v1',
       'comp_multi_wire_esc_power',
-      ['comp_multi_wire_esc_power', 'comp_multi_battery', 'comp_multi_esc'],
+      ['comp_multi_wire_esc_power', 'comp_multi_pdb_bec', 'comp_multi_esc'],
     ],
     [
       'poppy_humanoid_v1',
@@ -573,10 +579,16 @@ describe('electrical circuits', () => {
         'comp_poppy_usb2ax_lower',
         'poppy_1_28_8_2',
         'poppy_1_28_14',
+        'comp_poppy_5v_buck',
+        'comp_poppy_audio_amp',
+        'poppy_1_28_7',
         'comp_poppy_cable_usb_upper',
         'comp_poppy_cable_usb_lower',
         'comp_poppy_cable_camera',
         'comp_poppy_cable_imu',
+        'comp_poppy_cable_xu4_power',
+        'comp_poppy_cable_audio_in',
+        'comp_poppy_cable_display',
       ],
     ],
   ];
@@ -593,7 +605,7 @@ describe('electrical circuits', () => {
     const assembly = getCatalogArchetypeById('quadcopter_drone_v1');
     const battery = 'comp_quad_battery_pack';
     const cable = 'comp_quad_cable_battery_esc';
-    const esc = 'comp_quad_4in1_esc';
+    const pdb = 'comp_quad_pdb_bec';
     const receiver = 'comp_quad_elrs_receiver';
     const directRelationship = {
       id: 'rel_direct_cable_receiver',
@@ -607,7 +619,7 @@ describe('electrical circuits', () => {
     };
     assert.deepEqual(
       computeCircuitComponentIds(withDirectLink, cable),
-      new Set([cable, battery, esc, receiver]),
+      new Set([cable, battery, pdb, receiver]),
     );
     assert.deepEqual(
       computeCircuitComponentIds({ ...assembly, relationships: [directRelationship] }, receiver),
@@ -993,5 +1005,97 @@ describe('assembly bundle verification status', () => {
       canRenderAssembly({ ...failedBuild, verificationStatus: 'composed_validated' }),
       false,
     );
+  });
+});
+
+describe('inspection warning dismissal state', () => {
+  const assembly = getCatalogArchetypeById('parametric_multirotor_v1');
+
+  it('starts with both warnings visible and dismisses each warning independently and idempotently', () => {
+    assert.deepEqual(INITIAL_ASSEMBLY_EXPLORER_STATE.dismissedWarnings, {
+      unverified: false,
+      partial_inspection: false,
+    });
+
+    const dismissedUnverified = reduceAssemblyExplorerState(INITIAL_ASSEMBLY_EXPLORER_STATE, {
+      type: 'dismissInspectionWarning',
+      warning: 'unverified',
+    });
+    assert.deepEqual(dismissedUnverified.dismissedWarnings, {
+      unverified: true,
+      partial_inspection: false,
+    });
+    assert.equal(
+      reduceAssemblyExplorerState(dismissedUnverified, {
+        type: 'dismissInspectionWarning',
+        warning: 'unverified',
+      }),
+      dismissedUnverified,
+    );
+
+    const dismissedBoth = reduceAssemblyExplorerState(dismissedUnverified, {
+      type: 'dismissInspectionWarning',
+      warning: 'partial_inspection',
+    });
+    assert.deepEqual(dismissedBoth.dismissedWarnings, {
+      unverified: true,
+      partial_inspection: true,
+    });
+    assert.equal(
+      reduceAssemblyExplorerState(dismissedBoth, {
+        type: 'dismissInspectionWarning',
+        warning: 'partial_inspection',
+      }),
+      dismissedBoth,
+    );
+  });
+
+  it('resets dismissed warnings when loading or rebuilding an assembly', () => {
+    const loaded = reduceAssemblyExplorerState(INITIAL_ASSEMBLY_EXPLORER_STATE, {
+      type: 'loadAssemblySuccess',
+      requestId: 1,
+      assembly,
+      glbArrayBuffer: new ArrayBuffer(0),
+    });
+    const dismissedAll = reduceAssemblyExplorerState(
+      reduceAssemblyExplorerState(loaded, {
+        type: 'dismissInspectionWarning',
+        warning: 'unverified',
+      }),
+      {
+        type: 'dismissInspectionWarning',
+        warning: 'partial_inspection',
+      },
+    );
+    assert.deepEqual(dismissedAll.dismissedWarnings, {
+      unverified: true,
+      partial_inspection: true,
+    });
+
+    const reloaded = reduceAssemblyExplorerState(dismissedAll, {
+      type: 'loadAssemblySuccess',
+      requestId: 2,
+      assembly,
+      glbArrayBuffer: new ArrayBuffer(0),
+    });
+    assert.deepEqual(reloaded.dismissedWarnings, {
+      unverified: false,
+      partial_inspection: false,
+    });
+
+    const rebuilding = reduceAssemblyExplorerState(dismissedAll, {
+      type: 'startParameterRebuild',
+      requestId: 1,
+    });
+    const rebuilt = reduceAssemblyExplorerState(rebuilding, {
+      type: 'rebuildParametersSuccess',
+      requestId: 1,
+      assembly: syntheticAssembly([320, 40, 320]),
+      glbArrayBuffer: new ArrayBuffer(8),
+    });
+    assert.deepEqual(rebuilt.dismissedWarnings, {
+      unverified: false,
+      partial_inspection: false,
+    });
   });
 });
