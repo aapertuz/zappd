@@ -346,7 +346,9 @@ describe('component learning context', () => {
       assert.match(explanation, /Its main groups (are|include)|You can explore/);
       assert.match(
         explanation,
-        new RegExp(`build guide breaks it down into ${project.assemblySteps.length} steps`),
+        project.archetypeId === QUADCOPTER_ARCHETYPE.archetypeId
+          ? new RegExp(`source catalog lists ${project.assemblySteps.length} assembly steps`)
+          : new RegExp(`build guide breaks it down into ${project.assemblySteps.length} steps`),
       );
       assert.doesNotMatch(explanation, /assembly.root|listed in|cantilevered|outrunner|\bDOF\b/i);
       assert.equal(explanation.split(/(?<=\.)\s+/).length, 4);

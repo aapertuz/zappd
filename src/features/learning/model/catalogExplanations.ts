@@ -1,4 +1,5 @@
 import {
+  AERO_X4_BUILD_GUIDE_ID,
   type AssemblyInstructionStep,
   type AssemblyNode,
   type ComponentExplanationRecord,
@@ -40,6 +41,10 @@ export function describeLearningProject(assembly: VerifiedProjectAssembly) {
   };
 }
 
+export function describeCatalogAssemblySteps(stepCount: number): string {
+  return `The source catalog lists ${stepCount} assembly ${stepCount === 1 ? 'step' : 'steps'}.`;
+}
+
 function buildOverview(
   assembly: VerifiedProjectAssembly,
   node: AssemblyNode,
@@ -76,9 +81,11 @@ function buildOverview(
           ? `Its main groups ${children.length === names.length ? 'are' : 'include'} ${listedNames}.`
           : `You can explore ${listedNames} in this model.`,
     systemRole:
-      steps.length === 0
-        ? 'The saved details don’t include a build guide yet.'
-        : `The build guide breaks it down into ${steps.length} ${steps.length === 1 ? 'step' : 'steps'}.`,
+      assembly.archetypeId === AERO_X4_BUILD_GUIDE_ID
+        ? describeCatalogAssemblySteps(steps.length)
+        : steps.length === 0
+          ? 'The saved details don’t include a build guide yet.'
+          : `The build guide breaks it down into ${steps.length} ${steps.length === 1 ? 'step' : 'steps'}.`,
   };
 }
 

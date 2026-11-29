@@ -1,4 +1,5 @@
 import {
+  AERO_X4_BUILD_GUIDE_ID,
   type ComponentId,
   type ComponentLearningContext,
   type LearningContextSource,
@@ -16,6 +17,7 @@ import {
 
 import {
   buildGroundedComponentExplanation,
+  describeCatalogAssemblySteps,
   describeLearningProject,
 } from '../model/catalogExplanations';
 
@@ -177,7 +179,13 @@ function resolveContext(
           step.relationshipIds.some((id) => relationshipIds.has(id)),
       )
       .toSorted((left, right) => left.order - right.order),
-    storedExplanation,
+    storedExplanation:
+      componentId === assembly.rootNodeId && assembly.archetypeId === AERO_X4_BUILD_GUIDE_ID
+        ? {
+            ...storedExplanation,
+            systemRole: describeCatalogAssemblySteps(assembly.assemblySteps.length),
+          }
+        : storedExplanation,
     contextSource,
   };
 }
