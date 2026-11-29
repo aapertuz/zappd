@@ -1,6 +1,6 @@
 import { useEffect, useReducer, useRef, useState } from 'react';
 
-import { type AiProviderId, DEFAULT_AI_PROVIDER } from '@/shared/domain';
+import { AERO_X4_BUILD_GUIDE_ID, type AiProviderId, DEFAULT_AI_PROVIDER } from '@/shared/domain';
 
 import {
   AssemblyExplorerView,
@@ -22,6 +22,7 @@ import { type CanvasScreenProps } from '../types';
 export function CanvasScreen({
   initialArchetypeId,
   onBackToCatalog,
+  onOpenBuildGuide,
   onSubmitPrompt,
 }: CanvasScreenProps) {
   const [state, dispatch] = useReducer(reduceCanvasComposerState, INITIAL_CANVAS_COMPOSER_STATE);
@@ -139,6 +140,11 @@ export function CanvasScreen({
       canSubmit={canSubmit}
       surfaceContent={surfaceContent}
       onBackToCatalog={onBackToCatalog}
+      onOpenBuildGuide={
+        activeLearningContext?.assembly.archetypeId === AERO_X4_BUILD_GUIDE_ID
+          ? onOpenBuildGuide
+          : undefined
+      }
       notice={unsupportedNotice}
       onDismissNotice={() => setUnsupportedNotice(null)}
       onDraftChange={handleDraftChange}

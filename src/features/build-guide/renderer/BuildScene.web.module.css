@@ -1,0 +1,115 @@
+.workbench {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #131212;
+}
+
+.viewport,
+.annotations {
+  position: absolute;
+  inset: 0;
+}
+
+.viewport canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.viewport canvas[hidden],
+.annotations [hidden] {
+  display: none;
+}
+
+.annotations {
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+}
+
+.ring,
+.label {
+  position: absolute;
+  transform: translate(-50%, -50%);
+}
+
+.ring {
+  border: 2px solid #f0b248;
+  border-radius: 48% 53% 48% 54% / 52% 49% 54% 47%;
+  transform: translate(-50%, -50%) rotate(-3deg);
+  box-shadow: 0 0 8px #f4a62e35;
+}
+
+.ring::after {
+  position: absolute;
+  inset: -3px -1px 1px -3px;
+  border: 1px solid #ffcc6d;
+  border-right-color: transparent;
+  border-bottom-color: transparent;
+  border-radius: 53% 49% 52% 48% / 45% 45% 55% 56%;
+  content: '';
+  transform: rotate(4deg);
+}
+
+.label {
+  z-index: 1;
+  display: inline-flex;
+  max-width: 150px;
+  align-items: baseline;
+  gap: 5px;
+  padding: 2px 5px;
+  border-radius: 3px;
+  background: #201e1ded;
+  color: #e4d9cc;
+  font:
+    500 10px / 1.3 ui-monospace,
+    monospace;
+  white-space: nowrap;
+}
+
+.partName {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.quantity {
+  color: #d9b37b;
+  font-variant-numeric: tabular-nums;
+}
+
+[data-marked='true'] .label {
+  z-index: 2;
+  padding: 2px 6px;
+  background: #f4bc55;
+  color: #21150b;
+  font:
+    700 12px / 1.3 'Bradley Hand',
+    'Segoe Print',
+    'Comic Sans MS',
+    cursive;
+  transform: translate(-50%, -50%) rotate(-2deg);
+}
+
+[data-marked='true'] .quantity {
+  color: inherit;
+}
+
+[data-short='true'] .partName {
+  display: none;
+}
+
+.notice {
+  display: none;
+  position: absolute;
+  inset: 50% 16px auto;
+  margin: 0;
+  transform: translateY(-50%);
+  color: #e4d9cc;
+  font-size: 14px;
+  text-align: center;
+}
+
+.workbench[data-build-scene='unavailable'] .notice {
+  display: block;
+}

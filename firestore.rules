@@ -5,6 +5,47 @@ service cloud.firestore {
       allow read: if true;
       allow write: if false;
     }
+    match /buildGuides/{guideId} {
+      allow get: if true;
+    }
+    match /users/{uid}/buildGuideProgress/{progressId} {
+      function isOwner() {
+        return request.auth != null && request.auth.uid == uid;
+      }
+
+      function isProgressId() {
+        return progressId.matches('^[0-9a-f]{64}-v[1-9][0-9]{0,5}$');
+      }
+
+      function validStepSlug(slug) {
+        return slug is string && slug.size() <= 74
+          && slug.matches('^[a-z][a-z0-9]*(-[a-z0-9]+)*$');
+      }
+
+      function validPartKeys(parts) {
+        let keys = parts.keys().join(',');
+        return parts.size() == 0 || (
+          keys.split(',').size() == parts.size()
+          && keys.matches('^[a-z][a-z0-9-]{0,73}(,[a-z][a-z0-9-]{0,73})*$')
+          && keys.matches('^[a-z][a-z0-9]*(-[a-z0-9]+)*(,[a-z][a-z0-9]*(-[a-z0-9]+)*)*$')
+        );
+      }
+
+      function validCheckedParts(parts) {
+        return parts is map && parts.size() <= 128
+          && parts.values().hasOnly([true, false]) && validPartKeys(parts);
+      }
+
+      function validProgress(progress) {
+        return progress.keys().size() > 0
+          && progress.keys().hasOnly(['stepSlug', 'checkedParts'])
+          && (!('stepSlug' in progress) || validStepSlug(progress.stepSlug))
+          && (!('checkedParts' in progress) || validCheckedParts(progress.checkedParts));
+      }
+
+      allow get: if isOwner() && isProgressId();
+      allow create, update: if isOwner() && isProgressId() && validProgress(request.resource.data);
+    }
     match /projects/{projectId} {
       allow read: if true;
       allow write: if false;

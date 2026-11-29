@@ -1,5 +1,6 @@
 import {
   type AiProviderId,
+  type AssemblyInstructionStep,
   type LearningCloudRequest,
   type LearningCloudResponse,
   type LearningContextSource,
@@ -53,6 +54,7 @@ function isRuntimeOnline(): boolean {
 
 export async function runLearningRequest({
   request,
+  scopedStep,
   provider,
   providerExplicitlySelected,
   localRunner = createFirebaseAiLogicLocalRunner(),
@@ -62,6 +64,7 @@ export async function runLearningRequest({
   ...contextLookup
 }: Parameters<typeof retrieveComponentLearningContext>[0] & {
   readonly request: LearningRequest;
+  readonly scopedStep?: AssemblyInstructionStep;
   readonly provider?: AiProviderId;
   readonly providerExplicitlySelected?: boolean;
   readonly localRunner?: LocalInferenceRunner;
@@ -75,7 +78,9 @@ export async function runLearningRequest({
     },
   ) => void;
 }): Promise<LearningResult> {
-  const context = await retrieveComponentLearningContext(contextLookup);
+  const resolved = await retrieveComponentLearningContext(contextLookup);
+  const context =
+    scopedStep === undefined ? resolved : { ...resolved, assemblySteps: [scopedStep] };
   const { contextSource } = context;
   const prompt = buildLearningPrompt(context, request);
   let fallbackReason: string;
@@ -116,7 +121,7 @@ export async function runLearningRequest({
   }
 
   return {
-    text: formatOfflineLearningFallback(context, request),
+    text: formatOfflineLearningFallback(context, request, scopedStep),
     inferenceSource: 'offline_cache',
     contextSource,
     fallbackReason,
