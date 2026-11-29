@@ -51,3 +51,51 @@ it('matches Dual Scorpion inspection with pinned source parts and URDF link hier
   assert.ok(base);
   assert.deepEqual(base.restPositionMeters, [-0.000646, 0.010686, 0.001696]);
 });
+
+it('documents eight independently addressed STS3215 servos for each follower arm', () => {
+  const { followerCircuit, nodes } = getCatalogArchetypeById('dual_scorpion_v1');
+  assert.ok(followerCircuit);
+  assert.equal(followerCircuit.servoModel, 'STS3215');
+  assert.equal(followerCircuit.nominalServoVoltageV, 7.4);
+  assert.deepEqual(followerCircuit.controllerArmIds, {
+    left: 'dual_scorpion_left_arm',
+    right: 'dual_scorpion_right_arm',
+  });
+  assert.deepEqual(
+    followerCircuit.servos.map(({ busId, driverName }) => [busId, driverName]),
+    [
+      [1, 'joint0'],
+      [2, 'joint1'],
+      [3, 'joint2'],
+      [4, 'joint3'],
+      [5, 'joint4'],
+      [6, 'joint5'],
+      [7, 'joint6'],
+      [8, 'gripper'],
+    ],
+  );
+
+  const nodesById = new Map(nodes.map((node) => [node.id, node]));
+  const driveHornIds = new Set();
+  for (const servo of followerCircuit.servos) {
+    for (const side of ['left', 'right']) {
+      const location = servo[side];
+      const sideLetter = side[0];
+      const jointIndex = servo.busId - 1;
+      assert.equal(location.urdfJoint, `joint${jointIndex}_${sideLetter.toUpperCase()}`);
+      assert.equal(
+        location.motorCaseComponentId,
+        `dual_scorpion_part_joint${jointIndex}_motor_case_${sideLetter}`,
+      );
+      assert.equal(
+        location.driveHornComponentId,
+        `dual_scorpion_part_joint${jointIndex}_horn_drive_${sideLetter}`,
+      );
+      const horn = nodesById.get(location.driveHornComponentId);
+      assert.equal(horn?.geometry?.kind, 'available');
+      assert.equal(nodesById.get(horn.parentId)?.parentId, followerCircuit.controllerArmIds[side]);
+      driveHornIds.add(horn.id);
+    }
+  }
+  assert.equal(driveHornIds.size, 16);
+});

@@ -13,6 +13,136 @@
     "scorpion"
   ],
   "rootNodeId": "dual_scorpion_assembly",
+  "followerCircuit": {
+    "driver": {
+      "url": "https://raw.githubusercontent.com/momoiorg-repository/dual_scorpion/cc5b46ca9611ea5568b017bc5bff9f01945d25a3/src/lerobot/robots/dual_scorpion_follower/dual_scorpion_follower.py",
+      "sha256": "89907426672f261186d5b13ac9fbf5d614a95c12a5bdbb58043abbe3e5ae8a73"
+    },
+    "buildGuide": {
+      "url": "https://raw.githubusercontent.com/momoiorg-repository/dual_scorpion/cc5b46ca9611ea5568b017bc5bff9f01945d25a3/README.md",
+      "sha256": "6d593a756959a7774d1a8a823e930e65c569dd211703a15c8fdde8d940f7e519"
+    },
+    "servoModel": "STS3215",
+    "nominalServoVoltageV": 7.4,
+    "controllerArmIds": {
+      "left": "dual_scorpion_left_arm",
+      "right": "dual_scorpion_right_arm"
+    },
+    "servos": [
+      {
+        "busId": 1,
+        "driverName": "joint0",
+        "left": {
+          "urdfJoint": "joint0_L",
+          "driveHornComponentId": "dual_scorpion_part_joint0_horn_drive_l",
+          "motorCaseComponentId": "dual_scorpion_part_joint0_motor_case_l"
+        },
+        "right": {
+          "urdfJoint": "joint0_R",
+          "driveHornComponentId": "dual_scorpion_part_joint0_horn_drive_r",
+          "motorCaseComponentId": "dual_scorpion_part_joint0_motor_case_r"
+        }
+      },
+      {
+        "busId": 2,
+        "driverName": "joint1",
+        "left": {
+          "urdfJoint": "joint1_L",
+          "driveHornComponentId": "dual_scorpion_part_joint1_horn_drive_l",
+          "motorCaseComponentId": "dual_scorpion_part_joint1_motor_case_l"
+        },
+        "right": {
+          "urdfJoint": "joint1_R",
+          "driveHornComponentId": "dual_scorpion_part_joint1_horn_drive_r",
+          "motorCaseComponentId": "dual_scorpion_part_joint1_motor_case_r"
+        }
+      },
+      {
+        "busId": 3,
+        "driverName": "joint2",
+        "left": {
+          "urdfJoint": "joint2_L",
+          "driveHornComponentId": "dual_scorpion_part_joint2_horn_drive_l",
+          "motorCaseComponentId": "dual_scorpion_part_joint2_motor_case_l"
+        },
+        "right": {
+          "urdfJoint": "joint2_R",
+          "driveHornComponentId": "dual_scorpion_part_joint2_horn_drive_r",
+          "motorCaseComponentId": "dual_scorpion_part_joint2_motor_case_r"
+        }
+      },
+      {
+        "busId": 4,
+        "driverName": "joint3",
+        "left": {
+          "urdfJoint": "joint3_L",
+          "driveHornComponentId": "dual_scorpion_part_joint3_horn_drive_l",
+          "motorCaseComponentId": "dual_scorpion_part_joint3_motor_case_l"
+        },
+        "right": {
+          "urdfJoint": "joint3_R",
+          "driveHornComponentId": "dual_scorpion_part_joint3_horn_drive_r",
+          "motorCaseComponentId": "dual_scorpion_part_joint3_motor_case_r"
+        }
+      },
+      {
+        "busId": 5,
+        "driverName": "joint4",
+        "left": {
+          "urdfJoint": "joint4_L",
+          "driveHornComponentId": "dual_scorpion_part_joint4_horn_drive_l",
+          "motorCaseComponentId": "dual_scorpion_part_joint4_motor_case_l"
+        },
+        "right": {
+          "urdfJoint": "joint4_R",
+          "driveHornComponentId": "dual_scorpion_part_joint4_horn_drive_r",
+          "motorCaseComponentId": "dual_scorpion_part_joint4_motor_case_r"
+        }
+      },
+      {
+        "busId": 6,
+        "driverName": "joint5",
+        "left": {
+          "urdfJoint": "joint5_L",
+          "driveHornComponentId": "dual_scorpion_part_joint5_horn_drive_l",
+          "motorCaseComponentId": "dual_scorpion_part_joint5_motor_case_l"
+        },
+        "right": {
+          "urdfJoint": "joint5_R",
+          "driveHornComponentId": "dual_scorpion_part_joint5_horn_drive_r",
+          "motorCaseComponentId": "dual_scorpion_part_joint5_motor_case_r"
+        }
+      },
+      {
+        "busId": 7,
+        "driverName": "joint6",
+        "left": {
+          "urdfJoint": "joint6_L",
+          "driveHornComponentId": "dual_scorpion_part_joint6_horn_drive_l",
+          "motorCaseComponentId": "dual_scorpion_part_joint6_motor_case_l"
+        },
+        "right": {
+          "urdfJoint": "joint6_R",
+          "driveHornComponentId": "dual_scorpion_part_joint6_horn_drive_r",
+          "motorCaseComponentId": "dual_scorpion_part_joint6_motor_case_r"
+        }
+      },
+      {
+        "busId": 8,
+        "driverName": "gripper",
+        "left": {
+          "urdfJoint": "joint7_L",
+          "driveHornComponentId": "dual_scorpion_part_joint7_horn_drive_l",
+          "motorCaseComponentId": "dual_scorpion_part_joint7_motor_case_l"
+        },
+        "right": {
+          "urdfJoint": "joint7_R",
+          "driveHornComponentId": "dual_scorpion_part_joint7_horn_drive_r",
+          "motorCaseComponentId": "dual_scorpion_part_joint7_motor_case_r"
+        }
+      }
+    ]
+  },
   "nodes": [
     {
       "id": "dual_scorpion_assembly",

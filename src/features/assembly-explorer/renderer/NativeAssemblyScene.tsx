@@ -5,6 +5,9 @@ import { assemblyHasShellNodes } from '@/shared/domain';
 import { LearningCallouts } from '@/features/learning';
 
 import { AssemblyParameters } from './AssemblyParameters';
+import { FollowerCircuitControls } from '../components/FollowerCircuitControls';
+import { getDualScorpionFollowerCircuit } from '../model/dualScorpionFollowerCircuit';
+import { computeCircuitComponentIds } from '../model/explorerState';
 import { getAssemblyValidationFailures } from '../model/parameterControls';
 import { type AssemblySceneProps, type ShellVisibilityMode } from '../types';
 
@@ -21,6 +24,7 @@ export function NativeAssemblyScene({
   onSetExplodeFactor,
   onCycleShellVisibility,
   onFocusComponent,
+  onSelectComponent,
   onExitPartFocus,
   learningState,
   onDismissLearningAnswer,
@@ -33,6 +37,11 @@ export function NativeAssemblyScene({
 
   const focusedId = state.viewMode.kind === 'part_focus' ? state.viewMode.componentId : null;
   const focusedPart = parts.find(({ id }) => id === focusedId);
+  const followerCircuit = getDualScorpionFollowerCircuit(assembly.archetypeId);
+  const circuitHighlightIds =
+    followerCircuit === undefined
+      ? undefined
+      : computeCircuitComponentIds(assembly, state.selectedComponentId);
   const canShowAnswer =
     learningState.answer.kind === 'idle' ||
     focusedId === null ||
@@ -123,10 +132,28 @@ export function NativeAssemblyScene({
         onDismissAnswer={onDismissLearningAnswer}
       />
       <ScrollView contentContainerStyle={styles.list}>
+        {followerCircuit === undefined ? null : (
+          <View style={styles.warning}>
+            <Text accessibilityRole="header" style={styles.circuitTitle}>
+              Follower circuit
+            </Text>
+            <FollowerCircuitControls
+              circuit={followerCircuit}
+              selectedComponentId={state.selectedComponentId}
+              onSelectComponent={(componentId) => {
+                onExitPartFocus();
+                onSelectComponent(componentId);
+              }}
+            />
+          </View>
+        )}
         {parts.map((part) => (
           <Pressable
             key={part.id}
-            style={styles.partRow}
+            style={[
+              styles.partRow,
+              circuitHighlightIds?.has(part.id) === true && styles.circuitPartRow,
+            ]}
             accessibilityRole="button"
             onPress={() => onFocusComponent(part.id)}>
             <Text style={styles.partName}>{part.name}</Text>
@@ -204,6 +231,15 @@ const styles = StyleSheet.create({
   },
   list: {
     gap: 6,
+  },
+  circuitTitle: {
+    color: '#fffbeb',
+    fontSize: 14,
+    fontWeight: '600',
+  },
+  circuitPartRow: {
+    backgroundColor: '#e0f2fe',
+    borderColor: '#0284c7',
   },
   partRow: {
     padding: 8,

@@ -449,6 +449,8 @@ def _build_catalog_from_archive(
                     bounds_by_id[node["id"]] = (tuple(minimum), tuple(maximum))
 
         _assign_inspection_offsets(nodes)
+        follower_circuit = json.loads(CATALOG_PATH.read_text(encoding="utf-8"))["followerCircuit"]
+        _verify_follower_circuit_sources(follower_circuit, archive, prefix, urdf, nodes)
         catalog = {
             "semantics": "source_inspection",
             "archetypeId": ARCHETYPE_ID,
@@ -456,6 +458,7 @@ def _build_catalog_from_archive(
             "summary": "Pinned Dual Scorpion follower STEP parts organized by URDF link. Geometry is imported from source CAD; engineering validation and assembly instructions are not established.",
             "keywords": ["dual scorpion", "dual_scorpion", "bimanual robot", "bimanual", "dual arm", "scorpion"],
             "rootNodeId": ROOT_ID,
+            "followerCircuit": follower_circuit,
             "nodes": nodes,
             "relationships": [],
             "assemblySteps": [],
@@ -477,6 +480,41 @@ def _build_catalog_from_archive(
         return catalog, fixture_hashes
     finally:
         archive.close()
+
+
+def _verify_follower_circuit_sources(
+    circuit: dict[str, Any],
+    archive: zipfile.ZipFile,
+    prefix: str,
+    urdf: ElementTree.Element,
+    nodes: list[dict[str, Any]],
+) -> None:
+    for source in (circuit["driver"], circuit["buildGuide"]):
+        url = source["url"]
+        if not url.startswith(f"{SOURCE_RAW_BASE}/"):
+            raise ValueError(f"Dual Scorpion follower circuit source is not commit-pinned: {url}")
+        path = url.removeprefix(f"{SOURCE_RAW_BASE}/")
+        if _sha256(archive.read(f"{prefix}{path}")) != source["sha256"]:
+            raise ValueError(f"Dual Scorpion follower circuit source SHA-256 mismatch for {path}")
+
+    joints = {joint.get("name"): joint for joint in urdf.findall("joint")}
+    by_id = {node["id"]: node for node in nodes}
+    for side, arm_id in circuit["controllerArmIds"].items():
+        for servo in circuit["servos"]:
+            location = servo[side]
+            joint = joints[location["urdfJoint"]]
+            horn = by_id[location["driveHornComponentId"]]
+            case = by_id[location["motorCaseComponentId"]]
+            child_link = joint.find("./child")
+            parent_link = joint.find("./parent")
+            if (
+                child_link is None
+                or parent_link is None
+                or horn["specifications"]["urdfLinkName"] != child_link.get("link")
+                or case["specifications"]["urdfLinkName"] != parent_link.get("link")
+                or by_id[horn["parentId"]]["parentId"] != arm_id
+            ):
+                raise ValueError(f"Dual Scorpion follower circuit joint mapping differs for {location['urdfJoint']}")
 
 
 def _assign_inspection_offsets(nodes: list[dict[str, Any]]) -> None:
@@ -558,6 +596,8 @@ def prepare_pinned_source(
         if set(collision_parts) != {Path(path).stem.casefold() for path in source_files}:
             raise ValueError("Dual Scorpion URDF collision parts differ from the pinned catalog")
         link_positions = _link_world_positions(urdf)
+        if "followerCircuit" in catalog:
+            _verify_follower_circuit_sources(catalog["followerCircuit"], archive, prefix, urdf, catalog["nodes"])
 
         cache_dir.mkdir(parents=True, exist_ok=True)
         fixture_hashes: dict[str, str] = {}

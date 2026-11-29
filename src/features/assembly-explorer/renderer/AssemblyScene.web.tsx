@@ -38,6 +38,7 @@ import {
 import { AssemblyParameters } from './AssemblyParameters';
 import classes from './AssemblyScene.web.module.css';
 import { resolveRenderQuality } from './renderQuality';
+import { FollowerCircuitControls } from '../components/FollowerCircuitControls';
 import { resolveAmazingHandDisplayStyles } from '../model/amazingHandDisplayStyle';
 import { AMAZING_HAND_SOURCE_PRESENTATION } from '../model/amazingHandSourcePresentation';
 import {
@@ -54,6 +55,10 @@ import {
   resolveDualScorpionDisplayStyles,
   type CadDisplayStyle,
 } from '../model/dualScorpionDisplayStyle';
+import {
+  getDualScorpionFollowerCircuit,
+  getFollowerCircuitSelection,
+} from '../model/dualScorpionFollowerCircuit';
 import {
   type AssemblyBoundingBoxMeters,
   computeAssemblyBoundingBoxMeters,
@@ -949,7 +954,15 @@ export function AssemblyScene({
       ? shellNodeIds
       : undefined;
   const focusedId = state.viewMode.kind === 'part_focus' ? state.viewMode.componentId : null;
-  const activeCircuitId = focusedId ?? hoveredComponentId;
+  const followerCircuit = getDualScorpionFollowerCircuit(assembly.archetypeId);
+  const selectedFollowerCircuit =
+    followerCircuit === undefined
+      ? undefined
+      : getFollowerCircuitSelection(followerCircuit, state.selectedComponentId);
+  const activeCircuitId =
+    focusedId ??
+    (selectedFollowerCircuit === undefined ? null : state.selectedComponentId) ??
+    hoveredComponentId;
   const circuitHighlightIds = useMemo(() => {
     const ids = computeCircuitComponentIds(assembly, activeCircuitId);
     return ids.size === 0 ? EMPTY_CIRCUIT_IDS : ids;
@@ -1561,11 +1574,13 @@ export function AssemblyScene({
   const parameters = assembly.parameters;
   const hasParameters = parameters !== undefined && parameters.length > 0;
   const hasPartialInspection =
+    followerCircuit === undefined &&
     !state.dismissedWarnings.partial_inspection &&
     assembly.nodes.some(
       (node) => node.geometry?.kind === 'unavailable' || node.geometry?.kind === 'visual_only',
     );
-  const hasInspectionControls = unverified || hasParameters || hasPartialInspection;
+  const hasInspectionControls =
+    unverified || hasParameters || hasPartialInspection || followerCircuit !== undefined;
 
   useEffect(() => {
     runtimeRef.current?.requestRender();
@@ -1577,7 +1592,7 @@ export function AssemblyScene({
       observer.observe(child);
     }
     return () => observer.disconnect();
-  }, [unverified, hasParameters, hasPartialInspection]);
+  }, [followerCircuit, unverified, hasParameters, hasPartialInspection]);
 
   const hasExplanation = learningState.explanation.kind !== 'idle';
   const hasAnswer = learningState.answer.kind !== 'idle';
@@ -1729,160 +1744,188 @@ export function AssemblyScene({
     '--peel-stage': `${SHELL_PEEL_END_EXPLODE_FACTOR * 100}%`,
   };
 
-  return (
-    <section className={classes.explorerRoot} aria-label="3D Assembly Explorer">
-      {assembly.nodes.some(
-        (node) => node.geometry?.kind === 'unavailable' || node.geometry?.kind === 'visual_only',
-      ) ? (
-        <div role="status" className={classes.inspectionStatus}>
-          <p className={classes.inspectionHeadline}>
+  const sourceInspection =
+    followerCircuit !== undefined ||
+    assembly.nodes.some(
+      (node) => node.geometry?.kind === 'unavailable' || node.geometry?.kind === 'visual_only',
+    ) ? (
+      <div
+        role={followerCircuit === undefined ? 'status' : undefined}
+        className={classes.inspectionStatus}>
+        <p
+          role={followerCircuit === undefined ? undefined : 'status'}
+          className={classes.inspectionHeadline}>
+          {assembly.archetypeId === 'amazinghand_v1'
+            ? AMAZING_HAND_SOURCE_PRESENTATION.description
+            : assembly.archetypeId === 'dual_scorpion_v1'
+              ? 'Source CAD inspection · engineering unverified. Thirteen motor-case STEP files are unavailable because their source topology is invalid.'
+              : 'Partial CAD inspection · engineering unverified. Head shell is visual only; two thighs are surfaces.'}
+        </p>
+        <div className={classes.inspectionLinks}>
+          <a
+            className={classes.inspectionLink}
+            href={
+              assembly.archetypeId === 'amazinghand_v1'
+                ? AMAZING_HAND_SOURCE_PRESENTATION.assemblyGuideUrl
+                : assembly.nodes.find((node) => node.id === assembly.rootNodeId)?.provenance
+                    .sourceUrl
+            }>
             {assembly.archetypeId === 'amazinghand_v1'
-              ? AMAZING_HAND_SOURCE_PRESENTATION.description
+              ? AMAZING_HAND_SOURCE_PRESENTATION.attribution
               : assembly.archetypeId === 'dual_scorpion_v1'
-                ? 'Source CAD inspection · engineering unverified. Thirteen motor-case STEP files are unavailable because their source topology is invalid.'
-                : 'Partial CAD inspection · engineering unverified. Head shell is visual only; two thighs are surfaces.'}
-          </p>
-          <div className={classes.inspectionLinks}>
+                ? 'Momoi Open Source Organization · Apache-2.0 · Official source URDF'
+                : 'Poppy project and authors · CC-BY-SA-4.0 · Official source STEP'}
+          </a>
+          {assembly.archetypeId === 'amazinghand_v1' ? (
             <a
               className={classes.inspectionLink}
               href={
-                assembly.archetypeId === 'amazinghand_v1'
-                  ? AMAZING_HAND_SOURCE_PRESENTATION.assemblyGuideUrl
-                  : assembly.nodes.find((node) => node.id === assembly.rootNodeId)?.provenance
-                      .sourceUrl
+                assembly.nodes.find((node) => node.id === assembly.rootNodeId)?.provenance.sourceUrl
               }>
-              {assembly.archetypeId === 'amazinghand_v1'
-                ? AMAZING_HAND_SOURCE_PRESENTATION.attribution
-                : assembly.archetypeId === 'dual_scorpion_v1'
-                  ? 'Momoi Open Source Organization · Apache-2.0 · Official source URDF'
-                  : 'Poppy project and authors · CC-BY-SA-4.0 · Official source STEP'}
+              Pinned right-hand MJCF placements
             </a>
-            {assembly.archetypeId === 'amazinghand_v1' ? (
-              <a
-                className={classes.inspectionLink}
-                href={
-                  assembly.nodes.find((node) => node.id === assembly.rootNodeId)?.provenance
-                    .sourceUrl
-                }>
-                Pinned right-hand MJCF placements
+          ) : null}
+          {visualOnlyAssets.size > 0 ? (
+            <details className={classes.inspectionDetails}>
+              <summary className={classes.inspectionSummary}>
+                {`Visual-only source meshes · ${visualOnlyOccurrenceCount} occurrences · ${visualOnlyAssets.size} files`}
+              </summary>
+              <div className={classes.inspectionScrollList}>
+                {[...visualOnlyAssets.entries()].map(([sourceUrl, asset]) => (
+                  <p key={sourceUrl}>
+                    <a className={classes.inspectionLink} href={asset.sourceUrl}>
+                      Official {asset.name} STL · visual only · {asset.spdxLicense}
+                    </a>
+                  </p>
+                ))}
+              </div>
+            </details>
+          ) : null}
+        </div>
+        {followerCircuit === undefined ? null : (
+          <details className={classes.inspectionDetails}>
+            <summary className={classes.inspectionSummary}>Follower circuit</summary>
+            <FollowerCircuitControls
+              circuit={followerCircuit}
+              selectedComponentId={state.selectedComponentId}
+              onSelectComponent={(componentId) => {
+                exitPartFocus();
+                onSelectComponent(componentId);
+              }}
+            />
+            <div className={classes.inspectionLinks}>
+              <a className={classes.inspectionLink} href={followerCircuit.driver.url}>
+                Pinned follower driver
               </a>
-            ) : null}
-            {visualOnlyAssets.size > 0 ? (
-              <details className={classes.inspectionDetails}>
+              <a className={classes.inspectionLink} href={followerCircuit.buildGuide.url}>
+                Pinned build guide
+              </a>
+            </div>
+          </details>
+        )}
+        <details className={classes.inspectionDetails}>
+          <summary className={classes.inspectionSummary}>Inspection validation limits</summary>
+          {assembly.validation.sourceInterferenceReport ? (
+            <div className={classes.inspectionBody}>
+              <p>
+                {assembly.validation.sourceInterferenceReport.solidCount} solids examined ·{' '}
+                {assembly.validation.sourceInterferenceReport.candidatePairCount} candidate pairs ·{' '}
+                {assembly.validation.sourceInterferenceReport.intersectionCount} intersections ·{' '}
+                {assembly.validation.sourceInterferenceReport.unresolvedPairCount} unresolved ·{' '}
+                {assembly.validation.sourceInterferenceReport.excludedComponents.length} excluded
+              </p>
+              <p>
+                {
+                  assembly.validation.sourceInterferenceReport.pairs.filter(
+                    (pair) => pair.status === 'contact_or_below_threshold',
+                  ).length
+                }{' '}
+                pairs below the reporting threshold. Common-volume threshold{' '}
+                {assembly.validation.sourceInterferenceReport.volumeThresholdMm3} mm³; bounds
+                tolerance {assembly.validation.sourceInterferenceReport.aabbToleranceMm} mm. These
+                measurements do not establish intended fits or manufacturing readiness. Materials
+                and manufacturing tolerances remain unknown.
+              </p>
+              <details className={classes.inspectionNestedDetails}>
                 <summary className={classes.inspectionSummary}>
-                  {`Visual-only source meshes · ${visualOnlyOccurrenceCount} occurrences · ${visualOnlyAssets.size} files`}
+                  Measured and unresolved pairs
                 </summary>
+                <p>
+                  Excluded CAD:{' '}
+                  {assembly.validation.sourceInterferenceReport.excludedComponents
+                    .map((component) => component.componentId)
+                    .join(', ')}
+                </p>
                 <div className={classes.inspectionScrollList}>
-                  {[...visualOnlyAssets.entries()].map(([sourceUrl, asset]) => (
-                    <p key={sourceUrl}>
-                      <a className={classes.inspectionLink} href={asset.sourceUrl}>
-                        Official {asset.name} STL · visual only · {asset.spdxLicense}
-                      </a>
-                    </p>
-                  ))}
+                  {assembly.validation.sourceInterferenceReport.pairs
+                    .filter((pair) => pair.status !== 'contact_or_below_threshold')
+                    .map((pair) => (
+                      <p key={pair.componentIds.join(':')}>
+                        {pair.componentIds.join(' / ')} · {pair.status}
+                        {pair.volumeMm3 === null
+                          ? pair.error
+                          : ` · ${pair.volumeMm3.toFixed(4)} mm³`}
+                      </p>
+                    ))}
                 </div>
               </details>
+            </div>
+          ) : null}
+          <div className={classes.inspectionScrollList}>
+            {assembly.validation.engineeringReport ? (
+              <p>
+                Render bounds error{' '}
+                {assembly.validation.engineeringReport.renderDimensionComparison.maximumErrorMm.toFixed(
+                  4,
+                )}{' '}
+                mm against{' '}
+                {assembly.validation.engineeringReport.renderDimensionComparison.thresholdMm} mm.
+                This is a render comparison, not a manufacturing tolerance. Node mapping{' '}
+                {assembly.validation.engineeringReport.nodeMappingComplete
+                  ? 'complete'
+                  : 'incomplete'}
+                .
+              </p>
             ) : null}
+            {assembly.validation.failures.map((failure) => (
+              <p key={failure}>{failure}</p>
+            ))}
           </div>
-          <details className={classes.inspectionDetails}>
-            <summary className={classes.inspectionSummary}>Inspection validation limits</summary>
-            {assembly.validation.sourceInterferenceReport ? (
-              <div className={classes.inspectionBody}>
-                <p>
-                  {assembly.validation.sourceInterferenceReport.solidCount} solids examined ·{' '}
-                  {assembly.validation.sourceInterferenceReport.candidatePairCount} candidate pairs
-                  · {assembly.validation.sourceInterferenceReport.intersectionCount} intersections ·{' '}
-                  {assembly.validation.sourceInterferenceReport.unresolvedPairCount} unresolved ·{' '}
-                  {assembly.validation.sourceInterferenceReport.excludedComponents.length} excluded
-                </p>
-                <p>
-                  {
-                    assembly.validation.sourceInterferenceReport.pairs.filter(
-                      (pair) => pair.status === 'contact_or_below_threshold',
-                    ).length
-                  }{' '}
-                  pairs below the reporting threshold. Common-volume threshold{' '}
-                  {assembly.validation.sourceInterferenceReport.volumeThresholdMm3} mm³; bounds
-                  tolerance {assembly.validation.sourceInterferenceReport.aabbToleranceMm} mm. These
-                  measurements do not establish intended fits or manufacturing readiness. Materials
-                  and manufacturing tolerances remain unknown.
-                </p>
-                <details className={classes.inspectionNestedDetails}>
-                  <summary className={classes.inspectionSummary}>
-                    Measured and unresolved pairs
-                  </summary>
-                  <p>
-                    Excluded CAD:{' '}
-                    {assembly.validation.sourceInterferenceReport.excludedComponents
-                      .map((component) => component.componentId)
-                      .join(', ')}
-                  </p>
-                  <div className={classes.inspectionScrollList}>
-                    {assembly.validation.sourceInterferenceReport.pairs
-                      .filter((pair) => pair.status !== 'contact_or_below_threshold')
-                      .map((pair) => (
-                        <p key={pair.componentIds.join(':')}>
-                          {pair.componentIds.join(' / ')} · {pair.status}
-                          {pair.volumeMm3 === null
-                            ? pair.error
-                            : ` · ${pair.volumeMm3.toFixed(4)} mm³`}
-                        </p>
-                      ))}
-                  </div>
-                </details>
-              </div>
-            ) : null}
-            <div className={classes.inspectionScrollList}>
-              {assembly.validation.engineeringReport ? (
-                <p>
-                  Render bounds error{' '}
-                  {assembly.validation.engineeringReport.renderDimensionComparison.maximumErrorMm.toFixed(
-                    4,
-                  )}{' '}
-                  mm against{' '}
-                  {assembly.validation.engineeringReport.renderDimensionComparison.thresholdMm} mm.
-                  This is a render comparison, not a manufacturing tolerance. Node mapping{' '}
-                  {assembly.validation.engineeringReport.nodeMappingComplete
-                    ? 'complete'
-                    : 'incomplete'}
-                  .
-                </p>
-              ) : null}
-              {assembly.validation.failures.map((failure) => (
-                <p key={failure}>{failure}</p>
-              ))}
-            </div>
-          </details>
-          <details className={classes.inspectionDetails}>
-            <summary className={classes.inspectionSummary}>Source component hierarchy</summary>
-            <div className={classes.inspectionHierarchyList}>
-              {assembly.nodes.map((node) => (
-                <button
-                  key={node.id}
-                  type="button"
-                  className={classes.inspectionNodeButton}
-                  aria-label={`Select source component ${node.id}`}
-                  aria-pressed={state.selectedComponentId === node.id}
-                  onClick={() =>
-                    node.geometry?.kind === 'available' || node.geometry?.kind === 'visual_only'
-                      ? onFocusComponent(node.id)
-                      : onSelectComponent(node.id)
-                  }
-                  style={{ paddingInlineStart: 6 + node.depth * 8 }}>
-                  {node.name} ·{' '}
-                  {node.geometry?.kind === 'unavailable'
-                    ? 'geometry unavailable: source validation failed'
-                    : node.geometry?.kind === 'visual_only'
-                      ? 'official STL · visual only · CAD rejected'
-                      : node.geometry?.kind === 'available'
-                        ? node.geometry.role
-                        : 'assembly'}
-                </button>
-              ))}
-            </div>
-          </details>
-        </div>
-      ) : null}
+        </details>
+        <details className={classes.inspectionDetails}>
+          <summary className={classes.inspectionSummary}>Source component hierarchy</summary>
+          <div className={classes.inspectionHierarchyList}>
+            {assembly.nodes.map((node) => (
+              <button
+                key={node.id}
+                type="button"
+                className={classes.inspectionNodeButton}
+                aria-label={`Select source component ${node.id}`}
+                aria-pressed={state.selectedComponentId === node.id}
+                onClick={() =>
+                  node.geometry?.kind === 'available' || node.geometry?.kind === 'visual_only'
+                    ? onFocusComponent(node.id)
+                    : onSelectComponent(node.id)
+                }
+                style={{ paddingInlineStart: 6 + node.depth * 8 }}>
+                {node.name} ·{' '}
+                {node.geometry?.kind === 'unavailable'
+                  ? 'geometry unavailable: source validation failed'
+                  : node.geometry?.kind === 'visual_only'
+                    ? 'official STL · visual only · CAD rejected'
+                    : node.geometry?.kind === 'available'
+                      ? node.geometry.role
+                      : 'assembly'}
+              </button>
+            ))}
+          </div>
+        </details>
+      </div>
+    ) : null;
+
+  return (
+    <section className={classes.explorerRoot} aria-label="3D Assembly Explorer">
+      {followerCircuit === undefined ? sourceInspection : null}
       <div
         ref={mountRef}
         className={classes.canvasMount}
@@ -1934,6 +1977,7 @@ export function AssemblyScene({
 
       {hasInspectionControls ? (
         <div ref={inspectionControlsRef} className={classes.inspectionControls}>
+          {followerCircuit === undefined ? null : sourceInspection}
           {unverified ? (
             <div
               className={classes.unverifiedWarning}
