@@ -13,14 +13,23 @@ function openDatabase(): Promise<IDBDatabase> {
   });
 }
 
-export async function cacheBuildGuideBundle(bundle: LoadedAssemblyBundle): Promise<void> {
+function cacheKey(archetypeId: CatalogArchetypeId, configuration: string | undefined) {
+  return configuration === undefined ? archetypeId : `${archetypeId}:${configuration}`;
+}
+
+export async function cacheBuildGuideBundle(
+  bundle: LoadedAssemblyBundle,
+  configuration?: string,
+): Promise<void> {
   const database = await openDatabase();
   try {
     await new Promise<void>((resolve, reject) => {
       const transaction = database.transaction(STORE, 'readwrite');
       transaction.oncomplete = () => resolve();
       transaction.onabort = () => reject(transaction.error);
-      transaction.objectStore(STORE).put(bundle, bundle.assembly.archetypeId);
+      transaction
+        .objectStore(STORE)
+        .put(bundle, cacheKey(bundle.assembly.archetypeId, configuration));
     });
   } finally {
     database.close();
@@ -29,11 +38,15 @@ export async function cacheBuildGuideBundle(bundle: LoadedAssemblyBundle): Promi
 
 export async function readBuildGuideBundle(
   archetypeId: CatalogArchetypeId,
+  configuration?: string,
 ): Promise<LoadedAssemblyBundle> {
   const database = await openDatabase();
   try {
     const stored: unknown = await new Promise((resolve, reject) => {
-      const request = database.transaction(STORE).objectStore(STORE).get(archetypeId);
+      const request = database
+        .transaction(STORE)
+        .objectStore(STORE)
+        .get(cacheKey(archetypeId, configuration));
       request.onsuccess = () => resolve(request.result);
       request.onerror = () => reject(request.error);
     });

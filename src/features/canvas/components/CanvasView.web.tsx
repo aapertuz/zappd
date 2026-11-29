@@ -9,7 +9,7 @@ export function CanvasView({
   canSubmit,
   surfaceContent,
   onBackToCatalog,
-  onOpenBuildGuide,
+  guideEntry,
   notice,
   onDismissNotice,
   onDraftChange,
@@ -27,9 +27,9 @@ export function CanvasView({
           Assemblies
         </button>
       )}
-      {onOpenBuildGuide !== undefined ? (
-        <button type="button" className={classes.buildGuide} onClick={onOpenBuildGuide}>
-          Build
+      {guideEntry !== undefined ? (
+        <button type="button" className={classes.buildGuide} onClick={guideEntry.onOpen}>
+          {guideEntry.label}
           <span aria-hidden="true">↗</span>
         </button>
       ) : null}

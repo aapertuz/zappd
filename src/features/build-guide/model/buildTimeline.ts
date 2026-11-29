@@ -1,4 +1,9 @@
-import type { BuildGuide, BuildGuideTrack, ComponentId } from '@/shared/domain';
+import {
+  AERO_X4_BUILD_GUIDE_ID,
+  type BuildGuide,
+  type BuildGuideTrack,
+  type ComponentId,
+} from '@/shared/domain';
 
 import type { BuildPlacementBatch, BuildSceneFrame } from '../renderer/types';
 
@@ -10,7 +15,7 @@ const READ_MS = 750;
 const TILT_MS = 700;
 const RETURN_MS = 800;
 const PICKUP_MS = RING_MS + WRITING_MS + READ_MS + TILT_MS;
-const GROUPED_FAMILY_IDS = new Set([
+const AERO_GROUPED_FAMILY_IDS = new Set([
   'motor-arms',
   'frame-standoffs',
   'brushless-motors',
@@ -83,7 +88,9 @@ function groupPlacements(
 export function createBuildTimeline(guide: BuildGuide): BuildTimeline {
   const families = new Map<ComponentId, InventoryFamily>();
   for (const family of guide.inventory) {
-    if (!GROUPED_FAMILY_IDS.has(family.id)) continue;
+    const aeroFamily =
+      guide.archetypeId === AERO_X4_BUILD_GUIDE_ID && AERO_GROUPED_FAMILY_IDS.has(family.id);
+    if (!family.animateTogether && !aeroFamily) continue;
     for (const id of family.componentIds) families.set(id, family);
   }
   const builtIds = new Set<ComponentId>();
@@ -112,7 +119,8 @@ export function createBuildTimeline(guide: BuildGuide): BuildTimeline {
     steps.set(step.slug, {
       builtIds: previous,
       highlightedIds: new Set(
-        windows.flatMap(({ batch }) => batch.tracks.map(({ componentId }) => componentId)),
+        step.focusComponentIds ??
+          windows.flatMap(({ batch }) => batch.tracks.map(({ componentId }) => componentId)),
       ),
       windows,
       substepStartsMs,
@@ -141,6 +149,7 @@ export function initialBuildPlayback(
   reducedMotion: boolean,
 ): BuildPlayback {
   if (step === undefined) return { kind: 'parts' };
+  if (step.endMs === 0) return { kind: 'complete' };
   return { kind: reducedMotion ? 'paused' : 'playing', elapsedMs: 0 };
 }
 
@@ -149,7 +158,7 @@ export function reduceBuildPlayback(
   playback: BuildPlayback,
   action: PlaybackAction,
 ): BuildPlayback {
-  if (step === undefined || playback.kind === 'parts') return playback;
+  if (step === undefined || step.endMs === 0 || playback.kind === 'parts') return playback;
   const elapsedMs = playback.kind === 'complete' ? step.endMs : playback.elapsedMs;
   switch (action.type) {
     case 'tick': {
@@ -198,7 +207,27 @@ export function sampleBuildTimeline(
   }
   const elapsedMs = playback.kind === 'complete' ? step.endMs : playback.elapsedMs;
   const window = step.windows.findLast(({ startMs }) => startMs <= elapsedMs) ?? step.windows[0];
-  if (!window) throw new Error('A guide step requires a placement');
+  if (!window) {
+    const hasInstalledParts = step.builtIds.size > 0;
+    return {
+      frame: {
+        stage: hasInstalledParts ? 'assembly' : 'inventory',
+        cameraBlend: hasInstalledParts ? 1 : 0,
+        cameraTravel: hasInstalledParts ? 1 : 0,
+        undersideView: false,
+        installedIds: step.builtIds,
+        highlightedIds: step.highlightedIds,
+        dimmedIds:
+          showLayers || step.highlightedIds.size === 0
+            ? EMPTY_IDS
+            : new Set([...step.builtIds].filter((id) => !step.highlightedIds.has(id))),
+        placement: null,
+        cue: null,
+      },
+      activeSubstep: 0,
+      progress: 1,
+    };
+  }
   const cueTime = elapsedMs - window.cueMs;
   const tilt = smooth(unitInterval((cueTime - PICKUP_MS + TILT_MS) / TILT_MS));
   const returning =

@@ -35,6 +35,7 @@ const partGroup = z.strictObject({
   componentIds: z.tuple([componentId], componentId),
   quantity: z.int().positive(),
   quantityProvenance: provenance,
+  animateTogether: z.literal(true).optional(),
 });
 
 export const buildGuideTrackSchema = z.strictObject({
@@ -78,7 +79,8 @@ const buildStep = z.strictObject({
   tools: z.array(guideText),
   consumables: z.array(guideText),
   safetyNotes: z.array(guideText),
-  substeps: z.tuple([substep], substep),
+  focusComponentIds: z.array(componentId).optional(),
+  substeps: z.array(substep),
 });
 
 export const buildGuideSchema = z.strictObject({
@@ -171,6 +173,14 @@ export function parseBuildGuide(raw: unknown, assembly: SourceAssembly): BuildGu
   }
   if (new Set(guide.steps.map(({ slug }) => slug)).size !== guide.steps.length) {
     throw new Error('Build guide step slugs must be unique');
+  }
+  const physicalIds = new Set(expectedIds);
+  if (
+    guide.steps.some(({ focusComponentIds }) =>
+      focusComponentIds?.some((id) => !physicalIds.has(id)),
+    )
+  ) {
+    throw new Error('Build guide focuses on a component without geometry');
   }
   const { placements, widthMeters, depthMeters } = guide.workbench;
   if (

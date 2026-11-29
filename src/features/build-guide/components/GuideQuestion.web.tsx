@@ -54,9 +54,9 @@ export function GuideQuestion({ assembly, step, order }: GuideQuestionProps) {
               ...step.tools.map(({ text }) => text),
               ...step.safetyNotes.map(({ text }) => text),
             ].join(' '),
-            componentIds: step.substeps.flatMap(({ tracks }) =>
-              tracks.map(({ componentId }) => componentId),
-            ),
+            componentIds:
+              step.focusComponentIds ??
+              step.substeps.flatMap(({ tracks }) => tracks.map(({ componentId }) => componentId)),
             relationshipIds: step.relationshipIds,
           };
     try {

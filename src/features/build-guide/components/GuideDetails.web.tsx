@@ -1,4 +1,9 @@
-import type { BuildGuide, ComponentId, VerifiedProjectAssembly } from '@/shared/domain';
+import {
+  AERO_X4_BUILD_GUIDE_ID,
+  type BuildGuide,
+  type ComponentId,
+  type VerifiedProjectAssembly,
+} from '@/shared/domain';
 
 import classes from './GuideWorkspace.module.css';
 import { formatBuildGroupLabel } from '../renderer/buildCueLettering';
@@ -185,6 +190,7 @@ export function GuideDetails({
   highlightedIds,
   activeSubstep,
   activeBatch,
+  reference,
   checked,
   canCheckParts,
   onCheck,
@@ -198,6 +204,7 @@ export function GuideDetails({
   readonly highlightedIds: ReadonlySet<ComponentId>;
   readonly activeSubstep: number;
   readonly activeBatch: BuildPlacementBatch | undefined;
+  readonly reference: boolean;
   readonly checked: ReadonlySet<string>;
   readonly canCheckParts: boolean;
   readonly onCheck: (id: string, checked: boolean) => void;
@@ -205,6 +212,7 @@ export function GuideDetails({
   readonly onSubstep: (index: number) => void;
 }) {
   const activeTrack = activeBatch?.kind === 'single' ? activeBatch.tracks[0] : undefined;
+  const aeroGuide = guide.archetypeId === AERO_X4_BUILD_GUIDE_ID;
   const activeName = assembly.nodes.find((node) => node.id === activeTrack?.componentId)?.name;
   const groupReviewReasons = new Set(
     activeBatch?.kind === 'group'
@@ -218,62 +226,90 @@ export function GuideDetails({
       <p className={classes.meta}>
         Step {order} of {guide.steps.length + 1}
       </p>
-      <h1>{step === undefined ? 'Gather the parts' : <GuideCopy value={step.title} />}</h1>
+      <h1>
+        {step === undefined ? (
+          reference ? (
+            'Explore the parts'
+          ) : (
+            'Gather the parts'
+          )
+        ) : (
+          <GuideCopy value={step.title} />
+        )}
+      </h1>
       <p className={classes.description}>
         {step === undefined ? (
-          'Check off the parts as you find them. Hover or focus a row to locate the matching group on the workbench.'
+          reference ? (
+            'Check off the parts you’ve explored. Hover or focus a row to locate the matching group on the workbench.'
+          ) : (
+            'Check off the parts as you find them. Hover or focus a row to locate the matching group on the workbench.'
+          )
         ) : (
           <GuideCopy value={step.why} />
         )}
       </p>
 
-      <section className={classes.detailsSection}>
-        <div className={classes.sectionHeading}>
-          <h2>{step === undefined ? 'Bill of materials' : 'You’ll need'}</h2>
-          {step === undefined ? (
-            <span>
-              {checked.size}/{guide.inventory.length} checked
-            </span>
-          ) : null}
-        </div>
-        <PartRows
-          groups={guide.inventory}
-          required={step === undefined ? undefined : highlightedIds}
-          checked={checked}
-          canCheckParts={canCheckParts}
-          onCheck={onCheck}
-          onHover={onHover}
-        />
-      </section>
+      {step === undefined || highlightedIds.size > 0 ? (
+        <section className={classes.detailsSection}>
+          <div className={classes.sectionHeading}>
+            <h2>
+              {step === undefined
+                ? reference
+                  ? 'Modeled parts'
+                  : 'Bill of materials'
+                : aeroGuide
+                  ? 'You’ll need'
+                  : 'Parts in this step'}
+            </h2>
+            {step === undefined ? (
+              <span>
+                {checked.size}/{guide.inventory.length} checked
+              </span>
+            ) : null}
+          </div>
+          <PartRows
+            groups={guide.inventory}
+            required={step === undefined ? undefined : highlightedIds}
+            checked={checked}
+            canCheckParts={canCheckParts}
+            onCheck={onCheck}
+            onHover={onHover}
+          />
+        </section>
+      ) : null}
       {step !== undefined ? (
         <>
-          <ResourceList title="Tools" entries={step.tools} />
+          {reference ? null : <ResourceList title="Tools" entries={step.tools} />}
           {step.consumables.length > 0 ? (
             <ResourceList title="Consumables" entries={step.consumables} />
           ) : null}
-          <section className={classes.detailsSection}>
-            <div className={classes.sectionHeading}>
-              <h2>Do this</h2>
-              <span>
-                {activeSubstep + 1}/{step.substeps.length}
-              </span>
-            </div>
-            <ol className={classes.substeps}>
-              {step.substeps.map(({ instruction }, index) => (
-                <li key={instruction.text}>
-                  <button
-                    type="button"
-                    aria-current={index === activeSubstep ? 'step' : undefined}
-                    onClick={() => onSubstep(index)}>
-                    <span aria-hidden="true">{index + 1}</span>
-                    <span>{instruction.text}</span>
-                  </button>
-                  <GuideSource value={instruction} />
-                </li>
-              ))}
-            </ol>
-          </section>
-          {step.slug === 'wiring' ? <GuideConnections step={step} assembly={assembly} /> : null}
+          {step.substeps.length > 0 ? (
+            <section className={classes.detailsSection}>
+              <div className={classes.sectionHeading}>
+                <h2>{reference ? 'Locate parts' : aeroGuide ? 'Do this' : 'Placement sequence'}</h2>
+                <span>
+                  {activeSubstep + 1}/{step.substeps.length}
+                </span>
+              </div>
+              <ol className={classes.substeps}>
+                {step.substeps.map(({ instruction, tracks }, index) => (
+                  <li key={tracks[0].componentId}>
+                    <button
+                      type="button"
+                      aria-current={index === activeSubstep ? 'step' : undefined}
+                      onClick={() => onSubstep(index)}>
+                      <span aria-hidden="true">{index + 1}</span>
+                      <span>{instruction.text}</span>
+                    </button>
+                    <GuideSource value={instruction} />
+                  </li>
+                ))}
+              </ol>
+            </section>
+          ) : null}
+          {!aeroGuide || step.slug === 'wiring' ? (
+            <GuideConnections step={step} assembly={assembly} />
+          ) : null}
           {step.safetyNotes.length > 0 ? (
             <aside className={classes.warning}>
               <h2>Safety</h2>
@@ -288,8 +324,10 @@ export function GuideDetails({
             <aside className={classes.warning}>
               <h2>{formatBuildGroupLabel(activeBatch)}</h2>
               <p>
-                The group motion is illustrative. The guide’s CAD checks cover individual
-                approaches.
+                {aeroGuide ||
+                activeBatch.tracks.some(({ clearance }) => clearance.kind === 'cad_checked')
+                  ? 'The group motion is illustrative. The guide’s CAD checks cover individual approaches.'
+                  : 'Group placement preview.'}
               </p>
               {[...groupReviewReasons].map((reason) => (
                 <p key={reason}>{reason}</p>
