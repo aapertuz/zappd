@@ -430,7 +430,7 @@ export async function publishAssemblyToFirebaseCloud({
             assembly,
             step: artifacts.step,
             rawPipelineResult,
-            useGenkit: process.env.ZAPPD_BUILD_GUIDE_GENKIT === '1',
+            useGenkit: true,
           }),
       });
       if (guide.action === 'created') firestoreDocsWritten += 1;
