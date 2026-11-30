@@ -177,6 +177,26 @@ export function matchesVerifiedCatalogExport(
     if (!matchesCatalogPlacements(archetype.nodes, workerResult.nodes)) {
       return false;
     }
+    if (archetype.followerCircuit !== undefined) {
+      const catalogNodesById = new Map(archetype.nodes.map((node) => [node.id, node]));
+      if (
+        workerResult.validation.electricalValid !== false ||
+        !isDeepStrictEqual(workerResult.relationships, archetype.relationships) ||
+        workerResult.nodes.some((node) => {
+          const expected = catalogNodesById.get(node.id);
+          if (expected === undefined) return true;
+          return (
+            node.provenance.origin !== expected.origin ||
+            node.provenance.sourceUrl !== expected.sourceUrl ||
+            !isDeepStrictEqual(node.ports, expected.ports) ||
+            (expected.expectedStepSha256 !== undefined &&
+              node.provenance.stepSha256 !== expected.expectedStepSha256)
+          );
+        })
+      ) {
+        return false;
+      }
+    }
   } else {
     if (
       !isVerifiedStatus(workerResult.verificationStatus) ||

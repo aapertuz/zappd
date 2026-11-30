@@ -2246,5 +2246,76 @@
         }
       }
     ]
+  },
+  {
+    "cotsId": "kicad_dual_scorpion_follower_controller",
+    "name": "Proposed Dual Scorpion follower controller",
+    "includeSoldermask": false,
+    "widthMm": 44,
+    "lengthMm": 34,
+    "rotationXDegrees": 90,
+    "category": "servo_controller",
+    "tags": ["dual-scorpion", "ttl-serial", "reference-layout"],
+    "mountingInterfaces": [
+      {
+        "interfaceId": "mount_board",
+        "label": "Proposed four-hole PCB mount",
+        "kind": "m2_5_standoff",
+        "holeDiameterMm": 2.5,
+        "boltPitchMm": [37, 27],
+        "localPositionMeters": [0, 0, 0],
+        "normalDirection": [0, 0, 1]
+      }
+    ],
+    "footprints": [
+      {
+        "reference": "J1",
+        "xMm": 8,
+        "yMm": 13.8,
+        "model": "usb_c",
+        "port": {
+          "portId": "port_host",
+          "label": "Host USB data",
+          "connectorType": "USB-C",
+          "busKind": "usb_data",
+          "role": "bidirectional",
+          "modelAnchorMm": [0, -3.675, 1.65],
+          "modelExitDirection": [0, -1, 0]
+        }
+      },
+      {
+        "reference": "J2",
+        "xMm": -5,
+        "yMm": 5,
+        "model": "barrel",
+        "port": {
+          "portId": "port_servo_power",
+          "label": "Proposed external servo power input",
+          "connectorType": "DC barrel jack",
+          "busKind": "dc_power",
+          "role": "sink",
+          "modelAnchorMm": [-13.8, 0, 6.4],
+          "modelExitDirection": [-1, 0, 0]
+        }
+      },
+      {
+        "reference": "J3",
+        "xMm": -9,
+        "yMm": -8.5,
+        "model": "jst_ph",
+        "port": {
+          "portId": "port_servo_bus",
+          "label": "Proposed TTL servo bus",
+          "connectorType": "JST-PH 3-pin",
+          "busKind": "ttl_serial",
+          "role": "source",
+          "modelAnchorMm": [2, 0, 6],
+          "modelExitDirection": [0, 0, 1],
+          "wireColorsHex": ["#dc3939", "#222428", "#f4c452"]
+        }
+      },
+      { "reference": "U1", "xMm": 10, "yMm": 1, "model": "soic" },
+      { "reference": "C1", "xMm": 1, "yMm": -13, "model": "capacitor" }
+    ]
   }
 ]

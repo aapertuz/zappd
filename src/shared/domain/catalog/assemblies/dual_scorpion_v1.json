@@ -3,7 +3,7 @@
   "archetypeId": "dual_scorpion_v1",
   "title": "Dual Scorpion source CAD inspection",
   "commercialName": "Dual Scorpion",
-  "summary": "Pinned Dual Scorpion follower STEP parts organized by URDF link. Geometry is imported from source CAD; engineering validation and assembly instructions are not established.",
+  "summary": "Pinned Dual Scorpion follower STEP parts organized by URDF link, with a proposed electronics layout. Engineering validation and assembly instructions are not established.",
   "keywords": [
     "dual scorpion",
     "dual_scorpion",
@@ -13,6 +13,159 @@
     "scorpion"
   ],
   "rootNodeId": "dual_scorpion_assembly",
+  "followerCircuit": {
+    "driver": {
+      "url": "https://raw.githubusercontent.com/momoiorg-repository/dual_scorpion/cc5b46ca9611ea5568b017bc5bff9f01945d25a3/src/lerobot/robots/dual_scorpion_follower/dual_scorpion_follower.py",
+      "sha256": "89907426672f261186d5b13ac9fbf5d614a95c12a5bdbb58043abbe3e5ae8a73"
+    },
+    "buildGuide": {
+      "url": "https://raw.githubusercontent.com/momoiorg-repository/dual_scorpion/cc5b46ca9611ea5568b017bc5bff9f01945d25a3/README.md",
+      "sha256": "6d593a756959a7774d1a8a823e930e65c569dd211703a15c8fdde8d940f7e519"
+    },
+    "servoModel": "STS3215",
+    "nominalServoVoltageV": 7.4,
+    "controllerArmIds": {
+      "left": "dual_scorpion_left_arm",
+      "right": "dual_scorpion_right_arm"
+    },
+    "servos": [
+      {
+        "busId": 1,
+        "driverName": "joint0",
+        "left": {
+          "urdfJoint": "joint0_L",
+          "driveHornComponentId": "dual_scorpion_part_joint0_horn_drive_l",
+          "motorCaseComponentId": "dual_scorpion_part_joint0_motor_case_l",
+          "incomingCableComponentId": "dual_scorpion_left_bus_to_servo_1"
+        },
+        "right": {
+          "urdfJoint": "joint0_R",
+          "driveHornComponentId": "dual_scorpion_part_joint0_horn_drive_r",
+          "motorCaseComponentId": "dual_scorpion_part_joint0_motor_case_r",
+          "incomingCableComponentId": "dual_scorpion_right_bus_to_servo_1"
+        }
+      },
+      {
+        "busId": 2,
+        "driverName": "joint1",
+        "left": {
+          "urdfJoint": "joint1_L",
+          "driveHornComponentId": "dual_scorpion_part_joint1_horn_drive_l",
+          "motorCaseComponentId": "dual_scorpion_part_joint1_motor_case_l",
+          "incomingCableComponentId": "dual_scorpion_left_bus_to_servo_2"
+        },
+        "right": {
+          "urdfJoint": "joint1_R",
+          "driveHornComponentId": "dual_scorpion_part_joint1_horn_drive_r",
+          "motorCaseComponentId": "dual_scorpion_part_joint1_motor_case_r",
+          "incomingCableComponentId": "dual_scorpion_right_bus_to_servo_2"
+        }
+      },
+      {
+        "busId": 3,
+        "driverName": "joint2",
+        "left": {
+          "urdfJoint": "joint2_L",
+          "driveHornComponentId": "dual_scorpion_part_joint2_horn_drive_l",
+          "motorCaseComponentId": "dual_scorpion_part_joint2_motor_case_l",
+          "incomingCableComponentId": "dual_scorpion_left_bus_to_servo_3"
+        },
+        "right": {
+          "urdfJoint": "joint2_R",
+          "driveHornComponentId": "dual_scorpion_part_joint2_horn_drive_r",
+          "motorCaseComponentId": "dual_scorpion_part_joint2_motor_case_r",
+          "incomingCableComponentId": "dual_scorpion_right_bus_to_servo_3"
+        }
+      },
+      {
+        "busId": 4,
+        "driverName": "joint3",
+        "left": {
+          "urdfJoint": "joint3_L",
+          "driveHornComponentId": "dual_scorpion_part_joint3_horn_drive_l",
+          "motorCaseComponentId": "dual_scorpion_part_joint3_motor_case_l",
+          "incomingCableComponentId": "dual_scorpion_left_bus_to_servo_4"
+        },
+        "right": {
+          "urdfJoint": "joint3_R",
+          "driveHornComponentId": "dual_scorpion_part_joint3_horn_drive_r",
+          "motorCaseComponentId": "dual_scorpion_part_joint3_motor_case_r",
+          "incomingCableComponentId": "dual_scorpion_right_bus_to_servo_4"
+        }
+      },
+      {
+        "busId": 5,
+        "driverName": "joint4",
+        "left": {
+          "urdfJoint": "joint4_L",
+          "driveHornComponentId": "dual_scorpion_part_joint4_horn_drive_l",
+          "motorCaseComponentId": "dual_scorpion_part_joint4_motor_case_l",
+          "incomingCableComponentId": "dual_scorpion_left_bus_to_servo_5"
+        },
+        "right": {
+          "urdfJoint": "joint4_R",
+          "driveHornComponentId": "dual_scorpion_part_joint4_horn_drive_r",
+          "motorCaseComponentId": "dual_scorpion_part_joint4_motor_case_r",
+          "incomingCableComponentId": "dual_scorpion_right_bus_to_servo_5"
+        }
+      },
+      {
+        "busId": 6,
+        "driverName": "joint5",
+        "left": {
+          "urdfJoint": "joint5_L",
+          "driveHornComponentId": "dual_scorpion_part_joint5_horn_drive_l",
+          "motorCaseComponentId": "dual_scorpion_part_joint5_motor_case_l",
+          "incomingCableComponentId": "dual_scorpion_left_bus_to_servo_6"
+        },
+        "right": {
+          "urdfJoint": "joint5_R",
+          "driveHornComponentId": "dual_scorpion_part_joint5_horn_drive_r",
+          "motorCaseComponentId": "dual_scorpion_part_joint5_motor_case_r",
+          "incomingCableComponentId": "dual_scorpion_right_bus_to_servo_6"
+        }
+      },
+      {
+        "busId": 7,
+        "driverName": "joint6",
+        "left": {
+          "urdfJoint": "joint6_L",
+          "driveHornComponentId": "dual_scorpion_part_joint6_horn_drive_l",
+          "motorCaseComponentId": "dual_scorpion_part_joint6_motor_case_l",
+          "incomingCableComponentId": "dual_scorpion_left_bus_to_servo_7"
+        },
+        "right": {
+          "urdfJoint": "joint6_R",
+          "driveHornComponentId": "dual_scorpion_part_joint6_horn_drive_r",
+          "motorCaseComponentId": "dual_scorpion_part_joint6_motor_case_r",
+          "incomingCableComponentId": "dual_scorpion_right_bus_to_servo_7"
+        }
+      },
+      {
+        "busId": 8,
+        "driverName": "gripper",
+        "left": {
+          "urdfJoint": "joint7_L",
+          "driveHornComponentId": "dual_scorpion_part_joint7_horn_drive_l",
+          "motorCaseComponentId": "dual_scorpion_part_joint7_motor_case_l",
+          "incomingCableComponentId": "dual_scorpion_left_bus_to_servo_8"
+        },
+        "right": {
+          "urdfJoint": "joint7_R",
+          "driveHornComponentId": "dual_scorpion_part_joint7_horn_drive_r",
+          "motorCaseComponentId": "dual_scorpion_part_joint7_motor_case_r",
+          "incomingCableComponentId": "dual_scorpion_right_bus_to_servo_8"
+        }
+      }
+    ],
+    "proposedLayout": {
+      "controllerComponentIds": {
+        "left": "dual_scorpion_left_follower_controller",
+        "right": "dual_scorpion_right_follower_controller"
+      },
+      "controllerReferenceUrl": "https://docs.waveshare.com/Bus_Servo_Adapter_A"
+    }
+  },
   "nodes": [
     {
       "id": "dual_scorpion_assembly",
@@ -897,8 +1050,32 @@
         "engineeringValidation": "Not established by source import",
         "brepFaces": 907,
         "geometryStatus": "available",
-        "geometryDetail": "solid"
-      }
+        "geometryDetail": "solid",
+        "servoBusAddress": 1,
+        "servoPortPlacement": "Proposed connector positions at the exterior of the motor mount"
+      },
+      "ports": [
+        {
+          "portId": "port_servo_bus_in",
+          "label": "Proposed incoming servo bus",
+          "connectorType": "Proposed 3-pin TTL servo connection",
+          "busKind": "ttl_serial",
+          "role": "bidirectional",
+          "nominalVoltageV": 7.4,
+          "localPositionMeters": [0.0, 0.006, 0.032],
+          "exitDirection": [0, 0, 1]
+        },
+        {
+          "portId": "port_servo_bus_out",
+          "label": "Proposed outgoing servo bus",
+          "connectorType": "Proposed 3-pin TTL servo connection",
+          "busKind": "ttl_serial",
+          "role": "bidirectional",
+          "nominalVoltageV": 7.4,
+          "localPositionMeters": [0.0, -0.006, 0.032],
+          "exitDirection": [0, 0, 1]
+        }
+      ]
     },
     {
       "id": "dual_scorpion_part_joint0_motor_case_r",
@@ -931,8 +1108,32 @@
         "engineeringValidation": "Not established by source import",
         "brepFaces": 907,
         "geometryStatus": "unavailable",
-        "geometryDetail": "Source STEP BRep topology validation failed"
-      }
+        "geometryDetail": "Source STEP BRep topology validation failed",
+        "servoBusAddress": 1,
+        "servoPortPlacement": "Proposed connector positions at the exterior of the motor mount"
+      },
+      "ports": [
+        {
+          "portId": "port_servo_bus_in",
+          "label": "Proposed incoming servo bus",
+          "connectorType": "Proposed 3-pin TTL servo connection",
+          "busKind": "ttl_serial",
+          "role": "bidirectional",
+          "nominalVoltageV": 7.4,
+          "localPositionMeters": [0.0, 0.006, 0.032],
+          "exitDirection": [0, 0, 1]
+        },
+        {
+          "portId": "port_servo_bus_out",
+          "label": "Proposed outgoing servo bus",
+          "connectorType": "Proposed 3-pin TTL servo connection",
+          "busKind": "ttl_serial",
+          "role": "bidirectional",
+          "nominalVoltageV": 7.4,
+          "localPositionMeters": [0.0, -0.006, 0.032],
+          "exitDirection": [0, 0, 1]
+        }
+      ]
     },
     {
       "id": "dual_scorpion_part_joint0_motor_mount_l",
@@ -1169,8 +1370,32 @@
         "engineeringValidation": "Not established by source import",
         "brepFaces": 907,
         "geometryStatus": "unavailable",
-        "geometryDetail": "Source STEP BRep topology validation failed"
-      }
+        "geometryDetail": "Source STEP BRep topology validation failed",
+        "servoBusAddress": 2,
+        "servoPortPlacement": "Proposed connector positions at the exterior of the motor mount"
+      },
+      "ports": [
+        {
+          "portId": "port_servo_bus_in",
+          "label": "Proposed incoming servo bus",
+          "connectorType": "Proposed 3-pin TTL servo connection",
+          "busKind": "ttl_serial",
+          "role": "bidirectional",
+          "nominalVoltageV": 7.4,
+          "localPositionMeters": [0.0, 0.006, 0.0215],
+          "exitDirection": [0, 0, 1]
+        },
+        {
+          "portId": "port_servo_bus_out",
+          "label": "Proposed outgoing servo bus",
+          "connectorType": "Proposed 3-pin TTL servo connection",
+          "busKind": "ttl_serial",
+          "role": "bidirectional",
+          "nominalVoltageV": 7.4,
+          "localPositionMeters": [0.0, -0.006, 0.0215],
+          "exitDirection": [0, 0, 1]
+        }
+      ]
     },
     {
       "id": "dual_scorpion_part_joint1_motor_case_r",
@@ -1203,8 +1428,32 @@
         "engineeringValidation": "Not established by source import",
         "brepFaces": 907,
         "geometryStatus": "unavailable",
-        "geometryDetail": "Source STEP BRep topology validation failed"
-      }
+        "geometryDetail": "Source STEP BRep topology validation failed",
+        "servoBusAddress": 2,
+        "servoPortPlacement": "Proposed connector positions at the exterior of the motor mount"
+      },
+      "ports": [
+        {
+          "portId": "port_servo_bus_in",
+          "label": "Proposed incoming servo bus",
+          "connectorType": "Proposed 3-pin TTL servo connection",
+          "busKind": "ttl_serial",
+          "role": "bidirectional",
+          "nominalVoltageV": 7.4,
+          "localPositionMeters": [0.0, 0.006, 0.0215],
+          "exitDirection": [0, 0, 1]
+        },
+        {
+          "portId": "port_servo_bus_out",
+          "label": "Proposed outgoing servo bus",
+          "connectorType": "Proposed 3-pin TTL servo connection",
+          "busKind": "ttl_serial",
+          "role": "bidirectional",
+          "nominalVoltageV": 7.4,
+          "localPositionMeters": [0.0, -0.006, 0.0215],
+          "exitDirection": [0, 0, 1]
+        }
+      ]
     },
     {
       "id": "dual_scorpion_part_joint2_holder_l",
@@ -1441,8 +1690,32 @@
         "engineeringValidation": "Not established by source import",
         "brepFaces": 907,
         "geometryStatus": "unavailable",
-        "geometryDetail": "Source STEP BRep topology validation failed"
-      }
+        "geometryDetail": "Source STEP BRep topology validation failed",
+        "servoBusAddress": 3,
+        "servoPortPlacement": "Proposed connector positions at the exterior of the motor mount"
+      },
+      "ports": [
+        {
+          "portId": "port_servo_bus_in",
+          "label": "Proposed incoming servo bus",
+          "connectorType": "Proposed 3-pin TTL servo connection",
+          "busKind": "ttl_serial",
+          "role": "bidirectional",
+          "nominalVoltageV": 7.4,
+          "localPositionMeters": [0.0, 0.006, 0.024],
+          "exitDirection": [0, 0, 1]
+        },
+        {
+          "portId": "port_servo_bus_out",
+          "label": "Proposed outgoing servo bus",
+          "connectorType": "Proposed 3-pin TTL servo connection",
+          "busKind": "ttl_serial",
+          "role": "bidirectional",
+          "nominalVoltageV": 7.4,
+          "localPositionMeters": [0.0, -0.006, 0.024],
+          "exitDirection": [0, 0, 1]
+        }
+      ]
     },
     {
       "id": "dual_scorpion_part_joint2_motor_case_r",
@@ -1475,8 +1748,32 @@
         "engineeringValidation": "Not established by source import",
         "brepFaces": 907,
         "geometryStatus": "unavailable",
-        "geometryDetail": "Source STEP BRep topology validation failed"
-      }
+        "geometryDetail": "Source STEP BRep topology validation failed",
+        "servoBusAddress": 3,
+        "servoPortPlacement": "Proposed connector positions at the exterior of the motor mount"
+      },
+      "ports": [
+        {
+          "portId": "port_servo_bus_in",
+          "label": "Proposed incoming servo bus",
+          "connectorType": "Proposed 3-pin TTL servo connection",
+          "busKind": "ttl_serial",
+          "role": "bidirectional",
+          "nominalVoltageV": 7.4,
+          "localPositionMeters": [0.0, 0.006, 0.024],
+          "exitDirection": [0, 0, 1]
+        },
+        {
+          "portId": "port_servo_bus_out",
+          "label": "Proposed outgoing servo bus",
+          "connectorType": "Proposed 3-pin TTL servo connection",
+          "busKind": "ttl_serial",
+          "role": "bidirectional",
+          "nominalVoltageV": 7.4,
+          "localPositionMeters": [0.0, -0.006, 0.024],
+          "exitDirection": [0, 0, 1]
+        }
+      ]
     },
     {
       "id": "dual_scorpion_part_joint2_new_l",
@@ -1781,8 +2078,32 @@
         "engineeringValidation": "Not established by source import",
         "brepFaces": 907,
         "geometryStatus": "available",
-        "geometryDetail": "solid"
-      }
+        "geometryDetail": "solid",
+        "servoBusAddress": 4,
+        "servoPortPlacement": "Proposed connector positions at the exterior of the motor mount"
+      },
+      "ports": [
+        {
+          "portId": "port_servo_bus_in",
+          "label": "Proposed incoming servo bus",
+          "connectorType": "Proposed 3-pin TTL servo connection",
+          "busKind": "ttl_serial",
+          "role": "bidirectional",
+          "nominalVoltageV": 7.4,
+          "localPositionMeters": [0.0, 0.006, 0.0225],
+          "exitDirection": [0, 0, 1]
+        },
+        {
+          "portId": "port_servo_bus_out",
+          "label": "Proposed outgoing servo bus",
+          "connectorType": "Proposed 3-pin TTL servo connection",
+          "busKind": "ttl_serial",
+          "role": "bidirectional",
+          "nominalVoltageV": 7.4,
+          "localPositionMeters": [0.0, -0.006, 0.0225],
+          "exitDirection": [0, 0, 1]
+        }
+      ]
     },
     {
       "id": "dual_scorpion_part_joint3_motor_case_r",
@@ -1815,8 +2136,32 @@
         "engineeringValidation": "Not established by source import",
         "brepFaces": 907,
         "geometryStatus": "unavailable",
-        "geometryDetail": "Source STEP BRep topology validation failed"
-      }
+        "geometryDetail": "Source STEP BRep topology validation failed",
+        "servoBusAddress": 4,
+        "servoPortPlacement": "Proposed connector positions at the exterior of the motor mount"
+      },
+      "ports": [
+        {
+          "portId": "port_servo_bus_in",
+          "label": "Proposed incoming servo bus",
+          "connectorType": "Proposed 3-pin TTL servo connection",
+          "busKind": "ttl_serial",
+          "role": "bidirectional",
+          "nominalVoltageV": 7.4,
+          "localPositionMeters": [0.0, 0.006, 0.0225],
+          "exitDirection": [0, 0, 1]
+        },
+        {
+          "portId": "port_servo_bus_out",
+          "label": "Proposed outgoing servo bus",
+          "connectorType": "Proposed 3-pin TTL servo connection",
+          "busKind": "ttl_serial",
+          "role": "bidirectional",
+          "nominalVoltageV": 7.4,
+          "localPositionMeters": [0.0, -0.006, 0.0225],
+          "exitDirection": [0, 0, 1]
+        }
+      ]
     },
     {
       "id": "dual_scorpion_part_joint3_under_arm_l",
@@ -2053,8 +2398,32 @@
         "engineeringValidation": "Not established by source import",
         "brepFaces": 907,
         "geometryStatus": "unavailable",
-        "geometryDetail": "Source STEP BRep topology validation failed"
-      }
+        "geometryDetail": "Source STEP BRep topology validation failed",
+        "servoBusAddress": 5,
+        "servoPortPlacement": "Proposed connector positions at the exterior of the motor mount"
+      },
+      "ports": [
+        {
+          "portId": "port_servo_bus_in",
+          "label": "Proposed incoming servo bus",
+          "connectorType": "Proposed 3-pin TTL servo connection",
+          "busKind": "ttl_serial",
+          "role": "bidirectional",
+          "nominalVoltageV": 7.4,
+          "localPositionMeters": [0.0, 0.027, 0.006],
+          "exitDirection": [0, 1, 0]
+        },
+        {
+          "portId": "port_servo_bus_out",
+          "label": "Proposed outgoing servo bus",
+          "connectorType": "Proposed 3-pin TTL servo connection",
+          "busKind": "ttl_serial",
+          "role": "bidirectional",
+          "nominalVoltageV": 7.4,
+          "localPositionMeters": [0.0, 0.027, -0.006],
+          "exitDirection": [0, 1, 0]
+        }
+      ]
     },
     {
       "id": "dual_scorpion_part_joint4_motor_case_r",
@@ -2087,8 +2456,32 @@
         "engineeringValidation": "Not established by source import",
         "brepFaces": 907,
         "geometryStatus": "unavailable",
-        "geometryDetail": "Source STEP BRep topology validation failed"
-      }
+        "geometryDetail": "Source STEP BRep topology validation failed",
+        "servoBusAddress": 5,
+        "servoPortPlacement": "Proposed connector positions at the exterior of the motor mount"
+      },
+      "ports": [
+        {
+          "portId": "port_servo_bus_in",
+          "label": "Proposed incoming servo bus",
+          "connectorType": "Proposed 3-pin TTL servo connection",
+          "busKind": "ttl_serial",
+          "role": "bidirectional",
+          "nominalVoltageV": 7.4,
+          "localPositionMeters": [0.0, 0.027, 0.006],
+          "exitDirection": [0, 1, 0]
+        },
+        {
+          "portId": "port_servo_bus_out",
+          "label": "Proposed outgoing servo bus",
+          "connectorType": "Proposed 3-pin TTL servo connection",
+          "busKind": "ttl_serial",
+          "role": "bidirectional",
+          "nominalVoltageV": 7.4,
+          "localPositionMeters": [0.0, 0.027, -0.006],
+          "exitDirection": [0, 1, 0]
+        }
+      ]
     },
     {
       "id": "dual_scorpion_part_joint5_holder_l",
@@ -2325,8 +2718,32 @@
         "engineeringValidation": "Not established by source import",
         "brepFaces": 907,
         "geometryStatus": "unavailable",
-        "geometryDetail": "Source STEP BRep topology validation failed"
-      }
+        "geometryDetail": "Source STEP BRep topology validation failed",
+        "servoBusAddress": 6,
+        "servoPortPlacement": "Proposed connector positions at the exterior of the motor mount"
+      },
+      "ports": [
+        {
+          "portId": "port_servo_bus_in",
+          "label": "Proposed incoming servo bus",
+          "connectorType": "Proposed 3-pin TTL servo connection",
+          "busKind": "ttl_serial",
+          "role": "bidirectional",
+          "nominalVoltageV": 7.4,
+          "localPositionMeters": [0.0, 0.029, 0.006],
+          "exitDirection": [0, 1, 0]
+        },
+        {
+          "portId": "port_servo_bus_out",
+          "label": "Proposed outgoing servo bus",
+          "connectorType": "Proposed 3-pin TTL servo connection",
+          "busKind": "ttl_serial",
+          "role": "bidirectional",
+          "nominalVoltageV": 7.4,
+          "localPositionMeters": [0.0, 0.029, -0.006],
+          "exitDirection": [0, 1, 0]
+        }
+      ]
     },
     {
       "id": "dual_scorpion_part_joint5_motor_case_r",
@@ -2359,8 +2776,32 @@
         "engineeringValidation": "Not established by source import",
         "brepFaces": 907,
         "geometryStatus": "unavailable",
-        "geometryDetail": "Source STEP BRep topology validation failed"
-      }
+        "geometryDetail": "Source STEP BRep topology validation failed",
+        "servoBusAddress": 6,
+        "servoPortPlacement": "Proposed connector positions at the exterior of the motor mount"
+      },
+      "ports": [
+        {
+          "portId": "port_servo_bus_in",
+          "label": "Proposed incoming servo bus",
+          "connectorType": "Proposed 3-pin TTL servo connection",
+          "busKind": "ttl_serial",
+          "role": "bidirectional",
+          "nominalVoltageV": 7.4,
+          "localPositionMeters": [0.0, 0.029, 0.006],
+          "exitDirection": [0, 1, 0]
+        },
+        {
+          "portId": "port_servo_bus_out",
+          "label": "Proposed outgoing servo bus",
+          "connectorType": "Proposed 3-pin TTL servo connection",
+          "busKind": "ttl_serial",
+          "role": "bidirectional",
+          "nominalVoltageV": 7.4,
+          "localPositionMeters": [0.0, 0.029, -0.006],
+          "exitDirection": [0, 1, 0]
+        }
+      ]
     },
     {
       "id": "dual_scorpion_part_joint5_new_l",
@@ -2597,8 +3038,32 @@
         "engineeringValidation": "Not established by source import",
         "brepFaces": 907,
         "geometryStatus": "unavailable",
-        "geometryDetail": "Source STEP BRep topology validation failed"
-      }
+        "geometryDetail": "Source STEP BRep topology validation failed",
+        "servoBusAddress": 7,
+        "servoPortPlacement": "Proposed connector positions at the exterior of the motor mount"
+      },
+      "ports": [
+        {
+          "portId": "port_servo_bus_in",
+          "label": "Proposed incoming servo bus",
+          "connectorType": "Proposed 3-pin TTL servo connection",
+          "busKind": "ttl_serial",
+          "role": "bidirectional",
+          "nominalVoltageV": 7.4,
+          "localPositionMeters": [0.0, 0.024, 0.006],
+          "exitDirection": [0, 1, 0]
+        },
+        {
+          "portId": "port_servo_bus_out",
+          "label": "Proposed outgoing servo bus",
+          "connectorType": "Proposed 3-pin TTL servo connection",
+          "busKind": "ttl_serial",
+          "role": "bidirectional",
+          "nominalVoltageV": 7.4,
+          "localPositionMeters": [0.0, 0.024, -0.006],
+          "exitDirection": [0, 1, 0]
+        }
+      ]
     },
     {
       "id": "dual_scorpion_part_joint6_motor_case_r",
@@ -2631,8 +3096,32 @@
         "engineeringValidation": "Not established by source import",
         "brepFaces": 907,
         "geometryStatus": "unavailable",
-        "geometryDetail": "Source STEP BRep topology validation failed"
-      }
+        "geometryDetail": "Source STEP BRep topology validation failed",
+        "servoBusAddress": 7,
+        "servoPortPlacement": "Proposed connector positions at the exterior of the motor mount"
+      },
+      "ports": [
+        {
+          "portId": "port_servo_bus_in",
+          "label": "Proposed incoming servo bus",
+          "connectorType": "Proposed 3-pin TTL servo connection",
+          "busKind": "ttl_serial",
+          "role": "bidirectional",
+          "nominalVoltageV": 7.4,
+          "localPositionMeters": [0.0, 0.024, 0.006],
+          "exitDirection": [0, 1, 0]
+        },
+        {
+          "portId": "port_servo_bus_out",
+          "label": "Proposed outgoing servo bus",
+          "connectorType": "Proposed 3-pin TTL servo connection",
+          "busKind": "ttl_serial",
+          "role": "bidirectional",
+          "nominalVoltageV": 7.4,
+          "localPositionMeters": [0.0, 0.024, -0.006],
+          "exitDirection": [0, 1, 0]
+        }
+      ]
     },
     {
       "id": "dual_scorpion_part_joint7_l",
@@ -2869,8 +3358,22 @@
         "engineeringValidation": "Not established by source import",
         "brepFaces": 907,
         "geometryStatus": "available",
-        "geometryDetail": "solid"
-      }
+        "geometryDetail": "solid",
+        "servoBusAddress": 8,
+        "servoPortPlacement": "Proposed connector positions at the exterior of the motor mount"
+      },
+      "ports": [
+        {
+          "portId": "port_servo_bus_in",
+          "label": "Proposed incoming servo bus",
+          "connectorType": "Proposed 3-pin TTL servo connection",
+          "busKind": "ttl_serial",
+          "role": "bidirectional",
+          "nominalVoltageV": 7.4,
+          "localPositionMeters": [0.0, 0.035, 0.006],
+          "exitDirection": [0, 1, 0]
+        }
+      ]
     },
     {
       "id": "dual_scorpion_part_joint7_motor_case_r",
@@ -2903,8 +3406,22 @@
         "engineeringValidation": "Not established by source import",
         "brepFaces": 907,
         "geometryStatus": "unavailable",
-        "geometryDetail": "Source STEP BRep topology validation failed"
-      }
+        "geometryDetail": "Source STEP BRep topology validation failed",
+        "servoBusAddress": 8,
+        "servoPortPlacement": "Proposed connector positions at the exterior of the motor mount"
+      },
+      "ports": [
+        {
+          "portId": "port_servo_bus_in",
+          "label": "Proposed incoming servo bus",
+          "connectorType": "Proposed 3-pin TTL servo connection",
+          "busKind": "ttl_serial",
+          "role": "bidirectional",
+          "nominalVoltageV": 7.4,
+          "localPositionMeters": [0.0, 0.035, 0.006],
+          "exitDirection": [0, 1, 0]
+        }
+      ]
     },
     {
       "id": "dual_scorpion_part_joint8_ee_l",
@@ -2973,8 +3490,869 @@
         "geometryStatus": "available",
         "geometryDetail": "solid"
       }
+    },
+    {
+      "id": "dual_scorpion_left_follower_controller",
+      "name": "Proposed left follower controller",
+      "parentId": "dual_scorpion_left_arm",
+      "level": "component",
+      "depth": 2,
+      "explodeDirection": [0, 0, 1],
+      "explodeDistanceMeters": 0.04,
+      "geometry": { "kind": "available", "role": "solid" },
+      "category": "electronics",
+      "origin": "kicad_pcb_step",
+      "sourceUrl": "kicad://zappd/kicad_dual_scorpion_follower_controller",
+      "sourceName": "Zappd kicad_dual_scorpion_follower_controller.kicad_pcb with KiCad kicad-packages3D models",
+      "spdxLicense": "CC-BY-SA-4.0",
+      "stepFixtureName": "kicad_dual_scorpion_follower_controller.step",
+      "expectedStepSha256": "111f40524d8bb9175f5418974e720b73a955f546645a25105e77639d382ccea2",
+      "colorHex": "#247052",
+      "materialHint": "fr4_pcb",
+      "dimensionsMm": [44.0, 34.475, 14.6],
+      "restPositionMeters": [-0.152, 0.433, 0.0368],
+      "ports": [
+        {
+          "portId": "port_host",
+          "label": "Host USB data",
+          "connectorType": "USB-C",
+          "busKind": "usb_data",
+          "role": "bidirectional",
+          "localPositionMeters": [0.008, -0.0172375, -0.00175],
+          "exitDirection": [0.0, -1.0, 0.0]
+        },
+        {
+          "portId": "port_servo_power",
+          "label": "Proposed external servo power input",
+          "connectorType": "DC barrel jack",
+          "busKind": "dc_power",
+          "role": "sink",
+          "localPositionMeters": [-0.0188, -0.0047625, 0.003],
+          "exitDirection": [-1.0, 0.0, -0.0]
+        },
+        {
+          "portId": "port_servo_bus",
+          "label": "Proposed TTL servo bus",
+          "connectorType": "JST-PH 3-pin",
+          "busKind": "ttl_serial",
+          "role": "source",
+          "wireColorsHex": ["#dc3939", "#222428", "#f4c452"],
+          "localPositionMeters": [-0.007, 0.0087375, 0.0026],
+          "exitDirection": [0.0, 0.0, 1.0]
+        }
+      ],
+      "mountingInterfaces": [
+        {
+          "interfaceId": "mount_board",
+          "label": "Proposed four-hole PCB mount",
+          "kind": "m2_5_standoff",
+          "holeDiameterMm": 2.5,
+          "boltPitchMm": [37, 27],
+          "localPositionMeters": [0, 0, 0],
+          "normalDirection": [0, 0, 1]
+        }
+      ],
+      "specifications": {
+        "pcbWidthMm": 44,
+        "pcbLengthMm": 34,
+        "pcbThicknessMm": 1.6,
+        "brepFaces": 1878,
+        "xcafColors": 10,
+        "referenceLayout": true,
+        "electricalLayout": "Proposed Zappd reference placement",
+        "servoRailTargetV": 7.4,
+        "controllerRating": "Unverified",
+        "pcbFunction": "Mechanical layout only. Netlist and power distribution are unspecified."
+      }
+    },
+    {
+      "id": "dual_scorpion_left_bus_to_servo_1",
+      "name": "Proposed left bus cable to ID 1",
+      "parentId": "dual_scorpion_left_arm",
+      "level": "component",
+      "depth": 2,
+      "explodeDirection": [-1, 0, 0],
+      "explodeDistanceMeters": 0.04,
+      "geometry": { "kind": "available", "role": "solid" },
+      "category": "wiring",
+      "origin": "procedural_harness",
+      "sourceUrl": "harness://zappd/dual_scorpion_v1/rel_dual_scorpion_left_bus_to_servo_1",
+      "sourceName": "Zappd proposed Dual Scorpion follower routing",
+      "spdxLicense": "Apache-2.0",
+      "stepFixtureName": "dual_scorpion_left_bus_to_servo_1.step",
+      "colorHex": "#f4c452",
+      "materialHint": "silicone_wire",
+      "specifications": {
+        "relationshipId": "rel_dual_scorpion_left_bus_to_servo_1",
+        "electricalLayout": "Proposed unverified cable route",
+        "toServoAddress": 1,
+        "conductorCount": 3
+      },
+      "expectedStepSha256": "402908b4c377414b82279b5e32b331894a62d84619b55f7415509ac5f5b51ae7",
+      "restPositionMeters": [-0.1709228230733654, 0.41542535462891655, 0.04553624014281554],
+      "dimensionsMm": [28.6162345820249, 54.11448702059823, 26.782497409712242]
+    },
+    {
+      "id": "dual_scorpion_left_bus_to_servo_2",
+      "name": "Proposed left bus cable to ID 2",
+      "parentId": "dual_scorpion_left_arm",
+      "level": "component",
+      "depth": 2,
+      "explodeDirection": [-1, 0, 0],
+      "explodeDistanceMeters": 0.04,
+      "geometry": { "kind": "available", "role": "solid" },
+      "category": "wiring",
+      "origin": "procedural_harness",
+      "sourceUrl": "harness://zappd/dual_scorpion_v1/rel_dual_scorpion_left_bus_to_servo_2",
+      "sourceName": "Zappd proposed Dual Scorpion follower routing",
+      "spdxLicense": "Apache-2.0",
+      "stepFixtureName": "dual_scorpion_left_bus_to_servo_2.step",
+      "colorHex": "#f4c452",
+      "materialHint": "silicone_wire",
+      "specifications": {
+        "relationshipId": "rel_dual_scorpion_left_bus_to_servo_2",
+        "electricalLayout": "Proposed unverified cable route",
+        "toServoAddress": 2,
+        "conductorCount": 3
+      },
+      "expectedStepSha256": "2ccbc4d328ec9978d5b8cd36c4247ea35b5bcda8fa3318363a6560188f2e2e7a",
+      "restPositionMeters": [-0.17683044051531407, 0.35591862667453394, 0.03118976111386011],
+      "dimensionsMm": [17.720111061411643, 43.98865061439079, 17.640575208162872]
+    },
+    {
+      "id": "dual_scorpion_left_bus_to_servo_3",
+      "name": "Proposed left bus cable to ID 3",
+      "parentId": "dual_scorpion_left_arm",
+      "level": "component",
+      "depth": 2,
+      "explodeDirection": [-1, 0, 0],
+      "explodeDistanceMeters": 0.04,
+      "geometry": { "kind": "available", "role": "solid" },
+      "category": "wiring",
+      "origin": "procedural_harness",
+      "sourceUrl": "harness://zappd/dual_scorpion_v1/rel_dual_scorpion_left_bus_to_servo_3",
+      "sourceName": "Zappd proposed Dual Scorpion follower routing",
+      "spdxLicense": "Apache-2.0",
+      "stepFixtureName": "dual_scorpion_left_bus_to_servo_3.step",
+      "colorHex": "#f4c452",
+      "materialHint": "silicone_wire",
+      "specifications": {
+        "relationshipId": "rel_dual_scorpion_left_bus_to_servo_3",
+        "electricalLayout": "Proposed unverified cable route",
+        "toServoAddress": 3,
+        "conductorCount": 3
+      },
+      "expectedStepSha256": "25e3a83efce1c2d42b0dc00e5bb052cec5b92881898aa20b464524a74bb495c9",
+      "restPositionMeters": [-0.17605837734737645, 0.29596985701400047, 0.029708125508126806],
+      "dimensionsMm": [16.55907331690929, 55.60789557852644, 14.955917821720792]
+    },
+    {
+      "id": "dual_scorpion_left_bus_to_servo_4",
+      "name": "Proposed left bus cable to ID 4",
+      "parentId": "dual_scorpion_left_arm",
+      "level": "component",
+      "depth": 2,
+      "explodeDirection": [-1, 0, 0],
+      "explodeDistanceMeters": 0.04,
+      "geometry": { "kind": "available", "role": "solid" },
+      "category": "wiring",
+      "origin": "procedural_harness",
+      "sourceUrl": "harness://zappd/dual_scorpion_v1/rel_dual_scorpion_left_bus_to_servo_4",
+      "sourceName": "Zappd proposed Dual Scorpion follower routing",
+      "spdxLicense": "Apache-2.0",
+      "stepFixtureName": "dual_scorpion_left_bus_to_servo_4.step",
+      "colorHex": "#f4c452",
+      "materialHint": "silicone_wire",
+      "specifications": {
+        "relationshipId": "rel_dual_scorpion_left_bus_to_servo_4",
+        "electricalLayout": "Proposed unverified cable route",
+        "toServoAddress": 4,
+        "conductorCount": 3
+      },
+      "expectedStepSha256": "f96d840e7f09902ffaa8c849fbe7e868321d7f84df18361c52b04325ffa70a54",
+      "restPositionMeters": [-0.1849742698408491, 0.19590252693404267, 0.035004319082679106],
+      "dimensionsMm": [10.707129280743203, 122.72614849841716, 13.479197904273803]
+    },
+    {
+      "id": "dual_scorpion_left_bus_to_servo_5",
+      "name": "Proposed left bus cable to ID 5",
+      "parentId": "dual_scorpion_left_arm",
+      "level": "component",
+      "depth": 2,
+      "explodeDirection": [-1, 0, 0],
+      "explodeDistanceMeters": 0.04,
+      "geometry": { "kind": "available", "role": "solid" },
+      "category": "wiring",
+      "origin": "procedural_harness",
+      "sourceUrl": "harness://zappd/dual_scorpion_v1/rel_dual_scorpion_left_bus_to_servo_5",
+      "sourceName": "Zappd proposed Dual Scorpion follower routing",
+      "spdxLicense": "Apache-2.0",
+      "stepFixtureName": "dual_scorpion_left_bus_to_servo_5.step",
+      "colorHex": "#f4c452",
+      "materialHint": "silicone_wire",
+      "specifications": {
+        "relationshipId": "rel_dual_scorpion_left_bus_to_servo_5",
+        "electricalLayout": "Proposed unverified cable route",
+        "toServoAddress": 5,
+        "conductorCount": 3
+      },
+      "expectedStepSha256": "85dd9dea38f85bab1a3a9a829017f64709d50bb88af12fb4c2489677dfd61cbc",
+      "restPositionMeters": [-0.19857179000435266, 0.14165225189437658, 0.007819120364215539],
+      "dimensionsMm": [55.65513507994831, 38.786209302064734, 71.11851821900154]
+    },
+    {
+      "id": "dual_scorpion_left_bus_to_servo_6",
+      "name": "Proposed left bus cable to ID 6",
+      "parentId": "dual_scorpion_left_arm",
+      "level": "component",
+      "depth": 2,
+      "explodeDirection": [-1, 0, 0],
+      "explodeDistanceMeters": 0.04,
+      "geometry": { "kind": "available", "role": "solid" },
+      "category": "wiring",
+      "origin": "procedural_harness",
+      "sourceUrl": "harness://zappd/dual_scorpion_v1/rel_dual_scorpion_left_bus_to_servo_6",
+      "sourceName": "Zappd proposed Dual Scorpion follower routing",
+      "spdxLicense": "Apache-2.0",
+      "stepFixtureName": "dual_scorpion_left_bus_to_servo_6.step",
+      "colorHex": "#f4c452",
+      "materialHint": "silicone_wire",
+      "specifications": {
+        "relationshipId": "rel_dual_scorpion_left_bus_to_servo_6",
+        "electricalLayout": "Proposed unverified cable route",
+        "toServoAddress": 6,
+        "conductorCount": 3
+      },
+      "expectedStepSha256": "4cf6dd48befd6b4065db5672f448a5be4e077c2147faeb746a75f3dd1224d32d",
+      "restPositionMeters": [-0.17752650642927123, 0.1468764677257917, -0.06615445116485937],
+      "dimensionsMm": [16.611919010287295, 9.88545460427622, 56.942846422171435]
+    },
+    {
+      "id": "dual_scorpion_left_bus_to_servo_7",
+      "name": "Proposed left bus cable to ID 7",
+      "parentId": "dual_scorpion_left_arm",
+      "level": "component",
+      "depth": 2,
+      "explodeDirection": [-1, 0, 0],
+      "explodeDistanceMeters": 0.04,
+      "geometry": { "kind": "available", "role": "solid" },
+      "category": "wiring",
+      "origin": "procedural_harness",
+      "sourceUrl": "harness://zappd/dual_scorpion_v1/rel_dual_scorpion_left_bus_to_servo_7",
+      "sourceName": "Zappd proposed Dual Scorpion follower routing",
+      "spdxLicense": "Apache-2.0",
+      "stepFixtureName": "dual_scorpion_left_bus_to_servo_7.step",
+      "colorHex": "#f4c452",
+      "materialHint": "silicone_wire",
+      "specifications": {
+        "relationshipId": "rel_dual_scorpion_left_bus_to_servo_7",
+        "electricalLayout": "Proposed unverified cable route",
+        "toServoAddress": 7,
+        "conductorCount": 3
+      },
+      "expectedStepSha256": "dbd3636bee3dbdf5a026bbd6145cb54e80ad8056bce982686053e2fdaf8f5a38",
+      "restPositionMeters": [-0.1891961386657274, 0.14373296428865934, -0.12699002752405217],
+      "dimensionsMm": [16.11736492011093, 13.847862655491838, 43.46023823290268]
+    },
+    {
+      "id": "dual_scorpion_left_bus_to_servo_8",
+      "name": "Proposed left bus cable to ID 8",
+      "parentId": "dual_scorpion_left_arm",
+      "level": "component",
+      "depth": 2,
+      "explodeDirection": [-1, 0, 0],
+      "explodeDistanceMeters": 0.04,
+      "geometry": { "kind": "available", "role": "solid" },
+      "category": "wiring",
+      "origin": "procedural_harness",
+      "sourceUrl": "harness://zappd/dual_scorpion_v1/rel_dual_scorpion_left_bus_to_servo_8",
+      "sourceName": "Zappd proposed Dual Scorpion follower routing",
+      "spdxLicense": "Apache-2.0",
+      "stepFixtureName": "dual_scorpion_left_bus_to_servo_8.step",
+      "colorHex": "#f4c452",
+      "materialHint": "silicone_wire",
+      "specifications": {
+        "relationshipId": "rel_dual_scorpion_left_bus_to_servo_8",
+        "electricalLayout": "Proposed unverified cable route",
+        "toServoAddress": 8,
+        "conductorCount": 3
+      },
+      "expectedStepSha256": "b7340e7d2105d554a48923a9c92da5e2aa21252cafefa52c8ca3744f5b80c69a",
+      "restPositionMeters": [-0.1913685932336753, 0.145589688379451, -0.17538326053236666],
+      "dimensionsMm": [10.992559033411453, 16.782243055209022, 32.23343342349699]
+    },
+    {
+      "id": "dual_scorpion_right_follower_controller",
+      "name": "Proposed right follower controller",
+      "parentId": "dual_scorpion_right_arm",
+      "level": "component",
+      "depth": 2,
+      "explodeDirection": [0, 0, 1],
+      "explodeDistanceMeters": 0.04,
+      "geometry": { "kind": "available", "role": "solid" },
+      "category": "electronics",
+      "origin": "kicad_pcb_step",
+      "sourceUrl": "kicad://zappd/kicad_dual_scorpion_follower_controller",
+      "sourceName": "Zappd kicad_dual_scorpion_follower_controller.kicad_pcb with KiCad kicad-packages3D models",
+      "spdxLicense": "CC-BY-SA-4.0",
+      "stepFixtureName": "kicad_dual_scorpion_follower_controller.step",
+      "expectedStepSha256": "111f40524d8bb9175f5418974e720b73a955f546645a25105e77639d382ccea2",
+      "colorHex": "#247052",
+      "materialHint": "fr4_pcb",
+      "dimensionsMm": [44.0, 34.475, 14.6],
+      "restPositionMeters": [0.152, 0.433, 0.0368],
+      "ports": [
+        {
+          "portId": "port_host",
+          "label": "Host USB data",
+          "connectorType": "USB-C",
+          "busKind": "usb_data",
+          "role": "bidirectional",
+          "localPositionMeters": [0.008, -0.0172375, -0.00175],
+          "exitDirection": [0.0, -1.0, 0.0]
+        },
+        {
+          "portId": "port_servo_power",
+          "label": "Proposed external servo power input",
+          "connectorType": "DC barrel jack",
+          "busKind": "dc_power",
+          "role": "sink",
+          "localPositionMeters": [-0.0188, -0.0047625, 0.003],
+          "exitDirection": [-1.0, 0.0, -0.0]
+        },
+        {
+          "portId": "port_servo_bus",
+          "label": "Proposed TTL servo bus",
+          "connectorType": "JST-PH 3-pin",
+          "busKind": "ttl_serial",
+          "role": "source",
+          "wireColorsHex": ["#dc3939", "#222428", "#f4c452"],
+          "localPositionMeters": [-0.007, 0.0087375, 0.0026],
+          "exitDirection": [0.0, 0.0, 1.0]
+        }
+      ],
+      "mountingInterfaces": [
+        {
+          "interfaceId": "mount_board",
+          "label": "Proposed four-hole PCB mount",
+          "kind": "m2_5_standoff",
+          "holeDiameterMm": 2.5,
+          "boltPitchMm": [37, 27],
+          "localPositionMeters": [0, 0, 0],
+          "normalDirection": [0, 0, 1]
+        }
+      ],
+      "specifications": {
+        "pcbWidthMm": 44,
+        "pcbLengthMm": 34,
+        "pcbThicknessMm": 1.6,
+        "brepFaces": 1878,
+        "xcafColors": 10,
+        "referenceLayout": true,
+        "electricalLayout": "Proposed Zappd reference placement",
+        "servoRailTargetV": 7.4,
+        "controllerRating": "Unverified",
+        "pcbFunction": "Mechanical layout only. Netlist and power distribution are unspecified."
+      }
+    },
+    {
+      "id": "dual_scorpion_right_bus_to_servo_1",
+      "name": "Proposed right bus cable to ID 1",
+      "parentId": "dual_scorpion_right_arm",
+      "level": "component",
+      "depth": 2,
+      "explodeDirection": [1, 0, 0],
+      "explodeDistanceMeters": 0.04,
+      "geometry": { "kind": "available", "role": "solid" },
+      "category": "wiring",
+      "origin": "procedural_harness",
+      "sourceUrl": "harness://zappd/dual_scorpion_v1/rel_dual_scorpion_right_bus_to_servo_1",
+      "sourceName": "Zappd proposed Dual Scorpion follower routing",
+      "spdxLicense": "Apache-2.0",
+      "stepFixtureName": "dual_scorpion_right_bus_to_servo_1.step",
+      "colorHex": "#f4c452",
+      "materialHint": "silicone_wire",
+      "specifications": {
+        "relationshipId": "rel_dual_scorpion_right_bus_to_servo_1",
+        "electricalLayout": "Proposed unverified cable route",
+        "toServoAddress": 1,
+        "conductorCount": 3
+      },
+      "expectedStepSha256": "98ac087f909b42465329c0c28cdfaf03ed7e2bb76577051cf9c19b60f390762f",
+      "restPositionMeters": [0.16351894869245748, 0.4153476319999885, 0.045700733412319304],
+      "dimensionsMm": [41.80848582020906, 54.26993227845452, 28.078668102432264]
+    },
+    {
+      "id": "dual_scorpion_right_bus_to_servo_2",
+      "name": "Proposed right bus cable to ID 2",
+      "parentId": "dual_scorpion_right_arm",
+      "level": "component",
+      "depth": 2,
+      "explodeDirection": [1, 0, 0],
+      "explodeDistanceMeters": 0.04,
+      "geometry": { "kind": "available", "role": "solid" },
+      "category": "wiring",
+      "origin": "procedural_harness",
+      "sourceUrl": "harness://zappd/dual_scorpion_v1/rel_dual_scorpion_right_bus_to_servo_2",
+      "sourceName": "Zappd proposed Dual Scorpion follower routing",
+      "spdxLicense": "Apache-2.0",
+      "stepFixtureName": "dual_scorpion_right_bus_to_servo_2.step",
+      "colorHex": "#f4c452",
+      "materialHint": "silicone_wire",
+      "specifications": {
+        "relationshipId": "rel_dual_scorpion_right_bus_to_servo_2",
+        "electricalLayout": "Proposed unverified cable route",
+        "toServoAddress": 2,
+        "conductorCount": 3
+      },
+      "expectedStepSha256": "cbb48699afc1d60c57b7d78c67647c30578336295835052bf87a991276b02f2c",
+      "restPositionMeters": [0.17683058110675012, 0.35591881113225793, 0.031189779191220852],
+      "dimensionsMm": [17.720321991373595, 43.989126489917, 17.640684521707904]
+    },
+    {
+      "id": "dual_scorpion_right_bus_to_servo_3",
+      "name": "Proposed right bus cable to ID 3",
+      "parentId": "dual_scorpion_right_arm",
+      "level": "component",
+      "depth": 2,
+      "explodeDirection": [1, 0, 0],
+      "explodeDistanceMeters": 0.04,
+      "geometry": { "kind": "available", "role": "solid" },
+      "category": "wiring",
+      "origin": "procedural_harness",
+      "sourceUrl": "harness://zappd/dual_scorpion_v1/rel_dual_scorpion_right_bus_to_servo_3",
+      "sourceName": "Zappd proposed Dual Scorpion follower routing",
+      "spdxLicense": "Apache-2.0",
+      "stepFixtureName": "dual_scorpion_right_bus_to_servo_3.step",
+      "colorHex": "#f4c452",
+      "materialHint": "silicone_wire",
+      "specifications": {
+        "relationshipId": "rel_dual_scorpion_right_bus_to_servo_3",
+        "electricalLayout": "Proposed unverified cable route",
+        "toServoAddress": 3,
+        "conductorCount": 3
+      },
+      "expectedStepSha256": "a1ffcd5be00af8e2b022ba902bbe2a1b9d3b092050adb1531cdd6fc8266403f5",
+      "restPositionMeters": [0.17605837734737645, 0.29596985701400036, 0.029708125508126813],
+      "dimensionsMm": [16.559073316909263, 55.607895578526495, 14.955917821720814]
+    },
+    {
+      "id": "dual_scorpion_right_bus_to_servo_4",
+      "name": "Proposed right bus cable to ID 4",
+      "parentId": "dual_scorpion_right_arm",
+      "level": "component",
+      "depth": 2,
+      "explodeDirection": [1, 0, 0],
+      "explodeDistanceMeters": 0.04,
+      "geometry": { "kind": "available", "role": "solid" },
+      "category": "wiring",
+      "origin": "procedural_harness",
+      "sourceUrl": "harness://zappd/dual_scorpion_v1/rel_dual_scorpion_right_bus_to_servo_4",
+      "sourceName": "Zappd proposed Dual Scorpion follower routing",
+      "spdxLicense": "Apache-2.0",
+      "stepFixtureName": "dual_scorpion_right_bus_to_servo_4.step",
+      "colorHex": "#f4c452",
+      "materialHint": "silicone_wire",
+      "specifications": {
+        "relationshipId": "rel_dual_scorpion_right_bus_to_servo_4",
+        "electricalLayout": "Proposed unverified cable route",
+        "toServoAddress": 4,
+        "conductorCount": 3
+      },
+      "expectedStepSha256": "1af2ecc6b40bf7b39d201dd513cacd9a7c86e2f75e85c06d19f9d77b14e58f08",
+      "restPositionMeters": [0.18497426987447868, 0.195902298395485, 0.03500431962656289],
+      "dimensionsMm": [10.707129348002354, 122.72660557553257, 13.479198992041376]
+    },
+    {
+      "id": "dual_scorpion_right_bus_to_servo_5",
+      "name": "Proposed right bus cable to ID 5",
+      "parentId": "dual_scorpion_right_arm",
+      "level": "component",
+      "depth": 2,
+      "explodeDirection": [1, 0, 0],
+      "explodeDistanceMeters": 0.04,
+      "geometry": { "kind": "available", "role": "solid" },
+      "category": "wiring",
+      "origin": "procedural_harness",
+      "sourceUrl": "harness://zappd/dual_scorpion_v1/rel_dual_scorpion_right_bus_to_servo_5",
+      "sourceName": "Zappd proposed Dual Scorpion follower routing",
+      "spdxLicense": "Apache-2.0",
+      "stepFixtureName": "dual_scorpion_right_bus_to_servo_5.step",
+      "colorHex": "#f4c452",
+      "materialHint": "silicone_wire",
+      "specifications": {
+        "relationshipId": "rel_dual_scorpion_right_bus_to_servo_5",
+        "electricalLayout": "Proposed unverified cable route",
+        "toServoAddress": 5,
+        "conductorCount": 3
+      },
+      "expectedStepSha256": "2b7b8f802112fd81179e761781b4a844242c467b8cdf91022d77e235a5cfee79",
+      "restPositionMeters": [0.19857179052356377, 0.1416522354541959, 0.007819120081373605],
+      "dimensionsMm": [55.655135441489875, 38.786241663461524, 71.11851892472286]
+    },
+    {
+      "id": "dual_scorpion_right_bus_to_servo_6",
+      "name": "Proposed right bus cable to ID 6",
+      "parentId": "dual_scorpion_right_arm",
+      "level": "component",
+      "depth": 2,
+      "explodeDirection": [1, 0, 0],
+      "explodeDistanceMeters": 0.04,
+      "geometry": { "kind": "available", "role": "solid" },
+      "category": "wiring",
+      "origin": "procedural_harness",
+      "sourceUrl": "harness://zappd/dual_scorpion_v1/rel_dual_scorpion_right_bus_to_servo_6",
+      "sourceName": "Zappd proposed Dual Scorpion follower routing",
+      "spdxLicense": "Apache-2.0",
+      "stepFixtureName": "dual_scorpion_right_bus_to_servo_6.step",
+      "colorHex": "#f4c452",
+      "materialHint": "silicone_wire",
+      "specifications": {
+        "relationshipId": "rel_dual_scorpion_right_bus_to_servo_6",
+        "electricalLayout": "Proposed unverified cable route",
+        "toServoAddress": 6,
+        "conductorCount": 3
+      },
+      "expectedStepSha256": "95d87e60f485127d3e9405df32418a6f76433f0d1b9b943504c96325d5483f87",
+      "restPositionMeters": [0.17752650642927123, 0.1468764677257917, -0.06615445116485938],
+      "dimensionsMm": [16.611919010287295, 9.88545460427622, 56.94284642217145]
+    },
+    {
+      "id": "dual_scorpion_right_bus_to_servo_7",
+      "name": "Proposed right bus cable to ID 7",
+      "parentId": "dual_scorpion_right_arm",
+      "level": "component",
+      "depth": 2,
+      "explodeDirection": [1, 0, 0],
+      "explodeDistanceMeters": 0.04,
+      "geometry": { "kind": "available", "role": "solid" },
+      "category": "wiring",
+      "origin": "procedural_harness",
+      "sourceUrl": "harness://zappd/dual_scorpion_v1/rel_dual_scorpion_right_bus_to_servo_7",
+      "sourceName": "Zappd proposed Dual Scorpion follower routing",
+      "spdxLicense": "Apache-2.0",
+      "stepFixtureName": "dual_scorpion_right_bus_to_servo_7.step",
+      "colorHex": "#f4c452",
+      "materialHint": "silicone_wire",
+      "specifications": {
+        "relationshipId": "rel_dual_scorpion_right_bus_to_servo_7",
+        "electricalLayout": "Proposed unverified cable route",
+        "toServoAddress": 7,
+        "conductorCount": 3
+      },
+      "expectedStepSha256": "f2870561c2db40e1075c40cb682d5e3627ae5dd7aa555aaee3c385d3eea75b26",
+      "restPositionMeters": [0.1891961386657274, 0.14373296428865934, -0.12699002752405214],
+      "dimensionsMm": [16.11736492011093, 13.847862655491838, 43.460238232902654]
+    },
+    {
+      "id": "dual_scorpion_right_bus_to_servo_8",
+      "name": "Proposed right bus cable to ID 8",
+      "parentId": "dual_scorpion_right_arm",
+      "level": "component",
+      "depth": 2,
+      "explodeDirection": [1, 0, 0],
+      "explodeDistanceMeters": 0.04,
+      "geometry": { "kind": "available", "role": "solid" },
+      "category": "wiring",
+      "origin": "procedural_harness",
+      "sourceUrl": "harness://zappd/dual_scorpion_v1/rel_dual_scorpion_right_bus_to_servo_8",
+      "sourceName": "Zappd proposed Dual Scorpion follower routing",
+      "spdxLicense": "Apache-2.0",
+      "stepFixtureName": "dual_scorpion_right_bus_to_servo_8.step",
+      "colorHex": "#f4c452",
+      "materialHint": "silicone_wire",
+      "specifications": {
+        "relationshipId": "rel_dual_scorpion_right_bus_to_servo_8",
+        "electricalLayout": "Proposed unverified cable route",
+        "toServoAddress": 8,
+        "conductorCount": 3
+      },
+      "expectedStepSha256": "f3b37312393478a8052ba1efa9ff3a3f8bd8599f338692ac38be9bdcc98d7a75",
+      "restPositionMeters": [0.1913686211011654, 0.14558968610260142, -0.17538336012701705],
+      "dimensionsMm": [10.99250329843133, 16.78223850150991, 32.23363261279775]
     }
   ],
-  "relationships": [],
+  "relationships": [
+    {
+      "id": "rel_dual_scorpion_left_follower_controller_placement",
+      "fromComponentId": "dual_scorpion_part_joint0_mount_l",
+      "toComponentId": "dual_scorpion_left_follower_controller",
+      "connectionType": "assembly_mount",
+      "howConnected": "Proposed placement at the front of the shoulder bracket. Attachment is unspecified.",
+      "whyConnected": "Shows where a dedicated follower controller could sit."
+    },
+    {
+      "id": "rel_dual_scorpion_left_bus_to_servo_1",
+      "fromComponentId": "dual_scorpion_left_follower_controller",
+      "fromPortId": "port_servo_bus",
+      "toComponentId": "dual_scorpion_part_joint0_motor_case_l",
+      "toPortId": "port_servo_bus_in",
+      "connectionType": "electrical_bus",
+      "howConnected": "Proposed three-conductor route for servo power, ground, and TTL data.",
+      "whyConnected": "Carries the left bus to joint0 at address 1.",
+      "routingStyle": "filleted_polyline",
+      "routingWaypointsMeters": [
+        [-0.159, 0.4417375, 0.0514],
+        [-0.165, 0.428, 0.058],
+        [-0.179, 0.409, 0.047]
+      ],
+      "wireBundleDiameterMm": 3.8
+    },
+    {
+      "id": "rel_dual_scorpion_left_bus_to_servo_2",
+      "fromComponentId": "dual_scorpion_part_joint0_motor_case_l",
+      "fromPortId": "port_servo_bus_out",
+      "toComponentId": "dual_scorpion_part_joint1_motor_case_l",
+      "toPortId": "port_servo_bus_in",
+      "connectionType": "electrical_bus",
+      "howConnected": "Proposed three-conductor route for servo power, ground, and TTL data.",
+      "whyConnected": "Carries the left bus to joint1 at address 2.",
+      "routingStyle": "filleted_polyline",
+      "routingWaypointsMeters": [
+        [-0.183, 0.365, 0.039],
+        [-0.172, 0.345, 0.039]
+      ],
+      "wireBundleDiameterMm": 3.8
+    },
+    {
+      "id": "rel_dual_scorpion_left_bus_to_servo_3",
+      "fromComponentId": "dual_scorpion_part_joint1_motor_case_l",
+      "fromPortId": "port_servo_bus_out",
+      "toComponentId": "dual_scorpion_part_joint2_motor_case_l",
+      "toPortId": "port_servo_bus_in",
+      "connectionType": "electrical_bus",
+      "howConnected": "Proposed three-conductor route for servo power, ground, and TTL data.",
+      "whyConnected": "Carries the left bus to joint2 at address 3.",
+      "routingStyle": "filleted_polyline",
+      "routingWaypointsMeters": [
+        [-0.172, 0.307, 0.036],
+        [-0.181, 0.284, 0.036]
+      ],
+      "wireBundleDiameterMm": 3.8
+    },
+    {
+      "id": "rel_dual_scorpion_left_bus_to_servo_4",
+      "fromComponentId": "dual_scorpion_part_joint2_motor_case_l",
+      "fromPortId": "port_servo_bus_out",
+      "toComponentId": "dual_scorpion_part_joint3_motor_case_l",
+      "toPortId": "port_servo_bus_in",
+      "connectionType": "electrical_bus",
+      "howConnected": "Proposed three-conductor route for servo power, ground, and TTL data.",
+      "whyConnected": "Carries the left bus to joint3 at address 4.",
+      "routingStyle": "filleted_polyline",
+      "routingWaypointsMeters": [
+        [-0.182, 0.243, 0.039],
+        [-0.188, 0.154, 0.041]
+      ],
+      "wireBundleDiameterMm": 3.8
+    },
+    {
+      "id": "rel_dual_scorpion_left_bus_to_servo_5",
+      "fromComponentId": "dual_scorpion_part_joint3_motor_case_l",
+      "fromPortId": "port_servo_bus_out",
+      "toComponentId": "dual_scorpion_part_joint4_motor_case_l",
+      "toPortId": "port_servo_bus_in",
+      "connectionType": "electrical_bus",
+      "howConnected": "Proposed three-conductor route for servo power, ground, and TTL data.",
+      "whyConnected": "Carries the left bus to joint4 at address 5.",
+      "routingStyle": "filleted_polyline",
+      "routingWaypointsMeters": [
+        [-0.204, 0.123, 0.041],
+        [-0.225, 0.132, 0.041],
+        [-0.225, 0.156, 0.019],
+        [-0.222, 0.159, -0.014],
+        [-0.191, 0.154, -0.02]
+      ],
+      "wireBundleDiameterMm": 3.8
+    },
+    {
+      "id": "rel_dual_scorpion_left_bus_to_servo_6",
+      "fromComponentId": "dual_scorpion_part_joint4_motor_case_l",
+      "fromPortId": "port_servo_bus_out",
+      "toComponentId": "dual_scorpion_part_joint5_motor_case_l",
+      "toPortId": "port_servo_bus_in",
+      "connectionType": "electrical_bus",
+      "howConnected": "Proposed three-conductor route for servo power, ground, and TTL data.",
+      "whyConnected": "Carries the left bus to joint5 at address 6.",
+      "routingStyle": "filleted_polyline",
+      "routingWaypointsMeters": [
+        [-0.172, 0.151, -0.047],
+        [-0.181, 0.15, -0.079]
+      ],
+      "wireBundleDiameterMm": 3.8
+    },
+    {
+      "id": "rel_dual_scorpion_left_bus_to_servo_7",
+      "fromComponentId": "dual_scorpion_part_joint5_motor_case_l",
+      "fromPortId": "port_servo_bus_out",
+      "toComponentId": "dual_scorpion_part_joint6_motor_case_l",
+      "toPortId": "port_servo_bus_in",
+      "connectionType": "electrical_bus",
+      "howConnected": "Proposed three-conductor route for servo power, ground, and TTL data.",
+      "whyConnected": "Carries the left bus to joint6 at address 7.",
+      "routingStyle": "filleted_polyline",
+      "routingWaypointsMeters": [
+        [-0.185, 0.15, -0.116],
+        [-0.195, 0.147, -0.139]
+      ],
+      "wireBundleDiameterMm": 3.8
+    },
+    {
+      "id": "rel_dual_scorpion_left_bus_to_servo_8",
+      "fromComponentId": "dual_scorpion_part_joint6_motor_case_l",
+      "fromPortId": "port_servo_bus_out",
+      "toComponentId": "dual_scorpion_part_joint7_motor_case_l",
+      "toPortId": "port_servo_bus_in",
+      "connectionType": "electrical_bus",
+      "howConnected": "Proposed three-conductor route for servo power, ground, and TTL data.",
+      "whyConnected": "Carries the left bus to gripper at address 8.",
+      "routingStyle": "filleted_polyline",
+      "routingWaypointsMeters": [
+        [-0.194, 0.152, -0.171],
+        [-0.188, 0.153, -0.182]
+      ],
+      "wireBundleDiameterMm": 3.8
+    },
+    {
+      "id": "rel_dual_scorpion_right_follower_controller_placement",
+      "fromComponentId": "dual_scorpion_part_joint0_mount_r",
+      "toComponentId": "dual_scorpion_right_follower_controller",
+      "connectionType": "assembly_mount",
+      "howConnected": "Proposed placement at the front of the shoulder bracket. Attachment is unspecified.",
+      "whyConnected": "Shows where a dedicated follower controller could sit."
+    },
+    {
+      "id": "rel_dual_scorpion_right_bus_to_servo_1",
+      "fromComponentId": "dual_scorpion_right_follower_controller",
+      "fromPortId": "port_servo_bus",
+      "toComponentId": "dual_scorpion_part_joint0_motor_case_r",
+      "toPortId": "port_servo_bus_in",
+      "connectionType": "electrical_bus",
+      "howConnected": "Proposed three-conductor route for servo power, ground, and TTL data.",
+      "whyConnected": "Carries the right bus to joint0 at address 1.",
+      "routingStyle": "filleted_polyline",
+      "routingWaypointsMeters": [
+        [0.145, 0.4417375, 0.0514],
+        [0.165, 0.428, 0.058],
+        [0.179, 0.409, 0.047]
+      ],
+      "wireBundleDiameterMm": 3.8
+    },
+    {
+      "id": "rel_dual_scorpion_right_bus_to_servo_2",
+      "fromComponentId": "dual_scorpion_part_joint0_motor_case_r",
+      "fromPortId": "port_servo_bus_out",
+      "toComponentId": "dual_scorpion_part_joint1_motor_case_r",
+      "toPortId": "port_servo_bus_in",
+      "connectionType": "electrical_bus",
+      "howConnected": "Proposed three-conductor route for servo power, ground, and TTL data.",
+      "whyConnected": "Carries the right bus to joint1 at address 2.",
+      "routingStyle": "filleted_polyline",
+      "routingWaypointsMeters": [
+        [0.183, 0.365, 0.039],
+        [0.172, 0.345, 0.039]
+      ],
+      "wireBundleDiameterMm": 3.8
+    },
+    {
+      "id": "rel_dual_scorpion_right_bus_to_servo_3",
+      "fromComponentId": "dual_scorpion_part_joint1_motor_case_r",
+      "fromPortId": "port_servo_bus_out",
+      "toComponentId": "dual_scorpion_part_joint2_motor_case_r",
+      "toPortId": "port_servo_bus_in",
+      "connectionType": "electrical_bus",
+      "howConnected": "Proposed three-conductor route for servo power, ground, and TTL data.",
+      "whyConnected": "Carries the right bus to joint2 at address 3.",
+      "routingStyle": "filleted_polyline",
+      "routingWaypointsMeters": [
+        [0.172, 0.307, 0.036],
+        [0.181, 0.284, 0.036]
+      ],
+      "wireBundleDiameterMm": 3.8
+    },
+    {
+      "id": "rel_dual_scorpion_right_bus_to_servo_4",
+      "fromComponentId": "dual_scorpion_part_joint2_motor_case_r",
+      "fromPortId": "port_servo_bus_out",
+      "toComponentId": "dual_scorpion_part_joint3_motor_case_r",
+      "toPortId": "port_servo_bus_in",
+      "connectionType": "electrical_bus",
+      "howConnected": "Proposed three-conductor route for servo power, ground, and TTL data.",
+      "whyConnected": "Carries the right bus to joint3 at address 4.",
+      "routingStyle": "filleted_polyline",
+      "routingWaypointsMeters": [
+        [0.182, 0.243, 0.039],
+        [0.188, 0.154, 0.041]
+      ],
+      "wireBundleDiameterMm": 3.8
+    },
+    {
+      "id": "rel_dual_scorpion_right_bus_to_servo_5",
+      "fromComponentId": "dual_scorpion_part_joint3_motor_case_r",
+      "fromPortId": "port_servo_bus_out",
+      "toComponentId": "dual_scorpion_part_joint4_motor_case_r",
+      "toPortId": "port_servo_bus_in",
+      "connectionType": "electrical_bus",
+      "howConnected": "Proposed three-conductor route for servo power, ground, and TTL data.",
+      "whyConnected": "Carries the right bus to joint4 at address 5.",
+      "routingStyle": "filleted_polyline",
+      "routingWaypointsMeters": [
+        [0.204, 0.123, 0.041],
+        [0.225, 0.132, 0.041],
+        [0.225, 0.156, 0.019],
+        [0.222, 0.159, -0.014],
+        [0.191, 0.154, -0.02]
+      ],
+      "wireBundleDiameterMm": 3.8
+    },
+    {
+      "id": "rel_dual_scorpion_right_bus_to_servo_6",
+      "fromComponentId": "dual_scorpion_part_joint4_motor_case_r",
+      "fromPortId": "port_servo_bus_out",
+      "toComponentId": "dual_scorpion_part_joint5_motor_case_r",
+      "toPortId": "port_servo_bus_in",
+      "connectionType": "electrical_bus",
+      "howConnected": "Proposed three-conductor route for servo power, ground, and TTL data.",
+      "whyConnected": "Carries the right bus to joint5 at address 6.",
+      "routingStyle": "filleted_polyline",
+      "routingWaypointsMeters": [
+        [0.172, 0.151, -0.047],
+        [0.181, 0.15, -0.079]
+      ],
+      "wireBundleDiameterMm": 3.8
+    },
+    {
+      "id": "rel_dual_scorpion_right_bus_to_servo_7",
+      "fromComponentId": "dual_scorpion_part_joint5_motor_case_r",
+      "fromPortId": "port_servo_bus_out",
+      "toComponentId": "dual_scorpion_part_joint6_motor_case_r",
+      "toPortId": "port_servo_bus_in",
+      "connectionType": "electrical_bus",
+      "howConnected": "Proposed three-conductor route for servo power, ground, and TTL data.",
+      "whyConnected": "Carries the right bus to joint6 at address 7.",
+      "routingStyle": "filleted_polyline",
+      "routingWaypointsMeters": [
+        [0.185, 0.15, -0.116],
+        [0.195, 0.147, -0.139]
+      ],
+      "wireBundleDiameterMm": 3.8
+    },
+    {
+      "id": "rel_dual_scorpion_right_bus_to_servo_8",
+      "fromComponentId": "dual_scorpion_part_joint6_motor_case_r",
+      "fromPortId": "port_servo_bus_out",
+      "toComponentId": "dual_scorpion_part_joint7_motor_case_r",
+      "toPortId": "port_servo_bus_in",
+      "connectionType": "electrical_bus",
+      "howConnected": "Proposed three-conductor route for servo power, ground, and TTL data.",
+      "whyConnected": "Carries the right bus to gripper at address 8.",
+      "routingStyle": "filleted_polyline",
+      "routingWaypointsMeters": [
+        [0.194, 0.152, -0.171],
+        [0.188, 0.153, -0.182]
+      ],
+      "wireBundleDiameterMm": 3.8
+    }
+  ],
   "assemblySteps": []
 }

@@ -47,6 +47,48 @@ export type CatalogComponentBlueprint = Omit<
   readonly expectedStepSha256?: AssetChecksum;
 };
 
+const circuitSourceSchema = z.strictObject({
+  url: z.url().startsWith('https://'),
+  sha256: z.custom<AssetChecksum>(isAssetChecksum),
+});
+
+const circuitLocationSchema = z.strictObject({
+  urdfJoint: z.string().min(1),
+  driveHornComponentId: z.custom<ComponentId>(isComponentId),
+  motorCaseComponentId: z.custom<ComponentId>(isComponentId),
+  incomingCableComponentId: z.custom<ComponentId>(isComponentId),
+});
+
+const circuitSideComponentsSchema = z.strictObject({
+  left: z.custom<ComponentId>(isComponentId),
+  right: z.custom<ComponentId>(isComponentId),
+});
+
+const followerCircuitSchema = z.strictObject({
+  driver: circuitSourceSchema,
+  buildGuide: circuitSourceSchema,
+  servoModel: z.string().min(1),
+  nominalServoVoltageV: z.number().positive(),
+  controllerArmIds: circuitSideComponentsSchema,
+  proposedLayout: z.strictObject({
+    controllerComponentIds: circuitSideComponentsSchema,
+    controllerReferenceUrl: z.url().startsWith('https://'),
+  }),
+  servos: z
+    .array(
+      z.strictObject({
+        busId: z.number().int().positive(),
+        driverName: z.string().min(1),
+        left: circuitLocationSchema,
+        right: circuitLocationSchema,
+      }),
+    )
+    .length(8)
+    .refine((servos) => servos.every(({ busId }, index) => busId === index + 1)),
+});
+
+export type FollowerCircuit = z.infer<typeof followerCircuitSchema>;
+
 export type CatalogArchetypeDefinition = {
   readonly semantics?: 'documented_assembly' | 'source_inspection';
   readonly archetypeId: CatalogArchetypeId;
@@ -61,6 +103,7 @@ export type CatalogArchetypeDefinition = {
   readonly relationships: readonly ComponentRelationship[];
   readonly assemblySteps: readonly AssemblyInstructionStep[];
   readonly parameters?: readonly AssemblyParameter[];
+  readonly followerCircuit?: FollowerCircuit;
 };
 
 const nonEmptyString = z.string().min(1);
@@ -88,6 +131,7 @@ const catalogArchetypeSchema = z.strictObject({
   relationships: z.array(componentRelationshipSchema.strict()),
   assemblySteps: z.array(assemblyInstructionStepSchema.strict()),
   parameters: z.array(assemblyParameterSchema).optional(),
+  followerCircuit: followerCircuitSchema.optional(),
 });
 
 export function parseCatalogArchetype(raw: unknown): CatalogArchetypeDefinition {

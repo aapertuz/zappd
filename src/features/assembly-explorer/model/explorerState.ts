@@ -18,6 +18,10 @@ import type {
   ShellVisibilityMode,
   WiringVisibilityMode,
 } from '../types';
+import {
+  getDualScorpionFollowerCircuit,
+  getFollowerCircuitHighlightIds,
+} from './dualScorpionFollowerCircuit';
 import { extrinsicXyzRotationRows } from './restRotation';
 
 export const DEFAULT_EXPLODE_PRESET = 0.65;
@@ -363,6 +367,11 @@ export function computeCircuitComponentIds(
   if (assembly === null || activeComponentId === null) return new Set();
   const activeNode = assembly.nodes.find(({ id }) => id === activeComponentId);
   if (activeNode === undefined) return new Set();
+
+  const followerCircuit = getDualScorpionFollowerCircuit(assembly.archetypeId);
+  if (followerCircuit !== undefined) {
+    return getFollowerCircuitHighlightIds(assembly, followerCircuit, activeComponentId);
+  }
 
   const drivingRelationshipId =
     activeNode.category === 'wiring' ? activeNode.specifications.relationshipId : undefined;

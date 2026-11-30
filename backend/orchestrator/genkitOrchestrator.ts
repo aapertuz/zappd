@@ -37,7 +37,6 @@ import {
   PUBLISHED_ASSEMBLY_FILE_NAMES,
   createProjectAssembly,
   defaultCatalogIdentity,
-  matchesCatalogPlacements,
   matchesVerifiedCatalogExport,
   parseCadWorkerPayload,
   readExportedArtifacts,
@@ -229,9 +228,6 @@ async function runCadAssemblyAndValidation(
   const mappingOk = verifyOneToOneNodeMapping(nodes, glbNodeIds, usdzPrimPaths, {
     allowUnavailableNodes: isSourceInspection,
   });
-  const placementsMatch =
-    archetype.generationMode === 'parametric_family' ||
-    matchesCatalogPlacements(archetype.nodes, nodes);
   const accepted =
     injectCollisionTest === true
       ? allowUnverified === true && verificationStatus === 'unverified'
@@ -239,10 +235,7 @@ async function runCadAssemblyAndValidation(
         ? canClassifyAsVerified(validation, verificationStatus) &&
           hasVerifiedUpstreamProvenance(nodes, verificationStatus) &&
           mappingOk
-        : (isSourceInspection &&
-            isAllowedProjectAssembly(workerResult) &&
-            mappingOk &&
-            placementsMatch) ||
+        : (isSourceInspection && matchesVerifiedCatalogExport(workerResult, archetype)) ||
           allowUnverified === true;
   if (!accepted) {
     throw new Error(

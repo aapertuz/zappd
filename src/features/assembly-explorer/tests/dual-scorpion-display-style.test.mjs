@@ -28,3 +28,13 @@ it('does not change display styles for other archetypes', () => {
 
   assert.equal(resolveDualScorpionDisplayStyles(catalog).size, 0);
 });
+
+it('preserves the source materials of the proposed controller boards and conductors', () => {
+  const catalog = getCatalogArchetypeById('dual_scorpion_v1');
+  const styles = resolveDualScorpionDisplayStyles(catalog);
+  const electronics = catalog.nodes.filter(
+    ({ category }) => category === 'wiring' || category === 'electronics',
+  );
+  assert.equal(electronics.length, 18);
+  for (const node of electronics) assert.equal(styles.has(node.id), false);
+});

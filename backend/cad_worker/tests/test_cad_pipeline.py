@@ -43,7 +43,7 @@ EXPECTED_NODE_COUNTS = {
     "reachy_mini_v1": 102,
     "poppy_humanoid_v1": 303,
     "amazinghand_v1": 196,
-    "dual_scorpion_v1": 90,
+    "dual_scorpion_v1": 108,
     "hex_b12_v1": 31,
 }
 SOURCE_INSPECTION_ARCHETYPES = {"amazinghand_v1", "dual_scorpion_v1", "hex_b12_v1"}

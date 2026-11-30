@@ -13,6 +13,7 @@ from typing import Any
 from xml.etree import ElementTree
 
 from ingest_upstream_catalog import center_and_write_step, exact_bounds_mm
+from dual_scorpion_electronics import apply_follower_electronics, prepare_controller_fixtures
 from OCP.BRepCheck import BRepCheck_Analyzer
 from OCP.IFSelect import IFSelect_RetDone
 from OCP.STEPControl import STEPControl_Reader
@@ -449,13 +450,17 @@ def _build_catalog_from_archive(
                     bounds_by_id[node["id"]] = (tuple(minimum), tuple(maximum))
 
         _assign_inspection_offsets(nodes)
+        follower_circuit = json.loads(CATALOG_PATH.read_text(encoding="utf-8"))["followerCircuit"]
+        _verify_follower_circuit_sources(follower_circuit, archive, prefix, urdf, nodes)
         catalog = {
             "semantics": "source_inspection",
             "archetypeId": ARCHETYPE_ID,
             "title": "Dual Scorpion source CAD inspection",
-            "summary": "Pinned Dual Scorpion follower STEP parts organized by URDF link. Geometry is imported from source CAD; engineering validation and assembly instructions are not established.",
+            "commercialName": "Dual Scorpion",
+            "summary": "Pinned Dual Scorpion follower STEP parts organized by URDF link, with a proposed electronics layout. Engineering validation and assembly instructions are not established.",
             "keywords": ["dual scorpion", "dual_scorpion", "bimanual robot", "bimanual", "dual arm", "scorpion"],
             "rootNodeId": ROOT_ID,
+            "followerCircuit": follower_circuit,
             "nodes": nodes,
             "relationships": [],
             "assemblySteps": [],
@@ -474,9 +479,50 @@ def _build_catalog_from_archive(
                 "maximumAcceptedErrorMm": MAX_URDF_ALIGNMENT_ERROR_MM,
             },
         }
+        catalog = apply_follower_electronics(catalog, cache_dir)
+        fixture_hashes.update({
+            node["stepFixtureName"]: node["expectedStepSha256"]
+            for node in catalog["nodes"]
+            if node["origin"] == "procedural_harness"
+        })
         return catalog, fixture_hashes
     finally:
         archive.close()
+
+
+def _verify_follower_circuit_sources(
+    circuit: dict[str, Any],
+    archive: zipfile.ZipFile,
+    prefix: str,
+    urdf: ElementTree.Element,
+    nodes: list[dict[str, Any]],
+) -> None:
+    for source in (circuit["driver"], circuit["buildGuide"]):
+        url = source["url"]
+        if not url.startswith(f"{SOURCE_RAW_BASE}/"):
+            raise ValueError(f"Dual Scorpion follower circuit source is not commit-pinned: {url}")
+        path = url.removeprefix(f"{SOURCE_RAW_BASE}/")
+        if _sha256(archive.read(f"{prefix}{path}")) != source["sha256"]:
+            raise ValueError(f"Dual Scorpion follower circuit source SHA-256 mismatch for {path}")
+
+    joints = {joint.get("name"): joint for joint in urdf.findall("joint")}
+    by_id = {node["id"]: node for node in nodes}
+    for side, arm_id in circuit["controllerArmIds"].items():
+        for servo in circuit["servos"]:
+            location = servo[side]
+            joint = joints[location["urdfJoint"]]
+            horn = by_id[location["driveHornComponentId"]]
+            case = by_id[location["motorCaseComponentId"]]
+            child_link = joint.find("./child")
+            parent_link = joint.find("./parent")
+            if (
+                child_link is None
+                or parent_link is None
+                or horn["specifications"]["urdfLinkName"] != child_link.get("link")
+                or case["specifications"]["urdfLinkName"] != parent_link.get("link")
+                or by_id[horn["parentId"]]["parentId"] != arm_id
+            ):
+                raise ValueError(f"Dual Scorpion follower circuit joint mapping differs for {location['urdfJoint']}")
 
 
 def _assign_inspection_offsets(nodes: list[dict[str, Any]]) -> None:
@@ -534,7 +580,7 @@ def prepare_pinned_source(
         source_files = {
             node["specifications"]["sourceOccurrencePath"]: node
             for node in catalog["nodes"]
-            if node["level"] == "component"
+            if node["level"] == "component" and node["origin"] == "open_step_catalog"
         }
         archived_parts = {
             member[len(prefix):]: member
@@ -558,6 +604,8 @@ def prepare_pinned_source(
         if set(collision_parts) != {Path(path).stem.casefold() for path in source_files}:
             raise ValueError("Dual Scorpion URDF collision parts differ from the pinned catalog")
         link_positions = _link_world_positions(urdf)
+        if "followerCircuit" in catalog:
+            _verify_follower_circuit_sources(catalog["followerCircuit"], archive, prefix, urdf, catalog["nodes"])
 
         cache_dir.mkdir(parents=True, exist_ok=True)
         fixture_hashes: dict[str, str] = {}
@@ -593,8 +641,9 @@ def prepare_pinned_source(
 
     for node in catalog["nodes"]:
         fixture_name = node["stepFixtureName"]
-        if fixture_name is not None:
+        if fixture_name in fixture_hashes:
             node["expectedStepSha256"] = fixture_hashes[fixture_name]
+    prepare_controller_fixtures(catalog, cache_dir)
     return catalog
 
 
@@ -615,6 +664,9 @@ def main() -> int:
     parser.add_argument("--cache-dir", default=str(REPO_ROOT / "backend" / "data" / "open_step_cache"))
     args = parser.parse_args()
     catalog, _ = _build_catalog_from_archive(Path(args.archive), Path(args.cache_dir))
+    if Path(args.catalog_out).resolve() == CATALOG_PATH:
+        fields = json.loads(CATALOG_PATH.read_text(encoding="utf-8")).keys()
+        catalog = {field: catalog[field] for field in fields}
     catalog_path = Path(args.catalog_out)
     catalog_path.parent.mkdir(parents=True, exist_ok=True)
     catalog_path.write_text(json.dumps(catalog, indent=2) + "\n", encoding="utf-8")

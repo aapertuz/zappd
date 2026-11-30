@@ -30,7 +30,9 @@ def test_source_reports_are_written_and_incomplete_pairs_remain_unverified(
                 "geometry": {"kind": "unavailable", "reason": "invalid source topology"},
                 "specifications": {"sourceSha256": "b" * 64},
             },
-        ]
+        ],
+        "followerCircuit": {"proposedLayout": {"controllerComponentIds": {}}},
+        "relationships": [],
     }
     result = {
         "nodes": [
@@ -76,15 +78,22 @@ def test_source_reports_are_written_and_incomplete_pairs_remain_unverified(
         "limitations": ["Excluded CAD is not clear of interference"],
     }
     monkeypatch.setattr(dual_scorpion_pipeline, "run_cad_pipeline", lambda *args, **kwargs: result)
-    monkeypatch.setattr(dual_scorpion_pipeline, "analyze", lambda spec, cache: report)
+    monkeypatch.setattr(
+        dual_scorpion_pipeline, "analyze", lambda spec, cache, **kwargs: report
+    )
 
     output_dir = tmp_path / "export"
+    output_dir.mkdir()
+    (output_dir / "interference.json").write_text("{")
     exported = dual_scorpion_pipeline.run_dual_scorpion_pipeline(
         source, output_dir, tmp_path / "cache"
     )
 
     assert exported["verificationStatus"] == "unverified"
     assert exported["validation"]["valid"] is False
+    assert exported["validation"]["connectivityValid"] is False
+    assert exported["validation"]["electricalValid"] is False
+    assert any("current capacity" in failure for failure in exported["validation"]["electricalFailures"])
     assert exported["validation"]["sourceInterferenceReport"] == report
     assert exported["validation"]["engineeringReport"]["status"] == "unverified"
     assert exported["validation"]["unavailableComponentIds"] == ["rejected_part"]
