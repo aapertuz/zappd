@@ -69,9 +69,12 @@ export function readBuildGuideProgress(
   const { stepSlug, checkedParts } = parsed.data;
   return {
     stepSlug:
-      stepSlug === PARTS_SLUG || guide.steps.some(({ slug }) => slug === stepSlug)
+      stepSlug === PARTS_SLUG
         ? stepSlug
-        : undefined,
+        : guide.steps.find(
+            ({ slug, previousSlugs }) =>
+              stepSlug !== undefined && (stepSlug === slug || previousSlugs?.includes(stepSlug)),
+          )?.slug,
     checkedParts: new Set(
       guide.inventory.filter(({ id }) => checkedParts?.[id] === true).map(({ id }) => id),
     ),

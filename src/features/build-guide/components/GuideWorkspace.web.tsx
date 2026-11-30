@@ -49,7 +49,8 @@ function reloadedAccountStep(): boolean {
 
 function readLinkedStep(timeline: BuildTimeline): string | undefined {
   const slug = window.location.hash.slice(1);
-  return resolveBuildSlug(slug, timeline) === slug ? slug : undefined;
+  const resolved = resolveBuildSlug(slug, timeline);
+  return resolved !== PARTS_SLUG || slug === PARTS_SLUG ? resolved : undefined;
 }
 
 function replaceStepHash(slug: string | undefined, belongsToAccount = false) {

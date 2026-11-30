@@ -4,6 +4,7 @@ import {
   type BuildGuide,
   type BuildGuideTrack,
   type ComponentId,
+  PARAMETRIC_MULTIROTOR_ARCHETYPE,
   type VerifiedProjectAssembly,
   getCatalogArchetypeById,
   guideComponentIds,
@@ -14,7 +15,7 @@ import { reachyGuideNotes } from './reachyGuideNotes';
 
 type GuideStep = BuildGuide['steps'][number];
 type PartGroup = BuildGuide['inventory'][number];
-type SourceStep = Pick<GuideStep, 'slug' | 'relationshipIds'> & {
+type SourceStep = Pick<GuideStep, 'slug' | 'previousSlugs' | 'relationshipIds'> & {
   readonly title: string;
   readonly summary: string;
   readonly componentIds: readonly ComponentId[];
@@ -25,18 +26,51 @@ const placementPreview =
 const referencePreview =
   'This walkthrough shows the source model’s arrangement. Poppy’s assembly sequence and clearances are unverified.';
 
-const numberedPartFamilies = [
-  [/^comp_multi_deck_post_\d+$/, 'Deck standoffs'],
+const rotorPartFamilies = [
   [/^comp_multi_arm_\d+$/, 'Rotor arms'],
   [/^comp_multi_motor_\d+$/, 'Brushless motors'],
   [/^comp_multi_propeller_\d+$/, 'Dual-blade propellers'],
+] satisfies readonly (readonly [RegExp, string])[];
+type AnimatedPartFamily = readonly [pattern: RegExp, label: string, inventoryId?: string];
+const rotorStepSlug = /^step-multi-propeller-\d+$/;
+const poppyFasteners =
+  /^poppy_1_(?:1_[23]_[47]|[23]_2_4|[6-9]_2_[47]|15_1_4|16_(?:1_[47]|2_4)|17_[34]_4|(?:21|25)_1_[47]|(?:22|26)_(?:2_4|3_[47]))$/;
+
+const animatedPartFamilies = [
+  [/^comp_multi_deck_post_\d+$/, 'Deck standoffs'],
+  ...rotorPartFamilies,
+  [/^comp_oq_chassis_(?:left|right)$/, 'Chassis rails', 'chassis-rails'],
+  [/^comp_oq_(?:front|rear)_shoulder$/, 'Shoulder frames', 'shoulder-frames'],
+  [
+    /^comp_oq_(?:front|rear)_left(?:_upper|_knee)?_servo$/,
+    'Left-leg DS3218MG servos',
+    'left-leg-servos',
+  ],
+  [
+    /^comp_oq_(?:front|rear)_right(?:_upper|_knee)?_servo$/,
+    'Right-leg DS3218MG servos',
+    'right-leg-servos',
+  ],
+  [/^comp_wheel_bracket_(?:left|right)$/, 'Wheel steering brackets', 'wheel-steering-brackets'],
+  [/^comp_steering_servo_(?:left|right)$/, 'Steering servos', 'steering-servos'],
+  [/^subcomp_axle_flange_(?:left|right)$/, 'Axle flange couplings', 'axle-flange-couplings'],
+  [/^comp_drive_motor_(?:left|right)$/, 'Wheel drive actuators', 'wheel-drive-actuators'],
   [/^comp_reachy_foot_pad_\d+$/, 'Foot pads'],
   [/^comp_reachy_rod_\d+$/, 'Stewart link rods'],
   [/^comp_reachy_upper_ball_\d+$/, 'Upper ball ends'],
   [/^comp_reachy_lower_ball_\d+$/, 'Lower ball ends'],
   [/^comp_reachy_arm_\d+$/, 'Stewart motor arms'],
   [/^comp_reachy_servo_\d+$/, 'Stewart servos'],
-] satisfies readonly (readonly [RegExp, string])[];
+  [/^comp_reachy_m12_lens_[lr]$/, 'M12 fisheye lenses', 'm12-fisheye-lenses'],
+  [/^comp_reachy_antenna_holder_[lr]$/, 'Antenna holders', 'antenna-holders'],
+  [/^comp_reachy_antenna_interface_[lr]$/, 'Antenna interfaces', 'antenna-interfaces'],
+  [/^comp_reachy_antenna_servo_[lr]$/, 'Antenna servos', 'antenna-servos'],
+  [/^comp_reachy_antenna_body_[lr]$/, 'Antenna bodies', 'antenna-bodies'],
+  [/^comp_reachy_antenna_[lr]$/, 'Antennas', 'antennas'],
+  [poppyFasteners, 'M2.5 × 8 socket-head screws'],
+  [/^poppy_1_28_1[01]$/, 'Speakers'],
+  [/^poppy_1_1[89]$/, 'SMPS2Dynamixel interfaces'],
+] satisfies readonly AnimatedPartFamily[];
 
 const poppyRegions = [
   { slug: 'pelvis-and-hips', label: 'Pelvis and hips', roots: [1, 2, 3, 4, 5] },
@@ -60,10 +94,10 @@ function slugify(value: string): string {
 }
 
 function buildInventory(nodes: readonly AssemblyNode[], reference: boolean): PartGroup[] {
-  const groups = new Map<string, PartGroup>();
+  const groups = new Map<RegExp | string, PartGroup>();
   for (const node of nodes) {
-    const numberedFamily = numberedPartFamilies.find(([pattern]) => pattern.test(node.id))?.[1];
-    const key = numberedFamily ?? (reference ? node.name : node.id);
+    const animatedFamily = animatedPartFamilies.find(([pattern]) => pattern.test(node.id));
+    const key = animatedFamily?.[0] ?? (reference ? node.name : node.id);
     const group = groups.get(key);
     if (group !== undefined) {
       group.componentIds.push(node.id);
@@ -71,12 +105,12 @@ function buildInventory(nodes: readonly AssemblyNode[], reference: boolean): Par
       continue;
     }
     groups.set(key, {
-      id: slugify(`part-${node.id}`),
-      label: derived(numberedFamily ?? node.name),
+      id: animatedFamily?.[2] ?? slugify(`part-${node.id}`),
+      label: derived(animatedFamily?.[1] ?? node.name),
       componentIds: [node.id],
       quantity: 1,
       quantityProvenance: { kind: 'derived_from_spec' },
-      ...(numberedFamily === undefined ? {} : { animateTogether: true }),
+      ...(animatedFamily === undefined ? {} : { animateTogether: true }),
     });
   }
   return [...groups.values()];
@@ -160,7 +194,10 @@ function poppySourceSteps(
         slug,
         title: label,
         summary: `Explore the ${label.toLowerCase()} in the source CAD model.`,
-        componentIds,
+        componentIds: [
+          ...componentIds.filter((id) => !poppyFasteners.test(id)),
+          ...componentIds.filter((id) => poppyFasteners.test(id)),
+        ],
         relationshipIds: assembly.relationships
           .filter(
             ({ fromComponentId, toComponentId }) =>
@@ -172,8 +209,38 @@ function poppySourceSteps(
   });
 }
 
+function mergeRotorSteps(sourceSteps: readonly SourceStep[]): SourceStep[] {
+  const runs: { rotor: boolean; steps: [SourceStep, ...SourceStep[]] }[] = [];
+  for (const step of sourceSteps) {
+    const rotor = rotorStepSlug.test(step.slug);
+    const previous = runs.at(-1);
+    if (rotor && previous?.rotor) {
+      previous.steps.push(step);
+    } else {
+      runs.push({ rotor, steps: [step] });
+    }
+  }
+  return runs.map(({ steps }) => {
+    const [first] = steps;
+    if (steps.length === 1) return first;
+    const componentIds = steps.flatMap((step) => step.componentIds);
+    const rotorOrder = (id: ComponentId) => {
+      const index = rotorPartFamilies.findIndex(([pattern]) => pattern.test(id));
+      return index === -1 ? rotorPartFamilies.length : index;
+    };
+    return {
+      ...first,
+      previousSlugs: steps.slice(1).map(({ slug }) => slug),
+      title: 'Install the rotor assemblies',
+      summary: 'Attach the arms to the lower deck, mount the motors, and fit the propellers.',
+      componentIds: componentIds.sort((first, second) => rotorOrder(first) - rotorOrder(second)),
+      relationshipIds: [...new Set(steps.flatMap((step) => step.relationshipIds))],
+    };
+  });
+}
+
 function documentedSourceSteps(assembly: VerifiedProjectAssembly): SourceStep[] {
-  return [...assembly.assemblySteps]
+  const sourceSteps = [...assembly.assemblySteps]
     .sort((first, second) => first.order - second.order)
     .map(({ id, title, summary, componentIds, relationshipIds }) => ({
       slug: slugify(id),
@@ -182,6 +249,9 @@ function documentedSourceSteps(assembly: VerifiedProjectAssembly): SourceStep[] 
       componentIds,
       relationshipIds: [...relationshipIds],
     }));
+  return assembly.archetypeId === PARAMETRIC_MULTIROTOR_ARCHETYPE.archetypeId
+    ? mergeRotorSteps(sourceSteps)
+    : sourceSteps;
 }
 
 function makeSubsteps(
@@ -206,9 +276,8 @@ function makeSubsteps(
     const last = previous?.tracks.at(-1);
     if (family?.animateTogether && family === previousFamily && previous && last) {
       previous.tracks.push({ ...track, startMs: last.startMs + last.durationMs });
-      previous.instruction = derived(
-        `Locate ${previous.tracks.length} ${family.label.text.toLowerCase()}.`,
-      );
+      const label = family.label.text.replace(/^[A-Z](?=[a-z])/, (letter) => letter.toLowerCase());
+      previous.instruction = derived(`Locate ${previous.tracks.length} ${label}.`);
     } else {
       substeps.push({ instruction: derived(`Locate ${node.name}.`), tracks: [track] });
     }
@@ -245,26 +314,33 @@ export function createCatalogBuildGuide(assembly: VerifiedProjectAssembly): Buil
   }
 
   const installed = new Set<ComponentId>();
-  const steps = sourceSteps.map(({ slug, title, summary, componentIds, relationshipIds }) => {
-    const focusComponentIds = [...new Set(componentIds.filter((id) => byId.has(id)))];
-    const placements = focusComponentIds.flatMap((id) => {
-      const node = byId.get(id);
-      if (node === undefined || installed.has(id)) return [];
-      installed.add(id);
-      return [node];
-    });
-    return {
-      slug,
-      title: derived(title),
-      why: derived(summary),
-      relationshipIds,
-      focusComponentIds,
-      tools: [],
-      consumables: [],
-      safetyNotes: [],
-      substeps: makeSubsteps(placements, families, reference ? referencePreview : placementPreview),
-    };
-  });
+  const steps = sourceSteps.map(
+    ({ slug, previousSlugs, title, summary, componentIds, relationshipIds }) => {
+      const focusComponentIds = [...new Set(componentIds.filter((id) => byId.has(id)))];
+      const placements = focusComponentIds.flatMap((id) => {
+        const node = byId.get(id);
+        if (node === undefined || installed.has(id)) return [];
+        installed.add(id);
+        return [node];
+      });
+      return {
+        slug,
+        previousSlugs,
+        title: derived(title),
+        why: derived(summary),
+        relationshipIds,
+        focusComponentIds,
+        tools: [],
+        consumables: [],
+        safetyNotes: [],
+        substeps: makeSubsteps(
+          placements,
+          families,
+          reference ? referencePreview : placementPreview,
+        ),
+      };
+    },
+  );
   return parseBuildGuide(
     {
       schemaVersion: BUILD_GUIDE_SCHEMA_VERSION,

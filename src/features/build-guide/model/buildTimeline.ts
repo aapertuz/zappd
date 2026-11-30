@@ -43,6 +43,7 @@ type TimelineStep = {
 
 export type BuildTimeline = {
   readonly steps: ReadonlyMap<string, TimelineStep>;
+  readonly previousSlugs: ReadonlyMap<string, string>;
 };
 
 function unitInterval(value: number): number {
@@ -95,7 +96,9 @@ export function createBuildTimeline(guide: BuildGuide): BuildTimeline {
   }
   const builtIds = new Set<ComponentId>();
   const steps = new Map<string, TimelineStep>();
+  const previousSlugs = new Map<string, string>();
   for (const step of guide.steps) {
+    for (const slug of step.previousSlugs ?? []) previousSlugs.set(slug, step.slug);
     const previous = new Set(builtIds);
     const windows: TrackWindow[] = [];
     const substepStartsMs: number[] = [];
@@ -127,11 +130,11 @@ export function createBuildTimeline(guide: BuildGuide): BuildTimeline {
       endMs: cursor,
     });
   }
-  return { steps };
+  return { steps, previousSlugs };
 }
 
 export function resolveBuildSlug(slug: string, timeline: BuildTimeline): string {
-  return timeline.steps.has(slug) ? slug : PARTS_SLUG;
+  return timeline.steps.has(slug) ? slug : (timeline.previousSlugs.get(slug) ?? PARTS_SLUG);
 }
 
 export type BuildPlayback =

@@ -73,6 +73,7 @@ const substep = z
 
 const buildStep = z.strictObject({
   slug: slug.refine((value) => value !== 'parts'),
+  previousSlugs: z.array(slug.refine((value) => value !== 'parts')).optional(),
   title: guideText,
   why: guideText,
   relationshipIds: z.array(z.custom<RelationshipId>(isRelationshipId)),
@@ -171,7 +172,11 @@ export function parseBuildGuide(raw: unknown, assembly: SourceAssembly): BuildGu
   ) {
     throw new Error('Build guide inventory contains duplicate groups or inconsistent quantities');
   }
-  if (new Set(guide.steps.map(({ slug }) => slug)).size !== guide.steps.length) {
+  const stepSlugs = guide.steps.flatMap(({ slug, previousSlugs }) => [
+    slug,
+    ...(previousSlugs ?? []),
+  ]);
+  if (new Set(stepSlugs).size !== stepSlugs.length) {
     throw new Error('Build guide step slugs must be unique');
   }
   const physicalIds = new Set(expectedIds);
