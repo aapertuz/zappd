@@ -1,8 +1,12 @@
 package expo.modules.firebaseailogic
 
+import java.nio.ByteBuffer
+import java.nio.ByteOrder
+
 const val ANDROID_ON_DEVICE_RUNTIME = "android_gemini_nano"
 const val FIREBASE_CLOUD_RUNTIME = "firebase_ai_logic_cloud"
 const val DEFAULT_CLOUD_MODEL_NAME = "gemini-2.5-flash"
+const val DEFAULT_TTS_MODEL_NAME = "gemini-2.5-flash-preview-tts"
 
 private const val FALLBACK_PROJECT_ID = "zappd-7e788"
 private const val FALLBACK_ON_DEVICE_APP_ID = "1:000000000000:android:0000000000000000000000"
@@ -15,6 +19,8 @@ data class RawFirebaseAiConfig(
   val storageBucket: String? = null,
   val messagingSenderId: String? = null,
   val cloudModelName: String? = null,
+  val ttsModelName: String? = null,
+  val responseJsonSchema: String? = null,
 )
 
 data class ResolvedFirebaseAppOptions(
@@ -25,6 +31,7 @@ data class ResolvedFirebaseAppOptions(
   val messagingSenderId: String?,
   val cloudModelName: String,
   val hasCloudCredentials: Boolean,
+  val ttsModelName: String = DEFAULT_TTS_MODEL_NAME,
 )
 
 enum class AndroidOnDeviceStatus {
@@ -73,7 +80,27 @@ fun resolveFirebaseAppOptions(config: RawFirebaseAiConfig): ResolvedFirebaseAppO
     messagingSenderId = normalizeNonEmpty(config.messagingSenderId),
     cloudModelName = cloudModelName,
     hasCloudCredentials = hasCloudCredentials,
+    ttsModelName = normalizeNonEmpty(config.ttsModelName) ?: DEFAULT_TTS_MODEL_NAME,
   )
+}
+
+fun wrapPcm16ToWav(pcm: ByteArray, sampleRate: Int = 24000, channels: Int = 1): ByteArray {
+  val blockAlignment = channels * 2
+  return ByteBuffer.allocate(44 + pcm.size).order(ByteOrder.LITTLE_ENDIAN)
+    .put("RIFF".encodeToByteArray())
+    .putInt(36 + pcm.size)
+    .put("WAVEfmt ".encodeToByteArray())
+    .putInt(16)
+    .putShort(1)
+    .putShort(channels.toShort())
+    .putInt(sampleRate)
+    .putInt(sampleRate * blockAlignment)
+    .putShort(blockAlignment.toShort())
+    .putShort(16)
+    .put("data".encodeToByteArray())
+    .putInt(pcm.size)
+    .put(pcm)
+    .array()
 }
 
 fun mapAndroidOnDeviceAvailability(status: AndroidOnDeviceStatus): AvailabilityPayload =

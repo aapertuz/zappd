@@ -3,6 +3,7 @@ import Foundation
 public let appleOnDeviceRuntime = "apple_foundation_models"
 public let firebaseCloudRuntime = "firebase_ai_logic_cloud"
 public let defaultFirebaseCloudModelName = "gemini-2.5-flash"
+public let defaultFirebaseTtsModelName = "gemini-2.5-flash-preview-tts"
 
 public enum AppleOnDeviceAvailabilityStatus: Equatable, Sendable {
   case available
@@ -119,6 +120,8 @@ public struct RawFirebaseCloudConfig: Sendable {
   public let storageBucket: String?
   public let messagingSenderId: String?
   public let cloudModelName: String?
+  public let ttsModelName: String?
+  public let responseJsonSchema: String?
 
   public init(
     projectId: String? = nil,
@@ -126,7 +129,9 @@ public struct RawFirebaseCloudConfig: Sendable {
     appId: String? = nil,
     storageBucket: String? = nil,
     messagingSenderId: String? = nil,
-    cloudModelName: String? = nil
+    cloudModelName: String? = nil,
+    ttsModelName: String? = nil,
+    responseJsonSchema: String? = nil
   ) {
     self.projectId = projectId
     self.apiKey = apiKey
@@ -134,6 +139,8 @@ public struct RawFirebaseCloudConfig: Sendable {
     self.storageBucket = storageBucket
     self.messagingSenderId = messagingSenderId
     self.cloudModelName = cloudModelName
+    self.ttsModelName = ttsModelName
+    self.responseJsonSchema = responseJsonSchema
   }
 }
 
@@ -144,6 +151,7 @@ public struct ResolvedFirebaseCloudOptions: Equatable, Sendable {
   public let storageBucket: String?
   public let messagingSenderId: String?
   public let cloudModelName: String
+  public let ttsModelName: String
   public let hasCloudCredentials: Bool
 }
 
@@ -175,6 +183,31 @@ public func resolveFirebaseCloudOptions(_ config: RawFirebaseCloudConfig) -> Res
     storageBucket: normalizeNonEmpty(config.storageBucket),
     messagingSenderId: normalizeNonEmpty(config.messagingSenderId),
     cloudModelName: cloudModelName,
+    ttsModelName: normalizeNonEmpty(config.ttsModelName) ?? defaultFirebaseTtsModelName,
     hasCloudCredentials: hasCloudCredentials
   )
+}
+
+public func wrapPcm16ToWav(pcmData: Data, sampleRate: UInt32, channels: UInt16) -> Data {
+  var wav = Data(capacity: 44 + pcmData.count)
+  func appendLittleEndian<T: FixedWidthInteger>(_ value: T) {
+    var encoded = value.littleEndian
+    Swift.withUnsafeBytes(of: &encoded) { wav.append(contentsOf: $0) }
+  }
+
+  let blockAlignment = channels * 2
+  wav.append(contentsOf: "RIFF".utf8)
+  appendLittleEndian(UInt32(36 + pcmData.count))
+  wav.append(contentsOf: "WAVEfmt ".utf8)
+  appendLittleEndian(UInt32(16))
+  appendLittleEndian(UInt16(1))
+  appendLittleEndian(channels)
+  appendLittleEndian(sampleRate)
+  appendLittleEndian(sampleRate * UInt32(blockAlignment))
+  appendLittleEndian(blockAlignment)
+  appendLittleEndian(UInt16(16))
+  wav.append(contentsOf: "data".utf8)
+  appendLittleEndian(UInt32(pcmData.count))
+  wav.append(pcmData)
+  return wav
 }

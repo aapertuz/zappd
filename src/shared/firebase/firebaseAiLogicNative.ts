@@ -1,5 +1,8 @@
 import {
   type FirebaseAiLogicCloudRunner,
+  type FirebaseAiMultimodalResult,
+  type FirebaseAiMultimodalRunner,
+  type FirebaseAiSpeechSynthesisRunner,
   type LocalInferenceModelRuntime,
   type LocalInferenceRunner,
   type NativeFirebaseAiConfig,
@@ -7,6 +10,11 @@ import {
   type NativeFirebaseAiSubscription,
   withTimeout,
 } from './firebaseAiLogicContract';
+import {
+  DEFAULT_FIREBASE_AI_REQUEST_TIMEOUT_MS,
+  FIREBASE_AI_PROVIDER_NAME,
+  runFirebaseAiRequest,
+} from './firebaseAiRequest';
 
 const DEFAULT_AVAILABILITY_TIMEOUT_MS = 1500;
 const DEFAULT_ON_DEVICE_INFERENCE_TIMEOUT_MS = 15000;
@@ -185,5 +193,104 @@ export function createNativeFirebaseAiLogicCloudRunner({
     } finally {
       subscription?.remove();
     }
+  };
+}
+
+type NativeFirebaseAiRunnerOptions = {
+  readonly module: NativeFirebaseAiModule | null;
+  readonly readConfig: () => NativeFirebaseAiConfig;
+  readonly inferenceTimeoutMs?: number;
+};
+
+export function createNativeFirebaseAiLogicMultimodalRunner({
+  module,
+  readConfig,
+  inferenceTimeoutMs = DEFAULT_FIREBASE_AI_REQUEST_TIMEOUT_MS,
+}: NativeFirebaseAiRunnerOptions): FirebaseAiMultimodalRunner {
+  const generate = module?.generateMultimodalContent?.bind(module);
+  return ({
+    prompt,
+    systemInstruction,
+    audio,
+    responseMimeType,
+    responseJsonSchema,
+    signal,
+    onChunk,
+  }) => {
+    if (module === null || generate === undefined) {
+      return Promise.resolve({
+        available: false,
+        reason: 'Firebase AI Logic multimodal generation is unavailable in this build.',
+      });
+    }
+
+    let subscription: NativeFirebaseAiSubscription | undefined;
+    return runFirebaseAiRequest<FirebaseAiMultimodalResult>(
+      signal,
+      inferenceTimeoutMs,
+      'Firebase AI Logic multimodal generation failed.',
+      async (requestSignal) => {
+        const config = readConfig();
+        const requestId = createRequestId('firebase_multimodal');
+        const schema =
+          responseJsonSchema === undefined ? undefined : JSON.stringify(responseJsonSchema);
+        if (onChunk !== undefined) {
+          subscription = module.addListener('onInferenceChunk', (event) => {
+            if (
+              !requestSignal.aborted &&
+              event.requestId === requestId &&
+              event.inferenceSource === 'in_cloud' &&
+              event.chunk.length > 0
+            ) {
+              onChunk(event.chunk);
+            }
+          });
+        }
+
+        const result = await generate(
+          requestId,
+          prompt,
+          systemInstruction ?? null,
+          audio?.dataBase64 ?? null,
+          audio?.mimeType ?? null,
+          schema === undefined ? (responseMimeType ?? null) : 'application/json',
+          schema === undefined ? config : { ...config, responseJsonSchema: schema },
+        );
+        if (!result.available) return result;
+        const text = result.text.trim();
+        if (result.inferenceSource !== 'in_cloud' || text.length === 0) {
+          return { available: false, reason: 'Firebase AI Logic did not return a response.' };
+        }
+        return {
+          available: true,
+          text,
+          providerName: FIREBASE_AI_PROVIDER_NAME,
+          ...(result.modelName === undefined ? {} : { modelName: result.modelName }),
+        };
+      },
+    ).finally(() => subscription?.remove());
+  };
+}
+
+export function createNativeFirebaseAiLogicSpeechRunner({
+  module,
+  readConfig,
+  inferenceTimeoutMs = DEFAULT_FIREBASE_AI_REQUEST_TIMEOUT_MS,
+}: NativeFirebaseAiRunnerOptions): FirebaseAiSpeechSynthesisRunner {
+  const synthesize = module?.synthesizeSpeechAudio?.bind(module);
+  return ({ text, voiceName, signal }) => {
+    if (synthesize === undefined) {
+      return Promise.resolve({
+        available: false,
+        reason: 'Firebase AI Logic speech synthesis is unavailable in this build.',
+      });
+    }
+
+    return runFirebaseAiRequest(
+      signal,
+      inferenceTimeoutMs,
+      'Firebase AI Logic speech synthesis failed.',
+      () => synthesize(createRequestId('firebase_speech'), text, voiceName ?? null, readConfig()),
+    );
   };
 }

@@ -1,5 +1,6 @@
 package expo.modules.firebaseailogic
 
+import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
@@ -7,6 +8,22 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class FirebaseAiLogicConfigTest {
+  @Test
+  fun resolvesTtsModelDefaultAndOverride() {
+    assertEquals("gemini-2.5-flash-preview-tts", resolveFirebaseAppOptions(RawFirebaseAiConfig()).ttsModelName)
+    assertEquals("gemini-2.5-flash-preview-tts", resolveFirebaseAppOptions(RawFirebaseAiConfig(ttsModelName = " ")).ttsModelName)
+    assertEquals("test-tts", resolveFirebaseAppOptions(RawFirebaseAiConfig(ttsModelName = " test-tts ")).ttsModelName)
+  }
+
+  @Test
+  fun wrapsPcmWithRiffHeaderAndPreservesSamples() {
+    val expected = "RIFF".encodeToByteArray() + byteArrayOf(40, 0, 0, 0) +
+      "WAVEfmt ".encodeToByteArray() +
+      byteArrayOf(16, 0, 0, 0, 1, 0, 1, 0, 192.toByte(), 93, 0, 0, 128.toByte(), 187.toByte(), 0, 0, 2, 0, 16, 0) +
+      "data".encodeToByteArray() + byteArrayOf(4, 0, 0, 0, 1, 2, 3, 4)
+    assertArrayEquals(expected, wrapPcm16ToWav(byteArrayOf(1, 2, 3, 4)))
+  }
+
   @Test
   fun resolvesOnDeviceFallbackWithoutCloudCredentials() {
     val resolved = resolveFirebaseAppOptions(

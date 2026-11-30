@@ -7,11 +7,32 @@ import { loadFirebaseWebAuth } from '../firebaseAuth.ts';
 import {
   FIREBASE_EMULATOR_CONFIG,
   buildFirebaseStorageMediaUrl,
+  ensureFirebaseAppCheck,
   getFirebaseApp,
   resolveAssemblyAssetUrls,
 } from '../firebaseClient.ts';
 
 const file = { storagePath: 'assemblies/hash with space/model.glb', publicUrl: '/local.glb' };
+
+it('leaves App Check inactive in a browser without a site key', (test) => {
+  const app = initializeApp({ projectId: 'cloud' });
+  test.after(() => deleteApp(app));
+  test.mock.property(process, 'env', {
+    ...process.env,
+    EXPO_PUBLIC_FIREBASE_APP_CHECK_SITE_KEY: ' ',
+    EXPO_PUBLIC_FIREBASE_APP_CHECK_DEBUG_TOKEN: 'test-token',
+  });
+  const browser = {};
+  Object.defineProperty(globalThis, 'document', { configurable: true, value: {} });
+  Object.defineProperty(globalThis, 'self', { configurable: true, value: browser });
+  test.after(() => {
+    Reflect.deleteProperty(globalThis, 'document');
+    Reflect.deleteProperty(globalThis, 'self');
+  });
+
+  assert.doesNotThrow(() => ensureFirebaseAppCheck(app));
+  assert.deepEqual(browser, {});
+});
 
 it('encodes the bucket and the entire Storage object path', () => {
   assert.equal(
