@@ -46,3 +46,30 @@ export {
   type LearningResult,
 } from './services/learningEngine';
 export { resolveCanvasPromptRoute } from './services/promptRoutingService';
+export {
+  WhiteboardDrawingClock,
+  buildArcLengthStroke,
+  buildShapeGeometry,
+  sampleArcLengthStroke,
+  smoothPolyline,
+  type ArcLengthStroke,
+  type ArcLengthStrokeSample,
+  type WhiteboardDrawingMark,
+} from './model/whiteboardInk';
+export {
+  computeWhiteboardLayout,
+  type WhiteboardComponentAnnotation,
+  type WhiteboardConceptualConnector,
+  type WhiteboardConceptualNode,
+  type WhiteboardFreehandStroke,
+  type WhiteboardLayout,
+  type WhiteboardLayoutInput,
+} from './model/whiteboardLayout';
+export {
+  INITIAL_WHITEBOARD_SESSION_STATE,
+  isClearWhiteboardVisible,
+  reduceWhiteboardSession,
+  type WhiteboardInferenceSource,
+  type WhiteboardSessionAction,
+  type WhiteboardSessionState,
+} from './model/whiteboardSession';
