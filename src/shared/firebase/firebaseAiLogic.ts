@@ -6,16 +6,22 @@ import {
   getGenerativeModel,
 } from 'firebase/ai';
 
+import {
+  type FirebaseAiLogicCloudRunner,
+  type LocalInferenceRunner,
+  withTimeout,
+} from './firebaseAiLogicContract';
 import { getFirebaseApp } from './firebaseClient';
 
-type LocalInferenceResult =
-  | { readonly available: true; readonly text: string; readonly inferenceSource: 'on_device' }
-  | { readonly available: false; readonly reason: string };
-
-export type LocalInferenceRunner = (input: {
-  readonly prompt: string;
-  readonly onChunk?: (chunk: string) => void;
-}) => Promise<LocalInferenceResult>;
+export type {
+  FirebaseAiLogicCloudInput,
+  FirebaseAiLogicCloudResult,
+  FirebaseAiLogicCloudRunner,
+  LocalInferenceInput,
+  LocalInferenceModelRuntime,
+  LocalInferenceResult,
+  LocalInferenceRunner,
+} from './firebaseAiLogicContract';
 
 const ON_DEVICE_AVAILABILITY_TIMEOUT_MS = 1000;
 const ON_DEVICE_STREAM_START_TIMEOUT_MS = 8000;
@@ -40,20 +46,6 @@ function readBrowserLanguageModel(): BrowserLanguageModelApi | null {
     };
   }
   return {};
-}
-
-async function withTimeout<T>(promise: Promise<T>, timeoutMs: number): Promise<T | null> {
-  let timer: ReturnType<typeof setTimeout> | undefined;
-  try {
-    return await Promise.race([
-      promise,
-      new Promise<null>((resolve) => {
-        timer = setTimeout(() => resolve(null), timeoutMs);
-      }),
-    ]);
-  } finally {
-    clearTimeout(timer);
-  }
 }
 
 async function isOnDeviceModelReady(api: BrowserLanguageModelApi): Promise<boolean> {
@@ -107,11 +99,23 @@ export function createFirebaseAiLogicLocalRunner(): LocalInferenceRunner {
 
       const result = await finalResponse;
       if (result?.inferenceSource === InferenceSource.ON_DEVICE) {
-        return { available: true, text: result.text(), inferenceSource: 'on_device' };
+        return {
+          available: true,
+          text: result.text(),
+          inferenceSource: 'on_device',
+          runtime: 'chrome_prompt_api',
+        };
       }
     } catch {
       return { available: false, reason: 'The on-device model could not generate a response.' };
     }
     return { available: false, reason: 'The on-device model did not return a response.' };
   };
+}
+
+export function createFirebaseAiLogicCloudRunner(): FirebaseAiLogicCloudRunner {
+  return async () => ({
+    available: false,
+    reason: 'Firebase AI Logic native cloud fallback is unavailable in this runtime.',
+  });
 }
