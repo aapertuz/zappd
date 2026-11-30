@@ -9455,7 +9455,7 @@
         "fromConnectorClearanceMm": 0.55,
         "toConnectorClearanceMm": 0.35
       },
-      "expectedStepSha256": "179cceedbd2bda6ed7b89eb33c20f0de6b81721a32ea2ae0640387733097cac0",
+      "expectedStepSha256": "9593b35706e4817f476fd23c5fbe470cd6e63196edf84c3a272e9d6ed11588d8",
       "restPositionMeters": [-2.4131136311012824e-5, 0.33410498991468285, -0.032347026524444135],
       "dimensionsMm": [80.00173792737799, 51.82352305795183, 75.46994715111171]
     },
@@ -9488,7 +9488,7 @@
         "fromConnectorClearanceMm": 0.35,
         "toConnectorClearanceMm": 0.35
       },
-      "expectedStepSha256": "b4e080a3f561aab8e0ed3ac082ea870b435c51da0fc25784fdb84f9e26cb9348",
+      "expectedStepSha256": "849ff2043e07e61b676f120a968c92ebcc81cfab3ec4eaa8346d272f369953b6",
       "restPositionMeters": [-0.007498822867881868, 0.24279470875285, -0.02536481288106838],
       "dimensionsMm": [31.794704759293165, 225.7341121060648, 48.62962576213676]
     },
@@ -9521,7 +9521,7 @@
         "fromConnectorClearanceMm": 0.35,
         "toConnectorClearanceMm": 0.35
       },
-      "expectedStepSha256": "869a9acda6ecc396e5191becff04d1dd65079a0e52100f494984844e3ab0675b",
+      "expectedStepSha256": "b08fd01519d35c1c09f0532e2fa641b57f148d295f97487244108bd3a98e50e0",
       "restPositionMeters": [-0.007402044827603927, 0.18964933500656617, -0.04656522933269033],
       "dimensionsMm": [20.521170094696906, 118.7345010167609, 9.380458865380682]
     },
@@ -9554,7 +9554,7 @@
         "fromConnectorClearanceMm": 0.35,
         "toConnectorClearanceMm": 0.35
       },
-      "expectedStepSha256": "87536da8fc80356ab5078f77da3a3efc3e4f49dc504829bebc308a0920baebea",
+      "expectedStepSha256": "def36c1b8683877d97db53e41e65a66cf7c9c24198ea6db730ba430b3f38251d",
       "restPositionMeters": [-0.011503153647496496, 0.18851874995000004, -0.018890213532167747],
       "dimensionsMm": [25.99335252685117, 99.93750010000002, 58.513328606100806]
     },
@@ -9620,7 +9620,7 @@
         "fromConnectorClearanceMm": 0.35,
         "toConnectorClearanceMm": 0.35
       },
-      "expectedStepSha256": "8e4a06fe12bc197bc8d385ff12c82ad000dc44fe88292895b9a8d0c665e59aa6",
+      "expectedStepSha256": "b5b9d08818308f94ba2020cf487eda2f955ec0bc67be244dbdd7f939e8535117",
       "restPositionMeters": [-0.005998241337872976, 0.16063124995000003, -0.03875943756343148],
       "dimensionsMm": [18.996482875745954, 44.16250010000002, 19.84061943143219]
     },
@@ -9653,7 +9653,7 @@
         "fromConnectorClearanceMm": 2.0,
         "toConnectorClearanceMm": 3.0
       },
-      "expectedStepSha256": "04a20c36340bceafd408700fdb889294296495fa6a089e814242fbfa8aab855f",
+      "expectedStepSha256": "cb47410966ec8e73291510b20845851491329b0dba09ba59bde95256304664ad",
       "restPositionMeters": [0.00033794758694294114, 0.1774654475970488, -0.011651030539702211],
       "dimensionsMm": [28.224105026114117, 7.194104805902356, 38.44793912059558]
     },
@@ -9780,7 +9780,7 @@
         "fromConnectorClearanceMm": 0.35,
         "toConnectorClearanceMm": 0.35
       },
-      "expectedStepSha256": "05fe18561d5f27f6803f1e906359e24142b581f2924491e36908ce665a008a3b",
+      "expectedStepSha256": "eef2036aecaa6a1c927ba87455208092b8d3a5126779869650e0e38f99caa746",
       "restPositionMeters": [0.03723496865855124, 0.18705518129963464, -0.02966416608858085],
       "dimensionsMm": [39.46993751710249, 113.01036279926922, 38.32833217716177]
     },
@@ -9906,7 +9906,7 @@
         "fromConnectorClearanceMm": 0.35,
         "toConnectorClearanceMm": 0.35
       },
-      "expectedStepSha256": "dc2c92da94b0608fdc79060be4655269bec83c7ed9d64cb9fa360f96e63dc020",
+      "expectedStepSha256": "c62fedcc9d2d20d61bbe04a3c6508e80ca3ffabc5149b9d41b96f1d4a8122f24",
       "restPositionMeters": [-0.021955940224351437, 0.19229879816356044, -0.030417875589876985],
       "dimensionsMm": [84.51221030818613, 107.49759652712092, 40.86371349840965]
     },
@@ -10032,7 +10032,7 @@
         "toConnectorClearanceMm": 0.35,
         "fromConnectorClearanceMm": 0.35
       },
-      "expectedStepSha256": "7126a8bf1269cd474f09dcff06544cfac072f867b33c1f0b63d3afbffb8b483c",
+      "expectedStepSha256": "bc0d7392a5ec056816cfd7b1d3e74648648f08302dd173444135c76a08a40cd0",
       "restPositionMeters": [0.0006257873354711841, 0.31222163728547114, -0.04251864011297721],
       "dimensionsMm": [43.64842552905763, 25.590125429057707, 26.681319974045596]
     },
@@ -10065,7 +10065,7 @@
         "fromConnectorClearanceMm": 0.35,
         "toConnectorClearanceMm": 0.35
       },
-      "expectedStepSha256": "e6f33a8e6d46f78fdf7916bfa50ca5fa517a46464836242abea492985f5d3dce",
+      "expectedStepSha256": "a388c3c3b2eb1013517991e8a0ef7590586f1fb5693920471f70aeb746fb6427",
       "restPositionMeters": [0.015019755625949245, 0.14873115159768818, -0.03730605014807827],
       "dimensionsMm": [41.14029594350676, 294.4376968046236, 18.18490029615655]
     },
@@ -10097,7 +10097,7 @@
         "busKind": "dc_power",
         "fromConnectorClearanceMm": 0.1
       },
-      "expectedStepSha256": "6dbf0669723a12f0a36095be47cded9e4196aa85c37290b6b8525673f179641e",
+      "expectedStepSha256": "2c8daefdc58e584af68f29316aebdd0927b99f026715a82c658fd1dcd8af9262",
       "restPositionMeters": [-0.000987419041638494, 0.03438499691439909, -0.045772788072852476],
       "dimensionsMm": [15.124429317626557, 64.20066084707268, 35.81837614570496]
     },
@@ -10443,7 +10443,7 @@
         "toConnectorClearanceMm": 1.15,
         "fromConnectorClearanceMm": 0.35
       },
-      "expectedStepSha256": "d71cf4feb2d6e36d0bf1be782fb77fdb0f6a9f03363c3aade418f1e4fa0d03fe",
+      "expectedStepSha256": "30d30b1c3ee1420508c631901c08d8505b34d9016f734a4fcd8fd7f3a077de2a",
       "restPositionMeters": [-0.011493467451712253, 0.35206396672906803, -0.03126970559460369],
       "dimensionsMm": [31.03693510342452, 55.027933658136305, 70.81157118920738]
     },
