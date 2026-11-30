@@ -10,7 +10,7 @@
 .caption {
   position: absolute;
   z-index: 17;
-  bottom: 96px;
+  bottom: calc(var(--composer-dock-height, 96px) + 10px);
   left: 50%;
   translate: -50% 0;
   width: min(680px, calc(100% - 32px));

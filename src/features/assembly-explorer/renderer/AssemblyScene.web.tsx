@@ -1188,7 +1188,10 @@ export function AssemblyScene({
     const height = Math.max(mount.clientHeight, 1);
     const composer = mount.closest('main')?.querySelector('textarea[aria-label="Prompt input"]');
     const composerForm = composer instanceof HTMLTextAreaElement ? composer.form : null;
-    const composerDock = composerForm?.parentElement ?? null;
+    const composerDock =
+      mount.closest('main')?.querySelector('[data-composer-dock]') ??
+      composerForm?.parentElement ??
+      null;
     const scene = new THREE.Scene();
     scene.background = null;
 
@@ -1370,8 +1373,8 @@ export function AssemblyScene({
           },
         ];
       });
-      const composerBar = composerDock?.lastElementChild ?? composerForm;
-      const composerTop = composerBar?.getBoundingClientRect().top ?? viewport.bottom;
+      const composerTop =
+        (composerDock ?? composerForm)?.getBoundingClientRect().top ?? viewport.bottom;
       const composerInsetY = Math.min(composerTop - viewport.top, viewport.height - 112);
       const composerInset = {
         x: 0,
