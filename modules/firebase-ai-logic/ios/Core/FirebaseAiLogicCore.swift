@@ -2,8 +2,8 @@ import Foundation
 
 public let appleOnDeviceRuntime = "apple_foundation_models"
 public let firebaseCloudRuntime = "firebase_ai_logic_cloud"
-public let defaultFirebaseCloudModelName = "gemini-2.5-flash"
-public let defaultFirebaseTtsModelName = "gemini-2.5-flash-preview-tts"
+public let defaultFirebaseCloudModelName = "gemini-3.8-flash"
+public let defaultFirebaseTtsModelName = "gemini-3.8-flash-lite-tts"
 
 public enum AppleOnDeviceAvailabilityStatus: Equatable, Sendable {
   case available

@@ -75,8 +75,8 @@ final class FirebaseAiLogicCoreTests: XCTestCase {
   }
 
   func testTtsModelResolvesDefaultAndOverride() {
-    XCTAssertEqual(resolveFirebaseCloudOptions(RawFirebaseCloudConfig()).ttsModelName, "gemini-2.5-flash-preview-tts")
-    XCTAssertEqual(resolveFirebaseCloudOptions(RawFirebaseCloudConfig(ttsModelName: "  ")).ttsModelName, "gemini-2.5-flash-preview-tts")
+    XCTAssertEqual(resolveFirebaseCloudOptions(RawFirebaseCloudConfig()).ttsModelName, "gemini-3.8-flash-lite-tts")
+    XCTAssertEqual(resolveFirebaseCloudOptions(RawFirebaseCloudConfig(ttsModelName: "  ")).ttsModelName, "gemini-3.8-flash-lite-tts")
     XCTAssertEqual(resolveFirebaseCloudOptions(RawFirebaseCloudConfig(ttsModelName: " test-tts ")).ttsModelName, "test-tts")
   }
 

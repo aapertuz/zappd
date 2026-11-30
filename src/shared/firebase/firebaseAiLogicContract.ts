@@ -160,8 +160,8 @@ export type NativeFirebaseAiModule = {
   ): NativeFirebaseAiSubscription;
 };
 
-export const DEFAULT_FIREBASE_AI_CLOUD_MODEL = 'gemini-2.5-flash';
-export const DEFAULT_FIREBASE_AI_TTS_MODEL = 'gemini-2.5-flash-preview-tts';
+export const DEFAULT_FIREBASE_AI_CLOUD_MODEL = 'gemini-3.8-flash';
+export const DEFAULT_FIREBASE_AI_TTS_MODEL = 'gemini-3.8-flash-lite-tts';
 
 function readTrimmed(value: string | undefined): string | undefined {
   const trimmed = value?.trim();

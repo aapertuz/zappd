@@ -10,8 +10,8 @@ import org.junit.Test
 class FirebaseAiLogicConfigTest {
   @Test
   fun resolvesTtsModelDefaultAndOverride() {
-    assertEquals("gemini-2.5-flash-preview-tts", resolveFirebaseAppOptions(RawFirebaseAiConfig()).ttsModelName)
-    assertEquals("gemini-2.5-flash-preview-tts", resolveFirebaseAppOptions(RawFirebaseAiConfig(ttsModelName = " ")).ttsModelName)
+    assertEquals("gemini-3.8-flash-lite-tts", resolveFirebaseAppOptions(RawFirebaseAiConfig()).ttsModelName)
+    assertEquals("gemini-3.8-flash-lite-tts", resolveFirebaseAppOptions(RawFirebaseAiConfig(ttsModelName = " ")).ttsModelName)
     assertEquals("test-tts", resolveFirebaseAppOptions(RawFirebaseAiConfig(ttsModelName = " test-tts ")).ttsModelName)
   }
 

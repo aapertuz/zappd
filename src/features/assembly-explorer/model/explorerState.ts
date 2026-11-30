@@ -187,7 +187,7 @@ export function computeDefaultCameraForAssembly(
   }
 }
 
-const INITIAL_EXPLORER_PROVIDER: AiProviderId = 'deepseek';
+const INITIAL_EXPLORER_PROVIDER: AiProviderId = 'gemini';
 
 export const INITIAL_DISMISSED_WARNINGS: DismissedInspectionWarnings = {
   unverified: false,

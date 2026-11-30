@@ -5,8 +5,8 @@ import java.nio.ByteOrder
 
 const val ANDROID_ON_DEVICE_RUNTIME = "android_gemini_nano"
 const val FIREBASE_CLOUD_RUNTIME = "firebase_ai_logic_cloud"
-const val DEFAULT_CLOUD_MODEL_NAME = "gemini-2.5-flash"
-const val DEFAULT_TTS_MODEL_NAME = "gemini-2.5-flash-preview-tts"
+const val DEFAULT_CLOUD_MODEL_NAME = "gemini-3.8-flash"
+const val DEFAULT_TTS_MODEL_NAME = "gemini-3.8-flash-lite-tts"
 
 private const val FALLBACK_PROJECT_ID = "zappd-7e788"
 private const val FALLBACK_ON_DEVICE_APP_ID = "1:000000000000:android:0000000000000000000000"
