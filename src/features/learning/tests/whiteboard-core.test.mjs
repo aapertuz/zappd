@@ -222,6 +222,32 @@ describe('whiteboard request session', () => {
     assert.equal(board.state.visibleMarks.length, 1);
     assert.equal(isClearWhiteboardVisible(board.state), false);
   });
+
+  it('resets streamed beats on restartGeneration while preserving request identity and hides Clear while submitting', () => {
+    const board = session();
+    board.dispatch({ type: 'startRecording', startedAtMs: 300 });
+    board.dispatch({ type: 'submitPrompt', question: 'Explain torque' });
+    const requestId = board.state.activeRequestId;
+    board.request({ type: 'admitBeat', beat: openingBeat, beatIndex: 0 });
+    board.request({ type: 'advancePlaybackProgress', beatIndex: 0, fraction: 0.4 });
+    assert.equal(board.state.visibleMarks.length, 1);
+
+    const restarted = board.request({ type: 'restartGeneration' });
+    assert.equal(restarted.activeRequestId, requestId);
+    assert.equal(restarted.generationState, 'streaming');
+    assert.equal(restarted.userQuestion, 'Explain torque');
+    assert.deepEqual(restarted.beats, []);
+    assert.deepEqual(restarted.visibleMarks, []);
+    assert.equal(restarted.completedTranscript, '');
+
+    board.request({ type: 'admitBeat', beat: openingBeat, beatIndex: 0 });
+    board.request({ type: 'completeGeneration', title: 'Fallback' });
+    board.request({ type: 'finishBeat', beatIndex: 0 });
+    board.request({ type: 'completePlayback' });
+    assert.equal(isClearWhiteboardVisible(board.state), true);
+
+    assert.equal(isClearWhiteboardVisible({ ...board.state, recordingState: 'submitting' }), false);
+  });
 });
 
 describe('whiteboard pen geometry and clock', () => {

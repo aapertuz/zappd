@@ -36,7 +36,12 @@
           "imageWidth": 76
         }
       ],
-      "expo-audio"
+      [
+        "expo-audio",
+        {
+          "microphonePermission": "Allow Zappd to use the microphone so you can ask voice questions about 3D robots."
+        }
+      ]
     ],
     "experiments": {
       "typedRoutes": true,

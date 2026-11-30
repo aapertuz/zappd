@@ -30,9 +30,11 @@ import {
 
 import {
   LearningCallouts,
+  WhiteboardOverlay,
   type CalloutRect,
   type LearningCalloutsHandle,
   type PartAnchors,
+  type WhiteboardOverlayHandle,
 } from '@/features/learning';
 
 import { AssemblyParameters } from './AssemblyParameters';
@@ -282,6 +284,45 @@ function projectPart(
   const { x, y, z } = projection;
   if (!(Math.abs(x) <= 1 && Math.abs(y) <= 1 && Math.abs(z) <= 1)) return null;
   return [((x + 1) * width) / 2, ((1 - y) * height) / 2];
+}
+
+function projectObjectBoundsRect(
+  part: THREE.Object3D,
+  camera: THREE.PerspectiveCamera,
+  { width, height }: DOMRectReadOnly,
+  bounds: THREE.Box3,
+  projection: THREE.Vector3,
+): CalloutRect | null {
+  bounds.setFromObject(part);
+  if (bounds.isEmpty()) return null;
+
+  let minX = Infinity;
+  let maxX = -Infinity;
+  let minY = Infinity;
+  let maxY = -Infinity;
+  const { min, max } = bounds;
+  for (const x of [min.x, max.x]) {
+    for (const y of [min.y, max.y]) {
+      for (const z of [min.z, max.z]) {
+        projection.set(x, y, z).project(camera);
+        if (projection.z < -1 || projection.z > 1) continue;
+        minX = Math.min(minX, projection.x);
+        maxX = Math.max(maxX, projection.x);
+        minY = Math.min(minY, projection.y);
+        maxY = Math.max(maxY, projection.y);
+      }
+    }
+  }
+  if (!Number.isFinite(minX) || minX > 1 || maxX < -1 || minY > 1 || maxY < -1) return null;
+  const left = ((THREE.MathUtils.clamp(minX, -1, 1) + 1) * width) / 2;
+  const right = ((THREE.MathUtils.clamp(maxX, -1, 1) + 1) * width) / 2;
+  const top = ((1 - THREE.MathUtils.clamp(maxY, -1, 1)) * height) / 2;
+  const bottom = ((1 - THREE.MathUtils.clamp(minY, -1, 1)) * height) / 2;
+  const rectWidth = right - left;
+  const rectHeight = bottom - top;
+  return rectWidth > 0 && rectHeight > 0
+    ? { x: left, y: top, width: rectWidth, height: rectHeight }
+    : null;
 }
 
 function sampleMeshScreenPoints(
@@ -906,9 +947,14 @@ export function AssemblyScene({
   onExitPartFocus,
   learningState,
   onDismissLearningAnswer,
+  whiteboardState,
+  onClearWhiteboard,
+  onToggleWhiteboardPause,
   onDismissWarning,
 }: AssemblySceneProps) {
   const learningCalloutsRef = useRef<LearningCalloutsHandle>(null);
+  const whiteboardOverlayRef = useRef<WhiteboardOverlayHandle>(null);
+  const whiteboardActive = whiteboardState.generationState !== 'idle';
   const mountRef = useRef<HTMLDivElement>(null);
   const hudBarRef = useRef<HTMLDivElement>(null);
   const inspectionControlsRef = useRef<HTMLDivElement>(null);
@@ -983,6 +1029,7 @@ export function AssemblyScene({
     focusedNode,
     calloutNode,
     learningState,
+    whiteboardState,
     cameraGeometry,
   });
   const lastCommittedCameraRef = useRef<ExplorerCameraState | null>(null);
@@ -1039,6 +1086,7 @@ export function AssemblyScene({
       focusedNode,
       calloutNode,
       learningState,
+      whiteboardState,
       cameraGeometry,
     };
     const modelChanged =
@@ -1096,7 +1144,8 @@ export function AssemblyScene({
       previous.state.selectedProvider !== state.selectedProvider ||
       previous.state.isRebuildingParameters !== state.isRebuildingParameters ||
       previous.calloutNode !== calloutNode ||
-      previous.learningState !== learningState
+      previous.learningState !== learningState ||
+      previous.whiteboardState !== whiteboardState
     ) {
       runtimeRef.current?.requestRender();
     }
@@ -1139,6 +1188,7 @@ export function AssemblyScene({
     const height = Math.max(mount.clientHeight, 1);
     const composer = mount.closest('main')?.querySelector('textarea[aria-label="Prompt input"]');
     const composerForm = composer instanceof HTMLTextAreaElement ? composer.form : null;
+    const composerDock = composerForm?.parentElement ?? null;
     const scene = new THREE.Scene();
     scene.background = null;
 
@@ -1320,7 +1370,8 @@ export function AssemblyScene({
           },
         ];
       });
-      const composerTop = composerForm?.getBoundingClientRect().top ?? viewport.bottom;
+      const composerBar = composerDock?.lastElementChild ?? composerForm;
+      const composerTop = composerBar?.getBoundingClientRect().top ?? viewport.bottom;
       const composerInsetY = Math.min(composerTop - viewport.top, viewport.height - 112);
       const composerInset = {
         x: 0,
@@ -1329,6 +1380,41 @@ export function AssemblyScene({
         height: viewport.height - composerInsetY,
       };
       const obstacles = [...overlayObstacles, composerInset];
+      const whiteboardCaption = mount.parentElement?.querySelector('[data-whiteboard-caption]');
+      const whiteboardObstacles = [...obstacles];
+      if (whiteboardCaption != null) {
+        const captionBounds = whiteboardCaption.getBoundingClientRect();
+        if (captionBounds.width > 0 && captionBounds.height > 0) {
+          whiteboardObstacles.push({
+            x: captionBounds.left - viewport.left,
+            y: captionBounds.top - viewport.top,
+            width: captionBounds.width,
+            height: captionBounds.height,
+          });
+        }
+      }
+      const robotBounds =
+        renderer !== null && model !== null
+          ? projectObjectBoundsRect(rootGroup, camera, viewport, partBounds, projectedPoint)
+          : null;
+      const componentBounds: Record<string, CalloutRect> = {};
+      if (renderer !== null && model !== null && snapshot !== undefined) {
+        for (const [id, part] of model.objectsById) {
+          if (!snapshot.nodePoses[id]?.visible) continue;
+          const rect = projectObjectBoundsRect(part, camera, viewport, partBounds, projectedPoint);
+          if (rect !== null) componentBounds[id] = rect;
+        }
+      }
+      if (robotBounds !== null && componentBounds[assembly.rootNodeId] === undefined) {
+        componentBounds[assembly.rootNodeId] = robotBounds;
+      }
+      whiteboardOverlayRef.current?.syncGeometry({
+        viewportWidth: viewport.width,
+        viewportHeight: viewport.height,
+        robotBounds,
+        componentBounds,
+        uiObstacles: whiteboardObstacles,
+      });
       const nodeScreenPositions: Record<string, ScreenPoint> = {};
       if (renderer !== null && model !== null && snapshot !== undefined) {
         for (const id of leafPartIds) {
@@ -1478,7 +1564,8 @@ export function AssemblyScene({
     });
     resizeObserver.observe(mount);
     if (hudBarRef.current !== null) resizeObserver.observe(hudBarRef.current);
-    if (composerForm !== null) resizeObserver.observe(composerForm);
+    if (composerDock !== null) resizeObserver.observe(composerDock);
+    else if (composerForm !== null) resizeObserver.observe(composerForm);
     requestRender();
 
     return () => {
@@ -1609,6 +1696,17 @@ export function AssemblyScene({
     }
     return () => observer.disconnect();
   }, [hasExplanation, hasAnswer]);
+
+  useEffect(() => {
+    const explorer = mountRef.current?.parentElement;
+    if (!whiteboardActive || explorer === null || explorer === undefined) return;
+    const caption = explorer.querySelector('[data-whiteboard-caption]');
+    if (caption === null) return;
+    const observer = new ResizeObserver(() => runtimeRef.current?.requestRender());
+    observer.observe(caption);
+    runtimeRef.current?.requestRender();
+    return () => observer.disconnect();
+  }, [whiteboardActive]);
 
   useEffect(() => {
     const mount = mountRef.current;
@@ -1973,12 +2071,21 @@ export function AssemblyScene({
         </div>
       ) : null}
 
-      <LearningCallouts
-        ref={learningCalloutsRef}
-        learningState={learningState}
-        explanationIsOverview={focusedId === null}
-        answeringInOverview={focusedId === null}
-        onDismissAnswer={onDismissLearningAnswer}
+      {!whiteboardActive ? (
+        <LearningCallouts
+          ref={learningCalloutsRef}
+          learningState={learningState}
+          explanationIsOverview={focusedId === null}
+          answeringInOverview={focusedId === null}
+          onDismissAnswer={onDismissLearningAnswer}
+        />
+      ) : null}
+
+      <WhiteboardOverlay
+        ref={whiteboardOverlayRef}
+        sessionState={whiteboardState}
+        onClear={onClearWhiteboard}
+        onTogglePause={onToggleWhiteboardPause}
       />
 
       {hasInspectionControls ? (

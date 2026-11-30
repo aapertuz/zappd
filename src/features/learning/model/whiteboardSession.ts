@@ -37,6 +37,7 @@ type RequestAction = { readonly requestId: number } & (
       readonly transcriptQuestion?: string;
       readonly inferenceSource?: WhiteboardInferenceSource;
     }
+  | { readonly type: 'restartGeneration' }
   | { readonly type: 'failRequest'; readonly message: string }
   | { readonly type: 'setPlaybackPreparing'; readonly beatIndex: number }
   | {
@@ -82,6 +83,7 @@ export const INITIAL_WHITEBOARD_SESSION_STATE: WhiteboardSessionState = {
 
 export function isClearWhiteboardVisible(state: WhiteboardSessionState): boolean {
   return (
+    state.recordingState === 'idle' &&
     state.generationState === 'complete' &&
     state.playbackState === 'completed' &&
     (state.visibleMarks.length > 0 ||
@@ -179,6 +181,16 @@ export function reduceWhiteboardSession(
         recordingState: state.recordingState === 'recording' ? 'submitting' : 'idle',
         userQuestion: action.question.trim(),
         generationState: 'streaming',
+      };
+    case 'restartGeneration':
+      return {
+        ...INITIAL_WHITEBOARD_SESSION_STATE,
+        nextRequestId: state.nextRequestId,
+        activeRequestId: state.activeRequestId,
+        generationState: 'streaming',
+        userQuestion: state.userQuestion,
+        recordingState: state.recordingState,
+        recordingStartedAtMs: state.recordingStartedAtMs,
       };
     case 'admitBeat':
       if (state.generationState !== 'streaming' || action.beatIndex !== state.beats.length)

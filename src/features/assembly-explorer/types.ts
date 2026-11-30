@@ -7,7 +7,12 @@ import {
   type VerifiedProjectAssembly,
 } from '@/shared/domain';
 
-import { type LearningQuestionSubmission, type LearningState } from '@/features/learning';
+import {
+  type LearningQuestionSubmission,
+  type LearningState,
+  type WhiteboardPromptSubmission,
+  type WhiteboardSessionState,
+} from '@/features/learning';
 
 export type SeparationAxis = 'x' | 'y' | 'z';
 
@@ -117,6 +122,9 @@ export type AssemblyExplorerAction =
 export type AssemblySceneProps = {
   readonly learningState: LearningState;
   readonly onDismissLearningAnswer: () => void;
+  readonly whiteboardState: WhiteboardSessionState;
+  readonly onClearWhiteboard: () => void;
+  readonly onToggleWhiteboardPause: () => void;
   readonly onDismissWarning: (warning: InspectionWarningKind) => void;
   readonly assembly: VerifiedProjectAssembly;
   readonly glbArrayBuffer: ArrayBuffer | null;
@@ -156,6 +164,8 @@ export type AssemblyExplorerRequest =
 
 export type AssemblyExplorerProps = {
   readonly submittedQuestion?: LearningQuestionSubmission | null;
+  readonly whiteboardPrompt?: WhiteboardPromptSubmission | null;
+  readonly voiceRecordingStartedAtMs?: number | null;
   readonly onActiveLearningContextChange?: (context: ActiveExplorerLearningContext | null) => void;
   readonly request: AssemblyExplorerRequest;
   readonly submittedParameterEdit?: {

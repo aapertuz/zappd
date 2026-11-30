@@ -2,7 +2,7 @@ import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
 import { assemblyHasShellNodes } from '@/shared/domain';
 
-import { LearningCallouts } from '@/features/learning';
+import { LearningCallouts, WhiteboardOverlay } from '@/features/learning';
 
 import { AssemblyParameters } from './AssemblyParameters';
 import { FollowerCircuitControls } from '../components/FollowerCircuitControls';
@@ -28,9 +28,13 @@ export function NativeAssemblyScene({
   onExitPartFocus,
   learningState,
   onDismissLearningAnswer,
+  whiteboardState,
+  onClearWhiteboard,
+  onToggleWhiteboardPause,
   onDismissWarning,
   onToggleIsolate,
 }: AssemblySceneProps) {
+  const whiteboardActive = whiteboardState.generationState !== 'idle';
   const parts = assembly.nodes.filter(
     (node) => node.level === 'component' || node.level === 'subcomponent',
   );
@@ -123,14 +127,16 @@ export function NativeAssemblyScene({
           onApplyParameters={onApplyParameters}
         />
       ) : null}
-      <LearningCallouts
-        learningState={
-          canShowAnswer ? learningState : { ...learningState, answer: { kind: 'idle' } }
-        }
-        explanationIsOverview={focusedId === null}
-        answeringInOverview={focusedId === null}
-        onDismissAnswer={onDismissLearningAnswer}
-      />
+      {!whiteboardActive ? (
+        <LearningCallouts
+          learningState={
+            canShowAnswer ? learningState : { ...learningState, answer: { kind: 'idle' } }
+          }
+          explanationIsOverview={focusedId === null}
+          answeringInOverview={focusedId === null}
+          onDismissAnswer={onDismissLearningAnswer}
+        />
+      ) : null}
       <ScrollView contentContainerStyle={styles.list}>
         {followerCircuit === undefined ? null : (
           <View style={styles.warning}>
@@ -161,6 +167,11 @@ export function NativeAssemblyScene({
           </Pressable>
         ))}
       </ScrollView>
+      <WhiteboardOverlay
+        sessionState={whiteboardState}
+        onClear={onClearWhiteboard}
+        onTogglePause={onToggleWhiteboardPause}
+      />
     </View>
   );
 }

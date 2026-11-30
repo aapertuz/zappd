@@ -7,6 +7,11 @@ export function CanvasView({
   draft,
   placeholder = 'Describe a CAD assembly to explore...',
   canSubmit,
+  voiceState = 'idle',
+  voiceDurationSec = 0,
+  onStartVoice,
+  onFinishVoice,
+  onCancelVoice,
   surfaceContent,
   onBackToCatalog,
   guideEntry,
@@ -51,6 +56,11 @@ export function CanvasView({
           draft={draft}
           placeholder={placeholder}
           canSubmit={canSubmit}
+          voiceState={voiceState}
+          voiceDurationSec={voiceDurationSec}
+          onStartVoice={onStartVoice}
+          onFinishVoice={onFinishVoice}
+          onCancelVoice={onCancelVoice}
           onDraftChange={onDraftChange}
           onSubmit={onSubmit}
         />

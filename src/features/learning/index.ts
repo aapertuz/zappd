@@ -73,3 +73,24 @@ export {
   type WhiteboardSessionAction,
   type WhiteboardSessionState,
 } from './model/whiteboardSession';
+export {
+  HANDWRITTEN_FONT_FAMILY_ANDROID,
+  HANDWRITTEN_FONT_FAMILY_IOS,
+  HANDWRITTEN_FONT_FAMILY_WEB,
+  buildHandwrittenShapeStrokes,
+  computeStrokeProgress,
+  hashWhiteboardSeed,
+  revealHandwrittenText,
+} from './model/handwrittenInk';
+export {
+  useWhiteboardSession,
+  type WhiteboardPromptSubmission,
+} from './hooks/useWhiteboardSession';
+export { createVoiceCaptureSession, isVoiceCaptureSupported } from './services/voiceCapture';
+export { type VoiceCaptureSession, type CapturedVoiceAudio } from './services/voiceCaptureContract';
+export { WhiteboardOverlay } from './components/WhiteboardOverlay';
+export {
+  type WhiteboardGeometryFrame,
+  type WhiteboardOverlayHandle,
+  type WhiteboardOverlayProps,
+} from './components/whiteboardPresentation';
