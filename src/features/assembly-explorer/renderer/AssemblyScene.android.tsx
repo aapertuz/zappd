@@ -1,3 +1,14 @@
+import { Host as IconHost, Icon } from '@expo/ui';
+import { Box, Host as SliderHost, Slider } from '@expo/ui/jetpack-compose';
+import {
+  background,
+  clip,
+  fillMaxWidth,
+  height,
+  semantics,
+  Shapes,
+  size,
+} from '@expo/ui/jetpack-compose/modifiers';
 import { requireNativeView } from 'expo';
 import { type Ref, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import {
@@ -18,6 +29,7 @@ import { LearningCallouts } from '@/features/learning';
 
 import { AssemblyParameters } from './AssemblyParameters';
 import { NativeAssemblyWarnings } from './NativeAssemblyWarnings';
+import resetCameraIcon from '../assets/reset-camera.xml';
 import {
   type AssemblyAnimationController,
   type AssemblyAnimationTargets,
@@ -66,6 +78,17 @@ type RendererStatus =
   | { readonly kind: 'loading' }
   | { readonly kind: 'ready' }
   | { readonly kind: 'failed'; readonly message: string };
+
+const EXPLODE_SLIDER_MODIFIERS = [
+  fillMaxWidth(),
+  semantics({ contentDescription: 'Explode factor' }),
+];
+const EXPLODE_TRACK_MODIFIERS = [
+  fillMaxWidth(),
+  height(5),
+  clip(Shapes.RoundedCorner(3)),
+  background('#3B3225'),
+];
 
 const FilamentView = requireNativeView<
   ViewProps & {
@@ -117,18 +140,24 @@ function SceneButton({
   label,
   onPress,
   disabled = false,
+  toolbar = false,
 }: {
   readonly label: string;
   readonly onPress: () => void;
   readonly disabled?: boolean;
+  readonly toolbar?: boolean;
 }) {
   return (
     <Pressable
       accessibilityRole="button"
       disabled={disabled}
       onPress={onPress}
-      style={[styles.button, disabled && styles.disabled]}>
-      <Text style={styles.buttonText}>{label}</Text>
+      style={({ pressed }) => [
+        toolbar ? styles.toolbarButton : styles.button,
+        pressed && styles.pressed,
+        disabled && styles.disabled,
+      ]}>
+      <Text style={[styles.buttonText, toolbar && styles.toolbarButtonText]}>{label}</Text>
     </Pressable>
   );
 }
@@ -143,7 +172,6 @@ function AndroidAssemblyScene({
   onApplyParameters,
   onSetCamera,
   onSetExplodeFactor,
-  onToggleExplodePreset,
   onCycleWiringVisibility,
   onSetShellVisibility,
   onFocusComponent,
@@ -392,12 +420,17 @@ function AndroidAssemblyScene({
     );
   }
 
-  function toggleExplode() {
+  function changeExplodeFactor(value: number) {
+    liveTargets.current = { ...liveTargets.current, explodeFactor: value };
     interruptPlayback();
-    onToggleExplodePreset();
+    onSetExplodeFactor(value);
   }
 
   const cannotInteract = !ready || state.isLoading;
+  const supportsExplode = assembly.nodes.some((node) => node.explodeDistanceMeters > 0);
+  const canExplode = supportsExplode && !cannotInteract;
+  const hasShell = assemblyHasShellNodes(assembly.nodes);
+  const hasWiring = assembly.nodes.some(({ category }) => category === 'wiring');
   const canShowAnswer =
     learningState.answer.kind === 'idle' ||
     focusedId === null ||
@@ -419,85 +452,144 @@ function AndroidAssemblyScene({
           </Text>
         )}
       </View>
-      <View style={styles.viewport}>
-        {status.kind !== 'failed' ? (
-          <FilamentView
-            ref={view}
-            style={StyleSheet.absoluteFill}
-            active={active}
-            accessibilityLabel="3D assembly"
-            onViewReady={() => setViewReady(true)}
-            onPartPicked={({ nativeEvent }) => focus(nativeEvent.componentId)}
-            onCameraGesture={({ nativeEvent }) => moveCamera(nativeEvent)}
-            onCameraGestureEnd={commitCamera}
-            onRendererError={({ nativeEvent }) =>
-              setStatus({ kind: 'failed', message: nativeEvent.message })
-            }
-          />
-        ) : null}
-        {status.kind === 'loading' ? (
-          <View style={styles.viewportStatus} pointerEvents="none">
-            <ActivityIndicator color="#F5C451" />
-            <Text accessibilityRole="progressbar" style={styles.statusText}>
-              Preparing 3D model…
-            </Text>
-          </View>
-        ) : null}
-        {status.kind === 'failed' ? (
-          <View style={styles.viewportStatus}>
-            <Text accessibilityRole="alert" style={styles.statusText}>
-              {status.message}
-            </Text>
-            <SceneButton label="Retry 3D model" onPress={onRetry} />
-          </View>
-        ) : null}
-      </View>
-      <View accessibilityRole="toolbar" style={styles.controls}>
-        <SceneButton
-          label={`Explode (${Math.round(explodeFactor * 100)}%)`}
-          disabled={cannotInteract}
-          onPress={toggleExplode}
-        />
-        {explodeFactor > 0.001 ? (
-          <SceneButton
-            label="Collapse"
-            disabled={cannotInteract}
-            onPress={() => onSetExplodeFactor(0)}
-          />
-        ) : null}
-        {assemblyHasShellNodes(assembly.nodes) ? (
-          <SceneButton
-            label={shellVisibility === 'hidden' ? 'Show shell' : 'Hide shell'}
-            disabled={cannotInteract}
-            onPress={() => onSetShellVisibility(shellVisibility === 'hidden' ? 'solid' : 'hidden')}
-          />
-        ) : null}
-        {assembly.nodes.some(({ category }) => category === 'wiring') ? (
-          <SceneButton
-            label={`Wiring: ${wiringVisibility}`}
-            disabled={cannotInteract}
-            onPress={onCycleWiringVisibility}
-          />
-        ) : null}
-        {focusedId !== null ? (
-          <SceneButton
-            label={isolatedComponentId === null ? 'Isolate' : 'Show All'}
-            disabled={cannotInteract}
-            onPress={onToggleIsolate}
-          />
-        ) : (
-          <>
-            {!reducedMotion ? (
-              <SceneButton label="Replay" disabled={cannotInteract} onPress={replay} />
-            ) : null}
-            <SceneButton
-              label={showParts ? 'Close parts' : 'Parts'}
-              disabled={cannotInteract}
-              onPress={() => setShowParts((shown) => !shown)}
+      <View style={styles.viewer}>
+        <View style={styles.explodeBar}>
+          <Text style={styles.explodeLabel}>Explode</Text>
+          <SliderHost style={styles.slider} colorScheme="dark">
+            <Slider
+              enabled={canExplode}
+              value={explodeFactor}
+              onValueChange={changeExplodeFactor}
+              modifiers={EXPLODE_SLIDER_MODIFIERS}>
+              <Slider.Thumb>
+                <Box
+                  modifiers={[
+                    size(14, 14),
+                    clip(Shapes.Circle),
+                    background(canExplode ? '#F5C451' : '#685943'),
+                  ]}
+                />
+              </Slider.Thumb>
+              <Slider.Track>
+                <Box modifiers={EXPLODE_TRACK_MODIFIERS}>
+                  {explodeFactor > 0 ? (
+                    <Box
+                      modifiers={[
+                        fillMaxWidth(explodeFactor),
+                        height(5),
+                        background(canExplode ? '#C2933D' : '#685943'),
+                      ]}
+                    />
+                  ) : null}
+                </Box>
+              </Slider.Track>
+            </Slider>
+          </SliderHost>
+          <Text style={styles.explodeValue}>
+            {supportsExplode ? `${Math.round(explodeFactor * 100)}%` : 'N/A'}
+          </Text>
+        </View>
+        <View style={styles.viewport}>
+          {status.kind !== 'failed' ? (
+            <FilamentView
+              ref={view}
+              style={StyleSheet.absoluteFill}
+              active={active}
+              accessibilityLabel="3D assembly"
+              onViewReady={() => setViewReady(true)}
+              onPartPicked={({ nativeEvent }) => focus(nativeEvent.componentId)}
+              onCameraGesture={({ nativeEvent }) => moveCamera(nativeEvent)}
+              onCameraGestureEnd={commitCamera}
+              onRendererError={({ nativeEvent }) =>
+                setStatus({ kind: 'failed', message: nativeEvent.message })
+              }
             />
-          </>
-        )}
-        <SceneButton label="Reset camera" disabled={cannotInteract} onPress={resetCamera} />
+          ) : null}
+          {status.kind === 'loading' ? (
+            <View style={styles.viewportStatus} pointerEvents="none">
+              <ActivityIndicator color="#F5C451" />
+              <Text accessibilityRole="progressbar" style={styles.statusText}>
+                Preparing 3D model…
+              </Text>
+            </View>
+          ) : null}
+          {status.kind === 'failed' ? (
+            <View style={styles.viewportStatus}>
+              <Text accessibilityRole="alert" style={styles.statusText}>
+                {status.message}
+              </Text>
+              <SceneButton label="Retry 3D model" onPress={onRetry} />
+            </View>
+          ) : null}
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel="Reset camera"
+            disabled={cannotInteract}
+            onPress={resetCamera}
+            style={({ pressed }) => [
+              styles.cameraReset,
+              pressed && styles.pressed,
+              cannotInteract && styles.disabled,
+            ]}>
+            <View pointerEvents="none">
+              <IconHost matchContents>
+                <Icon name={resetCameraIcon} size={20} color="#F2E5CB" />
+              </IconHost>
+            </View>
+          </Pressable>
+        </View>
+        <View
+          accessibilityRole="toolbar"
+          accessibilityLabel="Assembly controls"
+          style={styles.toolbar}>
+          {hasShell || hasWiring ? (
+            <>
+              <View style={styles.toolbarGroup}>
+                {hasShell ? (
+                  <SceneButton
+                    toolbar
+                    label={shellVisibility === 'hidden' ? 'Show shell' : 'Hide shell'}
+                    disabled={cannotInteract}
+                    onPress={() =>
+                      onSetShellVisibility(shellVisibility === 'hidden' ? 'solid' : 'hidden')
+                    }
+                  />
+                ) : null}
+                {hasWiring ? (
+                  <SceneButton
+                    toolbar
+                    label={`Wiring: ${wiringVisibility}`}
+                    disabled={cannotInteract}
+                    onPress={onCycleWiringVisibility}
+                  />
+                ) : null}
+              </View>
+              <View style={styles.toolbarDivider} />
+            </>
+          ) : null}
+          <View style={styles.toolbarGroup}>
+            {focusedId !== null ? (
+              <SceneButton
+                toolbar
+                label={isolatedComponentId === null ? 'Isolate' : 'Show All'}
+                disabled={cannotInteract}
+                onPress={onToggleIsolate}
+              />
+            ) : (
+              <>
+                {!reducedMotion ? (
+                  <SceneButton toolbar label="Replay" disabled={cannotInteract} onPress={replay} />
+                ) : null}
+                <SceneButton
+                  toolbar
+                  label={showParts ? 'Close parts' : 'Parts'}
+                  disabled={cannotInteract}
+                  onPress={() => setShowParts((shown) => !shown)}
+                />
+              </>
+            )}
+          </View>
+        </View>
       </View>
       <ScrollView
         style={styles.details}
@@ -555,7 +647,46 @@ const styles = StyleSheet.create({
   container: { flex: 1, gap: 8, paddingHorizontal: 12, paddingBottom: 8 },
   header: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: 4 },
   title: { flexShrink: 1, color: '#FAF6ED', fontSize: 16, fontWeight: '600' },
-  viewport: { flex: 1, backgroundColor: '#11100F', borderRadius: 12, overflow: 'hidden' },
+  viewer: {
+    flex: 1,
+    borderRadius: 14,
+    borderWidth: 1,
+    borderColor: '#30291F',
+    backgroundColor: '#171410',
+    overflow: 'hidden',
+  },
+  explodeBar: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 12,
+    paddingHorizontal: 12,
+    borderBottomWidth: 1,
+    borderBottomColor: '#30291F',
+  },
+  explodeLabel: { color: '#F2E5CB', fontSize: 13, fontWeight: '600' },
+  slider: { flex: 1, height: 48 },
+  explodeValue: {
+    minWidth: 39,
+    textAlign: 'right',
+    color: '#C8B180',
+    fontSize: 12,
+    fontWeight: '600',
+    fontVariant: ['tabular-nums'],
+  },
+  viewport: { flex: 1, backgroundColor: '#11100F' },
+  cameraReset: {
+    position: 'absolute',
+    right: 10,
+    bottom: 10,
+    width: 44,
+    height: 44,
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: '#201B15',
+    borderColor: '#423623',
+    borderWidth: 1,
+    borderRadius: 9,
+  },
   viewportStatus: {
     position: 'absolute',
     top: 0,
@@ -568,7 +699,22 @@ const styles = StyleSheet.create({
     gap: 10,
   },
   statusText: { color: '#FAF6ED', textAlign: 'center', fontSize: 14 },
-  controls: { flexDirection: 'row', flexWrap: 'wrap', gap: 6 },
+  toolbar: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    borderTopWidth: 1,
+    borderTopColor: '#30291F',
+  },
+  toolbarGroup: { flex: 1, flexDirection: 'row', alignItems: 'stretch' },
+  toolbarDivider: { width: 1, height: 20, backgroundColor: '#423623' },
+  toolbarButton: {
+    flex: 1,
+    minHeight: 46,
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingHorizontal: 4,
+    paddingVertical: 6,
+  },
   button: {
     backgroundColor: '#221C13',
     borderColor: '#4A3E28',
@@ -580,6 +726,8 @@ const styles = StyleSheet.create({
     paddingVertical: 7,
   },
   buttonText: { color: '#FFEDBD', fontSize: 12, fontWeight: '600' },
+  toolbarButtonText: { textAlign: 'center' },
+  pressed: { backgroundColor: '#352B1C' },
   disabled: { opacity: 0.5 },
   details: { flexGrow: 0, maxHeight: '34%' },
   detailsContent: { gap: 8 },
