@@ -199,20 +199,23 @@ async function runCadAssemblyAndValidation(
         ({ name, defaultValue }) => parameterValues[name] === defaultValue,
       ))
   ) {
-    const reused = await tryReuseVerifiedExports({ archetype, outputDir });
-    if (reused !== null) return { payload: reused, source: 'local_export' };
-
     const cloud = await tryReuseCloudCatalogExports(archetype);
     if (cloud !== null) return { payload: cloud, source: 'cloud_catalog' };
+
+    const reused = await tryReuseVerifiedExports({ archetype, outputDir });
+    if (reused !== null) return { payload: reused, source: 'local_export' };
   }
 
-  await requestWarmCadBuild({
-    ...operation,
-    archetypeId,
-    outputDir,
-    injectCollisionTest,
-    cacheDir: path.resolve('backend/data/open_step_cache'),
-  });
+  await requestWarmCadBuild(
+    {
+      ...operation,
+      archetypeId,
+      outputDir,
+      injectCollisionTest,
+      cacheDir: path.resolve('backend/data/open_step_cache'),
+    },
+    archetypeId === 'dual_scorpion_v1' ? { timeoutMs: 600_000 } : undefined,
+  );
   const raw: unknown = JSON.parse(
     await fs.readFile(path.join(outputDir, 'pipeline_result.json'), 'utf8'),
   );

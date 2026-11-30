@@ -33,7 +33,7 @@ def _parameter(name, kind, label, default, minimum, maximum, step, unit) -> dict
 PARAMETERS = (
     _parameter("rotor_count", "int", "Rotor Count", 4, 4, 6, 2, "count"),
     _parameter("wheelbase_mm", "float", "Wheelbase", 260, 220, 360, 10, "mm"),
-    _parameter("deck_gap_mm", "float", "Deck Gap", 26, 20, 36, 2, "mm"),
+    _parameter("deck_gap_mm", "float", "Deck Gap", 26, 26, 36, 2, "mm"),
     _parameter("arm_thickness_mm", "float", "Arm Thickness", 4, 3, 6, 0.5, "mm"),
 )
 
@@ -84,7 +84,7 @@ def _plate(width: float, height: float, corner: float) -> Part:
 
 
 def _arm(tip: float, thickness: float) -> Part:
-    root = 33.0
+    root = 46.0
     length = tip - root
     beam = Pos(X=-length / 2) * Box(length, 14, thickness)
     flange = Cylinder(17.5, thickness)
@@ -189,7 +189,7 @@ def materialize_multirotor(template: dict, cache_dir: Path, overrides: dict | No
         }))
 
     lower, _ = _step_fields(_plate(106, 100, 18), "lower_plate", cache_dir)
-    upper, _ = _step_fields(_plate(116, 116, 16), "upper_plate", cache_dir)
+    upper, _ = _step_fields(_plate(96, 92, 10), "upper_plate", cache_dir)
     post, _ = _step_fields(Cylinder(3.1, gap) - Cylinder(1.55, gap + 1), f"deck_post_bored_{gap:g}", cache_dir)
     arm, arm_center = _step_fields(_arm(radius, thickness), f"arm_{radius:g}_{thickness:g}", cache_dir)
 
@@ -197,7 +197,8 @@ def materialize_multirotor(template: dict, cache_dir: Path, overrides: dict | No
     mechanical("comp_multi_upper", "Upper chassis plate", "chassis", (0, 0, gap + 1.5), upper)
     posts = []
     mounts = [relate("comp_multi_lower", _ROOT_ID, "Locate the chassis at the center of the airframe")]
-    for index, (x, y) in enumerate(((-19, -19), (-19, 19), (19, 19), (19, -19)), 1):
+    post_x, post_y = (42, 18) if rotor_count == 4 else (38, 38)
+    for index, (x, y) in enumerate(((-post_x, -post_y), (-post_x, post_y), (post_x, post_y), (post_x, -post_y)), 1):
         cid = f"comp_multi_deck_post_{index}"
         posts.append(cid)
         mechanical(cid, f"Deck standoff {index}", "standoff", (x, y, gap / 2), post)
@@ -242,28 +243,45 @@ def materialize_multirotor(template: dict, cache_dir: Path, overrides: dict | No
             relate(prop_id, motor_id, "Mount the propeller on the motor shaft", "axial_mount"),
         ])
 
-    def mount_board(cots_id: str, name: str, x: float, y: float, pcb_bottom: float, yaw: int = 0) -> str:
+    def mount_board(
+        cots_id: str,
+        name: str,
+        x: float,
+        y: float,
+        pcb_bottom: float,
+        yaw: int = 0,
+        *,
+        standoff_mm: float = 3,
+        upper_deck: bool = False,
+    ) -> str:
         cid = f"comp_multi_{name}"
         support_id = f"{cid}_support"
-        support, _ = _step_fields(Box(6, 6, 4), "pcb_support", cache_dir)
-        mechanical(support_id, f"{name.upper()} standoff", "standoff", (x, y, top + 2), support, parentId=_ELECTRONICS_ID)
-        nodes.append(_source_part(cots_id, cid, (x, y, top + 4 - pcb_bottom), restRotationDeg=[0, yaw, 0]))
+        deck, deck_z, height = ("upper", top, 4) if upper_deck else ("lower", 0, standoff_mm)
+        support, _ = _step_fields(Box(6, 6, height), f"pcb_support_{height:g}", cache_dir)
+        mechanical(support_id, f"{name.upper()} standoff", "standoff", (x, y, deck_z + height / 2),
+                   support, parentId=_ELECTRONICS_ID)
+        nodes.append(_source_part(cots_id, cid, (x, y, deck_z + height - pcb_bottom), restRotationDeg=[0, yaw, 0]))
         step(f"Mount the {name.upper()}", [support_id, cid], [
-            relate(support_id, "comp_multi_upper", "Locate the electronics standoff on the upper deck", "rigid_fastener"),
+            relate(support_id, f"comp_multi_{deck}", f"Locate the electronics standoff on the {deck} deck", "rigid_fastener"),
             relate(cid, support_id, "Seat the PCB on its standoff", "rigid_fastener"),
         ])
         return cid
 
-    esc = mount_board("kicad_quad_4in1_esc", "esc", -24, 10, -7.37)
-    esc_two = mount_board("kicad_quad_4in1_esc", "esc_aux", 24, 10, -7.37, -90) if rotor_count == 6 else None
-    controller = mount_board("kicad_quad_flight_controller", "fc", -2, -31, -2.9)
-    receiver = mount_board("kicad_quad_elrs_receiver", "rx", 35, -30, -2.9)
+    esc = mount_board("kicad_quad_4in1_esc", "esc", -20, -2, -7.37, 180)
+    esc_two = mount_board("kicad_quad_4in1_esc", "esc_aux", 20, -2, -7.37, 90) if rotor_count == 6 else None
+    controller = mount_board("kicad_quad_flight_controller", "fc", 4, -39.5, -2.9, -90, standoff_mm=8.3)
+    receiver = mount_board("kicad_quad_elrs_receiver", "rx", -24.5, -40, -2.9, standoff_mm=7)
+    pdb_x, pdb_yaw = (0, 0) if rotor_count == 4 else (8.5, 180)
+    pdb_bec = mount_board("kicad_quad_pdb_bec", "pdb_bec", pdb_x, 31.5, -7.37, pdb_yaw)
+    gps = mount_board("kicad_nav_imu", "gps", -14, -30, -2.9, upper_deck=True)
+    telemetry = mount_board("kicad_quad_telemetry_beacon", "telemetry", 18, 20, -2.9, 180, upper_deck=True)
 
     battery = "comp_multi_battery"
     tray = "comp_multi_battery_cradle"
     cradle, _ = _step_fields(Box(16, 16, 4), "battery_cradle", cache_dir)
     mechanical(tray, "Battery cradle", "battery_mount", (0, 0, -5), cradle, parentId=_ELECTRONICS_ID)
-    nodes.append(_source_part("cots_battery_3s_18650", battery, (0, 0, -18.42993927002)))
+    battery_yaw = -90 if rotor_count == 4 else 180
+    nodes.append(_source_part("cots_battery_3s_18650", battery, (0, 0, -18.42993927002), restRotationDeg=[0, battery_yaw, 0]))
     step("Mount the battery", [tray, battery], [
         relate(tray, "comp_multi_lower", "Fasten the cradle below the lower deck"),
         relate(battery, tray, "Seat the battery holder against the cradle"),
@@ -285,43 +303,38 @@ def materialize_multirotor(template: dict, cache_dir: Path, overrides: dict | No
         route_mount = relate(cable_id, first, "Secure the harness near its connector")
         step(f"Install the {cargo.lower()} harness", [cable_id], [relationship, route_mount])
 
-    feed = battery
-    if esc_two is not None:
-        feed = "comp_multi_power_distribution"
-        block, _ = _step_fields(Box(16, 6, 4), "power_distribution", cache_dir)
-        ports = []
-        for port_id, label, role, x, current in (
-            ("port_input", "Battery input", "sink", 0, 15),
-            ("port_primary", "Primary ESC output", "source", -5, 7.5),
-            ("port_aux", "Auxiliary ESC output", "source", 5, 7.5),
-        ):
-            ports.append({
-                "portId": port_id, "label": label, "connectorType": "Solder pad", "busKind": "dc_power",
-                "role": role, "minVoltageV": 9, "nominalVoltageV": 11.1, "maxVoltageV": 12.6,
-                "maxCurrentA": current, "localPositionMeters": [x / 1000, 0.002, -0.002 if role == "sink" else 0.002],
-                "exitDirection": [0, 1, 0], "wireColorsHex": ["#cc2929", "#222428"],
-            })
-        mechanical(feed, "ESC power distribution block", "power_distribution", (-46, 39, top + 2),
-                   block, ports=ports, parentId=_ELECTRONICS_ID)
-        step("Mount the power distribution block", [feed], [
-            relate(feed, "comp_multi_upper", "Fasten the distribution block to the upper deck"),
-        ])
-        wire("main_power", battery, "port_pack_out", feed, "port_input", "Main battery feed", "dc_power")
-    for target in (esc, esc_two):
-        if target is None:
-            continue
+    def wire_esc_power(target: str, output_port: str, power_key: str) -> None:
         node = next(node for node in nodes if node["id"] == target)
         next(port for port in node["ports"] if port["portId"] == "port_dc_in")["maxCurrentA"] = 7.5
         node["specifications"]["configuredInputCurrentLimitA"] = 7.5
-        feed_port = "port_pack_out" if feed == battery else ("port_primary" if target == esc else "port_aux")
-        key = "esc_power" if target == esc else "esc_aux_power"
-        wire(key, feed, feed_port, target, "port_dc_in", f"{node['name']} battery feed", "dc_power")
+        wire(power_key, pdb_bec, output_port, target, "port_dc_in", f"{node['name']} battery feed", "dc_power")
+
+    esc_motor_ports = {1: 4, 2: 3, 3: 1, 4: 2} if rotor_count == 6 else {1: 3, 2: 4, 3: 1, 4: 2}
+
+    def wire_motor(motor_number: int) -> None:
+        motor_id = motors[motor_number - 1]
+        if motor_number <= 4:
+            target, port_index = esc, esc_motor_ports[motor_number]
+        else:
+            target, port_index = esc_two, motor_number - 2
+        wire(f"motor_{motor_number}", target, f"port_motor_{port_index}", motor_id, "port_phase_in",
+             f"Motor {motor_number} phase", "brushless_phase")
+
+    wire("main_power", battery, "port_pack_out", pdb_bec, "port_batt_in", "Main battery feed", "dc_power")
+    wire_esc_power(esc, "port_esc_primary", "esc_power")
+    wire("telemetry_5v", pdb_bec, "port_5v_vtx", telemetry, "port_5v_in", "Telemetry power", "dc_power")
+    if esc_two is not None:
+        wire_esc_power(esc_two, "port_esc_aux", "esc_aux_power")
+    wire("fc_5v", pdb_bec, "port_5v_fc", controller, "port_power_in", "Flight controller power", "dc_power")
+    wire("telemetry_data", controller, "port_telemetry", telemetry, "port_telemetry", "Telemetry data", "i2c_spi_uart")
+    wire("gps_data", controller, "port_gps", gps, "port_sensor_bus", "Navigation sensor data", "i2c_spi_uart")
+    wire_motor(4)
     wire("esc_signal", controller, "port_esc", esc, "port_esc", "Flight controller signal", "pwm_signal")
+    if esc_two is not None:
+        wire("esc_aux_signal", controller, "port_esc_aux", esc_two, "port_esc", "Auxiliary ESC signal", "pwm_signal")
     wire("receiver_data", controller, "port_rx", receiver, "port_rx", "Receiver data", "i2c_spi_uart")
-    for index, motor_id in enumerate(motors):
-        target = esc if index < 4 else esc_two
-        wire(f"motor_{index + 1}", target, f"port_motor_{index % 4 + 1}", motor_id, "port_phase_in",
-             f"Motor {index + 1} phase", "brushless_phase")
+    for motor_number in (2, 1, 3, *range(5, rotor_count + 1)):
+        wire_motor(motor_number)
 
     return {
         "archetypeId": ARCHETYPE_ID, "title": "Parametric Multirotor",

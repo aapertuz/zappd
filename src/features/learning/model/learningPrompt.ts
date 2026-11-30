@@ -1,4 +1,5 @@
 import {
+  type AssemblyInstructionStep,
   type ComponentLearningContext,
   type LearningRequest,
   buildLearningPromptParts,
@@ -147,9 +148,23 @@ function joinExplanationSentences(fields: readonly string[], limit: number): str
   return [...sentences.values()].slice(0, limit).join(' ');
 }
 
+function findStepAnswer(summary: string, terms: ReadonlySet<string>): string | undefined {
+  let match: string | undefined;
+  let bestScore = 0;
+  for (const sentence of summary.split(/(?<=[.!?])\s+/)) {
+    const score = [...meaningfulWords(sentence)].filter((word) => terms.has(word)).length;
+    if (score > bestScore) {
+      match = sentence;
+      bestScore = score;
+    }
+  }
+  return match;
+}
+
 export function formatOfflineLearningFallback(
   context: ComponentLearningContext,
   request: LearningRequest,
+  scopedStep?: AssemblyInstructionStep,
 ): string {
   const { storedExplanation } = context;
   if (request.kind === 'explain') {
@@ -167,6 +182,10 @@ export function formatOfflineLearningFallback(
   const componentTerms = meaningfulWords(context.component.name);
   const questionTerms = meaningfulWords(request.question);
   const specificTerms = new Set([...questionTerms].filter((word) => !componentTerms.has(word)));
+  if (scopedStep !== undefined) {
+    const stepAnswer = findStepAnswer(scopedStep.summary, specificTerms);
+    if (stepAnswer !== undefined) return finishSentence(stepAnswer);
+  }
   const matchingFact = savedFacts(context).find(({ terms }) =>
     hasSharedWord(specificTerms, meaningfulWords(terms)),
   );

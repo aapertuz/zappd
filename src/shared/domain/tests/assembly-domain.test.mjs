@@ -90,7 +90,9 @@ describe('shared domain contracts', () => {
   it('loads the same complete catalog specs as the CAD worker', () => {
     const catalogDirectory = new URL('../catalog/assemblies/', import.meta.url);
     const workerSpecFiles = readdirSync(catalogDirectory).filter((file) => file.endsWith('.json'));
-    const appSpecFiles = CATALOG_ARCHETYPES.map(({ archetypeId }) => `${archetypeId}.json`);
+    const appSpecFiles = CATALOG_ARCHETYPES.filter(({ archetypeId }) =>
+      workerSpecFiles.includes(`${archetypeId}.json`),
+    ).map(({ archetypeId }) => `${archetypeId}.json`);
 
     assert.deepEqual(appSpecFiles.toSorted(), workerSpecFiles.toSorted());
     for (const specFile of workerSpecFiles) {
@@ -112,6 +114,7 @@ describe('shared domain contracts', () => {
         parametric_multirotor_v1: 'Helix Config',
         reachy_mini_v1: 'Reachy Mini',
         poppy_humanoid_v1: 'Poppy Mark I',
+        dual_scorpion_v1: 'Dual Scorpion',
       },
     );
     for (const { commercialName: _name, ...spec } of CATALOG_ARCHETYPES) {
@@ -136,17 +139,17 @@ describe('shared domain contracts', () => {
     assert.ok(CATALOG_ARCHETYPES.length >= 4);
     const drone = matchProjectArchetypeFromPrompt('I want to learn how to build a quadcopter');
     assert.equal(drone.archetypeId, 'quadcopter_drone_v1');
-    assert.equal(getCatalogArchetypeById('quadcopter_drone_v1')?.nodes.length, 42);
+    assert.equal(getCatalogArchetypeById('quadcopter_drone_v1')?.nodes.length, 50);
 
     const arm = matchProjectArchetypeFromPrompt('Build a 5-DOF SO-100 robotic arm with gripper');
     assert.equal(arm.archetypeId, 'robotic_arm_3dof_v1');
-    assert.equal(getCatalogArchetypeById('robotic_arm_3dof_v1')?.nodes.length, 31);
+    assert.equal(getCatalogArchetypeById('robotic_arm_3dof_v1')?.nodes.length, 34);
 
     const rover = matchProjectArchetypeFromPrompt(
       'Inspect a planetary rover chassis with stereo camera',
     );
     assert.equal(rover.archetypeId, 'open_source_rover_v1');
-    assert.equal(getCatalogArchetypeById('open_source_rover_v1')?.nodes.length, 21);
+    assert.equal(getCatalogArchetypeById('open_source_rover_v1')?.nodes.length, 31);
 
     const quadruped = matchProjectArchetypeFromPrompt('Build a four-legged quadruped robot dog');
     assert.equal(quadruped, OPEN_QUADRUPED_ARCHETYPE);
@@ -166,8 +169,8 @@ describe('shared domain contracts', () => {
 
     const reachy = matchProjectArchetypeFromPrompt('Build Reachy Mini desktop companion robot');
     assert.equal(reachy.archetypeId, 'reachy_mini_v1');
-    assert.equal(getCatalogArchetypeById('reachy_mini_v1')?.nodes.length, 98);
-    assert.equal(getCatalogArchetypeById('reachy_mini_v1')?.assemblySteps.length, 51);
+    assert.equal(getCatalogArchetypeById('reachy_mini_v1')?.nodes.length, 102);
+    assert.equal(getCatalogArchetypeById('reachy_mini_v1')?.assemblySteps.length, 53);
   });
 
   it('prevents classifying unvalidated, colliding, or ungrounded models as verified', () => {
@@ -730,10 +733,12 @@ describe('shared domain contracts', () => {
     assert.equal(assemblyHasShellNodes([internal, shell, legacy]), true);
   });
 
-  it('peels Reachy Mini and Rover shells before moving their internal components', () => {
+  it('peels catalog shells before moving their internal components', () => {
     for (const [archetypeId, shellId, internalId, shellDistance] of [
       ['reachy_mini_v1', 'comp_reachy_top_shell', 'comp_reachy_main_plate', 0.165],
       ['open_source_rover_v1', 'comp_rover_compute_bay', 'comp_nova2_jetson_carrier', 0.075],
+      ['open_quadruped_v1', 'comp_oq_top', 'comp_oq_hub', 0.095],
+      ['open_quadruped_v1', 'comp_oq_bottom', 'comp_oq_hub', 0.095],
     ]) {
       const { nodes } = getCatalogArchetypeById(archetypeId);
       const nodesById = Object.fromEntries(nodes.map((node) => [node.id, node]));

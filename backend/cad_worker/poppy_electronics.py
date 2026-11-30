@@ -55,7 +55,10 @@ def subsystem_node(placement, root_id):
     )
 
 
-BOARD_PORT_FIELDS = ("portId", "label", "connectorType", "busKind", "localPositionMeters", "exitDirection")
+BOARD_PORT_FIELDS = (
+    "portId", "label", "connectorType", "busKind", "localPositionMeters", "exitDirection",
+    "role", "minVoltageV", "nominalVoltageV", "maxVoltageV", "maxCurrentA",
+)
 
 
 def board_node(placement, fixture):
@@ -68,10 +71,15 @@ def board_node(placement, fixture):
         for port in fixture["ports"]
     ]
     x, y, z = fixture["dimensionsMm"]
+    origin = fixture["origin"]
     return overlay_node(
-        placement["id"], placement["name"], ELECTRONICS_ID, "electronics",
-        fixture["origin"], fixture["sourceUrl"], fixture["sourceName"],
+        placement["id"], placement["name"], ELECTRONICS_ID,
+        "power" if origin == "cots_library_step" else "electronics",
+        origin, fixture["sourceUrl"], fixture["sourceName"],
+        spdxLicense=fixture["spdxLicense"],
         restPositionMeters=placement["restPositionMeters"],
+        enclosureRole="internal",
+        **({"restRotationDeg": placement["restRotationDeg"]} if "restRotationDeg" in placement else {}),
         dimensionsMm=[x, z, y],
         colorHex=fixture["colorHex"],
         materialHint=fixture["materialHint"],
@@ -89,6 +97,7 @@ def cable_node(cable, archetype_id):
         f"harness://zappd/{archetype_id}/{relationship['id']}", "Poppy Humanoid inspection routing",
         colorHex="#222428",
         materialHint="silicone_wire",
+        enclosureRole="internal",
         stepFixtureName=f"{cable['id']}.step",
         specifications={"relationshipId": relationship["id"], **cable["specifications"]},
     )
@@ -118,6 +127,8 @@ def apply_poppy_electronics(spec: dict, cache_dir: Path) -> dict:
         and node["parentId"] not in {ELECTRONICS_ID, WIRING_ID}
     ]
     by_id = {node["id"]: node for node in nodes}
+    for component_id in overlay["shellComponentIds"]:
+        by_id[component_id]["enclosureRole"] = "shell"
     for node_id, metadata in overlay["sourcePorts"].items():
         node = by_id[node_id]
         node["specifications"].update(metadata["specifications"])
@@ -150,14 +161,18 @@ def apply_poppy_electronics(spec: dict, cache_dir: Path) -> dict:
 def verify_clear(spec, cache_dir, previous_report=None):
     from poppy_interference import analyze
 
-    report = analyze(spec, cache_dir, previous_report=previous_report)
+    report = analyze(spec, cache_dir, timeout_seconds=90, previous_report=previous_report)
     added_ids = {
         node["id"] for node in spec["nodes"]
-        if node["origin"] in {"kicad_pcb_step", "procedural_harness"}
+        if node["origin"] in {"cots_library_step", "kicad_pcb_step", "procedural_harness"}
     }
     invalid_pairs = [
         pair for pair in report["pairs"]
-        if added_ids.intersection(pair["componentIds"]) and pair["status"] != "contact_or_below_threshold"
+        if pair["status"] in {"failed", "timeout"}
+        or (
+            added_ids.intersection(pair["componentIds"])
+            and (pair["status"] != "contact_or_below_threshold" or pair["volumeMm3"] != 0)
+        )
     ]
     if invalid_pairs:
         raise RuntimeError(f"Poppy electronics interference or unresolved pairs: {invalid_pairs}")

@@ -1,0 +1,17 @@
+plugins {
+  id 'com.android.library'
+  id 'expo-module-gradle-plugin'
+}
+
+group = 'expo.modules.filamentview'
+version = '1.0.0'
+
+android {
+  namespace "expo.modules.filamentview"
+}
+
+dependencies {
+  implementation 'com.google.android.filament:filament-android:1.75.1'
+  implementation 'com.google.android.filament:gltfio-android:1.75.1'
+  testImplementation 'junit:junit:4.13.2'
+}

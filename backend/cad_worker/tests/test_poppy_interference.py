@@ -83,3 +83,38 @@ def test_isolated_pair_returns_measured_overlap(monkeypatch, tmp_path):
     assert report['unresolvedPairCount'] == 0
     assert report['intersectionCount'] == 1
     assert report['pairs'][0]['volumeMm3'] == pytest.approx(1)
+
+
+def test_rotated_placement_checks_world_geometry_and_invalidates_cached_pairs(monkeypatch, tmp_path):
+    if 'fork' not in poppy_interference.multiprocessing.get_all_start_methods():
+        pytest.skip('In-memory CAD fixture requires fork; spawn uses verified disk fixtures')
+    shapes = {
+        'board': BRepPrimAPI_MakeBox(gp_Pnt(-5, -1, -1), 10, 2, 2).Shape(),
+        'shell': BRepPrimAPI_MakeBox(gp_Pnt(-1, -1, -1), 2, 2, 2).Shape(),
+    }
+    monkeypatch.setattr(
+        poppy_interference, 'resolve_component_step',
+        lambda node, cache: dict(shape=shapes[node['id']], sha256=node['id']),
+    )
+    board, shell = (
+        dict(id=identifier, origin='open_step_catalog', geometry=dict(kind='available', role='solid'),
+             stepFixtureName=f'{identifier}.step', restPositionMeters=position)
+        for identifier, position in [('board', [0, 0, 0]), ('shell', [0, 0.004, 0])]
+    )
+    spec = dict(nodes=[board, shell])
+    unrotated = poppy_interference.analyze(spec, tmp_path)
+    assert unrotated['candidatePairCount'] == 0
+
+    board['restRotationDeg'] = [0, 0, 90]
+    rotated = poppy_interference.analyze(spec, tmp_path, previous_report=unrotated)
+    assert rotated['sourceComponents'][0]['restRotationDeg'] == [0, 0, 90]
+    assert rotated['intersectionCount'] == 1
+    assert rotated['pairs'][0]['volumeMm3'] == pytest.approx(8)
+
+    shell['restPositionMeters'] = [0.004, 0, 0]
+    board['restRotationDeg'] = [0, 0, 0]
+    intersecting = poppy_interference.analyze(spec, tmp_path)
+    board['restRotationDeg'] = [0, 45, 0]
+    separated = poppy_interference.analyze(spec, tmp_path, previous_report=intersecting)
+    assert separated['candidatePairCount'] == 1
+    assert separated['pairs'][0]['volumeMm3'] == 0
