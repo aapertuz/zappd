@@ -455,8 +455,10 @@
 }
 
 .warning {
-  margin: 16px 0;
+  margin: 0 0 16px;
   padding: 12px 13px;
+  max-height: 220px;
+  overflow-y: auto;
   border: 1px solid #614821;
   border-left: 3px solid #c38d3d;
   border-radius: 6px;

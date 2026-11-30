@@ -14,6 +14,8 @@ import {
   positionCadStudioLights,
 } from '@/shared/ui/cadStudio';
 
+import type { CadDisplayStyle } from '@/features/assembly-explorer';
+
 import { createBuildMat } from './buildMat';
 import { applyBuildFrame, bindBuildModel } from './buildModel';
 import type { BuildSceneFrame } from './types';
@@ -72,8 +74,9 @@ export function createBuildWorkbench(
   renderer: THREE.WebGLRenderer,
   source: THREE.Group,
   guide: BuildGuide,
+  displayStyles: ReadonlyMap<ComponentId, CadDisplayStyle> = new Map(),
 ) {
-  const model = bindBuildModel(source, guide.workbench);
+  const model = bindBuildModel(source, guide.workbench, displayStyles);
   const { widthMeters, depthMeters } = guide.workbench;
   const center = model.assemblyBounds.getCenter(new THREE.Vector3());
   const size = model.assemblyBounds.getSize(new THREE.Vector3());

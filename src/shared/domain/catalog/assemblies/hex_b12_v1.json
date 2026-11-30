@@ -3,7 +3,7 @@
   "archetypeId": "hex_b12_v1",
   "title": "HEX-B12 source CAD inspection",
   "commercialName": "HEX-B12 Hexapod",
-  "summary": "Pinned HEX-B12 STEP occurrence hierarchy with source placements preserved. CAD topology and render export are inspected; engineering validation, powered kinematics, electrical compatibility, and assembly instructions are not established.",
+  "summary": "Pinned HEX-B12 STEP occurrence hierarchy with unpacked internal electronics and proposed wiring harnesses. CAD topology and render export are inspected; engineering validation, powered kinematics, electrical compatibility, and assembly instructions are not established.",
   "keywords": ["hex b12", "hex-b12", "hexapod", "six-legged robot", "robotheca hex b12"],
   "rootNodeId": "hex_b12_assembly",
   "spdxLicense": "MIT",
@@ -119,7 +119,20 @@
         "geometryDetail": "solid",
         "normalizedStepSha256": "af684d41f48a71790aa05b9c00b663737af4ce2186c84c8b89e13d621693b49d"
       },
-      "expectedStepSha256": "af684d41f48a71790aa05b9c00b663737af4ce2186c84c8b89e13d621693b49d"
+      "expectedStepSha256": "af684d41f48a71790aa05b9c00b663737af4ce2186c84c8b89e13d621693b49d",
+      "ports": [
+        {
+          "portId": "port_pwm_in",
+          "label": "Rear-left 3-servo PWM input",
+          "connectorType": "3-pin servo lead",
+          "busKind": "pwm_signal",
+          "role": "sink",
+          "nominalVoltageV": 6.0,
+          "localPositionMeters": [0.064, -0.022, 0.052],
+          "exitDirection": [1.0, 0.0, 1.0],
+          "wireColorsHex": ["#cc2929", "#222428", "#f4c452"]
+        }
+      ]
     },
     {
       "id": "hex_b12_leg_left_5_ce13d181decf",
@@ -158,7 +171,20 @@
         "geometryDetail": "solid",
         "normalizedStepSha256": "28e0ec74506ecb28902986652d4177b625f07b807b46113351733dfe3bb8db8a"
       },
-      "expectedStepSha256": "28e0ec74506ecb28902986652d4177b625f07b807b46113351733dfe3bb8db8a"
+      "expectedStepSha256": "28e0ec74506ecb28902986652d4177b625f07b807b46113351733dfe3bb8db8a",
+      "ports": [
+        {
+          "portId": "port_pwm_in",
+          "label": "Mid-left 3-servo PWM input",
+          "connectorType": "3-pin servo lead",
+          "busKind": "pwm_signal",
+          "role": "sink",
+          "nominalVoltageV": 6.0,
+          "localPositionMeters": [0.0, -0.023, 0.0845],
+          "exitDirection": [0.0, 0.0, 1.0],
+          "wireColorsHex": ["#cc2929", "#222428", "#f4c452"]
+        }
+      ]
     },
     {
       "id": "hex_b12_leg_left_6_dbbcf051e968",
@@ -197,7 +223,20 @@
         "geometryDetail": "solid",
         "normalizedStepSha256": "9bacf3fc6831bb18c589e99ed268a1283d8da49a784792d289669a2725c8d0a9"
       },
-      "expectedStepSha256": "9bacf3fc6831bb18c589e99ed268a1283d8da49a784792d289669a2725c8d0a9"
+      "expectedStepSha256": "9bacf3fc6831bb18c589e99ed268a1283d8da49a784792d289669a2725c8d0a9",
+      "ports": [
+        {
+          "portId": "port_pwm_in",
+          "label": "Front-left 3-servo PWM input",
+          "connectorType": "3-pin servo lead",
+          "busKind": "pwm_signal",
+          "role": "sink",
+          "nominalVoltageV": 6.0,
+          "localPositionMeters": [-0.064, -0.017, 0.052],
+          "exitDirection": [-1.0, 0.0, 1.0],
+          "wireColorsHex": ["#cc2929", "#222428", "#f4c452"]
+        }
+      ]
     },
     {
       "id": "hex_b12_top_1_a3d203128920",
@@ -236,7 +275,8 @@
         "geometryDetail": "solid",
         "normalizedStepSha256": "95f16eb09d29983ee99c02c0a38d907679c0d835f5094a59c027d0a3f674017f"
       },
-      "expectedStepSha256": "95f16eb09d29983ee99c02c0a38d907679c0d835f5094a59c027d0a3f674017f"
+      "expectedStepSha256": "95f16eb09d29983ee99c02c0a38d907679c0d835f5094a59c027d0a3f674017f",
+      "enclosureRole": "shell"
     },
     {
       "id": "hex_b12_top_plate_1_de7586e444cb",
@@ -275,7 +315,8 @@
         "geometryDetail": "solid",
         "normalizedStepSha256": "654c431538e1b49d21709be41d773c4da89af7d65e4efd73d62ea69a6a4243bc"
       },
-      "expectedStepSha256": "654c431538e1b49d21709be41d773c4da89af7d65e4efd73d62ea69a6a4243bc"
+      "expectedStepSha256": "654c431538e1b49d21709be41d773c4da89af7d65e4efd73d62ea69a6a4243bc",
+      "enclosureRole": "shell"
     },
     {
       "id": "hex_b12_side_plate_1_89ada63b9f54",
@@ -314,7 +355,8 @@
         "geometryDetail": "solid",
         "normalizedStepSha256": "adee5ff3f21573d207db7fc6b300e58512ff30ef17899b6eaaaaded6c3d9683e"
       },
-      "expectedStepSha256": "adee5ff3f21573d207db7fc6b300e58512ff30ef17899b6eaaaaded6c3d9683e"
+      "expectedStepSha256": "adee5ff3f21573d207db7fc6b300e58512ff30ef17899b6eaaaaded6c3d9683e",
+      "enclosureRole": "shell"
     },
     {
       "id": "hex_b12_face_1_89d9a6f02af0",
@@ -353,7 +395,8 @@
         "geometryDetail": "solid",
         "normalizedStepSha256": "959bb03ebf461f480d3b5b2c0aaf21613eb4657137a35a080cc9847d8c1910d9"
       },
-      "expectedStepSha256": "959bb03ebf461f480d3b5b2c0aaf21613eb4657137a35a080cc9847d8c1910d9"
+      "expectedStepSha256": "959bb03ebf461f480d3b5b2c0aaf21613eb4657137a35a080cc9847d8c1910d9",
+      "enclosureRole": "shell"
     },
     {
       "id": "hex_b12_m2_x_0_4mm_thread_8mm_long_s_aceb6afc2794",
@@ -749,23 +792,22 @@
       "id": "hex_b12_electronics_mounting_1_aad8a2e88d27",
       "parentId": "hex_b12_assembly",
       "name": "electronics mounting:1",
-      "level": "component",
+      "level": "subsystem",
       "depth": 1,
-      "category": "cad_part",
+      "category": "assembly",
       "colorHex": "#aeb9c6",
       "dimensionsMm": [168.0, 136.9, 100.0],
-      "restPositionMeters": [-0.000131, 0.034639, 0.0],
-      "explodeDirection": [0.098323683, 0.987378775, -0.124159604],
-      "explodeDistanceMeters": 0.084,
+      "restPositionMeters": [0.0, 0.0, 0.0],
+      "explodeDirection": [0.0, 0.0, 0.0],
+      "explodeDistanceMeters": 0.0,
       "materialHint": "unspecified",
       "origin": "open_step_catalog",
       "spdxLicense": "MIT",
       "sourceUrl": "https://raw.githubusercontent.com/Josh4minee/HEX-B12.V1/dd9b695151ef803fe9e507ac1c9fcc64af05abe7/CAD/Hexapod/hexapod.zip",
       "sourceName": "Josh4minee, HEX-B12 V1 at dd9b695151ef803fe9e507ac1c9fcc64af05abe7",
-      "stepFixtureName": "hex_b12_v1_aad8a2e88d2731146c0a.step",
+      "stepFixtureName": null,
       "geometry": {
-        "kind": "available",
-        "role": "solid"
+        "kind": "assembly"
       },
       "specifications": {
         "sourceSha256": "89a949bb862e80fd943892fc191234503ae13019c2b7f8c8bc0c7b943dff11a4",
@@ -777,12 +819,1673 @@
         "sourceToNormalizedTransform": "rotation_x_positive_90_degrees",
         "applicationCoordinateFrame": "y_up_meters",
         "engineeringValidation": "Not established by source import",
-        "brepFaces": 16129,
+        "geometryStatus": "assembly",
+        "geometryDetail": "hierarchy"
+      }
+    },
+    {
+      "id": "hex_b12_bottom_1_426716e96381",
+      "parentId": "hex_b12_electronics_mounting_1_aad8a2e88d27",
+      "name": "bottom:1",
+      "level": "component",
+      "depth": 2,
+      "category": "cad_part",
+      "colorHex": "#aeb9c6",
+      "dimensionsMm": [168.0, 23.0, 100.0],
+      "restPositionMeters": [-0.000131, -0.017311, 0.0],
+      "explodeDirection": [0.034804797, -0.998427264, -0.043950244],
+      "explodeDistanceMeters": 0.084,
+      "materialHint": "unspecified",
+      "origin": "open_step_catalog",
+      "spdxLicense": "MIT",
+      "sourceUrl": "https://raw.githubusercontent.com/Josh4minee/HEX-B12.V1/dd9b695151ef803fe9e507ac1c9fcc64af05abe7/CAD/Hexapod/hexapod.zip",
+      "sourceName": "Josh4minee, HEX-B12 V1 at dd9b695151ef803fe9e507ac1c9fcc64af05abe7",
+      "stepFixtureName": "hex_b12_v1_426716e963815ec1c2b4.step",
+      "geometry": {
+        "kind": "available",
+        "role": "solid"
+      },
+      "specifications": {
+        "sourceSha256": "89a949bb862e80fd943892fc191234503ae13019c2b7f8c8bc0c7b943dff11a4",
+        "sourceOccurrencePath": "hexapod/19/electronics mounting:1/01/bottom:1",
+        "sourceArchiveSha256": "aedb9b8f8ecbb77c765bd48e20a411c979bebc1c4cf4fb217115ed8d0d242dab",
+        "sourceLicenseSha256": "58b7c60a498340756463674f587989104356f4fe9d5ce40c9a86f8f67b6c79c6",
+        "sourceCoordinateFrame": "step_y_up_global_millimeters",
+        "normalizedCoordinateFrame": "step_z_up_global_millimeters",
+        "sourceToNormalizedTransform": "rotation_x_positive_90_degrees",
+        "applicationCoordinateFrame": "y_up_meters",
+        "engineeringValidation": "Not established by source import",
+        "brepFaces": 316,
         "geometryStatus": "available",
         "geometryDetail": "solid",
-        "normalizedStepSha256": "6dec21d94a73349263ae8c7ab211f1bfcac173ffd504558936932f48de61cf1d"
+        "normalizedStepSha256": "579b303d98ed07d51e25e51dc4c4280c61409df9c6f283cf18e360a6c256196e"
       },
-      "expectedStepSha256": "6dec21d94a73349263ae8c7ab211f1bfcac173ffd504558936932f48de61cf1d"
+      "expectedStepSha256": "579b303d98ed07d51e25e51dc4c4280c61409df9c6f283cf18e360a6c256196e",
+      "enclosureRole": "shell"
+    },
+    {
+      "id": "hex_b12_m2_x_0_4mm_thread_8mm_long_s_0fb465858b77",
+      "parentId": "hex_b12_electronics_mounting_1_aad8a2e88d27",
+      "name": "M2 x 0.4mm Thread 8mm LONG SOCKET HEAD CAP SCREW:11",
+      "level": "component",
+      "depth": 2,
+      "category": "cad_part",
+      "colorHex": "#aeb9c6",
+      "dimensionsMm": [3.8, 10.0, 3.8],
+      "restPositionMeters": [0.053869, -0.006811, -0.045],
+      "explodeDirection": [0.712920413, -0.360440099, -0.601520922],
+      "explodeDistanceMeters": 0.025,
+      "materialHint": "unspecified",
+      "origin": "open_step_catalog",
+      "spdxLicense": "MIT",
+      "sourceUrl": "https://raw.githubusercontent.com/Josh4minee/HEX-B12.V1/dd9b695151ef803fe9e507ac1c9fcc64af05abe7/CAD/Hexapod/hexapod.zip",
+      "sourceName": "Josh4minee, HEX-B12 V1 at dd9b695151ef803fe9e507ac1c9fcc64af05abe7",
+      "stepFixtureName": "hex_b12_v1_0fb465858b777d2ae580.step",
+      "geometry": {
+        "kind": "available",
+        "role": "solid"
+      },
+      "specifications": {
+        "sourceSha256": "89a949bb862e80fd943892fc191234503ae13019c2b7f8c8bc0c7b943dff11a4",
+        "sourceOccurrencePath": "hexapod/19/electronics mounting:1/02/M2 x 0.4mm Thread 8mm LONG SOCKET HEAD CAP SCREW:11",
+        "sourceArchiveSha256": "aedb9b8f8ecbb77c765bd48e20a411c979bebc1c4cf4fb217115ed8d0d242dab",
+        "sourceLicenseSha256": "58b7c60a498340756463674f587989104356f4fe9d5ce40c9a86f8f67b6c79c6",
+        "sourceCoordinateFrame": "step_y_up_global_millimeters",
+        "normalizedCoordinateFrame": "step_z_up_global_millimeters",
+        "sourceToNormalizedTransform": "rotation_x_positive_90_degrees",
+        "applicationCoordinateFrame": "y_up_meters",
+        "engineeringValidation": "Not established by source import",
+        "brepFaces": 63,
+        "geometryStatus": "available",
+        "geometryDetail": "solid",
+        "normalizedStepSha256": "7b165967d4efff5badc47cfc947c4508b2a05a83fdff49d02345f5b3fd9723ea"
+      },
+      "expectedStepSha256": "7b165967d4efff5badc47cfc947c4508b2a05a83fdff49d02345f5b3fd9723ea"
+    },
+    {
+      "id": "hex_b12_m2_x_0_4mm_thread_8mm_long_s_2aacabd4fdd4",
+      "parentId": "hex_b12_electronics_mounting_1_aad8a2e88d27",
+      "name": "M2 x 0.4mm Thread 8mm LONG SOCKET HEAD CAP SCREW:12",
+      "level": "component",
+      "depth": 2,
+      "category": "cad_part",
+      "colorHex": "#aeb9c6",
+      "dimensionsMm": [3.8, 10.0, 3.8],
+      "restPositionMeters": [0.053869, -0.006811, 0.045],
+      "explodeDirection": [0.731671097, -0.369920117, 0.572552629],
+      "explodeDistanceMeters": 0.025,
+      "materialHint": "unspecified",
+      "origin": "open_step_catalog",
+      "spdxLicense": "MIT",
+      "sourceUrl": "https://raw.githubusercontent.com/Josh4minee/HEX-B12.V1/dd9b695151ef803fe9e507ac1c9fcc64af05abe7/CAD/Hexapod/hexapod.zip",
+      "sourceName": "Josh4minee, HEX-B12 V1 at dd9b695151ef803fe9e507ac1c9fcc64af05abe7",
+      "stepFixtureName": "hex_b12_v1_2aacabd4fdd4f6314e61.step",
+      "geometry": {
+        "kind": "available",
+        "role": "solid"
+      },
+      "specifications": {
+        "sourceSha256": "89a949bb862e80fd943892fc191234503ae13019c2b7f8c8bc0c7b943dff11a4",
+        "sourceOccurrencePath": "hexapod/19/electronics mounting:1/03/M2 x 0.4mm Thread 8mm LONG SOCKET HEAD CAP SCREW:12",
+        "sourceArchiveSha256": "aedb9b8f8ecbb77c765bd48e20a411c979bebc1c4cf4fb217115ed8d0d242dab",
+        "sourceLicenseSha256": "58b7c60a498340756463674f587989104356f4fe9d5ce40c9a86f8f67b6c79c6",
+        "sourceCoordinateFrame": "step_y_up_global_millimeters",
+        "normalizedCoordinateFrame": "step_z_up_global_millimeters",
+        "sourceToNormalizedTransform": "rotation_x_positive_90_degrees",
+        "applicationCoordinateFrame": "y_up_meters",
+        "engineeringValidation": "Not established by source import",
+        "brepFaces": 63,
+        "geometryStatus": "available",
+        "geometryDetail": "solid",
+        "normalizedStepSha256": "61b1098cbead985e914525028a1a4ba812ae41061af71528a1b8e44e9fae6ac3"
+      },
+      "expectedStepSha256": "61b1098cbead985e914525028a1a4ba812ae41061af71528a1b8e44e9fae6ac3"
+    },
+    {
+      "id": "hex_b12_m2_x_0_4mm_thread_8mm_long_s_021429f7d709",
+      "parentId": "hex_b12_electronics_mounting_1_aad8a2e88d27",
+      "name": "M2 x 0.4mm Thread 8mm LONG SOCKET HEAD CAP SCREW:13",
+      "level": "component",
+      "depth": 2,
+      "category": "cad_part",
+      "colorHex": "#aeb9c6",
+      "dimensionsMm": [3.8, 10.0, 3.8],
+      "restPositionMeters": [-0.019131, -0.006811, -0.045],
+      "explodeDirection": [-0.308567933, -0.488918248, -0.815931846],
+      "explodeDistanceMeters": 0.025,
+      "materialHint": "unspecified",
+      "origin": "open_step_catalog",
+      "spdxLicense": "MIT",
+      "sourceUrl": "https://raw.githubusercontent.com/Josh4minee/HEX-B12.V1/dd9b695151ef803fe9e507ac1c9fcc64af05abe7/CAD/Hexapod/hexapod.zip",
+      "sourceName": "Josh4minee, HEX-B12 V1 at dd9b695151ef803fe9e507ac1c9fcc64af05abe7",
+      "stepFixtureName": "hex_b12_v1_021429f7d709943c587c.step",
+      "geometry": {
+        "kind": "available",
+        "role": "solid"
+      },
+      "specifications": {
+        "sourceSha256": "89a949bb862e80fd943892fc191234503ae13019c2b7f8c8bc0c7b943dff11a4",
+        "sourceOccurrencePath": "hexapod/19/electronics mounting:1/04/M2 x 0.4mm Thread 8mm LONG SOCKET HEAD CAP SCREW:13",
+        "sourceArchiveSha256": "aedb9b8f8ecbb77c765bd48e20a411c979bebc1c4cf4fb217115ed8d0d242dab",
+        "sourceLicenseSha256": "58b7c60a498340756463674f587989104356f4fe9d5ce40c9a86f8f67b6c79c6",
+        "sourceCoordinateFrame": "step_y_up_global_millimeters",
+        "normalizedCoordinateFrame": "step_z_up_global_millimeters",
+        "sourceToNormalizedTransform": "rotation_x_positive_90_degrees",
+        "applicationCoordinateFrame": "y_up_meters",
+        "engineeringValidation": "Not established by source import",
+        "brepFaces": 63,
+        "geometryStatus": "available",
+        "geometryDetail": "solid",
+        "normalizedStepSha256": "4c5075e83d6a4e1fda87597e14d0af6f6235b4f41fb72a5202cbbedb29508e01"
+      },
+      "expectedStepSha256": "4c5075e83d6a4e1fda87597e14d0af6f6235b4f41fb72a5202cbbedb29508e01"
+    },
+    {
+      "id": "hex_b12_m2_x_0_4mm_thread_8mm_long_s_74bd6401db7d",
+      "parentId": "hex_b12_electronics_mounting_1_aad8a2e88d27",
+      "name": "M2 x 0.4mm Thread 8mm LONG SOCKET HEAD CAP SCREW:14",
+      "level": "component",
+      "depth": 2,
+      "category": "cad_part",
+      "colorHex": "#aeb9c6",
+      "dimensionsMm": [3.8, 10.0, 3.8],
+      "restPositionMeters": [-0.019131, -0.006811, 0.045],
+      "explodeDirection": [-0.324018959, -0.513400016, 0.794627043],
+      "explodeDistanceMeters": 0.025,
+      "materialHint": "unspecified",
+      "origin": "open_step_catalog",
+      "spdxLicense": "MIT",
+      "sourceUrl": "https://raw.githubusercontent.com/Josh4minee/HEX-B12.V1/dd9b695151ef803fe9e507ac1c9fcc64af05abe7/CAD/Hexapod/hexapod.zip",
+      "sourceName": "Josh4minee, HEX-B12 V1 at dd9b695151ef803fe9e507ac1c9fcc64af05abe7",
+      "stepFixtureName": "hex_b12_v1_74bd6401db7de2297a88.step",
+      "geometry": {
+        "kind": "available",
+        "role": "solid"
+      },
+      "specifications": {
+        "sourceSha256": "89a949bb862e80fd943892fc191234503ae13019c2b7f8c8bc0c7b943dff11a4",
+        "sourceOccurrencePath": "hexapod/19/electronics mounting:1/05/M2 x 0.4mm Thread 8mm LONG SOCKET HEAD CAP SCREW:14",
+        "sourceArchiveSha256": "aedb9b8f8ecbb77c765bd48e20a411c979bebc1c4cf4fb217115ed8d0d242dab",
+        "sourceLicenseSha256": "58b7c60a498340756463674f587989104356f4fe9d5ce40c9a86f8f67b6c79c6",
+        "sourceCoordinateFrame": "step_y_up_global_millimeters",
+        "normalizedCoordinateFrame": "step_z_up_global_millimeters",
+        "sourceToNormalizedTransform": "rotation_x_positive_90_degrees",
+        "applicationCoordinateFrame": "y_up_meters",
+        "engineeringValidation": "Not established by source import",
+        "brepFaces": 63,
+        "geometryStatus": "available",
+        "geometryDetail": "solid",
+        "normalizedStepSha256": "89e892861adadd56e3b45fc2fa037668b781431cf019cfa3f6b0e971ea797e15"
+      },
+      "expectedStepSha256": "89e892861adadd56e3b45fc2fa037668b781431cf019cfa3f6b0e971ea797e15"
+    },
+    {
+      "id": "hex_b12_m2_x_0_4mm_thread_8mm_long_s_6cef8cfab53b",
+      "parentId": "hex_b12_electronics_mounting_1_aad8a2e88d27",
+      "name": "M2 x 0.4mm Thread 8mm LONG SOCKET HEAD CAP SCREW:15",
+      "level": "component",
+      "depth": 2,
+      "category": "cad_part",
+      "colorHex": "#aeb9c6",
+      "dimensionsMm": [3.8, 10.0, 3.8],
+      "restPositionMeters": [-0.079131, -0.006811, -0.0],
+      "explodeDirection": [-0.940602357, -0.338889805, -0.020515979],
+      "explodeDistanceMeters": 0.025,
+      "materialHint": "unspecified",
+      "origin": "open_step_catalog",
+      "spdxLicense": "MIT",
+      "sourceUrl": "https://raw.githubusercontent.com/Josh4minee/HEX-B12.V1/dd9b695151ef803fe9e507ac1c9fcc64af05abe7/CAD/Hexapod/hexapod.zip",
+      "sourceName": "Josh4minee, HEX-B12 V1 at dd9b695151ef803fe9e507ac1c9fcc64af05abe7",
+      "stepFixtureName": "hex_b12_v1_6cef8cfab53b5b4a42f9.step",
+      "geometry": {
+        "kind": "available",
+        "role": "solid"
+      },
+      "specifications": {
+        "sourceSha256": "89a949bb862e80fd943892fc191234503ae13019c2b7f8c8bc0c7b943dff11a4",
+        "sourceOccurrencePath": "hexapod/19/electronics mounting:1/06/M2 x 0.4mm Thread 8mm LONG SOCKET HEAD CAP SCREW:15",
+        "sourceArchiveSha256": "aedb9b8f8ecbb77c765bd48e20a411c979bebc1c4cf4fb217115ed8d0d242dab",
+        "sourceLicenseSha256": "58b7c60a498340756463674f587989104356f4fe9d5ce40c9a86f8f67b6c79c6",
+        "sourceCoordinateFrame": "step_y_up_global_millimeters",
+        "normalizedCoordinateFrame": "step_z_up_global_millimeters",
+        "sourceToNormalizedTransform": "rotation_x_positive_90_degrees",
+        "applicationCoordinateFrame": "y_up_meters",
+        "engineeringValidation": "Not established by source import",
+        "brepFaces": 63,
+        "geometryStatus": "available",
+        "geometryDetail": "solid",
+        "normalizedStepSha256": "6b4c28e79fc3b8c25b5870536e65871b8a4b505153ae11c8bf6a8ce273797a71"
+      },
+      "expectedStepSha256": "6b4c28e79fc3b8c25b5870536e65871b8a4b505153ae11c8bf6a8ce273797a71"
+    },
+    {
+      "id": "hex_b12_m2_x_0_4mm_thread_8mm_long_s_45e356b78cbf",
+      "parentId": "hex_b12_electronics_mounting_1_aad8a2e88d27",
+      "name": "M2 x 0.4mm Thread 8mm LONG SOCKET HEAD CAP SCREW:16",
+      "level": "component",
+      "depth": 2,
+      "category": "cad_part",
+      "colorHex": "#aeb9c6",
+      "dimensionsMm": [3.8, 10.0, 3.8],
+      "restPositionMeters": [0.078869, -0.006811, -0.0],
+      "explodeDirection": [0.944182646, -0.328820416, -0.019906391],
+      "explodeDistanceMeters": 0.025,
+      "materialHint": "unspecified",
+      "origin": "open_step_catalog",
+      "spdxLicense": "MIT",
+      "sourceUrl": "https://raw.githubusercontent.com/Josh4minee/HEX-B12.V1/dd9b695151ef803fe9e507ac1c9fcc64af05abe7/CAD/Hexapod/hexapod.zip",
+      "sourceName": "Josh4minee, HEX-B12 V1 at dd9b695151ef803fe9e507ac1c9fcc64af05abe7",
+      "stepFixtureName": "hex_b12_v1_45e356b78cbf19c81a14.step",
+      "geometry": {
+        "kind": "available",
+        "role": "solid"
+      },
+      "specifications": {
+        "sourceSha256": "89a949bb862e80fd943892fc191234503ae13019c2b7f8c8bc0c7b943dff11a4",
+        "sourceOccurrencePath": "hexapod/19/electronics mounting:1/07/M2 x 0.4mm Thread 8mm LONG SOCKET HEAD CAP SCREW:16",
+        "sourceArchiveSha256": "aedb9b8f8ecbb77c765bd48e20a411c979bebc1c4cf4fb217115ed8d0d242dab",
+        "sourceLicenseSha256": "58b7c60a498340756463674f587989104356f4fe9d5ce40c9a86f8f67b6c79c6",
+        "sourceCoordinateFrame": "step_y_up_global_millimeters",
+        "normalizedCoordinateFrame": "step_z_up_global_millimeters",
+        "sourceToNormalizedTransform": "rotation_x_positive_90_degrees",
+        "applicationCoordinateFrame": "y_up_meters",
+        "engineeringValidation": "Not established by source import",
+        "brepFaces": 63,
+        "geometryStatus": "available",
+        "geometryDetail": "solid",
+        "normalizedStepSha256": "5f32bb0ab436674d1dda42dca580e9a4ae83e61df5f23932487fbcab00e27750"
+      },
+      "expectedStepSha256": "5f32bb0ab436674d1dda42dca580e9a4ae83e61df5f23932487fbcab00e27750"
+    },
+    {
+      "id": "hex_b12_relay_2_channel_2ph6309_1_2b2cce1e4671",
+      "parentId": "hex_b12_electronics_mounting_1_aad8a2e88d27",
+      "name": "Relay - 2 Channel - 2PH6309:1",
+      "level": "component",
+      "depth": 2,
+      "category": "power",
+      "colorHex": "#aeb9c6",
+      "dimensionsMm": [38.7, 19.0, 50.4],
+      "restPositionMeters": [-0.053831, -0.013811, -0.004437],
+      "explodeDirection": [-0.827594815, -0.552897869, -0.096905974],
+      "explodeDistanceMeters": 0.0252,
+      "materialHint": "unspecified",
+      "origin": "open_step_catalog",
+      "spdxLicense": "MIT",
+      "sourceUrl": "https://raw.githubusercontent.com/Josh4minee/HEX-B12.V1/dd9b695151ef803fe9e507ac1c9fcc64af05abe7/CAD/Hexapod/hexapod.zip",
+      "sourceName": "Josh4minee, HEX-B12 V1 at dd9b695151ef803fe9e507ac1c9fcc64af05abe7",
+      "stepFixtureName": "hex_b12_v1_2b2cce1e467122b0d071.step",
+      "geometry": {
+        "kind": "available",
+        "role": "solid"
+      },
+      "specifications": {
+        "sourceSha256": "89a949bb862e80fd943892fc191234503ae13019c2b7f8c8bc0c7b943dff11a4",
+        "sourceOccurrencePath": "hexapod/19/electronics mounting:1/08/Relay - 2 Channel - 2PH6309:1",
+        "sourceArchiveSha256": "aedb9b8f8ecbb77c765bd48e20a411c979bebc1c4cf4fb217115ed8d0d242dab",
+        "sourceLicenseSha256": "58b7c60a498340756463674f587989104356f4fe9d5ce40c9a86f8f67b6c79c6",
+        "sourceCoordinateFrame": "step_y_up_global_millimeters",
+        "normalizedCoordinateFrame": "step_z_up_global_millimeters",
+        "sourceToNormalizedTransform": "rotation_x_positive_90_degrees",
+        "applicationCoordinateFrame": "y_up_meters",
+        "engineeringValidation": "Not established by source import",
+        "brepFaces": 676,
+        "geometryStatus": "available",
+        "geometryDetail": "solid",
+        "normalizedStepSha256": "51897c6a458b0785fffbfd99a28a52fa35f55ccb9b99215bc486a086761dcb97"
+      },
+      "expectedStepSha256": "51897c6a458b0785fffbfd99a28a52fa35f55ccb9b99215bc486a086761dcb97",
+      "enclosureRole": "internal",
+      "ports": [
+        {
+          "portId": "port_dc_in",
+          "label": "Fused 12V input",
+          "connectorType": "Screw terminal",
+          "busKind": "dc_power",
+          "role": "sink",
+          "nominalVoltageV": 12.0,
+          "localPositionMeters": [0.017, 0.0105, 0.023],
+          "exitDirection": [0.0, 1.0, 0.0],
+          "wireColorsHex": ["#cc2929", "#222428"]
+        },
+        {
+          "portId": "port_ubec_1",
+          "label": "Switched 12V to UBEC 1",
+          "connectorType": "Screw terminal",
+          "busKind": "dc_power",
+          "role": "source",
+          "nominalVoltageV": 12.0,
+          "localPositionMeters": [0.012, -0.005, -0.026],
+          "exitDirection": [0.0, 0.0, -1.0],
+          "wireColorsHex": ["#cc2929", "#222428"]
+        },
+        {
+          "portId": "port_ubec_2",
+          "label": "Switched 12V to UBEC 2",
+          "connectorType": "Screw terminal",
+          "busKind": "dc_power",
+          "role": "source",
+          "nominalVoltageV": 12.0,
+          "localPositionMeters": [0.017, 0.0105, 0.016],
+          "exitDirection": [0.0, 1.0, 0.0],
+          "wireColorsHex": ["#cc2929", "#222428"]
+        },
+        {
+          "portId": "port_ubec_3",
+          "label": "Switched 12V to UBEC 3",
+          "connectorType": "Screw terminal",
+          "busKind": "dc_power",
+          "role": "source",
+          "nominalVoltageV": 12.0,
+          "localPositionMeters": [0.012, 0.0105, -0.021],
+          "exitDirection": [0.0, 1.0, 0.0],
+          "wireColorsHex": ["#cc2929", "#222428"]
+        }
+      ]
+    },
+    {
+      "id": "hex_b12_ubec_1_45e79d6dd395",
+      "parentId": "hex_b12_electronics_mounting_1_aad8a2e88d27",
+      "name": "UBEC:1",
+      "level": "component",
+      "depth": 2,
+      "category": "power",
+      "colorHex": "#aeb9c6",
+      "dimensionsMm": [21.0, 10.65, 41.0],
+      "restPositionMeters": [-0.022981, -0.018635, 0.0005],
+      "explodeDirection": [-0.475234179, -0.879463849, -0.026378266],
+      "explodeDistanceMeters": 0.025,
+      "materialHint": "unspecified",
+      "origin": "open_step_catalog",
+      "spdxLicense": "MIT",
+      "sourceUrl": "https://raw.githubusercontent.com/Josh4minee/HEX-B12.V1/dd9b695151ef803fe9e507ac1c9fcc64af05abe7/CAD/Hexapod/hexapod.zip",
+      "sourceName": "Josh4minee, HEX-B12 V1 at dd9b695151ef803fe9e507ac1c9fcc64af05abe7",
+      "stepFixtureName": "hex_b12_v1_45e79d6dd39594775273.step",
+      "geometry": {
+        "kind": "available",
+        "role": "solid"
+      },
+      "specifications": {
+        "sourceSha256": "89a949bb862e80fd943892fc191234503ae13019c2b7f8c8bc0c7b943dff11a4",
+        "sourceOccurrencePath": "hexapod/19/electronics mounting:1/09/UBEC:1",
+        "sourceArchiveSha256": "aedb9b8f8ecbb77c765bd48e20a411c979bebc1c4cf4fb217115ed8d0d242dab",
+        "sourceLicenseSha256": "58b7c60a498340756463674f587989104356f4fe9d5ce40c9a86f8f67b6c79c6",
+        "sourceCoordinateFrame": "step_y_up_global_millimeters",
+        "normalizedCoordinateFrame": "step_z_up_global_millimeters",
+        "sourceToNormalizedTransform": "rotation_x_positive_90_degrees",
+        "applicationCoordinateFrame": "y_up_meters",
+        "engineeringValidation": "Not established by source import",
+        "brepFaces": 434,
+        "geometryStatus": "available",
+        "geometryDetail": "solid",
+        "normalizedStepSha256": "f38db4749b88a4e5ed450615d98f9a3ec3af758fd8f76d5f010027aa9c47a702"
+      },
+      "expectedStepSha256": "f38db4749b88a4e5ed450615d98f9a3ec3af758fd8f76d5f010027aa9c47a702",
+      "enclosureRole": "internal",
+      "ports": [
+        {
+          "portId": "port_dc_in",
+          "label": "12V UBEC 1 input",
+          "connectorType": "2-pin power lead",
+          "busKind": "dc_power",
+          "role": "sink",
+          "nominalVoltageV": 12.0,
+          "localPositionMeters": [-0.005, 0.0, -0.0215],
+          "exitDirection": [0.0, 0.0, -1.0],
+          "wireColorsHex": ["#cc2929", "#222428"]
+        },
+        {
+          "portId": "port_6v_out",
+          "label": "6V servo rail output",
+          "connectorType": "2-pin power lead",
+          "busKind": "dc_power",
+          "role": "source",
+          "nominalVoltageV": 6.0,
+          "localPositionMeters": [0.006, 0.0, -0.0215],
+          "exitDirection": [0.0, 0.0, -1.0],
+          "wireColorsHex": ["#cc2929", "#222428"]
+        }
+      ]
+    },
+    {
+      "id": "hex_b12_pca_1_9e6fc7778f7d",
+      "parentId": "hex_b12_electronics_mounting_1_aad8a2e88d27",
+      "name": "PCA:1",
+      "level": "component",
+      "depth": 2,
+      "category": "electronics",
+      "colorHex": "#aeb9c6",
+      "dimensionsMm": [62.5, 7.51, 25.4],
+      "restPositionMeters": [0.038559, -0.018056, -0.0223],
+      "explodeDirection": [0.656623874, -0.643391, -0.393564618],
+      "explodeDistanceMeters": 0.03125,
+      "materialHint": "unspecified",
+      "origin": "open_step_catalog",
+      "spdxLicense": "MIT",
+      "sourceUrl": "https://raw.githubusercontent.com/Josh4minee/HEX-B12.V1/dd9b695151ef803fe9e507ac1c9fcc64af05abe7/CAD/Hexapod/hexapod.zip",
+      "sourceName": "Josh4minee, HEX-B12 V1 at dd9b695151ef803fe9e507ac1c9fcc64af05abe7",
+      "stepFixtureName": "hex_b12_v1_9e6fc7778f7dce235973.step",
+      "geometry": {
+        "kind": "available",
+        "role": "solid"
+      },
+      "specifications": {
+        "sourceSha256": "89a949bb862e80fd943892fc191234503ae13019c2b7f8c8bc0c7b943dff11a4",
+        "sourceOccurrencePath": "hexapod/19/electronics mounting:1/10/PCA:1",
+        "sourceArchiveSha256": "aedb9b8f8ecbb77c765bd48e20a411c979bebc1c4cf4fb217115ed8d0d242dab",
+        "sourceLicenseSha256": "58b7c60a498340756463674f587989104356f4fe9d5ce40c9a86f8f67b6c79c6",
+        "sourceCoordinateFrame": "step_y_up_global_millimeters",
+        "normalizedCoordinateFrame": "step_z_up_global_millimeters",
+        "sourceToNormalizedTransform": "rotation_x_positive_90_degrees",
+        "applicationCoordinateFrame": "y_up_meters",
+        "engineeringValidation": "Not established by source import",
+        "brepFaces": 1978,
+        "geometryStatus": "available",
+        "geometryDetail": "solid",
+        "normalizedStepSha256": "b5efc2d7905d2735f76b61baf8830d3c964051071413a5374326d4482b8fbaea"
+      },
+      "expectedStepSha256": "b5efc2d7905d2735f76b61baf8830d3c964051071413a5374326d4482b8fbaea",
+      "enclosureRole": "internal",
+      "ports": [
+        {
+          "portId": "port_v_plus",
+          "label": "6V servo bus input",
+          "connectorType": "Screw terminal",
+          "busKind": "dc_power",
+          "role": "sink",
+          "nominalVoltageV": 6.0,
+          "localPositionMeters": [-0.028, 0.005, -0.004],
+          "exitDirection": [0.0, 1.0, 0.0],
+          "wireColorsHex": ["#cc2929", "#222428"]
+        },
+        {
+          "portId": "port_i2c_in",
+          "label": "I2C control input",
+          "connectorType": "6-pin header",
+          "busKind": "i2c_spi_uart",
+          "role": "bidirectional",
+          "nominalVoltageV": 5.0,
+          "localPositionMeters": [-0.018, 0.005, 0.002],
+          "exitDirection": [0.0, 1.0, 0.0],
+          "wireColorsHex": ["#cc2929", "#222428", "#3b82f6"]
+        },
+        {
+          "portId": "port_leg_4",
+          "label": "Rear-left leg PWM bundle",
+          "connectorType": "3x3-pin PWM",
+          "busKind": "pwm_signal",
+          "role": "source",
+          "nominalVoltageV": 6.0,
+          "localPositionMeters": [-0.018, 0.005, -0.01],
+          "exitDirection": [0.0, 1.0, 0.0],
+          "wireColorsHex": ["#cc2929", "#222428", "#f4c452"]
+        },
+        {
+          "portId": "port_leg_5",
+          "label": "Mid-left leg PWM bundle",
+          "connectorType": "3x3-pin PWM",
+          "busKind": "pwm_signal",
+          "role": "source",
+          "nominalVoltageV": 6.0,
+          "localPositionMeters": [0.0, 0.005, -0.01],
+          "exitDirection": [0.0, 1.0, 0.0],
+          "wireColorsHex": ["#cc2929", "#222428", "#f4c452"]
+        },
+        {
+          "portId": "port_leg_6",
+          "label": "Front-left leg PWM bundle",
+          "connectorType": "3x3-pin PWM",
+          "busKind": "pwm_signal",
+          "role": "source",
+          "nominalVoltageV": 6.0,
+          "localPositionMeters": [0.018, 0.005, -0.01],
+          "exitDirection": [0.0, 1.0, 0.0],
+          "wireColorsHex": ["#cc2929", "#222428", "#f4c452"]
+        }
+      ]
+    },
+    {
+      "id": "hex_b12_pca_2_b4f5bf3caaa3",
+      "parentId": "hex_b12_electronics_mounting_1_aad8a2e88d27",
+      "name": "PCA:2",
+      "level": "component",
+      "depth": 2,
+      "category": "electronics",
+      "colorHex": "#aeb9c6",
+      "dimensionsMm": [62.5, 7.51, 25.4],
+      "restPositionMeters": [0.038559, -0.018056, 0.0224],
+      "explodeDirection": [0.670003307, -0.656500798, 0.346557744],
+      "explodeDistanceMeters": 0.03125,
+      "materialHint": "unspecified",
+      "origin": "open_step_catalog",
+      "spdxLicense": "MIT",
+      "sourceUrl": "https://raw.githubusercontent.com/Josh4minee/HEX-B12.V1/dd9b695151ef803fe9e507ac1c9fcc64af05abe7/CAD/Hexapod/hexapod.zip",
+      "sourceName": "Josh4minee, HEX-B12 V1 at dd9b695151ef803fe9e507ac1c9fcc64af05abe7",
+      "stepFixtureName": "hex_b12_v1_b4f5bf3caaa358c8c336.step",
+      "geometry": {
+        "kind": "available",
+        "role": "solid"
+      },
+      "specifications": {
+        "sourceSha256": "89a949bb862e80fd943892fc191234503ae13019c2b7f8c8bc0c7b943dff11a4",
+        "sourceOccurrencePath": "hexapod/19/electronics mounting:1/11/PCA:2",
+        "sourceArchiveSha256": "aedb9b8f8ecbb77c765bd48e20a411c979bebc1c4cf4fb217115ed8d0d242dab",
+        "sourceLicenseSha256": "58b7c60a498340756463674f587989104356f4fe9d5ce40c9a86f8f67b6c79c6",
+        "sourceCoordinateFrame": "step_y_up_global_millimeters",
+        "normalizedCoordinateFrame": "step_z_up_global_millimeters",
+        "sourceToNormalizedTransform": "rotation_x_positive_90_degrees",
+        "applicationCoordinateFrame": "y_up_meters",
+        "engineeringValidation": "Not established by source import",
+        "brepFaces": 1978,
+        "geometryStatus": "available",
+        "geometryDetail": "solid",
+        "normalizedStepSha256": "6b1a80b772a4de99638d13b70c20b674e6ae84253123098873c57da00d40b3b9"
+      },
+      "expectedStepSha256": "6b1a80b772a4de99638d13b70c20b674e6ae84253123098873c57da00d40b3b9",
+      "enclosureRole": "internal",
+      "ports": [
+        {
+          "portId": "port_v_plus",
+          "label": "6V servo bus input",
+          "connectorType": "Screw terminal",
+          "busKind": "dc_power",
+          "role": "sink",
+          "nominalVoltageV": 6.0,
+          "localPositionMeters": [-0.032, 0.0045, 0.004],
+          "exitDirection": [-1.0, 0.0, 0.0],
+          "wireColorsHex": ["#cc2929", "#222428"]
+        },
+        {
+          "portId": "port_i2c_in",
+          "label": "I2C control input",
+          "connectorType": "6-pin header",
+          "busKind": "i2c_spi_uart",
+          "role": "bidirectional",
+          "nominalVoltageV": 5.0,
+          "localPositionMeters": [-0.018, 0.005, -0.002],
+          "exitDirection": [0.0, 1.0, 0.0],
+          "wireColorsHex": ["#cc2929", "#222428", "#3b82f6"]
+        },
+        {
+          "portId": "port_leg_7",
+          "label": "Front-right leg PWM bundle",
+          "connectorType": "3x3-pin PWM",
+          "busKind": "pwm_signal",
+          "role": "source",
+          "nominalVoltageV": 6.0,
+          "localPositionMeters": [0.018, 0.005, 0.01],
+          "exitDirection": [0.0, 1.0, 0.0],
+          "wireColorsHex": ["#cc2929", "#222428", "#f4c452"]
+        },
+        {
+          "portId": "port_leg_8",
+          "label": "Mid-right leg PWM bundle",
+          "connectorType": "3x3-pin PWM",
+          "busKind": "pwm_signal",
+          "role": "source",
+          "nominalVoltageV": 6.0,
+          "localPositionMeters": [0.0, 0.005, 0.01],
+          "exitDirection": [0.0, 1.0, 0.0],
+          "wireColorsHex": ["#cc2929", "#222428", "#f4c452"]
+        },
+        {
+          "portId": "port_leg_9",
+          "label": "Rear-right leg PWM bundle",
+          "connectorType": "3x3-pin PWM",
+          "busKind": "pwm_signal",
+          "role": "source",
+          "nominalVoltageV": 6.0,
+          "localPositionMeters": [-0.018, 0.005, 0.01],
+          "exitDirection": [0.0, 1.0, 0.0],
+          "wireColorsHex": ["#cc2929", "#222428", "#f4c452"]
+        }
+      ]
+    },
+    {
+      "id": "hex_b12_nrfl24l01_power_board_asm_1_834e9312b2d4",
+      "parentId": "hex_b12_electronics_mounting_1_aad8a2e88d27",
+      "name": "NRFL24L01_Power_Board_asm:1",
+      "level": "component",
+      "depth": 2,
+      "category": "electronics",
+      "colorHex": "#aeb9c6",
+      "dimensionsMm": [26.0, 11.5, 18.6],
+      "restPositionMeters": [0.02504, -0.018061, -0.0001],
+      "explodeDirection": [0.559541153, -0.82793743, -0.037859091],
+      "explodeDistanceMeters": 0.025,
+      "materialHint": "unspecified",
+      "origin": "open_step_catalog",
+      "spdxLicense": "MIT",
+      "sourceUrl": "https://raw.githubusercontent.com/Josh4minee/HEX-B12.V1/dd9b695151ef803fe9e507ac1c9fcc64af05abe7/CAD/Hexapod/hexapod.zip",
+      "sourceName": "Josh4minee, HEX-B12 V1 at dd9b695151ef803fe9e507ac1c9fcc64af05abe7",
+      "stepFixtureName": "hex_b12_v1_834e9312b2d44c34cd89.step",
+      "geometry": {
+        "kind": "available",
+        "role": "solid"
+      },
+      "specifications": {
+        "sourceSha256": "89a949bb862e80fd943892fc191234503ae13019c2b7f8c8bc0c7b943dff11a4",
+        "sourceOccurrencePath": "hexapod/19/electronics mounting:1/12/NRFL24L01_Power_Board_asm:1",
+        "sourceArchiveSha256": "aedb9b8f8ecbb77c765bd48e20a411c979bebc1c4cf4fb217115ed8d0d242dab",
+        "sourceLicenseSha256": "58b7c60a498340756463674f587989104356f4fe9d5ce40c9a86f8f67b6c79c6",
+        "sourceCoordinateFrame": "step_y_up_global_millimeters",
+        "normalizedCoordinateFrame": "step_z_up_global_millimeters",
+        "sourceToNormalizedTransform": "rotation_x_positive_90_degrees",
+        "applicationCoordinateFrame": "y_up_meters",
+        "engineeringValidation": "Not established by source import",
+        "brepFaces": 2084,
+        "geometryStatus": "available",
+        "geometryDetail": "solid",
+        "normalizedStepSha256": "0d33731b398423584af73d5feac403368964c750c25d7c0865056e0701f9ba6c"
+      },
+      "expectedStepSha256": "0d33731b398423584af73d5feac403368964c750c25d7c0865056e0701f9ba6c",
+      "enclosureRole": "internal",
+      "ports": [
+        {
+          "portId": "port_spi_in",
+          "label": "SPI interface from Nano",
+          "connectorType": "8-pin header",
+          "busKind": "i2c_spi_uart",
+          "role": "bidirectional",
+          "nominalVoltageV": 3.3,
+          "localPositionMeters": [-0.008, 0.007, 0.0],
+          "exitDirection": [0.0, 1.0, 0.0],
+          "wireColorsHex": ["#cc2929", "#222428", "#3b82f6"]
+        },
+        {
+          "portId": "port_rf_out",
+          "label": "3.3V RF socket to radio",
+          "connectorType": "2x4-pin header",
+          "busKind": "i2c_spi_uart",
+          "role": "bidirectional",
+          "nominalVoltageV": 3.3,
+          "localPositionMeters": [-0.005, 0.007, 0.006],
+          "exitDirection": [0.0, 1.0, 0.0],
+          "wireColorsHex": ["#cc2929", "#222428", "#3b82f6"]
+        }
+      ]
+    },
+    {
+      "id": "hex_b12_nrf24l01l_antenna_1_d39376b6889e",
+      "parentId": "hex_b12_electronics_mounting_1_aad8a2e88d27",
+      "name": "NRF24L01L+Antenna:1",
+      "level": "component",
+      "depth": 2,
+      "category": "electronics",
+      "colorHex": "#aeb9c6",
+      "dimensionsMm": [41.49, 121.4, 15.5],
+      "restPositionMeters": [0.050105, 0.042389, -2e-5],
+      "explodeDirection": [0.924351468, 0.380303758, -0.030715068],
+      "explodeDistanceMeters": 0.060700000000000004,
+      "materialHint": "unspecified",
+      "origin": "open_step_catalog",
+      "spdxLicense": "MIT",
+      "sourceUrl": "https://raw.githubusercontent.com/Josh4minee/HEX-B12.V1/dd9b695151ef803fe9e507ac1c9fcc64af05abe7/CAD/Hexapod/hexapod.zip",
+      "sourceName": "Josh4minee, HEX-B12 V1 at dd9b695151ef803fe9e507ac1c9fcc64af05abe7",
+      "stepFixtureName": "hex_b12_v1_d39376b6889ef8289b6d.step",
+      "geometry": {
+        "kind": "available",
+        "role": "solid"
+      },
+      "specifications": {
+        "sourceSha256": "89a949bb862e80fd943892fc191234503ae13019c2b7f8c8bc0c7b943dff11a4",
+        "sourceOccurrencePath": "hexapod/19/electronics mounting:1/13/NRF24L01L+Antenna:1",
+        "sourceArchiveSha256": "aedb9b8f8ecbb77c765bd48e20a411c979bebc1c4cf4fb217115ed8d0d242dab",
+        "sourceLicenseSha256": "58b7c60a498340756463674f587989104356f4fe9d5ce40c9a86f8f67b6c79c6",
+        "sourceCoordinateFrame": "step_y_up_global_millimeters",
+        "normalizedCoordinateFrame": "step_z_up_global_millimeters",
+        "sourceToNormalizedTransform": "rotation_x_positive_90_degrees",
+        "applicationCoordinateFrame": "y_up_meters",
+        "engineeringValidation": "Not established by source import",
+        "brepFaces": 1393,
+        "geometryStatus": "available",
+        "geometryDetail": "solid",
+        "normalizedStepSha256": "1048db0948792e7d46f0ce6fdcc421748222da9e69da52237b873a5245d84415"
+      },
+      "expectedStepSha256": "1048db0948792e7d46f0ce6fdcc421748222da9e69da52237b873a5245d84415",
+      "enclosureRole": "internal",
+      "ports": [
+        {
+          "portId": "port_rf_in",
+          "label": "SPI and 3.3V radio input",
+          "connectorType": "2x4-pin header",
+          "busKind": "i2c_spi_uart",
+          "role": "bidirectional",
+          "nominalVoltageV": 3.3,
+          "localPositionMeters": [-0.012, -0.05, 0.008],
+          "exitDirection": [0.0, 0.0, 1.0],
+          "wireColorsHex": ["#cc2929", "#222428", "#3b82f6"]
+        }
+      ]
+    },
+    {
+      "id": "hex_b12_ubec_2_311180fe381a",
+      "parentId": "hex_b12_electronics_mounting_1_aad8a2e88d27",
+      "name": "UBEC:2",
+      "level": "component",
+      "depth": 2,
+      "category": "power",
+      "colorHex": "#aeb9c6",
+      "dimensionsMm": [21.0, 10.65, 41.0],
+      "restPositionMeters": [-0.022981, -0.008135, 0.0005],
+      "explodeDirection": [-0.591389656, -0.805717541, -0.032825572],
+      "explodeDistanceMeters": 0.025,
+      "materialHint": "unspecified",
+      "origin": "open_step_catalog",
+      "spdxLicense": "MIT",
+      "sourceUrl": "https://raw.githubusercontent.com/Josh4minee/HEX-B12.V1/dd9b695151ef803fe9e507ac1c9fcc64af05abe7/CAD/Hexapod/hexapod.zip",
+      "sourceName": "Josh4minee, HEX-B12 V1 at dd9b695151ef803fe9e507ac1c9fcc64af05abe7",
+      "stepFixtureName": "hex_b12_v1_311180fe381a190c4361.step",
+      "geometry": {
+        "kind": "available",
+        "role": "solid"
+      },
+      "specifications": {
+        "sourceSha256": "89a949bb862e80fd943892fc191234503ae13019c2b7f8c8bc0c7b943dff11a4",
+        "sourceOccurrencePath": "hexapod/19/electronics mounting:1/14/UBEC:2",
+        "sourceArchiveSha256": "aedb9b8f8ecbb77c765bd48e20a411c979bebc1c4cf4fb217115ed8d0d242dab",
+        "sourceLicenseSha256": "58b7c60a498340756463674f587989104356f4fe9d5ce40c9a86f8f67b6c79c6",
+        "sourceCoordinateFrame": "step_y_up_global_millimeters",
+        "normalizedCoordinateFrame": "step_z_up_global_millimeters",
+        "sourceToNormalizedTransform": "rotation_x_positive_90_degrees",
+        "applicationCoordinateFrame": "y_up_meters",
+        "engineeringValidation": "Not established by source import",
+        "brepFaces": 434,
+        "geometryStatus": "available",
+        "geometryDetail": "solid",
+        "normalizedStepSha256": "c970e7385f368e7793f98e61b5881aebc809187f19f39c64cf0f42c9a917e509"
+      },
+      "expectedStepSha256": "c970e7385f368e7793f98e61b5881aebc809187f19f39c64cf0f42c9a917e509",
+      "enclosureRole": "internal",
+      "ports": [
+        {
+          "portId": "port_dc_in",
+          "label": "12V UBEC 2 input",
+          "connectorType": "2-pin power lead",
+          "busKind": "dc_power",
+          "role": "sink",
+          "nominalVoltageV": 12.0,
+          "localPositionMeters": [0.0, 0.0, 0.0215],
+          "exitDirection": [0.0, 0.0, 1.0],
+          "wireColorsHex": ["#cc2929", "#222428"]
+        },
+        {
+          "portId": "port_6v_out",
+          "label": "6V servo rail output",
+          "connectorType": "2-pin power lead",
+          "busKind": "dc_power",
+          "role": "source",
+          "nominalVoltageV": 6.0,
+          "localPositionMeters": [0.0115, 0.0, 0.019],
+          "exitDirection": [1.0, 0.0, 0.0],
+          "wireColorsHex": ["#cc2929", "#222428"]
+        }
+      ]
+    },
+    {
+      "id": "hex_b12_ubec_3_a99561b634dd",
+      "parentId": "hex_b12_electronics_mounting_1_aad8a2e88d27",
+      "name": "UBEC:3",
+      "level": "component",
+      "depth": 2,
+      "category": "power",
+      "colorHex": "#aeb9c6",
+      "dimensionsMm": [21.0, 10.65, 41.0],
+      "restPositionMeters": [-0.022981, 0.002365, 0.0005],
+      "explodeDirection": [-0.752204632, -0.657605493, -0.04175174],
+      "explodeDistanceMeters": 0.025,
+      "materialHint": "unspecified",
+      "origin": "open_step_catalog",
+      "spdxLicense": "MIT",
+      "sourceUrl": "https://raw.githubusercontent.com/Josh4minee/HEX-B12.V1/dd9b695151ef803fe9e507ac1c9fcc64af05abe7/CAD/Hexapod/hexapod.zip",
+      "sourceName": "Josh4minee, HEX-B12 V1 at dd9b695151ef803fe9e507ac1c9fcc64af05abe7",
+      "stepFixtureName": "hex_b12_v1_a99561b634dd0a4a6705.step",
+      "geometry": {
+        "kind": "available",
+        "role": "solid"
+      },
+      "specifications": {
+        "sourceSha256": "89a949bb862e80fd943892fc191234503ae13019c2b7f8c8bc0c7b943dff11a4",
+        "sourceOccurrencePath": "hexapod/19/electronics mounting:1/15/UBEC:3",
+        "sourceArchiveSha256": "aedb9b8f8ecbb77c765bd48e20a411c979bebc1c4cf4fb217115ed8d0d242dab",
+        "sourceLicenseSha256": "58b7c60a498340756463674f587989104356f4fe9d5ce40c9a86f8f67b6c79c6",
+        "sourceCoordinateFrame": "step_y_up_global_millimeters",
+        "normalizedCoordinateFrame": "step_z_up_global_millimeters",
+        "sourceToNormalizedTransform": "rotation_x_positive_90_degrees",
+        "applicationCoordinateFrame": "y_up_meters",
+        "engineeringValidation": "Not established by source import",
+        "brepFaces": 434,
+        "geometryStatus": "available",
+        "geometryDetail": "solid",
+        "normalizedStepSha256": "63d0bbc443eb9c4d1be4cf8db74923474aede8be600d327722764f14d5f1f394"
+      },
+      "expectedStepSha256": "63d0bbc443eb9c4d1be4cf8db74923474aede8be600d327722764f14d5f1f394",
+      "enclosureRole": "internal",
+      "ports": [
+        {
+          "portId": "port_dc_in",
+          "label": "12V UBEC 3 input",
+          "connectorType": "2-pin power lead",
+          "busKind": "dc_power",
+          "role": "sink",
+          "nominalVoltageV": 12.0,
+          "localPositionMeters": [0.0, 0.0, -0.0215],
+          "exitDirection": [0.0, 0.0, -1.0],
+          "wireColorsHex": ["#cc2929", "#222428"]
+        },
+        {
+          "portId": "port_5v_out",
+          "label": "5V logic rail output",
+          "connectorType": "2-pin power lead",
+          "busKind": "dc_power",
+          "role": "source",
+          "nominalVoltageV": 5.0,
+          "localPositionMeters": [0.0115, 0.0, 0.0],
+          "exitDirection": [1.0, 0.0, 0.0],
+          "wireColorsHex": ["#cc2929", "#222428"]
+        }
+      ]
+    },
+    {
+      "id": "hex_b12_arduino_nano_v1_1_3883a2a64281",
+      "parentId": "hex_b12_electronics_mounting_1_aad8a2e88d27",
+      "name": "Arduino Nano v1:1",
+      "level": "component",
+      "depth": 2,
+      "category": "electronics",
+      "colorHex": "#aeb9c6",
+      "dimensionsMm": [18.2, 16.74, 48.44],
+      "restPositionMeters": [-0.00256, -0.020185, -0.004505],
+      "explodeDirection": [-0.026000948, -0.988616709, -0.148192287],
+      "explodeDistanceMeters": 0.025,
+      "materialHint": "unspecified",
+      "origin": "open_step_catalog",
+      "spdxLicense": "MIT",
+      "sourceUrl": "https://raw.githubusercontent.com/Josh4minee/HEX-B12.V1/dd9b695151ef803fe9e507ac1c9fcc64af05abe7/CAD/Hexapod/hexapod.zip",
+      "sourceName": "Josh4minee, HEX-B12 V1 at dd9b695151ef803fe9e507ac1c9fcc64af05abe7",
+      "stepFixtureName": "hex_b12_v1_3883a2a64281a395ba20.step",
+      "geometry": {
+        "kind": "available",
+        "role": "solid"
+      },
+      "specifications": {
+        "sourceSha256": "89a949bb862e80fd943892fc191234503ae13019c2b7f8c8bc0c7b943dff11a4",
+        "sourceOccurrencePath": "hexapod/19/electronics mounting:1/16/Arduino Nano v1:1",
+        "sourceArchiveSha256": "aedb9b8f8ecbb77c765bd48e20a411c979bebc1c4cf4fb217115ed8d0d242dab",
+        "sourceLicenseSha256": "58b7c60a498340756463674f587989104356f4fe9d5ce40c9a86f8f67b6c79c6",
+        "sourceCoordinateFrame": "step_y_up_global_millimeters",
+        "normalizedCoordinateFrame": "step_z_up_global_millimeters",
+        "sourceToNormalizedTransform": "rotation_x_positive_90_degrees",
+        "applicationCoordinateFrame": "y_up_meters",
+        "engineeringValidation": "Not established by source import",
+        "brepFaces": 5130,
+        "geometryStatus": "available",
+        "geometryDetail": "solid",
+        "normalizedStepSha256": "ad08f3a7727f8fc4e49bc9d6b14ba2761a04e05fbe30019a25045019517bdc9c"
+      },
+      "expectedStepSha256": "ad08f3a7727f8fc4e49bc9d6b14ba2761a04e05fbe30019a25045019517bdc9c",
+      "enclosureRole": "internal",
+      "ports": [
+        {
+          "portId": "port_5v_in",
+          "label": "5V logic power input",
+          "connectorType": "Header pins",
+          "busKind": "dc_power",
+          "role": "sink",
+          "nominalVoltageV": 5.0,
+          "localPositionMeters": [0.0, 0.0095, 0.005],
+          "exitDirection": [0.0, 1.0, 0.0],
+          "wireColorsHex": ["#cc2929", "#222428"]
+        },
+        {
+          "portId": "port_i2c_pca1",
+          "label": "I2C bus to left PCA9685",
+          "connectorType": "4-pin header",
+          "busKind": "i2c_spi_uart",
+          "role": "bidirectional",
+          "nominalVoltageV": 5.0,
+          "localPositionMeters": [0.0, 0.0095, -0.018],
+          "exitDirection": [0.0, 1.0, 0.0],
+          "wireColorsHex": ["#cc2929", "#222428", "#3b82f6"]
+        },
+        {
+          "portId": "port_i2c_pca2",
+          "label": "I2C bus to right PCA9685",
+          "connectorType": "4-pin header",
+          "busKind": "i2c_spi_uart",
+          "role": "bidirectional",
+          "nominalVoltageV": 5.0,
+          "localPositionMeters": [0.0, 0.0095, 0.018],
+          "exitDirection": [0.0, 1.0, 0.0],
+          "wireColorsHex": ["#cc2929", "#222428", "#3b82f6"]
+        },
+        {
+          "portId": "port_i2c_imu",
+          "label": "I2C bus to 9-DOF IMU",
+          "connectorType": "4-pin header",
+          "busKind": "i2c_spi_uart",
+          "role": "bidirectional",
+          "nominalVoltageV": 3.3,
+          "localPositionMeters": [0.0, 0.0095, -0.004],
+          "exitDirection": [0.0, 1.0, 0.0],
+          "wireColorsHex": ["#cc2929", "#222428", "#3b82f6"]
+        },
+        {
+          "portId": "port_spi_rf",
+          "label": "SPI bus to NRF24L01",
+          "connectorType": "6-pin header",
+          "busKind": "i2c_spi_uart",
+          "role": "bidirectional",
+          "nominalVoltageV": 3.3,
+          "localPositionMeters": [0.002, 0.0095, 0.004],
+          "exitDirection": [0.0, 1.0, 0.0],
+          "wireColorsHex": ["#cc2929", "#222428", "#3b82f6"]
+        }
+      ]
+    },
+    {
+      "id": "hex_b12_baterijas_testeris_2_3686b0145566",
+      "parentId": "hex_b12_electronics_mounting_1_aad8a2e88d27",
+      "name": "Baterijas testeris:2",
+      "level": "component",
+      "depth": 2,
+      "category": "electronics",
+      "colorHex": "#aeb9c6",
+      "dimensionsMm": [24.1, 12.0, 41.0],
+      "restPositionMeters": [-0.052581, 0.001689, -0.0015],
+      "explodeDirection": [-0.932839727, -0.355544356, -0.058294544],
+      "explodeDistanceMeters": 0.025,
+      "materialHint": "unspecified",
+      "origin": "open_step_catalog",
+      "spdxLicense": "MIT",
+      "sourceUrl": "https://raw.githubusercontent.com/Josh4minee/HEX-B12.V1/dd9b695151ef803fe9e507ac1c9fcc64af05abe7/CAD/Hexapod/hexapod.zip",
+      "sourceName": "Josh4minee, HEX-B12 V1 at dd9b695151ef803fe9e507ac1c9fcc64af05abe7",
+      "stepFixtureName": "hex_b12_v1_3686b01455668561c9b2.step",
+      "geometry": {
+        "kind": "available",
+        "role": "solid"
+      },
+      "specifications": {
+        "sourceSha256": "89a949bb862e80fd943892fc191234503ae13019c2b7f8c8bc0c7b943dff11a4",
+        "sourceOccurrencePath": "hexapod/19/electronics mounting:1/17/Baterijas testeris:2",
+        "sourceArchiveSha256": "aedb9b8f8ecbb77c765bd48e20a411c979bebc1c4cf4fb217115ed8d0d242dab",
+        "sourceLicenseSha256": "58b7c60a498340756463674f587989104356f4fe9d5ce40c9a86f8f67b6c79c6",
+        "sourceCoordinateFrame": "step_y_up_global_millimeters",
+        "normalizedCoordinateFrame": "step_z_up_global_millimeters",
+        "sourceToNormalizedTransform": "rotation_x_positive_90_degrees",
+        "applicationCoordinateFrame": "y_up_meters",
+        "engineeringValidation": "Not established by source import",
+        "brepFaces": 273,
+        "geometryStatus": "available",
+        "geometryDetail": "solid",
+        "normalizedStepSha256": "914f0484b18523e7371402f6496ef78f7397f628cd86edd8abaca65ba0b54ff9"
+      },
+      "expectedStepSha256": "914f0484b18523e7371402f6496ef78f7397f628cd86edd8abaca65ba0b54ff9",
+      "enclosureRole": "internal",
+      "ports": [
+        {
+          "portId": "port_sense_in",
+          "label": "Battery voltage sense",
+          "connectorType": "JST-XH balance tap",
+          "busKind": "dc_power",
+          "role": "sink",
+          "nominalVoltageV": 12.0,
+          "localPositionMeters": [-0.005, 0.007, 0.0],
+          "exitDirection": [0.0, 1.0, 0.0],
+          "wireColorsHex": ["#cc2929", "#222428"]
+        }
+      ]
+    },
+    {
+      "id": "hex_b12_m2_x_0_4mm_thread_8mm_long_s_00457d504181",
+      "parentId": "hex_b12_electronics_mounting_1_aad8a2e88d27",
+      "name": "M2 x 0.4mm Thread 8mm LONG SOCKET HEAD CAP SCREW:17",
+      "level": "component",
+      "depth": 2,
+      "category": "cad_part",
+      "colorHex": "#aeb9c6",
+      "dimensionsMm": [3.8, 10.0, 3.8],
+      "restPositionMeters": [0.010609, -0.023291, -0.0129],
+      "explodeDirection": [0.249987063, -0.919955249, -0.301974846],
+      "explodeDistanceMeters": 0.025,
+      "materialHint": "unspecified",
+      "origin": "open_step_catalog",
+      "spdxLicense": "MIT",
+      "sourceUrl": "https://raw.githubusercontent.com/Josh4minee/HEX-B12.V1/dd9b695151ef803fe9e507ac1c9fcc64af05abe7/CAD/Hexapod/hexapod.zip",
+      "sourceName": "Josh4minee, HEX-B12 V1 at dd9b695151ef803fe9e507ac1c9fcc64af05abe7",
+      "stepFixtureName": "hex_b12_v1_00457d5041818d018e9c.step",
+      "geometry": {
+        "kind": "available",
+        "role": "solid"
+      },
+      "specifications": {
+        "sourceSha256": "89a949bb862e80fd943892fc191234503ae13019c2b7f8c8bc0c7b943dff11a4",
+        "sourceOccurrencePath": "hexapod/19/electronics mounting:1/18/M2 x 0.4mm Thread 8mm LONG SOCKET HEAD CAP SCREW:17",
+        "sourceArchiveSha256": "aedb9b8f8ecbb77c765bd48e20a411c979bebc1c4cf4fb217115ed8d0d242dab",
+        "sourceLicenseSha256": "58b7c60a498340756463674f587989104356f4fe9d5ce40c9a86f8f67b6c79c6",
+        "sourceCoordinateFrame": "step_y_up_global_millimeters",
+        "normalizedCoordinateFrame": "step_z_up_global_millimeters",
+        "sourceToNormalizedTransform": "rotation_x_positive_90_degrees",
+        "applicationCoordinateFrame": "y_up_meters",
+        "engineeringValidation": "Not established by source import",
+        "brepFaces": 63,
+        "geometryStatus": "available",
+        "geometryDetail": "solid",
+        "normalizedStepSha256": "4aeedc3c0f64e038309fbdc1d2d126f5d1e05e85792422e8a3de4c9a7a130225"
+      },
+      "expectedStepSha256": "4aeedc3c0f64e038309fbdc1d2d126f5d1e05e85792422e8a3de4c9a7a130225"
+    },
+    {
+      "id": "hex_b12_m2_x_0_4mm_thread_8mm_long_s_2d1f4199bd16",
+      "parentId": "hex_b12_electronics_mounting_1_aad8a2e88d27",
+      "name": "M2 x 0.4mm Thread 8mm LONG SOCKET HEAD CAP SCREW:18",
+      "level": "component",
+      "depth": 2,
+      "category": "cad_part",
+      "colorHex": "#aeb9c6",
+      "dimensionsMm": [3.8, 10.0, 3.8],
+      "restPositionMeters": [0.010609, -0.023291, 0.0318],
+      "explodeDirection": [0.219516496, -0.807823214, 0.547023],
+      "explodeDistanceMeters": 0.025,
+      "materialHint": "unspecified",
+      "origin": "open_step_catalog",
+      "spdxLicense": "MIT",
+      "sourceUrl": "https://raw.githubusercontent.com/Josh4minee/HEX-B12.V1/dd9b695151ef803fe9e507ac1c9fcc64af05abe7/CAD/Hexapod/hexapod.zip",
+      "sourceName": "Josh4minee, HEX-B12 V1 at dd9b695151ef803fe9e507ac1c9fcc64af05abe7",
+      "stepFixtureName": "hex_b12_v1_2d1f4199bd16ca4e5757.step",
+      "geometry": {
+        "kind": "available",
+        "role": "solid"
+      },
+      "specifications": {
+        "sourceSha256": "89a949bb862e80fd943892fc191234503ae13019c2b7f8c8bc0c7b943dff11a4",
+        "sourceOccurrencePath": "hexapod/19/electronics mounting:1/19/M2 x 0.4mm Thread 8mm LONG SOCKET HEAD CAP SCREW:18",
+        "sourceArchiveSha256": "aedb9b8f8ecbb77c765bd48e20a411c979bebc1c4cf4fb217115ed8d0d242dab",
+        "sourceLicenseSha256": "58b7c60a498340756463674f587989104356f4fe9d5ce40c9a86f8f67b6c79c6",
+        "sourceCoordinateFrame": "step_y_up_global_millimeters",
+        "normalizedCoordinateFrame": "step_z_up_global_millimeters",
+        "sourceToNormalizedTransform": "rotation_x_positive_90_degrees",
+        "applicationCoordinateFrame": "y_up_meters",
+        "engineeringValidation": "Not established by source import",
+        "brepFaces": 63,
+        "geometryStatus": "available",
+        "geometryDetail": "solid",
+        "normalizedStepSha256": "421a276c53e9d245c5734ebc461257741e6f97eea1711eca0cc44d7457ef57b4"
+      },
+      "expectedStepSha256": "421a276c53e9d245c5734ebc461257741e6f97eea1711eca0cc44d7457ef57b4"
+    },
+    {
+      "id": "hex_b12_m2_x_0_4mm_thread_8mm_long_s_22cd5796de5c",
+      "parentId": "hex_b12_electronics_mounting_1_aad8a2e88d27",
+      "name": "M2 x 0.4mm Thread 8mm LONG SOCKET HEAD CAP SCREW:19",
+      "level": "component",
+      "depth": 2,
+      "category": "cad_part",
+      "colorHex": "#aeb9c6",
+      "dimensionsMm": [3.8, 10.0, 3.8],
+      "restPositionMeters": [0.066509, -0.023291, -0.0317],
+      "explodeDirection": [0.774052704, -0.506228316, -0.380230593],
+      "explodeDistanceMeters": 0.025,
+      "materialHint": "unspecified",
+      "origin": "open_step_catalog",
+      "spdxLicense": "MIT",
+      "sourceUrl": "https://raw.githubusercontent.com/Josh4minee/HEX-B12.V1/dd9b695151ef803fe9e507ac1c9fcc64af05abe7/CAD/Hexapod/hexapod.zip",
+      "sourceName": "Josh4minee, HEX-B12 V1 at dd9b695151ef803fe9e507ac1c9fcc64af05abe7",
+      "stepFixtureName": "hex_b12_v1_22cd5796de5c82045e78.step",
+      "geometry": {
+        "kind": "available",
+        "role": "solid"
+      },
+      "specifications": {
+        "sourceSha256": "89a949bb862e80fd943892fc191234503ae13019c2b7f8c8bc0c7b943dff11a4",
+        "sourceOccurrencePath": "hexapod/19/electronics mounting:1/20/M2 x 0.4mm Thread 8mm LONG SOCKET HEAD CAP SCREW:19",
+        "sourceArchiveSha256": "aedb9b8f8ecbb77c765bd48e20a411c979bebc1c4cf4fb217115ed8d0d242dab",
+        "sourceLicenseSha256": "58b7c60a498340756463674f587989104356f4fe9d5ce40c9a86f8f67b6c79c6",
+        "sourceCoordinateFrame": "step_y_up_global_millimeters",
+        "normalizedCoordinateFrame": "step_z_up_global_millimeters",
+        "sourceToNormalizedTransform": "rotation_x_positive_90_degrees",
+        "applicationCoordinateFrame": "y_up_meters",
+        "engineeringValidation": "Not established by source import",
+        "brepFaces": 63,
+        "geometryStatus": "available",
+        "geometryDetail": "solid",
+        "normalizedStepSha256": "9925e7e3077b387abd749c9107172ff8d27dc515b9ec818e597080935f248db9"
+      },
+      "expectedStepSha256": "9925e7e3077b387abd749c9107172ff8d27dc515b9ec818e597080935f248db9"
+    },
+    {
+      "id": "hex_b12_m2_x_0_4mm_thread_8mm_long_s_2fd28c526ea6",
+      "parentId": "hex_b12_electronics_mounting_1_aad8a2e88d27",
+      "name": "M2 x 0.4mm Thread 8mm LONG SOCKET HEAD CAP SCREW:20",
+      "level": "component",
+      "depth": 2,
+      "category": "cad_part",
+      "colorHex": "#aeb9c6",
+      "dimensionsMm": [3.8, 10.0, 3.8],
+      "restPositionMeters": [0.066509, -0.023291, 0.013],
+      "explodeDirection": [0.828920665, -0.54211181, 0.137859775],
+      "explodeDistanceMeters": 0.025,
+      "materialHint": "unspecified",
+      "origin": "open_step_catalog",
+      "spdxLicense": "MIT",
+      "sourceUrl": "https://raw.githubusercontent.com/Josh4minee/HEX-B12.V1/dd9b695151ef803fe9e507ac1c9fcc64af05abe7/CAD/Hexapod/hexapod.zip",
+      "sourceName": "Josh4minee, HEX-B12 V1 at dd9b695151ef803fe9e507ac1c9fcc64af05abe7",
+      "stepFixtureName": "hex_b12_v1_2fd28c526ea6928f9059.step",
+      "geometry": {
+        "kind": "available",
+        "role": "solid"
+      },
+      "specifications": {
+        "sourceSha256": "89a949bb862e80fd943892fc191234503ae13019c2b7f8c8bc0c7b943dff11a4",
+        "sourceOccurrencePath": "hexapod/19/electronics mounting:1/21/M2 x 0.4mm Thread 8mm LONG SOCKET HEAD CAP SCREW:20",
+        "sourceArchiveSha256": "aedb9b8f8ecbb77c765bd48e20a411c979bebc1c4cf4fb217115ed8d0d242dab",
+        "sourceLicenseSha256": "58b7c60a498340756463674f587989104356f4fe9d5ce40c9a86f8f67b6c79c6",
+        "sourceCoordinateFrame": "step_y_up_global_millimeters",
+        "normalizedCoordinateFrame": "step_z_up_global_millimeters",
+        "sourceToNormalizedTransform": "rotation_x_positive_90_degrees",
+        "applicationCoordinateFrame": "y_up_meters",
+        "engineeringValidation": "Not established by source import",
+        "brepFaces": 63,
+        "geometryStatus": "available",
+        "geometryDetail": "solid",
+        "normalizedStepSha256": "40751716516d254dd204123f58870459839f0ae209f0f00767e8f84d2c9c2993"
+      },
+      "expectedStepSha256": "40751716516d254dd204123f58870459839f0ae209f0f00767e8f84d2c9c2993"
+    },
+    {
+      "id": "hex_b12_m2_x_0_4mm_thread_8mm_long_s_1c4979e7ad90",
+      "parentId": "hex_b12_electronics_mounting_1_aad8a2e88d27",
+      "name": "M2 x 0.4mm Thread 8mm LONG SOCKET HEAD CAP SCREW:21",
+      "level": "component",
+      "depth": 2,
+      "category": "cad_part",
+      "colorHex": "#aeb9c6",
+      "dimensionsMm": [3.8, 10.0, 3.8],
+      "restPositionMeters": [-0.037531, -0.022811, -0.026762],
+      "explodeDirection": [-0.567014877, -0.691571458, -0.447462901],
+      "explodeDistanceMeters": 0.025,
+      "materialHint": "unspecified",
+      "origin": "open_step_catalog",
+      "spdxLicense": "MIT",
+      "sourceUrl": "https://raw.githubusercontent.com/Josh4minee/HEX-B12.V1/dd9b695151ef803fe9e507ac1c9fcc64af05abe7/CAD/Hexapod/hexapod.zip",
+      "sourceName": "Josh4minee, HEX-B12 V1 at dd9b695151ef803fe9e507ac1c9fcc64af05abe7",
+      "stepFixtureName": "hex_b12_v1_1c4979e7ad90f20ec30e.step",
+      "geometry": {
+        "kind": "available",
+        "role": "solid"
+      },
+      "specifications": {
+        "sourceSha256": "89a949bb862e80fd943892fc191234503ae13019c2b7f8c8bc0c7b943dff11a4",
+        "sourceOccurrencePath": "hexapod/19/electronics mounting:1/22/M2 x 0.4mm Thread 8mm LONG SOCKET HEAD CAP SCREW:21",
+        "sourceArchiveSha256": "aedb9b8f8ecbb77c765bd48e20a411c979bebc1c4cf4fb217115ed8d0d242dab",
+        "sourceLicenseSha256": "58b7c60a498340756463674f587989104356f4fe9d5ce40c9a86f8f67b6c79c6",
+        "sourceCoordinateFrame": "step_y_up_global_millimeters",
+        "normalizedCoordinateFrame": "step_z_up_global_millimeters",
+        "sourceToNormalizedTransform": "rotation_x_positive_90_degrees",
+        "applicationCoordinateFrame": "y_up_meters",
+        "engineeringValidation": "Not established by source import",
+        "brepFaces": 63,
+        "geometryStatus": "available",
+        "geometryDetail": "solid",
+        "normalizedStepSha256": "361109c6dc02b4012c10622b89db22c9e625eb2e6e09474cd55a89a30674837f"
+      },
+      "expectedStepSha256": "361109c6dc02b4012c10622b89db22c9e625eb2e6e09474cd55a89a30674837f"
+    },
+    {
+      "id": "hex_b12_m2_x_0_4mm_thread_8mm_long_s_bc3b35a15768",
+      "parentId": "hex_b12_electronics_mounting_1_aad8a2e88d27",
+      "name": "M2 x 0.4mm Thread 8mm LONG SOCKET HEAD CAP SCREW:22",
+      "level": "component",
+      "depth": 2,
+      "category": "cad_part",
+      "colorHex": "#aeb9c6",
+      "dimensionsMm": [3.8, 10.0, 3.8],
+      "restPositionMeters": [-0.070131, -0.022811, 0.017888],
+      "explodeDirection": [-0.825926544, -0.529051599, 0.194806954],
+      "explodeDistanceMeters": 0.025,
+      "materialHint": "unspecified",
+      "origin": "open_step_catalog",
+      "spdxLicense": "MIT",
+      "sourceUrl": "https://raw.githubusercontent.com/Josh4minee/HEX-B12.V1/dd9b695151ef803fe9e507ac1c9fcc64af05abe7/CAD/Hexapod/hexapod.zip",
+      "sourceName": "Josh4minee, HEX-B12 V1 at dd9b695151ef803fe9e507ac1c9fcc64af05abe7",
+      "stepFixtureName": "hex_b12_v1_bc3b35a157680d9fc85d.step",
+      "geometry": {
+        "kind": "available",
+        "role": "solid"
+      },
+      "specifications": {
+        "sourceSha256": "89a949bb862e80fd943892fc191234503ae13019c2b7f8c8bc0c7b943dff11a4",
+        "sourceOccurrencePath": "hexapod/19/electronics mounting:1/23/M2 x 0.4mm Thread 8mm LONG SOCKET HEAD CAP SCREW:22",
+        "sourceArchiveSha256": "aedb9b8f8ecbb77c765bd48e20a411c979bebc1c4cf4fb217115ed8d0d242dab",
+        "sourceLicenseSha256": "58b7c60a498340756463674f587989104356f4fe9d5ce40c9a86f8f67b6c79c6",
+        "sourceCoordinateFrame": "step_y_up_global_millimeters",
+        "normalizedCoordinateFrame": "step_z_up_global_millimeters",
+        "sourceToNormalizedTransform": "rotation_x_positive_90_degrees",
+        "applicationCoordinateFrame": "y_up_meters",
+        "engineeringValidation": "Not established by source import",
+        "brepFaces": 63,
+        "geometryStatus": "available",
+        "geometryDetail": "solid",
+        "normalizedStepSha256": "fac3124b7b83c116c31323a7775033e9f392cfc8e0da47e4263b280eb2e7cd54"
+      },
+      "expectedStepSha256": "fac3124b7b83c116c31323a7775033e9f392cfc8e0da47e4263b280eb2e7cd54"
+    },
+    {
+      "id": "hex_b12_electronics_standoff_1_de8c39934600",
+      "parentId": "hex_b12_electronics_mounting_1_aad8a2e88d27",
+      "name": "electronics standoff:1",
+      "level": "component",
+      "depth": 2,
+      "category": "cad_part",
+      "colorHex": "#aeb9c6",
+      "dimensionsMm": [5.0, 2.0, 5.0],
+      "restPositionMeters": [-0.037631, -0.022811, -0.026812],
+      "explodeDirection": [-0.567880797, -0.690712071, -0.447692121],
+      "explodeDistanceMeters": 0.025,
+      "materialHint": "unspecified",
+      "origin": "open_step_catalog",
+      "spdxLicense": "MIT",
+      "sourceUrl": "https://raw.githubusercontent.com/Josh4minee/HEX-B12.V1/dd9b695151ef803fe9e507ac1c9fcc64af05abe7/CAD/Hexapod/hexapod.zip",
+      "sourceName": "Josh4minee, HEX-B12 V1 at dd9b695151ef803fe9e507ac1c9fcc64af05abe7",
+      "stepFixtureName": "hex_b12_v1_de8c39934600746b3c59.step",
+      "geometry": {
+        "kind": "available",
+        "role": "solid"
+      },
+      "specifications": {
+        "sourceSha256": "89a949bb862e80fd943892fc191234503ae13019c2b7f8c8bc0c7b943dff11a4",
+        "sourceOccurrencePath": "hexapod/19/electronics mounting:1/24/electronics standoff:1",
+        "sourceArchiveSha256": "aedb9b8f8ecbb77c765bd48e20a411c979bebc1c4cf4fb217115ed8d0d242dab",
+        "sourceLicenseSha256": "58b7c60a498340756463674f587989104356f4fe9d5ce40c9a86f8f67b6c79c6",
+        "sourceCoordinateFrame": "step_y_up_global_millimeters",
+        "normalizedCoordinateFrame": "step_z_up_global_millimeters",
+        "sourceToNormalizedTransform": "rotation_x_positive_90_degrees",
+        "applicationCoordinateFrame": "y_up_meters",
+        "engineeringValidation": "Not established by source import",
+        "brepFaces": 4,
+        "geometryStatus": "available",
+        "geometryDetail": "solid",
+        "normalizedStepSha256": "686d2f4de589259e48f6898d4f4848ed7f38be5cc175202aed3bc67828bf40df"
+      },
+      "expectedStepSha256": "686d2f4de589259e48f6898d4f4848ed7f38be5cc175202aed3bc67828bf40df"
+    },
+    {
+      "id": "hex_b12_electronics_standoff_2_d3e40ec1bad8",
+      "parentId": "hex_b12_electronics_mounting_1_aad8a2e88d27",
+      "name": "electronics standoff:2",
+      "level": "component",
+      "depth": 2,
+      "category": "cad_part",
+      "colorHex": "#aeb9c6",
+      "dimensionsMm": [5.0, 2.0, 5.0],
+      "restPositionMeters": [-0.070131, -0.022811, 0.017888],
+      "explodeDirection": [-0.825926544, -0.529051599, 0.194806954],
+      "explodeDistanceMeters": 0.025,
+      "materialHint": "unspecified",
+      "origin": "open_step_catalog",
+      "spdxLicense": "MIT",
+      "sourceUrl": "https://raw.githubusercontent.com/Josh4minee/HEX-B12.V1/dd9b695151ef803fe9e507ac1c9fcc64af05abe7/CAD/Hexapod/hexapod.zip",
+      "sourceName": "Josh4minee, HEX-B12 V1 at dd9b695151ef803fe9e507ac1c9fcc64af05abe7",
+      "stepFixtureName": "hex_b12_v1_d3e40ec1bad86508f610.step",
+      "geometry": {
+        "kind": "available",
+        "role": "solid"
+      },
+      "specifications": {
+        "sourceSha256": "89a949bb862e80fd943892fc191234503ae13019c2b7f8c8bc0c7b943dff11a4",
+        "sourceOccurrencePath": "hexapod/19/electronics mounting:1/25/electronics standoff:2",
+        "sourceArchiveSha256": "aedb9b8f8ecbb77c765bd48e20a411c979bebc1c4cf4fb217115ed8d0d242dab",
+        "sourceLicenseSha256": "58b7c60a498340756463674f587989104356f4fe9d5ce40c9a86f8f67b6c79c6",
+        "sourceCoordinateFrame": "step_y_up_global_millimeters",
+        "normalizedCoordinateFrame": "step_z_up_global_millimeters",
+        "sourceToNormalizedTransform": "rotation_x_positive_90_degrees",
+        "applicationCoordinateFrame": "y_up_meters",
+        "engineeringValidation": "Not established by source import",
+        "brepFaces": 4,
+        "geometryStatus": "available",
+        "geometryDetail": "solid",
+        "normalizedStepSha256": "9abecb314a9c541249921c7ca2ea47f586aad2313da25307052b10dc8273ee15"
+      },
+      "expectedStepSha256": "9abecb314a9c541249921c7ca2ea47f586aad2313da25307052b10dc8273ee15"
+    },
+    {
+      "id": "hex_b12_electronics_standoff_3_a2b260c60b7d",
+      "parentId": "hex_b12_electronics_mounting_1_aad8a2e88d27",
+      "name": "electronics standoff:3",
+      "level": "component",
+      "depth": 2,
+      "category": "cad_part",
+      "colorHex": "#aeb9c6",
+      "dimensionsMm": [5.0, 2.0, 5.0],
+      "restPositionMeters": [0.066309, -0.022811, -0.0318],
+      "explodeDirection": [0.7749424, -0.502817776, -0.382934148],
+      "explodeDistanceMeters": 0.025,
+      "materialHint": "unspecified",
+      "origin": "open_step_catalog",
+      "spdxLicense": "MIT",
+      "sourceUrl": "https://raw.githubusercontent.com/Josh4minee/HEX-B12.V1/dd9b695151ef803fe9e507ac1c9fcc64af05abe7/CAD/Hexapod/hexapod.zip",
+      "sourceName": "Josh4minee, HEX-B12 V1 at dd9b695151ef803fe9e507ac1c9fcc64af05abe7",
+      "stepFixtureName": "hex_b12_v1_a2b260c60b7dd2e31d65.step",
+      "geometry": {
+        "kind": "available",
+        "role": "solid"
+      },
+      "specifications": {
+        "sourceSha256": "89a949bb862e80fd943892fc191234503ae13019c2b7f8c8bc0c7b943dff11a4",
+        "sourceOccurrencePath": "hexapod/19/electronics mounting:1/26/electronics standoff:3",
+        "sourceArchiveSha256": "aedb9b8f8ecbb77c765bd48e20a411c979bebc1c4cf4fb217115ed8d0d242dab",
+        "sourceLicenseSha256": "58b7c60a498340756463674f587989104356f4fe9d5ce40c9a86f8f67b6c79c6",
+        "sourceCoordinateFrame": "step_y_up_global_millimeters",
+        "normalizedCoordinateFrame": "step_z_up_global_millimeters",
+        "sourceToNormalizedTransform": "rotation_x_positive_90_degrees",
+        "applicationCoordinateFrame": "y_up_meters",
+        "engineeringValidation": "Not established by source import",
+        "brepFaces": 4,
+        "geometryStatus": "available",
+        "geometryDetail": "solid",
+        "normalizedStepSha256": "2c3253d1d651594e41bd0adaa234bdf4111132bb37e5edd5d9fd0a3711e99233"
+      },
+      "expectedStepSha256": "2c3253d1d651594e41bd0adaa234bdf4111132bb37e5edd5d9fd0a3711e99233"
+    },
+    {
+      "id": "hex_b12_electronics_standoff_4_c71e6f867c65",
+      "parentId": "hex_b12_electronics_mounting_1_aad8a2e88d27",
+      "name": "electronics standoff:4",
+      "level": "component",
+      "depth": 2,
+      "category": "cad_part",
+      "colorHex": "#aeb9c6",
+      "dimensionsMm": [5.0, 2.0, 5.0],
+      "restPositionMeters": [0.010609, -0.022811, -0.0129],
+      "explodeDirection": [0.252290337, -0.918407692, -0.304757113],
+      "explodeDistanceMeters": 0.025,
+      "materialHint": "unspecified",
+      "origin": "open_step_catalog",
+      "spdxLicense": "MIT",
+      "sourceUrl": "https://raw.githubusercontent.com/Josh4minee/HEX-B12.V1/dd9b695151ef803fe9e507ac1c9fcc64af05abe7/CAD/Hexapod/hexapod.zip",
+      "sourceName": "Josh4minee, HEX-B12 V1 at dd9b695151ef803fe9e507ac1c9fcc64af05abe7",
+      "stepFixtureName": "hex_b12_v1_c71e6f867c65dcaeefd5.step",
+      "geometry": {
+        "kind": "available",
+        "role": "solid"
+      },
+      "specifications": {
+        "sourceSha256": "89a949bb862e80fd943892fc191234503ae13019c2b7f8c8bc0c7b943dff11a4",
+        "sourceOccurrencePath": "hexapod/19/electronics mounting:1/27/electronics standoff:4",
+        "sourceArchiveSha256": "aedb9b8f8ecbb77c765bd48e20a411c979bebc1c4cf4fb217115ed8d0d242dab",
+        "sourceLicenseSha256": "58b7c60a498340756463674f587989104356f4fe9d5ce40c9a86f8f67b6c79c6",
+        "sourceCoordinateFrame": "step_y_up_global_millimeters",
+        "normalizedCoordinateFrame": "step_z_up_global_millimeters",
+        "sourceToNormalizedTransform": "rotation_x_positive_90_degrees",
+        "applicationCoordinateFrame": "y_up_meters",
+        "engineeringValidation": "Not established by source import",
+        "brepFaces": 4,
+        "geometryStatus": "available",
+        "geometryDetail": "solid",
+        "normalizedStepSha256": "84be6aa2d7d94b9be04cbb520ac48247c8c927a280e3e3d44f1c1277992af990"
+      },
+      "expectedStepSha256": "84be6aa2d7d94b9be04cbb520ac48247c8c927a280e3e3d44f1c1277992af990"
+    },
+    {
+      "id": "hex_b12_electronics_standoff_5_b587e0e7b985",
+      "parentId": "hex_b12_electronics_mounting_1_aad8a2e88d27",
+      "name": "electronics standoff:5",
+      "level": "component",
+      "depth": 2,
+      "category": "cad_part",
+      "colorHex": "#aeb9c6",
+      "dimensionsMm": [5.0, 2.0, 5.0],
+      "restPositionMeters": [0.066309, -0.022811, 0.0129],
+      "explodeDirection": [0.830932415, -0.539146637, 0.137376219],
+      "explodeDistanceMeters": 0.025,
+      "materialHint": "unspecified",
+      "origin": "open_step_catalog",
+      "spdxLicense": "MIT",
+      "sourceUrl": "https://raw.githubusercontent.com/Josh4minee/HEX-B12.V1/dd9b695151ef803fe9e507ac1c9fcc64af05abe7/CAD/Hexapod/hexapod.zip",
+      "sourceName": "Josh4minee, HEX-B12 V1 at dd9b695151ef803fe9e507ac1c9fcc64af05abe7",
+      "stepFixtureName": "hex_b12_v1_b587e0e7b985d746d3ce.step",
+      "geometry": {
+        "kind": "available",
+        "role": "solid"
+      },
+      "specifications": {
+        "sourceSha256": "89a949bb862e80fd943892fc191234503ae13019c2b7f8c8bc0c7b943dff11a4",
+        "sourceOccurrencePath": "hexapod/19/electronics mounting:1/28/electronics standoff:5",
+        "sourceArchiveSha256": "aedb9b8f8ecbb77c765bd48e20a411c979bebc1c4cf4fb217115ed8d0d242dab",
+        "sourceLicenseSha256": "58b7c60a498340756463674f587989104356f4fe9d5ce40c9a86f8f67b6c79c6",
+        "sourceCoordinateFrame": "step_y_up_global_millimeters",
+        "normalizedCoordinateFrame": "step_z_up_global_millimeters",
+        "sourceToNormalizedTransform": "rotation_x_positive_90_degrees",
+        "applicationCoordinateFrame": "y_up_meters",
+        "engineeringValidation": "Not established by source import",
+        "brepFaces": 4,
+        "geometryStatus": "available",
+        "geometryDetail": "solid",
+        "normalizedStepSha256": "053a81c22611d41e4c1f891b4ba54307e9dab7e7f44c45df6a08e5603d54707f"
+      },
+      "expectedStepSha256": "053a81c22611d41e4c1f891b4ba54307e9dab7e7f44c45df6a08e5603d54707f"
+    },
+    {
+      "id": "hex_b12_electronics_standoff_6_998c08fd08a7",
+      "parentId": "hex_b12_electronics_mounting_1_aad8a2e88d27",
+      "name": "electronics standoff:6",
+      "level": "component",
+      "depth": 2,
+      "category": "cad_part",
+      "colorHex": "#aeb9c6",
+      "dimensionsMm": [5.0, 2.0, 5.0],
+      "restPositionMeters": [0.010609, -0.022811, 0.0318],
+      "explodeDirection": [0.221071097, -0.804760889, 0.55089698],
+      "explodeDistanceMeters": 0.025,
+      "materialHint": "unspecified",
+      "origin": "open_step_catalog",
+      "spdxLicense": "MIT",
+      "sourceUrl": "https://raw.githubusercontent.com/Josh4minee/HEX-B12.V1/dd9b695151ef803fe9e507ac1c9fcc64af05abe7/CAD/Hexapod/hexapod.zip",
+      "sourceName": "Josh4minee, HEX-B12 V1 at dd9b695151ef803fe9e507ac1c9fcc64af05abe7",
+      "stepFixtureName": "hex_b12_v1_998c08fd08a7c4753077.step",
+      "geometry": {
+        "kind": "available",
+        "role": "solid"
+      },
+      "specifications": {
+        "sourceSha256": "89a949bb862e80fd943892fc191234503ae13019c2b7f8c8bc0c7b943dff11a4",
+        "sourceOccurrencePath": "hexapod/19/electronics mounting:1/29/electronics standoff:6",
+        "sourceArchiveSha256": "aedb9b8f8ecbb77c765bd48e20a411c979bebc1c4cf4fb217115ed8d0d242dab",
+        "sourceLicenseSha256": "58b7c60a498340756463674f587989104356f4fe9d5ce40c9a86f8f67b6c79c6",
+        "sourceCoordinateFrame": "step_y_up_global_millimeters",
+        "normalizedCoordinateFrame": "step_z_up_global_millimeters",
+        "sourceToNormalizedTransform": "rotation_x_positive_90_degrees",
+        "applicationCoordinateFrame": "y_up_meters",
+        "engineeringValidation": "Not established by source import",
+        "brepFaces": 4,
+        "geometryStatus": "available",
+        "geometryDetail": "solid",
+        "normalizedStepSha256": "317c2bf77946a3dd8840f5b10a84f98258d8d00a06c96db6b8ea66d090acd86e"
+      },
+      "expectedStepSha256": "317c2bf77946a3dd8840f5b10a84f98258d8d00a06c96db6b8ea66d090acd86e"
+    },
+    {
+      "id": "hex_b12_v_acrylic_bottom_plate_1_20e97706f441",
+      "parentId": "hex_b12_electronics_mounting_1_aad8a2e88d27",
+      "name": "v acrylic bottom plate:1",
+      "level": "component",
+      "depth": 2,
+      "category": "cad_part",
+      "colorHex": "#aeb9c6",
+      "dimensionsMm": [156.0, 5.0, 88.0],
+      "restPositionMeters": [-0.000131, -0.031311, 0.0],
+      "explodeDirection": [0.02553848, -0.999153533, -0.032249073],
+      "explodeDistanceMeters": 0.078,
+      "materialHint": "unspecified",
+      "origin": "open_step_catalog",
+      "spdxLicense": "MIT",
+      "sourceUrl": "https://raw.githubusercontent.com/Josh4minee/HEX-B12.V1/dd9b695151ef803fe9e507ac1c9fcc64af05abe7/CAD/Hexapod/hexapod.zip",
+      "sourceName": "Josh4minee, HEX-B12 V1 at dd9b695151ef803fe9e507ac1c9fcc64af05abe7",
+      "stepFixtureName": "hex_b12_v1_20e97706f441edb0f0ab.step",
+      "geometry": {
+        "kind": "available",
+        "role": "solid"
+      },
+      "specifications": {
+        "sourceSha256": "89a949bb862e80fd943892fc191234503ae13019c2b7f8c8bc0c7b943dff11a4",
+        "sourceOccurrencePath": "hexapod/19/electronics mounting:1/30/v acrylic bottom plate:1",
+        "sourceArchiveSha256": "aedb9b8f8ecbb77c765bd48e20a411c979bebc1c4cf4fb217115ed8d0d242dab",
+        "sourceLicenseSha256": "58b7c60a498340756463674f587989104356f4fe9d5ce40c9a86f8f67b6c79c6",
+        "sourceCoordinateFrame": "step_y_up_global_millimeters",
+        "normalizedCoordinateFrame": "step_z_up_global_millimeters",
+        "sourceToNormalizedTransform": "rotation_x_positive_90_degrees",
+        "applicationCoordinateFrame": "y_up_meters",
+        "engineeringValidation": "Not established by source import",
+        "brepFaces": 119,
+        "geometryStatus": "available",
+        "geometryDetail": "solid",
+        "normalizedStepSha256": "a41dfa6560427d29274daaf83628a3c3b71e1626fe63257d4774476aac89925f"
+      },
+      "expectedStepSha256": "a41dfa6560427d29274daaf83628a3c3b71e1626fe63257d4774476aac89925f",
+      "enclosureRole": "shell"
+    },
+    {
+      "id": "hex_b12_acrylic_bottom_1_fd4e18a3e9a6",
+      "parentId": "hex_b12_electronics_mounting_1_aad8a2e88d27",
+      "name": "acrylic bottom:1",
+      "level": "component",
+      "depth": 2,
+      "category": "cad_part",
+      "colorHex": "#aeb9c6",
+      "dimensionsMm": [110.0, 3.18, 30.0],
+      "restPositionMeters": [-0.000131, -0.030398, 0.0],
+      "explodeDirection": [0.02598986, -0.999123334, -0.032819058],
+      "explodeDistanceMeters": 0.055,
+      "materialHint": "unspecified",
+      "origin": "open_step_catalog",
+      "spdxLicense": "MIT",
+      "sourceUrl": "https://raw.githubusercontent.com/Josh4minee/HEX-B12.V1/dd9b695151ef803fe9e507ac1c9fcc64af05abe7/CAD/Hexapod/hexapod.zip",
+      "sourceName": "Josh4minee, HEX-B12 V1 at dd9b695151ef803fe9e507ac1c9fcc64af05abe7",
+      "stepFixtureName": "hex_b12_v1_fd4e18a3e9a6164c45c6.step",
+      "geometry": {
+        "kind": "available",
+        "role": "solid"
+      },
+      "specifications": {
+        "sourceSha256": "89a949bb862e80fd943892fc191234503ae13019c2b7f8c8bc0c7b943dff11a4",
+        "sourceOccurrencePath": "hexapod/19/electronics mounting:1/31/acrylic bottom:1",
+        "sourceArchiveSha256": "aedb9b8f8ecbb77c765bd48e20a411c979bebc1c4cf4fb217115ed8d0d242dab",
+        "sourceLicenseSha256": "58b7c60a498340756463674f587989104356f4fe9d5ce40c9a86f8f67b6c79c6",
+        "sourceCoordinateFrame": "step_y_up_global_millimeters",
+        "normalizedCoordinateFrame": "step_z_up_global_millimeters",
+        "sourceToNormalizedTransform": "rotation_x_positive_90_degrees",
+        "applicationCoordinateFrame": "y_up_meters",
+        "engineeringValidation": "Not established by source import",
+        "brepFaces": 13,
+        "geometryStatus": "available",
+        "geometryDetail": "solid",
+        "normalizedStepSha256": "f790e0cb90aff603f5eadc57a6f4af7d06cbfc21cffee09c8537e9b03d45d95b"
+      },
+      "expectedStepSha256": "f790e0cb90aff603f5eadc57a6f4af7d06cbfc21cffee09c8537e9b03d45d95b",
+      "enclosureRole": "shell"
+    },
+    {
+      "id": "hex_b12_wire_clasp_1_292e8812f98e",
+      "parentId": "hex_b12_electronics_mounting_1_aad8a2e88d27",
+      "name": "wire clasp:1",
+      "level": "component",
+      "depth": 2,
+      "category": "cad_part",
+      "colorHex": "#aeb9c6",
+      "dimensionsMm": [3.0, 17.33, 46.0],
+      "restPositionMeters": [-0.072631, -0.009661, 0.001],
+      "explodeDirection": [-0.917546007, -0.397528967, -0.008946808],
+      "explodeDistanceMeters": 0.025,
+      "materialHint": "unspecified",
+      "origin": "open_step_catalog",
+      "spdxLicense": "MIT",
+      "sourceUrl": "https://raw.githubusercontent.com/Josh4minee/HEX-B12.V1/dd9b695151ef803fe9e507ac1c9fcc64af05abe7/CAD/Hexapod/hexapod.zip",
+      "sourceName": "Josh4minee, HEX-B12 V1 at dd9b695151ef803fe9e507ac1c9fcc64af05abe7",
+      "stepFixtureName": "hex_b12_v1_292e8812f98e4c95057d.step",
+      "geometry": {
+        "kind": "available",
+        "role": "solid"
+      },
+      "specifications": {
+        "sourceSha256": "89a949bb862e80fd943892fc191234503ae13019c2b7f8c8bc0c7b943dff11a4",
+        "sourceOccurrencePath": "hexapod/19/electronics mounting:1/32/wire clasp:1",
+        "sourceArchiveSha256": "aedb9b8f8ecbb77c765bd48e20a411c979bebc1c4cf4fb217115ed8d0d242dab",
+        "sourceLicenseSha256": "58b7c60a498340756463674f587989104356f4fe9d5ce40c9a86f8f67b6c79c6",
+        "sourceCoordinateFrame": "step_y_up_global_millimeters",
+        "normalizedCoordinateFrame": "step_z_up_global_millimeters",
+        "sourceToNormalizedTransform": "rotation_x_positive_90_degrees",
+        "applicationCoordinateFrame": "y_up_meters",
+        "engineeringValidation": "Not established by source import",
+        "brepFaces": 24,
+        "geometryStatus": "available",
+        "geometryDetail": "solid",
+        "normalizedStepSha256": "33bf141a06405b8592b6fd8e66223ff7da02463be37fe1de36c652c0942cb01c"
+      },
+      "expectedStepSha256": "33bf141a06405b8592b6fd8e66223ff7da02463be37fe1de36c652c0942cb01c"
+    },
+    {
+      "id": "hex_b12_10a_fuse_1_33673e02d28f",
+      "parentId": "hex_b12_electronics_mounting_1_aad8a2e88d27",
+      "name": "10A fuse:1",
+      "level": "component",
+      "depth": 2,
+      "category": "power",
+      "colorHex": "#aeb9c6",
+      "dimensionsMm": [32.43, 20.0, 6.0],
+      "restPositionMeters": [-0.051914, -0.013811, 0.027],
+      "explodeDirection": [-0.759716929, -0.526839255, 0.381143788],
+      "explodeDistanceMeters": 0.025,
+      "materialHint": "unspecified",
+      "origin": "open_step_catalog",
+      "spdxLicense": "MIT",
+      "sourceUrl": "https://raw.githubusercontent.com/Josh4minee/HEX-B12.V1/dd9b695151ef803fe9e507ac1c9fcc64af05abe7/CAD/Hexapod/hexapod.zip",
+      "sourceName": "Josh4minee, HEX-B12 V1 at dd9b695151ef803fe9e507ac1c9fcc64af05abe7",
+      "stepFixtureName": "hex_b12_v1_33673e02d28fa26abe6c.step",
+      "geometry": {
+        "kind": "available",
+        "role": "solid"
+      },
+      "specifications": {
+        "sourceSha256": "89a949bb862e80fd943892fc191234503ae13019c2b7f8c8bc0c7b943dff11a4",
+        "sourceOccurrencePath": "hexapod/19/electronics mounting:1/33/10A fuse:1",
+        "sourceArchiveSha256": "aedb9b8f8ecbb77c765bd48e20a411c979bebc1c4cf4fb217115ed8d0d242dab",
+        "sourceLicenseSha256": "58b7c60a498340756463674f587989104356f4fe9d5ce40c9a86f8f67b6c79c6",
+        "sourceCoordinateFrame": "step_y_up_global_millimeters",
+        "normalizedCoordinateFrame": "step_z_up_global_millimeters",
+        "sourceToNormalizedTransform": "rotation_x_positive_90_degrees",
+        "applicationCoordinateFrame": "y_up_meters",
+        "engineeringValidation": "Not established by source import",
+        "brepFaces": 63,
+        "geometryStatus": "available",
+        "geometryDetail": "solid",
+        "normalizedStepSha256": "94ef7dc44519d52d583ce093309e748d47975be8f11ded7838bdb237bc67758a"
+      },
+      "expectedStepSha256": "94ef7dc44519d52d583ce093309e748d47975be8f11ded7838bdb237bc67758a",
+      "enclosureRole": "internal",
+      "ports": [
+        {
+          "portId": "port_in",
+          "label": "12V battery feed in",
+          "connectorType": "Inline blade terminal",
+          "busKind": "dc_power",
+          "role": "sink",
+          "nominalVoltageV": 12.0,
+          "localPositionMeters": [0.0, 0.011, 0.0],
+          "exitDirection": [0.0, 1.0, 0.0],
+          "wireColorsHex": ["#cc2929", "#222428"]
+        },
+        {
+          "portId": "port_out",
+          "label": "Fused 12V output",
+          "connectorType": "Inline blade terminal",
+          "busKind": "dc_power",
+          "role": "source",
+          "nominalVoltageV": 12.0,
+          "localPositionMeters": [0.015, 0.011, 0.0],
+          "exitDirection": [0.0, 1.0, 0.0],
+          "wireColorsHex": ["#cc2929", "#222428"]
+        }
+      ]
     },
     {
       "id": "hex_b12_back_plate_2_f62aba56bdaf",
@@ -819,9 +2522,10 @@
         "brepFaces": 74,
         "geometryStatus": "available",
         "geometryDetail": "solid",
-        "normalizedStepSha256": "52120c12ba1411a6d22865b485cb206ecc6dc761dca203dbb353d51b3e49d952"
+        "normalizedStepSha256": "1ac4207cd8fb08a543bc131a186c02d7b4ea73f057a989c06edd6d0c703fb120"
       },
-      "expectedStepSha256": "52120c12ba1411a6d22865b485cb206ecc6dc761dca203dbb353d51b3e49d952"
+      "expectedStepSha256": "1ac4207cd8fb08a543bc131a186c02d7b4ea73f057a989c06edd6d0c703fb120",
+      "enclosureRole": "shell"
     },
     {
       "id": "hex_b12_m2_x_0_4mm_thread_8mm_long_s_7ae231b27b9c",
@@ -858,9 +2562,9 @@
         "brepFaces": 63,
         "geometryStatus": "available",
         "geometryDetail": "solid",
-        "normalizedStepSha256": "829467f05877720906835b9608f7533fa0daf8728cec2e8fd9480ccda12a535f"
+        "normalizedStepSha256": "3be54d3be7ca0934bd6865425d942574f9025add7f7a71ea002451e05380625f"
       },
-      "expectedStepSha256": "829467f05877720906835b9608f7533fa0daf8728cec2e8fd9480ccda12a535f"
+      "expectedStepSha256": "3be54d3be7ca0934bd6865425d942574f9025add7f7a71ea002451e05380625f"
     },
     {
       "id": "hex_b12_m2_x_0_4mm_thread_8mm_long_s_16b7b6b7df74",
@@ -897,9 +2601,9 @@
         "brepFaces": 63,
         "geometryStatus": "available",
         "geometryDetail": "solid",
-        "normalizedStepSha256": "f6f889861e18e62c5ef82773d76db454169566e87a9759a4d30c9749ff60c5a6"
+        "normalizedStepSha256": "3dca2516b9bbfae43a5bdb3c49112b7d07ce954af9758c923e9210a60b8e702b"
       },
-      "expectedStepSha256": "f6f889861e18e62c5ef82773d76db454169566e87a9759a4d30c9749ff60c5a6"
+      "expectedStepSha256": "3dca2516b9bbfae43a5bdb3c49112b7d07ce954af9758c923e9210a60b8e702b"
     },
     {
       "id": "hex_b12_side_plate_mir_1_ac25a5a70b7a",
@@ -936,9 +2640,10 @@
         "brepFaces": 152,
         "geometryStatus": "available",
         "geometryDetail": "solid",
-        "normalizedStepSha256": "497a33d1d538043447d8ab7a3bf78893b3f8e5ec60876b68300fc590b561cd79"
+        "normalizedStepSha256": "865059db0afb5c98216d845c612dd5c830e9db83f03154ad6d78912fd00665a8"
       },
-      "expectedStepSha256": "497a33d1d538043447d8ab7a3bf78893b3f8e5ec60876b68300fc590b561cd79"
+      "expectedStepSha256": "865059db0afb5c98216d845c612dd5c830e9db83f03154ad6d78912fd00665a8",
+      "enclosureRole": "shell"
     },
     {
       "id": "hex_b12_m2_x_0_4mm_thread_8mm_long_s_545401a6c420",
@@ -975,9 +2680,9 @@
         "brepFaces": 63,
         "geometryStatus": "available",
         "geometryDetail": "solid",
-        "normalizedStepSha256": "29d4664694a91367e207a2cc2f26e563e37d7f373ef4b9f8dea1f5211335a364"
+        "normalizedStepSha256": "0686f032e6cd4b40b6b2b9226ac7d26b7c4cc24302e5cab674ab5085ebf7a8b8"
       },
-      "expectedStepSha256": "29d4664694a91367e207a2cc2f26e563e37d7f373ef4b9f8dea1f5211335a364"
+      "expectedStepSha256": "0686f032e6cd4b40b6b2b9226ac7d26b7c4cc24302e5cab674ab5085ebf7a8b8"
     },
     {
       "id": "hex_b12_m2_x_0_4mm_thread_8mm_long_s_f699be2721d8",
@@ -1014,9 +2719,9 @@
         "brepFaces": 63,
         "geometryStatus": "available",
         "geometryDetail": "solid",
-        "normalizedStepSha256": "751969601525fe2e1ffbde9841a90e2b5e4bf012917a1da2be2284fdf217bbbc"
+        "normalizedStepSha256": "8b5c61c7962d1daf0990f241ba1be0888d974825bfd4b4f24a0aa2455a50807b"
       },
-      "expectedStepSha256": "751969601525fe2e1ffbde9841a90e2b5e4bf012917a1da2be2284fdf217bbbc"
+      "expectedStepSha256": "8b5c61c7962d1daf0990f241ba1be0888d974825bfd4b4f24a0aa2455a50807b"
     },
     {
       "id": "hex_b12_m2_x_0_4mm_thread_8mm_long_s_063115c9feb3",
@@ -1053,9 +2758,9 @@
         "brepFaces": 63,
         "geometryStatus": "available",
         "geometryDetail": "solid",
-        "normalizedStepSha256": "a99f20d0567d71237c82fa3d57178aa14db4ae0527e28281cdab8e42017e0dca"
+        "normalizedStepSha256": "89fe8506da1c9c2ec4dd7171d46046e6b1feb149f00dcd0a3588adb4190ccc74"
       },
-      "expectedStepSha256": "a99f20d0567d71237c82fa3d57178aa14db4ae0527e28281cdab8e42017e0dca"
+      "expectedStepSha256": "89fe8506da1c9c2ec4dd7171d46046e6b1feb149f00dcd0a3588adb4190ccc74"
     },
     {
       "id": "hex_b12_m2_x_0_4mm_thread_8mm_long_s_241515964f6e",
@@ -1092,9 +2797,9 @@
         "brepFaces": 63,
         "geometryStatus": "available",
         "geometryDetail": "solid",
-        "normalizedStepSha256": "b32c55b1fc93e297c7643744a5911352abb91b231e110d344ec39bd1be6a92ac"
+        "normalizedStepSha256": "6b31c7c6e158d5c3e62f291be469a5eec172f7d65ec6034adf4d402beaf4e9d6"
       },
-      "expectedStepSha256": "b32c55b1fc93e297c7643744a5911352abb91b231e110d344ec39bd1be6a92ac"
+      "expectedStepSha256": "6b31c7c6e158d5c3e62f291be469a5eec172f7d65ec6034adf4d402beaf4e9d6"
     },
     {
       "id": "hex_b12_leg_left_7_ee1bd4451088",
@@ -1131,9 +2836,22 @@
         "brepFaces": 5803,
         "geometryStatus": "available",
         "geometryDetail": "solid",
-        "normalizedStepSha256": "a584f74d6d9457fe261c24d30c7ab0cbde66ca59dbeec734e53ae06706f6aa6b"
+        "normalizedStepSha256": "e90d25c176e0c079cd66dbf4c2d5e64a286fa2c21adea7c9305d710bf60912b5"
       },
-      "expectedStepSha256": "a584f74d6d9457fe261c24d30c7ab0cbde66ca59dbeec734e53ae06706f6aa6b"
+      "expectedStepSha256": "e90d25c176e0c079cd66dbf4c2d5e64a286fa2c21adea7c9305d710bf60912b5",
+      "ports": [
+        {
+          "portId": "port_pwm_in",
+          "label": "Front-right 3-servo PWM input",
+          "connectorType": "3-pin servo lead",
+          "busKind": "pwm_signal",
+          "role": "sink",
+          "nominalVoltageV": 6.0,
+          "localPositionMeters": [-0.064, -0.019, -0.052],
+          "exitDirection": [-1.0, 0.0, -1.0],
+          "wireColorsHex": ["#cc2929", "#222428", "#f4c452"]
+        }
+      ]
     },
     {
       "id": "hex_b12_leg_left_8_ed6a6dbd17bd",
@@ -1170,9 +2888,22 @@
         "brepFaces": 5803,
         "geometryStatus": "available",
         "geometryDetail": "solid",
-        "normalizedStepSha256": "1f7adefffdb146548a0ded3fb58c5a42f8c8859575d15789aaff0dd0a9fbbea9"
+        "normalizedStepSha256": "0dd0cc3f7ac504420e42cf9ff3e84230cb3b62f8a52f25959390cc1f00de8258"
       },
-      "expectedStepSha256": "1f7adefffdb146548a0ded3fb58c5a42f8c8859575d15789aaff0dd0a9fbbea9"
+      "expectedStepSha256": "0dd0cc3f7ac504420e42cf9ff3e84230cb3b62f8a52f25959390cc1f00de8258",
+      "ports": [
+        {
+          "portId": "port_pwm_in",
+          "label": "Mid-right 3-servo PWM input",
+          "connectorType": "3-pin servo lead",
+          "busKind": "pwm_signal",
+          "role": "sink",
+          "nominalVoltageV": 6.0,
+          "localPositionMeters": [0.0, -0.025, -0.0845],
+          "exitDirection": [0.0, 0.0, -1.0],
+          "wireColorsHex": ["#cc2929", "#222428", "#f4c452"]
+        }
+      ]
     },
     {
       "id": "hex_b12_leg_left_9_016775a0629e",
@@ -1209,11 +2940,1281 @@
         "brepFaces": 5803,
         "geometryStatus": "available",
         "geometryDetail": "solid",
-        "normalizedStepSha256": "d0be65ec863bd00d03880170aa155edb357e7900a0342a93995120d7ae7273fd"
+        "normalizedStepSha256": "c3e870378e9c2b561218081900d85b212cc151b7ba124b925a1b24ce83c565d8"
       },
-      "expectedStepSha256": "d0be65ec863bd00d03880170aa155edb357e7900a0342a93995120d7ae7273fd"
+      "expectedStepSha256": "c3e870378e9c2b561218081900d85b212cc151b7ba124b925a1b24ce83c565d8",
+      "ports": [
+        {
+          "portId": "port_pwm_in",
+          "label": "Rear-right 3-servo PWM input",
+          "connectorType": "3-pin servo lead",
+          "busKind": "pwm_signal",
+          "role": "sink",
+          "nominalVoltageV": 6.0,
+          "localPositionMeters": [0.064, -0.024, -0.052],
+          "exitDirection": [1.0, 0.0, -1.0],
+          "wireColorsHex": ["#cc2929", "#222428", "#f4c452"]
+        }
+      ]
+    },
+    {
+      "id": "sub_hex_b12_electronics",
+      "parentId": "hex_b12_assembly",
+      "name": "Upper-bay electronics",
+      "level": "subsystem",
+      "depth": 1,
+      "category": "assembly",
+      "colorHex": "#cbd5e1",
+      "dimensionsMm": [0.0, 0.0, 0.0],
+      "restPositionMeters": [0.0, 0.0, 0.0],
+      "explodeDirection": [0.0, 1.0, 0.0],
+      "explodeDistanceMeters": 0.04,
+      "materialHint": "unspecified",
+      "origin": "open_step_catalog",
+      "spdxLicense": "MIT",
+      "sourceUrl": "https://raw.githubusercontent.com/Josh4minee/HEX-B12.V1/dd9b695151ef803fe9e507ac1c9fcc64af05abe7/CAD/Hexapod/hexapod.zip",
+      "sourceName": "Josh4minee, HEX-B12 V1 at dd9b695151ef803fe9e507ac1c9fcc64af05abe7",
+      "stepFixtureName": null,
+      "geometry": {
+        "kind": "assembly"
+      },
+      "specifications": {
+        "sourceSha256": "89a949bb862e80fd943892fc191234503ae13019c2b7f8c8bc0c7b943dff11a4",
+        "engineeringValidation": "Not established by source import"
+      }
+    },
+    {
+      "id": "sub_hex_b12_wiring",
+      "parentId": "hex_b12_assembly",
+      "name": "Internal wiring harnesses",
+      "level": "subsystem",
+      "depth": 1,
+      "category": "assembly",
+      "colorHex": "#cbd5e1",
+      "dimensionsMm": [0.0, 0.0, 0.0],
+      "restPositionMeters": [0.0, 0.0, 0.0],
+      "explodeDirection": [0.0, 1.0, 0.0],
+      "explodeDistanceMeters": 0.04,
+      "materialHint": "unspecified",
+      "origin": "open_step_catalog",
+      "spdxLicense": "MIT",
+      "sourceUrl": "https://raw.githubusercontent.com/Josh4minee/HEX-B12.V1/dd9b695151ef803fe9e507ac1c9fcc64af05abe7/CAD/Hexapod/hexapod.zip",
+      "sourceName": "Josh4minee, HEX-B12 V1 at dd9b695151ef803fe9e507ac1c9fcc64af05abe7",
+      "stepFixtureName": null,
+      "geometry": {
+        "kind": "assembly"
+      },
+      "specifications": {
+        "sourceSha256": "89a949bb862e80fd943892fc191234503ae13019c2b7f8c8bc0c7b943dff11a4",
+        "engineeringValidation": "Not established by source import"
+      }
+    },
+    {
+      "id": "comp_hex_b12_power_dist",
+      "parentId": "sub_hex_b12_electronics",
+      "name": "Proposed 12V power distribution board",
+      "level": "component",
+      "depth": 2,
+      "category": "electronics",
+      "colorHex": "#247052",
+      "dimensionsMm": [46.0, 26.0, 20.5],
+      "restPositionMeters": [-0.025, 0.025, 0.0],
+      "explodeDirection": [0.0, 1.0, 0.0],
+      "explodeDistanceMeters": 0.055,
+      "materialHint": "fr4_pcb",
+      "enclosureRole": "internal",
+      "origin": "kicad_pcb_step",
+      "spdxLicense": "CC-BY-SA-4.0",
+      "sourceUrl": "kicad://zappd/kicad_poppy_power_dist",
+      "sourceName": "Zappd kicad_poppy_power_dist.kicad_pcb with KiCad kicad-packages3D models",
+      "stepFixtureName": "kicad_poppy_power_dist.step",
+      "expectedStepSha256": "a2b367b8903d3bffa393157e06ea24a0b31adfee11e2115ec356400e4880d220",
+      "geometry": {
+        "kind": "available",
+        "role": "solid"
+      },
+      "ports": [
+        {
+          "portId": "port_battery_in",
+          "label": "12V battery input",
+          "connectorType": "XT60",
+          "busKind": "dc_power",
+          "role": "sink",
+          "minVoltageV": 9,
+          "nominalVoltageV": 12,
+          "maxVoltageV": 14.8,
+          "maxCurrentA": 15,
+          "wireColorsHex": ["#cc2929", "#222428"],
+          "localPositionMeters": [-0.0124, 0.004, -0.01025],
+          "exitDirection": [0.0, 0.0, -1.0]
+        },
+        {
+          "portId": "port_upper_smps",
+          "label": "Upper SMPS feed",
+          "connectorType": "JST-PH 3-pin",
+          "busKind": "dc_power",
+          "role": "source",
+          "minVoltageV": 9,
+          "nominalVoltageV": 12,
+          "maxVoltageV": 14.8,
+          "maxCurrentA": 5,
+          "wireColorsHex": ["#cc2929", "#222428"],
+          "localPositionMeters": [-0.014, -0.007, -0.00025],
+          "exitDirection": [0.0, 0.0, -1.0]
+        },
+        {
+          "portId": "port_lower_smps",
+          "label": "Lower SMPS feed",
+          "connectorType": "JST-PH 3-pin",
+          "busKind": "dc_power",
+          "role": "source",
+          "minVoltageV": 9,
+          "nominalVoltageV": 12,
+          "maxVoltageV": 14.8,
+          "maxCurrentA": 5,
+          "wireColorsHex": ["#cc2929", "#222428"],
+          "localPositionMeters": [0.0, -0.007, -0.00025],
+          "exitDirection": [0.0, 0.0, -1.0]
+        },
+        {
+          "portId": "port_buck_out",
+          "label": "5V buck regulator feed",
+          "connectorType": "JST-PH 3-pin",
+          "busKind": "dc_power",
+          "role": "source",
+          "minVoltageV": 9,
+          "nominalVoltageV": 12,
+          "maxVoltageV": 14.8,
+          "maxCurrentA": 5,
+          "wireColorsHex": ["#cc2929", "#222428"],
+          "localPositionMeters": [0.014, -0.007, -0.00025],
+          "exitDirection": [0.0, 0.0, -1.0]
+        }
+      ],
+      "mountingInterfaces": [
+        {
+          "interfaceId": "mount_board",
+          "label": "Edge clamp mount",
+          "kind": "clamp",
+          "holeDiameterMm": 3.2,
+          "localPositionMeters": [0, 0, 0],
+          "normalDirection": [0, 0, -1]
+        }
+      ],
+      "specifications": {
+        "pcbWidthMm": 46,
+        "pcbLengthMm": 26,
+        "pcbThicknessMm": 1.6,
+        "brepFaces": 939,
+        "xcafColors": 9,
+        "referenceLayout": true,
+        "electricalLayout": "Proposed Zappd internal bay placement",
+        "engineeringValidation": "Not established by source import"
+      },
+      "restRotationDeg": [-90.0, 0.0, 0.0]
+    },
+    {
+      "id": "comp_hex_b12_imu",
+      "parentId": "sub_hex_b12_electronics",
+      "name": "Proposed 9-DOF navigation IMU",
+      "level": "component",
+      "depth": 2,
+      "category": "electronics",
+      "colorHex": "#247052",
+      "dimensionsMm": [22.0, 5.845, 18.0],
+      "restPositionMeters": [0.02, 0.022, 0.0],
+      "explodeDirection": [0.0, 1.0, 0.0],
+      "explodeDistanceMeters": 0.055,
+      "materialHint": "fr4_pcb",
+      "enclosureRole": "internal",
+      "origin": "kicad_pcb_step",
+      "spdxLicense": "CC-BY-SA-4.0",
+      "sourceUrl": "kicad://zappd/kicad_nav_imu",
+      "sourceName": "Zappd kicad_nav_imu.kicad_pcb with KiCad kicad-packages3D models",
+      "stepFixtureName": "kicad_nav_imu.step",
+      "expectedStepSha256": "499d5523ee54c403344ae3c6e340ac0abf3328da1475d8c8475580cb5f18ae2a",
+      "geometry": {
+        "kind": "available",
+        "role": "solid"
+      },
+      "ports": [
+        {
+          "portId": "port_sensor_bus",
+          "label": "Navigation sensor bus",
+          "connectorType": "JST-GH 4-pin",
+          "busKind": "i2c_spi_uart",
+          "role": "bidirectional",
+          "minVoltageV": 3,
+          "nominalVoltageV": 3.3,
+          "maxVoltageV": 3.6,
+          "maxCurrentA": 0.25,
+          "wireColorsHex": ["#cc2929", "#222428", "#3b82f6"],
+          "localPositionMeters": [0.0045, 0.0029225, -0.0],
+          "exitDirection": [0.0, 1.0, -0.0]
+        }
+      ],
+      "mountingInterfaces": [
+        {
+          "interfaceId": "mount_board",
+          "label": "Edge clamp mount",
+          "kind": "clamp",
+          "holeDiameterMm": 3.2,
+          "localPositionMeters": [0, 0, 0],
+          "normalDirection": [0, 1, 0]
+        }
+      ],
+      "specifications": {
+        "pcbWidthMm": 22,
+        "pcbLengthMm": 18,
+        "pcbThicknessMm": 1.6,
+        "brepFaces": 688,
+        "xcafColors": 7,
+        "referenceLayout": true,
+        "electricalLayout": "Proposed Zappd internal bay placement",
+        "engineeringValidation": "Not established by source import"
+      },
+      "restRotationDeg": [180.0, 0.0, 0.0]
+    },
+    {
+      "id": "comp_hex_b12_cable_pdb_fuse",
+      "parentId": "sub_hex_b12_wiring",
+      "name": "Main power to 10A fuse harness",
+      "level": "component",
+      "depth": 2,
+      "category": "wiring",
+      "colorHex": "#222428",
+      "materialHint": "silicone_wire",
+      "enclosureRole": "internal",
+      "explodeDirection": [0.0, 1.0, 0.0],
+      "explodeDistanceMeters": 0.045,
+      "origin": "procedural_harness",
+      "spdxLicense": "MIT",
+      "sourceUrl": "harness://zappd/hex_b12_v1/rel_hex_b12_cable_pdb_fuse",
+      "sourceName": "Zappd HEX-B12 inspection wiring overlay",
+      "stepFixtureName": "comp_hex_b12_cable_pdb_fuse.step",
+      "geometry": {
+        "kind": "available",
+        "role": "solid"
+      },
+      "specifications": {
+        "relationshipId": "rel_hex_b12_cable_pdb_fuse",
+        "fromConnectorClearanceMm": 1.2,
+        "toConnectorClearanceMm": 1.2,
+        "electricalLayout": "Proposed unverified inspection routing",
+        "engineeringValidation": "Not established by source import"
+      },
+      "expectedStepSha256": "8555823db26d63a5dd38a240d609f3c72013daf3ee77e714e1c0e843550766e4",
+      "restPositionMeters": [-0.053751450493362385, 0.010965251761040769, 0.016949244611009454],
+      "dimensionsMm": [30.561724716136546, 25.169496477918464, 22.166136480842436]
+    },
+    {
+      "id": "comp_hex_b12_cable_pdb_tester",
+      "parentId": "sub_hex_b12_wiring",
+      "name": "Battery voltage monitor lead",
+      "level": "component",
+      "depth": 2,
+      "category": "wiring",
+      "colorHex": "#222428",
+      "materialHint": "silicone_wire",
+      "enclosureRole": "internal",
+      "explodeDirection": [0.0, 1.0, 0.0],
+      "explodeDistanceMeters": 0.045,
+      "origin": "procedural_harness",
+      "spdxLicense": "MIT",
+      "sourceUrl": "harness://zappd/hex_b12_v1/rel_hex_b12_cable_pdb_tester",
+      "sourceName": "Zappd HEX-B12 inspection wiring overlay",
+      "stepFixtureName": "comp_hex_b12_cable_pdb_tester.step",
+      "geometry": {
+        "kind": "available",
+        "role": "solid"
+      },
+      "specifications": {
+        "relationshipId": "rel_hex_b12_cable_pdb_tester",
+        "fromConnectorClearanceMm": 1.2,
+        "toConnectorClearanceMm": 1.2,
+        "electricalLayout": "Proposed unverified inspection routing",
+        "engineeringValidation": "Not established by source import"
+      },
+      "expectedStepSha256": "257a67a7061592f446b489b9d64cce3fe00f4076bd48f1a4c3d97a7c8d637231",
+      "restPositionMeters": [-0.041296749549550524, 0.016718548208882997, 0.002750000123528601],
+      "dimensionsMm": [33.65232282851283, 13.66290358223401, 10.767647011766329]
+    },
+    {
+      "id": "comp_hex_b12_cable_fuse_relay",
+      "parentId": "sub_hex_b12_wiring",
+      "name": "Fused 12V feed to relay",
+      "level": "component",
+      "depth": 2,
+      "category": "wiring",
+      "colorHex": "#222428",
+      "materialHint": "silicone_wire",
+      "enclosureRole": "internal",
+      "explodeDirection": [0.0, 1.0, 0.0],
+      "explodeDistanceMeters": 0.045,
+      "origin": "procedural_harness",
+      "spdxLicense": "MIT",
+      "sourceUrl": "harness://zappd/hex_b12_v1/rel_hex_b12_cable_fuse_relay",
+      "sourceName": "Zappd HEX-B12 inspection wiring overlay",
+      "stepFixtureName": "comp_hex_b12_cable_fuse_relay.step",
+      "geometry": {
+        "kind": "available",
+        "role": "solid"
+      },
+      "specifications": {
+        "relationshipId": "rel_hex_b12_cable_fuse_relay",
+        "fromConnectorClearanceMm": 1.2,
+        "toConnectorClearanceMm": 1.2,
+        "electricalLayout": "Proposed unverified inspection routing",
+        "engineeringValidation": "Not established by source import"
+      },
+      "expectedStepSha256": "2dcd8b263266eefc0b073708a3f148d7607a5e2faa23e550cd7220c8e3aa8998",
+      "restPositionMeters": [-0.036853706256740955, 0.00100535221130128, 0.02276225223128022],
+      "dimensionsMm": [1.1736258225018616, 6.2568214245774705, 10.743142796263097]
+    },
+    {
+      "id": "comp_hex_b12_cable_relay_ubec1",
+      "parentId": "sub_hex_b12_wiring",
+      "name": "Relay to UBEC 1 power lead",
+      "level": "component",
+      "depth": 2,
+      "category": "wiring",
+      "colorHex": "#222428",
+      "materialHint": "silicone_wire",
+      "enclosureRole": "internal",
+      "explodeDirection": [0.0, 1.0, 0.0],
+      "explodeDistanceMeters": 0.045,
+      "origin": "procedural_harness",
+      "spdxLicense": "MIT",
+      "sourceUrl": "harness://zappd/hex_b12_v1/rel_hex_b12_cable_relay_ubec1",
+      "sourceName": "Zappd HEX-B12 inspection wiring overlay",
+      "stepFixtureName": "comp_hex_b12_cable_relay_ubec1.step",
+      "geometry": {
+        "kind": "available",
+        "role": "solid"
+      },
+      "specifications": {
+        "relationshipId": "rel_hex_b12_cable_relay_ubec1",
+        "fromConnectorClearanceMm": 1.2,
+        "toConnectorClearanceMm": 1.2,
+        "electricalLayout": "Proposed unverified inspection routing",
+        "engineeringValidation": "Not established by source import"
+      },
+      "expectedStepSha256": "9261b08f7f52f37b6b0f849cfadfb0485e6545e6c2962bb4fe5ce8ccf7544c67",
+      "restPositionMeters": [-0.034960111493921496, -0.01867077750760398, -0.029665619746334193],
+      "dimensionsMm": [16.222012986159623, 1.2475856871572795, 14.935485652354668]
+    },
+    {
+      "id": "comp_hex_b12_cable_relay_ubec2",
+      "parentId": "sub_hex_b12_wiring",
+      "name": "Relay to UBEC 2 power lead",
+      "level": "component",
+      "depth": 2,
+      "category": "wiring",
+      "colorHex": "#222428",
+      "materialHint": "silicone_wire",
+      "enclosureRole": "internal",
+      "explodeDirection": [0.0, 1.0, 0.0],
+      "explodeDistanceMeters": 0.045,
+      "origin": "procedural_harness",
+      "spdxLicense": "MIT",
+      "sourceUrl": "harness://zappd/hex_b12_v1/rel_hex_b12_cable_relay_ubec2",
+      "sourceName": "Zappd HEX-B12 inspection wiring overlay",
+      "stepFixtureName": "comp_hex_b12_cable_relay_ubec2.step",
+      "geometry": {
+        "kind": "available",
+        "role": "solid"
+      },
+      "specifications": {
+        "relationshipId": "rel_hex_b12_cable_relay_ubec2",
+        "fromConnectorClearanceMm": 1.2,
+        "toConnectorClearanceMm": 1.2,
+        "electricalLayout": "Proposed unverified inspection routing",
+        "engineeringValidation": "Not established by source import"
+      },
+      "expectedStepSha256": "40ff9f028a698c2056e91900162770b4416b883765bf74379fcb89fc85640e29",
+      "restPositionMeters": [-0.02960336238037411, 0.0004914634970783735, 0.021481967241194427],
+      "dimensionsMm": [15.507795961659411, 18.284716127000543, 22.09805206214517]
+    },
+    {
+      "id": "comp_hex_b12_cable_relay_ubec3",
+      "parentId": "sub_hex_b12_wiring",
+      "name": "Relay to UBEC 3 power lead",
+      "level": "component",
+      "depth": 2,
+      "category": "wiring",
+      "colorHex": "#222428",
+      "materialHint": "silicone_wire",
+      "enclosureRole": "internal",
+      "explodeDirection": [0.0, 1.0, 0.0],
+      "explodeDistanceMeters": 0.045,
+      "origin": "procedural_harness",
+      "spdxLicense": "MIT",
+      "sourceUrl": "harness://zappd/hex_b12_v1/rel_hex_b12_cable_relay_ubec3",
+      "sourceName": "Zappd HEX-B12 inspection wiring overlay",
+      "stepFixtureName": "comp_hex_b12_cable_relay_ubec3.step",
+      "geometry": {
+        "kind": "available",
+        "role": "solid"
+      },
+      "specifications": {
+        "relationshipId": "rel_hex_b12_cable_relay_ubec3",
+        "fromConnectorClearanceMm": 1.2,
+        "toConnectorClearanceMm": 1.2,
+        "electricalLayout": "Proposed unverified inspection routing",
+        "engineeringValidation": "Not established by source import"
+      },
+      "expectedStepSha256": "3b4b3347c42e9f420c94057cb5b44fd89b3de4f8ceff312bc3b903c399d790e1",
+      "restPositionMeters": [-0.03217670489761409, 0.0012034941276716897, -0.02535521447120204],
+      "dimensionsMm": [20.571333892532973, 6.77374584853743, 6.716258420634844]
+    },
+    {
+      "id": "comp_hex_b12_cable_ubec1_pca1",
+      "parentId": "sub_hex_b12_wiring",
+      "name": "UBEC 1 to left PCA9685 6V rail",
+      "level": "component",
+      "depth": 2,
+      "category": "wiring",
+      "colorHex": "#222428",
+      "materialHint": "silicone_wire",
+      "enclosureRole": "internal",
+      "explodeDirection": [0.0, 1.0, 0.0],
+      "explodeDistanceMeters": 0.045,
+      "origin": "procedural_harness",
+      "spdxLicense": "MIT",
+      "sourceUrl": "harness://zappd/hex_b12_v1/rel_hex_b12_cable_ubec1_pca1",
+      "sourceName": "Zappd HEX-B12 inspection wiring overlay",
+      "stepFixtureName": "comp_hex_b12_cable_ubec1_pca1.step",
+      "geometry": {
+        "kind": "available",
+        "role": "solid"
+      },
+      "specifications": {
+        "relationshipId": "rel_hex_b12_cable_ubec1_pca1",
+        "fromConnectorClearanceMm": 1.2,
+        "toConnectorClearanceMm": 1.2,
+        "electricalLayout": "Proposed unverified inspection routing",
+        "engineeringValidation": "Not established by source import"
+      },
+      "expectedStepSha256": "c04e90d8aa07b0d776700bd7c15bb8e2233a5341e01c4463a02897c06f6d8ee6",
+      "restPositionMeters": [-0.0035235603037794033, -0.013013794193469446, -0.02916574532065756],
+      "dimensionsMm": [29.206946055974985, 12.295231857946309, 13.936152829692297]
+    },
+    {
+      "id": "comp_hex_b12_cable_ubec2_pca2",
+      "parentId": "sub_hex_b12_wiring",
+      "name": "UBEC 2 to right PCA9685 6V rail",
+      "level": "component",
+      "depth": 2,
+      "category": "wiring",
+      "colorHex": "#222428",
+      "materialHint": "silicone_wire",
+      "enclosureRole": "internal",
+      "explodeDirection": [0.0, 1.0, 0.0],
+      "explodeDistanceMeters": 0.045,
+      "origin": "procedural_harness",
+      "spdxLicense": "MIT",
+      "sourceUrl": "harness://zappd/hex_b12_v1/rel_hex_b12_cable_ubec2_pca2",
+      "sourceName": "Zappd HEX-B12 inspection wiring overlay",
+      "stepFixtureName": "comp_hex_b12_cable_ubec2_pca2.step",
+      "geometry": {
+        "kind": "available",
+        "role": "solid"
+      },
+      "specifications": {
+        "relationshipId": "rel_hex_b12_cable_ubec2_pca2",
+        "fromConnectorClearanceMm": 1.2,
+        "toConnectorClearanceMm": 1.2,
+        "electricalLayout": "Proposed unverified inspection routing",
+        "engineeringValidation": "Not established by source import"
+      },
+      "expectedStepSha256": "686b81a8f07ce885d364299e8b9596d9abcde955acadc8262b71108090e28d92",
+      "restPositionMeters": [-0.003065040378522417, -0.010799263418033469, 0.023567147386586614],
+      "dimensionsMm": [17.198527341208187, 6.690179665595649, 7.913384982644661]
+    },
+    {
+      "id": "comp_hex_b12_cable_ubec3_nano",
+      "parentId": "sub_hex_b12_wiring",
+      "name": "UBEC 3 to Arduino Nano 5V rail",
+      "level": "component",
+      "depth": 2,
+      "category": "wiring",
+      "colorHex": "#222428",
+      "materialHint": "silicone_wire",
+      "enclosureRole": "internal",
+      "explodeDirection": [0.0, 1.0, 0.0],
+      "explodeDistanceMeters": 0.045,
+      "origin": "procedural_harness",
+      "spdxLicense": "MIT",
+      "sourceUrl": "harness://zappd/hex_b12_v1/rel_hex_b12_cable_ubec3_nano",
+      "sourceName": "Zappd HEX-B12 inspection wiring overlay",
+      "stepFixtureName": "comp_hex_b12_cable_ubec3_nano.step",
+      "geometry": {
+        "kind": "available",
+        "role": "solid"
+      },
+      "specifications": {
+        "relationshipId": "rel_hex_b12_cable_ubec3_nano",
+        "fromConnectorClearanceMm": 1.2,
+        "toConnectorClearanceMm": 1.2,
+        "electricalLayout": "Proposed unverified inspection routing",
+        "engineeringValidation": "Not established by source import"
+      },
+      "expectedStepSha256": "a4b5ab6468b298f30e43b4aaeb1745a13b28c9845ad796b3680a40fbaf608d6d",
+      "restPositionMeters": [-0.006168949144791383, -0.003321118965996389, 0.0004977366141361154],
+      "dimensionsMm": [8.269605953270199, 12.33161400902403, 2.272174030551299]
+    },
+    {
+      "id": "comp_hex_b12_cable_nano_pca1",
+      "parentId": "sub_hex_b12_wiring",
+      "name": "Arduino Nano to left PCA9685 I2C bus",
+      "level": "component",
+      "depth": 2,
+      "category": "wiring",
+      "colorHex": "#222428",
+      "materialHint": "silicone_wire",
+      "enclosureRole": "internal",
+      "explodeDirection": [0.0, 1.0, 0.0],
+      "explodeDistanceMeters": 0.045,
+      "origin": "procedural_harness",
+      "spdxLicense": "MIT",
+      "sourceUrl": "harness://zappd/hex_b12_v1/rel_hex_b12_cable_nano_pca1",
+      "sourceName": "Zappd HEX-B12 inspection wiring overlay",
+      "stepFixtureName": "comp_hex_b12_cable_nano_pca1.step",
+      "geometry": {
+        "kind": "available",
+        "role": "solid"
+      },
+      "specifications": {
+        "relationshipId": "rel_hex_b12_cable_nano_pca1",
+        "fromConnectorClearanceMm": 1.2,
+        "toConnectorClearanceMm": 1.2,
+        "electricalLayout": "Proposed unverified inspection routing",
+        "engineeringValidation": "Not established by source import"
+      },
+      "expectedStepSha256": "0828c5a1dfc8b6b145fb9f1944494dcadc50b6681a47c67df7346ea76c691912",
+      "restPositionMeters": [0.009082897342933606, -0.0076546652997661335, -0.02141155846409322],
+      "dimensionsMm": [24.23438551694275, 8.411175626997892, 5.185087201754666]
+    },
+    {
+      "id": "comp_hex_b12_cable_nano_pca2",
+      "parentId": "sub_hex_b12_wiring",
+      "name": "Arduino Nano to right PCA9685 I2C bus",
+      "level": "component",
+      "depth": 2,
+      "category": "wiring",
+      "colorHex": "#222428",
+      "materialHint": "silicone_wire",
+      "enclosureRole": "internal",
+      "explodeDirection": [0.0, 1.0, 0.0],
+      "explodeDistanceMeters": 0.045,
+      "origin": "procedural_harness",
+      "spdxLicense": "MIT",
+      "sourceUrl": "harness://zappd/hex_b12_v1/rel_hex_b12_cable_nano_pca2",
+      "sourceName": "Zappd HEX-B12 inspection wiring overlay",
+      "stepFixtureName": "comp_hex_b12_cable_nano_pca2.step",
+      "geometry": {
+        "kind": "available",
+        "role": "solid"
+      },
+      "specifications": {
+        "relationshipId": "rel_hex_b12_cable_nano_pca2",
+        "fromConnectorClearanceMm": 1.2,
+        "toConnectorClearanceMm": 1.2,
+        "electricalLayout": "Proposed unverified inspection routing",
+        "engineeringValidation": "Not established by source import"
+      },
+      "expectedStepSha256": "39d3e9837ae4d767f42cec86179264b912d7c1299ac54def89e3cc281eb42da8",
+      "restPositionMeters": [0.00927162711610544, -0.007554874155251742, 0.01686177382562015],
+      "dimensionsMm": [24.611856414972028, 8.615676301209763, 9.731751781181417]
+    },
+    {
+      "id": "comp_hex_b12_cable_nano_imu",
+      "parentId": "sub_hex_b12_wiring",
+      "name": "Arduino Nano to 9-DOF IMU I2C bus",
+      "level": "component",
+      "depth": 2,
+      "category": "wiring",
+      "colorHex": "#222428",
+      "materialHint": "silicone_wire",
+      "enclosureRole": "internal",
+      "explodeDirection": [0.0, 1.0, 0.0],
+      "explodeDistanceMeters": 0.045,
+      "origin": "procedural_harness",
+      "spdxLicense": "MIT",
+      "sourceUrl": "harness://zappd/hex_b12_v1/rel_hex_b12_cable_nano_imu",
+      "sourceName": "Zappd HEX-B12 inspection wiring overlay",
+      "stepFixtureName": "comp_hex_b12_cable_nano_imu.step",
+      "geometry": {
+        "kind": "available",
+        "role": "solid"
+      },
+      "specifications": {
+        "relationshipId": "rel_hex_b12_cable_nano_imu",
+        "fromConnectorClearanceMm": 1.2,
+        "toConnectorClearanceMm": 1.2,
+        "electricalLayout": "Proposed unverified inspection routing",
+        "engineeringValidation": "Not established by source import"
+      },
+      "expectedStepSha256": "e6df1fcd146859deb178229eab370587734413ae30a368c1492ed0e07bbcd97b",
+      "restPositionMeters": [0.010976451073465768, 0.004195325015775196, -0.004252591548809526],
+      "dimensionsMm": [28.021336132637416, 27.36434996844961, 11.503870674896076]
+    },
+    {
+      "id": "comp_hex_b12_cable_nano_rf",
+      "parentId": "sub_hex_b12_wiring",
+      "name": "Arduino Nano to NRF24L01 SPI bus",
+      "level": "component",
+      "depth": 2,
+      "category": "wiring",
+      "colorHex": "#222428",
+      "materialHint": "silicone_wire",
+      "enclosureRole": "internal",
+      "explodeDirection": [0.0, 1.0, 0.0],
+      "explodeDistanceMeters": 0.045,
+      "origin": "procedural_harness",
+      "spdxLicense": "MIT",
+      "sourceUrl": "harness://zappd/hex_b12_v1/rel_hex_b12_cable_nano_rf",
+      "sourceName": "Zappd HEX-B12 inspection wiring overlay",
+      "stepFixtureName": "comp_hex_b12_cable_nano_rf.step",
+      "geometry": {
+        "kind": "available",
+        "role": "solid"
+      },
+      "specifications": {
+        "relationshipId": "rel_hex_b12_cable_nano_rf",
+        "fromConnectorClearanceMm": 1.2,
+        "toConnectorClearanceMm": 1.2,
+        "electricalLayout": "Proposed unverified inspection routing",
+        "engineeringValidation": "Not established by source import"
+      },
+      "expectedStepSha256": "9049f887eadc5fd41f0b1033a2ee1bbf214c932ebb943662f99fff8a41d33c49",
+      "restPositionMeters": [0.008265886905971201, -0.006194498788454983, -0.0003026663777415524],
+      "dimensionsMm": [18.533009157232556, 7.3379777189650195, 3.4031051740826164]
+    },
+    {
+      "id": "comp_hex_b12_cable_rf_radio",
+      "parentId": "sub_hex_b12_wiring",
+      "name": "NRF24L01 power adapter to radio transceiver",
+      "level": "component",
+      "depth": 2,
+      "category": "wiring",
+      "colorHex": "#222428",
+      "materialHint": "silicone_wire",
+      "enclosureRole": "internal",
+      "explodeDirection": [0.0, 1.0, 0.0],
+      "explodeDistanceMeters": 0.045,
+      "origin": "procedural_harness",
+      "spdxLicense": "MIT",
+      "sourceUrl": "harness://zappd/hex_b12_v1/rel_hex_b12_cable_rf_radio",
+      "sourceName": "Zappd HEX-B12 inspection wiring overlay",
+      "stepFixtureName": "comp_hex_b12_cable_rf_radio.step",
+      "geometry": {
+        "kind": "available",
+        "role": "solid"
+      },
+      "specifications": {
+        "relationshipId": "rel_hex_b12_cable_rf_radio",
+        "fromConnectorClearanceMm": 1.2,
+        "toConnectorClearanceMm": 1.2,
+        "electricalLayout": "Proposed unverified inspection routing",
+        "engineeringValidation": "Not established by source import"
+      },
+      "expectedStepSha256": "8a86ae62b16d652a06ac4bf4b028d743503947391bcbd790b15c2fc0bb41de65",
+      "restPositionMeters": [0.029437979031159137, -0.00549511745843177, 0.009778828562866868],
+      "dimensionsMm": [19.742733026873267, 8.765806515999728, 10.730989171561879]
+    },
+    {
+      "id": "comp_hex_b12_cable_leg_l1",
+      "parentId": "sub_hex_b12_wiring",
+      "name": "Left PCA9685 to rear-left leg servo harness",
+      "level": "component",
+      "depth": 2,
+      "category": "wiring",
+      "colorHex": "#222428",
+      "materialHint": "silicone_wire",
+      "enclosureRole": "internal",
+      "explodeDirection": [0.0, 1.0, 0.0],
+      "explodeDistanceMeters": 0.045,
+      "origin": "procedural_harness",
+      "spdxLicense": "MIT",
+      "sourceUrl": "harness://zappd/hex_b12_v1/rel_hex_b12_cable_leg_l1",
+      "sourceName": "Zappd HEX-B12 inspection wiring overlay",
+      "stepFixtureName": "comp_hex_b12_cable_leg_l1.step",
+      "geometry": {
+        "kind": "available",
+        "role": "solid"
+      },
+      "specifications": {
+        "relationshipId": "rel_hex_b12_cable_leg_l1",
+        "fromConnectorClearanceMm": 1.2,
+        "toConnectorClearanceMm": 1.2,
+        "electricalLayout": "Proposed unverified inspection routing",
+        "engineeringValidation": "Not established by source import"
+      },
+      "expectedStepSha256": "56c10f86cf870b77afd6401e7efc1d692354c995bd0ee65e7a56258bbe862f75",
+      "restPositionMeters": [-0.03720568322850623, -0.00538483847567919, -0.03312454273620588],
+      "dimensionsMm": [116.48863374298753, 41.66967715135838, 56.14908567241177]
+    },
+    {
+      "id": "comp_hex_b12_cable_leg_l2",
+      "parentId": "sub_hex_b12_wiring",
+      "name": "Left PCA9685 to mid-left leg servo harness",
+      "level": "component",
+      "depth": 2,
+      "category": "wiring",
+      "colorHex": "#222428",
+      "materialHint": "silicone_wire",
+      "enclosureRole": "internal",
+      "explodeDirection": [0.0, 1.0, 0.0],
+      "explodeDistanceMeters": 0.045,
+      "origin": "procedural_harness",
+      "spdxLicense": "MIT",
+      "sourceUrl": "harness://zappd/hex_b12_v1/rel_hex_b12_cable_leg_l2",
+      "sourceName": "Zappd HEX-B12 inspection wiring overlay",
+      "stepFixtureName": "comp_hex_b12_cable_leg_l2.step",
+      "geometry": {
+        "kind": "available",
+        "role": "solid"
+      },
+      "specifications": {
+        "relationshipId": "rel_hex_b12_cable_leg_l2",
+        "fromConnectorClearanceMm": 1.2,
+        "toConnectorClearanceMm": 1.2,
+        "electricalLayout": "Proposed unverified inspection routing",
+        "engineeringValidation": "Not established by source import"
+      },
+      "expectedStepSha256": "bcada3b1c4217ed56d146c0dad7331c6d9db1905e29eef13bb863e4d18c3cd29",
+      "restPositionMeters": [-0.03020730289492049, -0.005525, -0.03705540550013673],
+      "dimensionsMm": [138.48539441015902, 47.950000200000005, 53.01081120027346]
+    },
+    {
+      "id": "comp_hex_b12_cable_leg_l3",
+      "parentId": "sub_hex_b12_wiring",
+      "name": "Left PCA9685 to front-left leg servo harness",
+      "level": "component",
+      "depth": 2,
+      "category": "wiring",
+      "colorHex": "#222428",
+      "materialHint": "silicone_wire",
+      "enclosureRole": "internal",
+      "explodeDirection": [0.0, 1.0, 0.0],
+      "explodeDistanceMeters": 0.045,
+      "origin": "procedural_harness",
+      "spdxLicense": "MIT",
+      "sourceUrl": "harness://zappd/hex_b12_v1/rel_hex_b12_cable_leg_l3",
+      "sourceName": "Zappd HEX-B12 inspection wiring overlay",
+      "stepFixtureName": "comp_hex_b12_cable_leg_l3.step",
+      "geometry": {
+        "kind": "available",
+        "role": "solid"
+      },
+      "specifications": {
+        "relationshipId": "rel_hex_b12_cable_leg_l3",
+        "fromConnectorClearanceMm": 1.2,
+        "toConnectorClearanceMm": 1.2,
+        "electricalLayout": "Proposed unverified inspection routing",
+        "engineeringValidation": "Not established by source import"
+      },
+      "expectedStepSha256": "7f52c7b9b1e1edd17517caa7ea347031ea9bc02cd66ad6e21f766ee5dfcab19d",
+      "restPositionMeters": [-0.011019145095516308, -0.007775000000000001, -0.037131732633779925],
+      "dimensionsMm": [184.86171000896738, 58.450000200000005, 52.163465467559845]
+    },
+    {
+      "id": "comp_hex_b12_cable_leg_r1",
+      "parentId": "sub_hex_b12_wiring",
+      "name": "Right PCA9685 to front-right leg servo harness",
+      "level": "component",
+      "depth": 2,
+      "category": "wiring",
+      "colorHex": "#222428",
+      "materialHint": "silicone_wire",
+      "enclosureRole": "internal",
+      "explodeDirection": [0.0, 1.0, 0.0],
+      "explodeDistanceMeters": 0.045,
+      "origin": "procedural_harness",
+      "spdxLicense": "MIT",
+      "sourceUrl": "harness://zappd/hex_b12_v1/rel_hex_b12_cable_leg_r1",
+      "sourceName": "Zappd HEX-B12 inspection wiring overlay",
+      "stepFixtureName": "comp_hex_b12_cable_leg_r1.step",
+      "geometry": {
+        "kind": "available",
+        "role": "solid"
+      },
+      "specifications": {
+        "relationshipId": "rel_hex_b12_cable_leg_r1",
+        "fromConnectorClearanceMm": 1.2,
+        "toConnectorClearanceMm": 1.2,
+        "electricalLayout": "Proposed unverified inspection routing",
+        "engineeringValidation": "Not established by source import"
+      },
+      "expectedStepSha256": "231f87b9551828071bea750212182c7fd96765e55e5b0bf9e2413f13e56a6d17",
+      "restPositionMeters": [-0.009858634832580144, -0.007775000000000001, 0.0390051823984322],
+      "dimensionsMm": [187.18273053483972, 58.450000200000005, 55.9103649968644]
+    },
+    {
+      "id": "comp_hex_b12_cable_leg_r2",
+      "parentId": "sub_hex_b12_wiring",
+      "name": "Right PCA9685 to mid-right leg servo harness",
+      "level": "component",
+      "depth": 2,
+      "category": "wiring",
+      "colorHex": "#222428",
+      "materialHint": "silicone_wire",
+      "enclosureRole": "internal",
+      "explodeDirection": [0.0, 1.0, 0.0],
+      "explodeDistanceMeters": 0.045,
+      "origin": "procedural_harness",
+      "spdxLicense": "MIT",
+      "sourceUrl": "harness://zappd/hex_b12_v1/rel_hex_b12_cable_leg_r2",
+      "sourceName": "Zappd HEX-B12 inspection wiring overlay",
+      "stepFixtureName": "comp_hex_b12_cable_leg_r2.step",
+      "geometry": {
+        "kind": "available",
+        "role": "solid"
+      },
+      "specifications": {
+        "relationshipId": "rel_hex_b12_cable_leg_r2",
+        "fromConnectorClearanceMm": 1.2,
+        "toConnectorClearanceMm": 1.2,
+        "electricalLayout": "Proposed unverified inspection routing",
+        "engineeringValidation": "Not established by source import"
+      },
+      "expectedStepSha256": "3759bace311630f66df74ff21cad80ff2248c4d02616ad72f861d931ece75fd1",
+      "restPositionMeters": [-0.03020730289492049, -0.005524999999999999, 0.03866992509201367],
+      "dimensionsMm": [138.48539441015902, 47.9500002, 56.239850384027335]
+    },
+    {
+      "id": "comp_hex_b12_cable_leg_r3",
+      "parentId": "sub_hex_b12_wiring",
+      "name": "Right PCA9685 to rear-right leg servo harness",
+      "level": "component",
+      "depth": 2,
+      "category": "wiring",
+      "colorHex": "#222428",
+      "materialHint": "silicone_wire",
+      "enclosureRole": "internal",
+      "explodeDirection": [0.0, 1.0, 0.0],
+      "explodeDistanceMeters": 0.045,
+      "origin": "procedural_harness",
+      "spdxLicense": "MIT",
+      "sourceUrl": "harness://zappd/hex_b12_v1/rel_hex_b12_cable_leg_r3",
+      "sourceName": "Zappd HEX-B12 inspection wiring overlay",
+      "stepFixtureName": "comp_hex_b12_cable_leg_r3.step",
+      "geometry": {
+        "kind": "available",
+        "role": "solid"
+      },
+      "specifications": {
+        "relationshipId": "rel_hex_b12_cable_leg_r3",
+        "fromConnectorClearanceMm": 1.2,
+        "toConnectorClearanceMm": 1.2,
+        "electricalLayout": "Proposed unverified inspection routing",
+        "engineeringValidation": "Not established by source import"
+      },
+      "expectedStepSha256": "d3a7d1a2a608f79e3d6ef16ade65a0750a06960f22c3190f8bf244bcf0c9dba8",
+      "restPositionMeters": [-0.03720568322850623, -0.005485589257663741, 0.0345893741786033],
+      "dimensionsMm": [116.48863374298753, 41.87117871532748, 59.078748557206595]
     }
   ],
-  "relationships": [],
+  "relationships": [
+    {
+      "id": "rel_hex_b12_mount_pdb",
+      "fromComponentId": "hex_b12_top_1_a3d203128920",
+      "toComponentId": "comp_hex_b12_power_dist",
+      "connectionType": "assembly_mount",
+      "howConnected": "Proposed placement inside the upper body bay.",
+      "whyConnected": "Distributes primary DC power to the lower fuse, relay, and battery monitor."
+    },
+    {
+      "id": "rel_hex_b12_mount_imu",
+      "fromComponentId": "hex_b12_top_1_a3d203128920",
+      "toComponentId": "comp_hex_b12_imu",
+      "connectionType": "assembly_mount",
+      "howConnected": "Proposed placement inside the upper body bay forward of power distribution.",
+      "whyConnected": "Provides body pitch/roll attitude sensing for hexapod gait balance."
+    },
+    {
+      "id": "rel_hex_b12_cable_pdb_fuse",
+      "fromComponentId": "comp_hex_b12_power_dist",
+      "fromPortId": "port_upper_smps",
+      "toComponentId": "hex_b12_10a_fuse_1_33673e02d28f",
+      "toPortId": "port_in",
+      "connectionType": "power_bus",
+      "howConnected": "Proposed routed multi-conductor harness (main power to 10a fuse harness).",
+      "whyConnected": "Connects Proposed 12V power distribution board to 10A fuse:1 inside the HEX-B12 inspection model.",
+      "routingStyle": "filleted_polyline",
+      "routingWaypointsMeters": [
+        [-0.039, 0.014, 0.007],
+        [-0.062, 0.014, 0.007],
+        [-0.062, 0.01, 0.007],
+        [-0.068, 0.006, 0.007],
+        [-0.068, 0.006, 0.027],
+        [-0.052, 0.006, 0.027]
+      ],
+      "wireBundleDiameterMm": 1.8
+    },
+    {
+      "id": "rel_hex_b12_cable_pdb_tester",
+      "fromComponentId": "comp_hex_b12_power_dist",
+      "fromPortId": "port_lower_smps",
+      "toComponentId": "hex_b12_baterijas_testeris_2_3686b0145566",
+      "toPortId": "port_sense_in",
+      "connectionType": "power_bus",
+      "howConnected": "Proposed routed multi-conductor harness (battery voltage monitor lead).",
+      "whyConnected": "Connects Proposed 12V power distribution board to Baterijas testeris:2 inside the HEX-B12 inspection model.",
+      "routingStyle": "filleted_polyline",
+      "routingWaypointsMeters": [
+        [-0.025, 0.014, 0.007],
+        [-0.0576, 0.014, -0.0015]
+      ],
+      "wireBundleDiameterMm": 1.8
+    },
+    {
+      "id": "rel_hex_b12_cable_fuse_relay",
+      "fromComponentId": "hex_b12_10a_fuse_1_33673e02d28f",
+      "fromPortId": "port_out",
+      "toComponentId": "hex_b12_relay_2_channel_2ph6309_1_2b2cce1e4671",
+      "toPortId": "port_dc_in",
+      "connectionType": "power_bus",
+      "howConnected": "Proposed routed multi-conductor harness (fused 12v feed to relay).",
+      "whyConnected": "Connects 10A fuse:1 to Relay - 2 Channel - 2PH6309:1 inside the HEX-B12 inspection model.",
+      "routingStyle": "filleted_polyline",
+      "routingWaypointsMeters": [
+        [-0.0369, 0.003, 0.027],
+        [-0.0368, 0.003, 0.0185]
+      ],
+      "wireBundleDiameterMm": 1.8
+    },
+    {
+      "id": "rel_hex_b12_cable_relay_ubec1",
+      "fromComponentId": "hex_b12_relay_2_channel_2ph6309_1_2b2cce1e4671",
+      "fromPortId": "port_ubec_1",
+      "toComponentId": "hex_b12_ubec_1_45e79d6dd395",
+      "toPortId": "port_dc_in",
+      "connectionType": "power_bus",
+      "howConnected": "Proposed routed multi-conductor harness (relay to ubec 1 power lead).",
+      "whyConnected": "Connects Relay - 2 Channel - 2PH6309:1 to UBEC:1 inside the HEX-B12 inspection model.",
+      "routingStyle": "filleted_polyline",
+      "routingWaypointsMeters": [
+        [-0.042, -0.0186, -0.036],
+        [-0.028, -0.0186, -0.036]
+      ],
+      "wireBundleDiameterMm": 1.8
+    },
+    {
+      "id": "rel_hex_b12_cable_relay_ubec2",
+      "fromComponentId": "hex_b12_relay_2_channel_2ph6309_1_2b2cce1e4671",
+      "fromPortId": "port_ubec_2",
+      "toComponentId": "hex_b12_ubec_2_311180fe381a",
+      "toPortId": "port_dc_in",
+      "connectionType": "power_bus",
+      "howConnected": "Proposed routed multi-conductor harness (relay to ubec 2 power lead).",
+      "whyConnected": "Connects Relay - 2 Channel - 2PH6309:1 to UBEC:2 inside the HEX-B12 inspection model.",
+      "routingStyle": "filleted_polyline",
+      "routingWaypointsMeters": [
+        [-0.0368, 0.0085, 0.0116],
+        [-0.0368, 0.0085, 0.032],
+        [-0.023, 0.0085, 0.032],
+        [-0.023, -0.008, 0.032]
+      ],
+      "wireBundleDiameterMm": 1.8
+    },
+    {
+      "id": "rel_hex_b12_cable_relay_ubec3",
+      "fromComponentId": "hex_b12_relay_2_channel_2ph6309_1_2b2cce1e4671",
+      "fromPortId": "port_ubec_3",
+      "toComponentId": "hex_b12_ubec_3_a99561b634dd",
+      "toPortId": "port_dc_in",
+      "connectionType": "power_bus",
+      "howConnected": "Proposed routed multi-conductor harness (relay to ubec 3 power lead).",
+      "whyConnected": "Connects Relay - 2 Channel - 2PH6309:1 to UBEC:3 inside the HEX-B12 inspection model.",
+      "routingStyle": "filleted_polyline",
+      "routingWaypointsMeters": [
+        [-0.042, 0.004, -0.025],
+        [-0.023, 0.004, -0.028]
+      ],
+      "wireBundleDiameterMm": 1.8
+    },
+    {
+      "id": "rel_hex_b12_cable_ubec1_pca1",
+      "fromComponentId": "hex_b12_ubec_1_45e79d6dd395",
+      "fromPortId": "port_6v_out",
+      "toComponentId": "hex_b12_pca_1_9e6fc7778f7d",
+      "toPortId": "port_v_plus",
+      "connectionType": "power_bus",
+      "howConnected": "Proposed routed multi-conductor harness (ubec 1 to left pca9685 6v rail).",
+      "whyConnected": "Connects UBEC:1 to PCA:1 inside the HEX-B12 inspection model.",
+      "routingStyle": "filleted_polyline",
+      "routingWaypointsMeters": [
+        [-0.017, -0.0186, -0.035],
+        [0.0105, -0.0186, -0.035],
+        [0.0105, -0.008, -0.035],
+        [0.0105, -0.008, -0.0263]
+      ],
+      "wireBundleDiameterMm": 1.8
+    },
+    {
+      "id": "rel_hex_b12_cable_ubec2_pca2",
+      "fromComponentId": "hex_b12_ubec_2_311180fe381a",
+      "fromPortId": "port_6v_out",
+      "toComponentId": "hex_b12_pca_2_b4f5bf3caaa3",
+      "toPortId": "port_v_plus",
+      "connectionType": "power_bus",
+      "howConnected": "Proposed routed multi-conductor harness (ubec 2 to right pca9685 6v rail).",
+      "whyConnected": "Connects UBEC:2 to PCA:2 inside the HEX-B12 inspection model.",
+      "routingStyle": "filleted_polyline",
+      "routingWaypointsMeters": [
+        [-0.006, -0.008, 0.026],
+        [0.002, -0.013, 0.026]
+      ],
+      "wireBundleDiameterMm": 2.0
+    },
+    {
+      "id": "rel_hex_b12_cable_ubec3_nano",
+      "fromComponentId": "hex_b12_ubec_3_a99561b634dd",
+      "fromPortId": "port_5v_out",
+      "toComponentId": "hex_b12_arduino_nano_v1_1_3883a2a64281",
+      "toPortId": "port_5v_in",
+      "connectionType": "power_bus",
+      "howConnected": "Proposed routed multi-conductor harness (ubec 3 to arduino nano 5v rail).",
+      "whyConnected": "Connects UBEC:3 to Arduino Nano v1:1 inside the HEX-B12 inspection model.",
+      "routingStyle": "filleted_polyline",
+      "routingWaypointsMeters": [[-0.0026, 0.002, 0.0005]],
+      "wireBundleDiameterMm": 1.8
+    },
+    {
+      "id": "rel_hex_b12_cable_nano_pca1",
+      "fromComponentId": "hex_b12_arduino_nano_v1_1_3883a2a64281",
+      "fromPortId": "port_i2c_pca1",
+      "toComponentId": "hex_b12_pca_1_9e6fc7778f7d",
+      "toPortId": "port_i2c_in",
+      "connectionType": "electrical_bus",
+      "howConnected": "Proposed routed multi-conductor harness (arduino nano to left pca9685 i2c bus).",
+      "whyConnected": "Connects Arduino Nano v1:1 to PCA:1 inside the HEX-B12 inspection model.",
+      "routingStyle": "filleted_polyline",
+      "routingWaypointsMeters": [
+        [-0.0026, -0.004, -0.0225],
+        [0.0205, -0.004, -0.0203]
+      ],
+      "wireBundleDiameterMm": 1.8
+    },
+    {
+      "id": "rel_hex_b12_cable_nano_pca2",
+      "fromComponentId": "hex_b12_arduino_nano_v1_1_3883a2a64281",
+      "fromPortId": "port_i2c_pca2",
+      "toComponentId": "hex_b12_pca_2_b4f5bf3caaa3",
+      "toPortId": "port_i2c_in",
+      "connectionType": "electrical_bus",
+      "howConnected": "Proposed routed multi-conductor harness (arduino nano to right pca9685 i2c bus).",
+      "whyConnected": "Connects Arduino Nano v1:1 to PCA:2 inside the HEX-B12 inspection model.",
+      "routingStyle": "filleted_polyline",
+      "routingWaypointsMeters": [
+        [-0.0026, -0.004, 0.0135],
+        [0.0205, -0.004, 0.0204]
+      ],
+      "wireBundleDiameterMm": 1.8
+    },
+    {
+      "id": "rel_hex_b12_cable_nano_imu",
+      "fromComponentId": "hex_b12_arduino_nano_v1_1_3883a2a64281",
+      "fromPortId": "port_i2c_imu",
+      "toComponentId": "comp_hex_b12_imu",
+      "toPortId": "port_sensor_bus",
+      "connectionType": "electrical_bus",
+      "howConnected": "Proposed routed multi-conductor harness (arduino nano to 9-dof imu i2c bus).",
+      "whyConnected": "Connects Arduino Nano v1:1 to Proposed 9-DOF navigation IMU inside the HEX-B12 inspection model.",
+      "routingStyle": "filleted_polyline",
+      "routingWaypointsMeters": [
+        [-0.0026, 0.002, -0.0085],
+        [0.01, 0.002, -0.004],
+        [0.01, 0.014, 0.0],
+        [0.0245, 0.014, 0.0]
+      ],
+      "wireBundleDiameterMm": 1.8
+    },
+    {
+      "id": "rel_hex_b12_cable_nano_rf",
+      "fromComponentId": "hex_b12_arduino_nano_v1_1_3883a2a64281",
+      "fromPortId": "port_spi_rf",
+      "toComponentId": "hex_b12_nrfl24l01_power_board_asm_1_834e9312b2d4",
+      "toPortId": "port_spi_in",
+      "connectionType": "electrical_bus",
+      "howConnected": "Proposed routed multi-conductor harness (arduino nano to nrf24l01 spi bus).",
+      "whyConnected": "Connects Arduino Nano v1:1 to NRFL24L01_Power_Board_asm:1 inside the HEX-B12 inspection model.",
+      "routingStyle": "filleted_polyline",
+      "routingWaypointsMeters": [
+        [-0.0005, -0.003, -0.0005],
+        [0.017, -0.003, -0.0001]
+      ],
+      "wireBundleDiameterMm": 1.8
+    },
+    {
+      "id": "rel_hex_b12_cable_rf_radio",
+      "fromComponentId": "hex_b12_nrfl24l01_power_board_asm_1_834e9312b2d4",
+      "fromPortId": "port_rf_out",
+      "toComponentId": "hex_b12_nrf24l01l_antenna_1_d39376b6889e",
+      "toPortId": "port_rf_in",
+      "connectionType": "electrical_bus",
+      "howConnected": "Proposed routed multi-conductor harness (nrf24l01 power adapter to radio transceiver).",
+      "whyConnected": "Connects NRFL24L01_Power_Board_asm:1 to NRF24L01L+Antenna:1 inside the HEX-B12 inspection model.",
+      "routingStyle": "filleted_polyline",
+      "routingWaypointsMeters": [
+        [0.02, -0.002, 0.006],
+        [0.038, -0.002, 0.014],
+        [0.038, -0.0076, 0.014]
+      ],
+      "wireBundleDiameterMm": 1.8
+    },
+    {
+      "id": "rel_hex_b12_cable_leg_l1",
+      "fromComponentId": "hex_b12_pca_1_9e6fc7778f7d",
+      "fromPortId": "port_leg_4",
+      "toComponentId": "hex_b12_leg_left_4_1e77087753d1",
+      "toPortId": "port_pwm_in",
+      "connectionType": "electrical_bus",
+      "howConnected": "Proposed routed multi-conductor harness (left pca9685 to rear-left leg servo harness).",
+      "whyConnected": "Connects PCA:1 to LEG_left:4 inside the HEX-B12 inspection model.",
+      "routingStyle": "filleted_polyline",
+      "routingWaypointsMeters": [
+        [0.0206, 0.005, -0.0323],
+        [0.008, 0.005, -0.0323],
+        [0.008, 0.005, -0.0055],
+        [0.008, 0.015, -0.0055],
+        [0.008, 0.015, -0.018],
+        [-0.095, 0.015, -0.018],
+        [-0.095, -0.0247, -0.018],
+        [-0.095, -0.0247, -0.042],
+        [-0.074, -0.0247, -0.042],
+        [-0.074, -0.0247, -0.055]
+      ],
+      "wireBundleDiameterMm": 1.8
+    },
+    {
+      "id": "rel_hex_b12_cable_leg_l2",
+      "fromComponentId": "hex_b12_pca_1_9e6fc7778f7d",
+      "fromPortId": "port_leg_5",
+      "toComponentId": "hex_b12_leg_left_5_ce13d181decf",
+      "toPortId": "port_pwm_in",
+      "connectionType": "electrical_bus",
+      "howConnected": "Proposed routed multi-conductor harness (left pca9685 to mid-left leg servo harness).",
+      "whyConnected": "Connects PCA:1 to LEG_left:5 inside the HEX-B12 inspection model.",
+      "routingStyle": "filleted_polyline",
+      "routingWaypointsMeters": [
+        [0.0386, 0.001, -0.0323],
+        [0.008, 0.001, -0.0323],
+        [0.008, 0.001, -0.011],
+        [0.008, 0.018, -0.011],
+        [0.008, 0.018, -0.018],
+        [-0.099, 0.018, -0.018],
+        [-0.099, -0.028, -0.018],
+        [-0.099, -0.028, -0.038],
+        [-0.07, -0.028, -0.038],
+        [-0.07, -0.028, -0.056],
+        [0.0019, -0.028, -0.056]
+      ],
+      "wireBundleDiameterMm": 1.8
+    },
+    {
+      "id": "rel_hex_b12_cable_leg_l3",
+      "fromComponentId": "hex_b12_pca_1_9e6fc7778f7d",
+      "fromPortId": "port_leg_6",
+      "toComponentId": "hex_b12_leg_left_6_dbbcf051e968",
+      "toPortId": "port_pwm_in",
+      "connectionType": "electrical_bus",
+      "howConnected": "Proposed routed multi-conductor harness (left pca9685 to front-left leg servo harness).",
+      "whyConnected": "Connects PCA:1 to LEG_left:6 inside the HEX-B12 inspection model.",
+      "routingStyle": "filleted_polyline",
+      "routingWaypointsMeters": [
+        [0.0566, 0.004, -0.0323],
+        [0.048, 0.004, -0.0323],
+        [0.048, 0.004, -0.0115],
+        [0.048, 0.021, -0.0115],
+        [0.048, 0.021, -0.018],
+        [-0.103, 0.021, -0.018],
+        [-0.103, -0.0355, -0.018],
+        [-0.103, -0.0355, -0.034],
+        [-0.066, -0.0355, -0.034],
+        [-0.066, -0.0355, -0.061],
+        [0.076, -0.0355, -0.061],
+        [0.076, -0.0197, -0.061]
+      ],
+      "wireBundleDiameterMm": 1.8
+    },
+    {
+      "id": "rel_hex_b12_cable_leg_r1",
+      "fromComponentId": "hex_b12_pca_2_b4f5bf3caaa3",
+      "fromPortId": "port_leg_7",
+      "toComponentId": "hex_b12_leg_left_7_ee1bd4451088",
+      "toPortId": "port_pwm_in",
+      "connectionType": "electrical_bus",
+      "howConnected": "Proposed routed multi-conductor harness (right pca9685 to front-right leg servo harness).",
+      "whyConnected": "Connects PCA:2 to LEG_left:7 inside the HEX-B12 inspection model.",
+      "routingStyle": "filleted_polyline",
+      "routingWaypointsMeters": [
+        [0.0566, 0.004, 0.0324],
+        [0.048, 0.004, 0.0324],
+        [0.048, 0.004, 0.0115],
+        [0.048, 0.021, 0.0115],
+        [0.048, 0.021, 0.018],
+        [-0.103, 0.021, 0.018],
+        [-0.103, -0.0355, 0.018],
+        [-0.103, -0.0355, 0.034],
+        [-0.066, -0.0355, 0.034],
+        [-0.066, -0.0355, 0.061],
+        [0.076, -0.0355, 0.061],
+        [0.076, -0.0199, 0.061]
+      ],
+      "wireBundleDiameterMm": 1.8
+    },
+    {
+      "id": "rel_hex_b12_cable_leg_r2",
+      "fromComponentId": "hex_b12_pca_2_b4f5bf3caaa3",
+      "fromPortId": "port_leg_8",
+      "toComponentId": "hex_b12_leg_left_8_ed6a6dbd17bd",
+      "toPortId": "port_pwm_in",
+      "connectionType": "electrical_bus",
+      "howConnected": "Proposed routed multi-conductor harness (right pca9685 to mid-right leg servo harness).",
+      "whyConnected": "Connects PCA:2 to LEG_left:8 inside the HEX-B12 inspection model.",
+      "routingStyle": "filleted_polyline",
+      "routingWaypointsMeters": [
+        [0.0386, 0.001, 0.0324],
+        [0.008, 0.001, 0.0324],
+        [0.008, 0.001, 0.011],
+        [0.008, 0.018, 0.011],
+        [0.008, 0.018, 0.018],
+        [-0.099, 0.018, 0.018],
+        [-0.099, -0.028, 0.018],
+        [-0.099, -0.028, 0.038],
+        [-0.07, -0.028, 0.038],
+        [-0.07, -0.028, 0.056],
+        [-0.0003, -0.028, 0.056]
+      ],
+      "wireBundleDiameterMm": 1.8
+    },
+    {
+      "id": "rel_hex_b12_cable_leg_r3",
+      "fromComponentId": "hex_b12_pca_2_b4f5bf3caaa3",
+      "fromPortId": "port_leg_9",
+      "toComponentId": "hex_b12_leg_left_9_016775a0629e",
+      "toPortId": "port_pwm_in",
+      "connectionType": "electrical_bus",
+      "howConnected": "Proposed routed multi-conductor harness (right pca9685 to rear-right leg servo harness).",
+      "whyConnected": "Connects PCA:2 to LEG_left:9 inside the HEX-B12 inspection model.",
+      "routingStyle": "filleted_polyline",
+      "routingWaypointsMeters": [
+        [0.0206, 0.005, 0.0324],
+        [0.008, 0.005, 0.0324],
+        [0.008, 0.005, 0.0055],
+        [0.008, 0.015, 0.0055],
+        [0.008, 0.015, 0.018],
+        [-0.095, 0.015, 0.018],
+        [-0.095, -0.0249, 0.018],
+        [-0.095, -0.0249, 0.042],
+        [-0.074, -0.0249, 0.042],
+        [-0.074, -0.0249, 0.055]
+      ],
+      "wireBundleDiameterMm": 1.8
+    }
+  ],
   "assemblySteps": []
 }

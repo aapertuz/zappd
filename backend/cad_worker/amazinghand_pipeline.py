@@ -7,7 +7,9 @@ from typing import Any
 
 import numpy as np
 
+from amazinghand_electronics import ELECTRICAL_LIMITS
 from geometry_pipeline import run_cad_pipeline
+from validation_checks import electrical_failures
 
 
 def _visual_geometry(spec: dict[str, Any], cache_dir: Path) -> dict[str, dict[str, np.ndarray]]:
@@ -60,7 +62,13 @@ def run_amazinghand_pipeline(
     output_dir: Path,
     cache_dir: Path,
     inject_collision_test: bool = False,
+    *,
+    asset_cache=None,
+    xbf_cache_dir: Path | None = None,
+    parameter_overrides: dict[str, float | int] | None = None,
+    render_views_dir: Path | None = None,
 ) -> dict[str, Any]:
+    del parameter_overrides
     visual_geometry = _visual_geometry(spec, cache_dir)
     result = run_cad_pipeline(
         spec,
@@ -69,6 +77,9 @@ def run_amazinghand_pipeline(
         inject_collision_test=inject_collision_test,
         check_interference=False,
         visual_geometry_by_id=visual_geometry,
+        asset_cache=asset_cache,
+        xbf_cache_dir=xbf_cache_dir,
+        render_views_dir=render_views_dir,
     )
     result_nodes = {node["id"]: node for node in result["nodes"]}
     for source_node in spec["nodes"]:
@@ -97,6 +108,12 @@ def run_amazinghand_pipeline(
     result["validation"]["inspectionLayout"] = "source_mjcf_assembled_pose"
     result["validation"]["stepBackedComponentIds"] = step_backed_ids
     result["validation"]["assemblyPoseSource"] = "pinned MJCF reference pose and composed body/geom transforms"
+    if any(node.get("origin") in {"kicad_pcb_step", "procedural_harness"} for node in component_nodes):
+        electrical = [*electrical_failures(spec["nodes"], spec.get("relationships", [])), *ELECTRICAL_LIMITS]
+        result["validation"]["connectivityValid"] = False
+        result["validation"]["electricalValid"] = False
+        result["validation"]["electricalFailures"] = electrical
+        result["validation"]["failures"].extend(electrical)
     result["manifest"]["componentGeometry"] = {
         node["id"]: node["geometry"] for node in component_nodes if node["geometry"]["kind"] == "visual_only"
     }

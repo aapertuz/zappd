@@ -9,19 +9,21 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from amazinghand_catalog import CATALOG_PATH, SOURCE_ARCHIVE_SHA256, SOURCE_COMMIT, prepare_pinned_source
+from amazinghand_catalog import CATALOG_PATH, SOURCE_ARCHIVE_SHA256, SOURCE_COMMIT, _load_catalog, prepare_pinned_source
 import amazinghand_pipeline
 
 
 def test_amazinghand_catalog_preserves_the_pinned_right_hand_assembly() -> None:
-    catalog = json.loads(CATALOG_PATH.read_text(encoding="utf-8"))
+    catalog = _load_catalog(CATALOG_PATH)
     nodes = catalog["nodes"]
-    components = [node for node in nodes if node["level"] == "component"]
+    all_components = [node for node in nodes if node["level"] == "component"]
+    components = [node for node in all_components if node["origin"] == "open_step_catalog"]
+    proposed_components = [node for node in all_components if node["origin"] != "open_step_catalog"]
     ids = {node["id"] for node in nodes}
     body_nodes = {
         node["specifications"]["mjcfBodyPath"]: node
         for node in nodes
-        if node["level"] == "subsystem"
+        if node["level"] == "subsystem" and "mjcfBodyPath" in node["specifications"]
     }
 
     assert catalog["archetypeId"] == "amazinghand_v1"
@@ -38,17 +40,19 @@ def test_amazinghand_catalog_preserves_the_pinned_right_hand_assembly() -> None:
     root = next(node for node in nodes if node["parentId"] is None)
     assert root["specifications"]["assemblyPose"] == "reference pose"
     assert all("reference pose" in node["specifications"]["poseSource"] for node in components)
-    assert catalog["relationships"] == []
+    assert len(catalog["relationships"]) == 9
     assert catalog["assemblySteps"] == []
     assert len(components) == 162
+    assert len(proposed_components) == 9
     assert len(body_nodes) == 33
+    assert sum(node["level"] == "subsystem" for node in nodes) == 35
     assert len(ids) == len(nodes)
     assert all(len(node_id) <= 80 for node_id in ids)
     assert sum(node["parentId"] is None for node in nodes) == 1
     assert all(node["parentId"] is None or node["parentId"] in ids for node in nodes)
     assert sum(node["geometry"]["kind"] == "available" for node in components) == 42
     assert sum(node["geometry"]["kind"] == "visual_only" for node in components) == 120
-    assert all(node["explodeDistanceMeters"] > 0 for node in components)
+    assert all(node["explodeDistanceMeters"] > 0 for node in all_components)
     assert len(
         {
             (node["specifications"]["mjcfBodyPath"], node["specifications"]["mjcfGeomIndex"])

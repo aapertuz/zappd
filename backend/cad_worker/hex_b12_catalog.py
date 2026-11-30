@@ -26,6 +26,7 @@ from OCP.TDF import TDF_Label
 from OCP.collections import Sequence_TDF_Label
 from OCP.gp import gp_Ax1, gp_Dir, gp_Pnt, gp_Trsf
 
+from hex_b12_electronics import apply_hex_b12_electronics, prepare_hex_b12_board_fixtures
 from ingest_upstream_catalog import center_and_write_step, exact_bounds_mm
 
 
@@ -132,6 +133,95 @@ def _source_to_normalized_frame(shape: Any) -> Any:
     return BRepBuilderAPI_Transform(shape, transform, True).Shape()
 
 
+ELECTRONICS_SUBASSEMBLY_NAME = "electronics mounting:1"
+ELECTRONICS_BOARD_KEYWORDS = ("arduino", "pca:", "nrf", "baterijas")
+POWER_PART_KEYWORDS = ("ubec", "relay", "fuse")
+
+
+def _electronics_child_category(name: str) -> str:
+    lowered = name.casefold()
+    if any(keyword in lowered for keyword in ELECTRONICS_BOARD_KEYWORDS):
+        return "electronics"
+    if any(keyword in lowered for keyword in POWER_PART_KEYWORDS):
+        return "power"
+    return "cad_part"
+
+
+def _build_component_node(
+    source_path: str,
+    source_name: str,
+    parent_id: str,
+    depth: int,
+    category: str,
+    shape: Any,
+    cache_dir: Path,
+) -> dict[str, Any]:
+    node_id = _component_id(source_path, source_name)
+    normalized = _source_to_normalized_frame(shape)
+    face_count, brep_valid, role = _component_geometry(normalized)
+    fixture_name = f"{ARCHETYPE_ID}_{hashlib.sha256(source_path.encode('utf-8')).hexdigest()[:20]}.step"
+    if brep_valid and face_count >= 4:
+        metadata = center_and_write_step(normalized, cache_dir / fixture_name)
+        geometry = {"kind": "available", "role": role}
+        fixture_name = metadata["stepFixtureName"]
+        expected_step_sha256 = metadata["stepSha256"]
+        dimensions = [metadata["dimensionsMm"][0], metadata["dimensionsMm"][2], metadata["dimensionsMm"][1]]
+        rest_position = metadata["restPositionMeters"]
+        geometry_status = "available"
+    else:
+        minimum, maximum = exact_bounds_mm(normalized)
+        dimensions = [
+            round(maximum[0] - minimum[0], 2),
+            round(maximum[2] - minimum[2], 2),
+            round(maximum[1] - minimum[1], 2),
+        ]
+        center = [(minimum[axis] + maximum[axis]) / 2 for axis in range(3)]
+        rest_position = [round(center[0] / 1000, 6), round(center[2] / 1000, 6), round(-center[1] / 1000, 6)]
+        geometry = {"kind": "unavailable", "reason": "Source STEP topology failed validation or has insufficient geometric detail"}
+        fixture_name = None
+        expected_step_sha256 = None
+        geometry_status = "unavailable"
+    specifications: dict[str, Any] = {
+        "sourceSha256": SOURCE_STEP_SHA256,
+        "sourceOccurrencePath": source_path,
+        "sourceArchiveSha256": SOURCE_ARCHIVE_SHA256,
+        "sourceLicenseSha256": SOURCE_LICENSE_SHA256,
+        "sourceCoordinateFrame": SOURCE_COORDINATE_FRAME,
+        "normalizedCoordinateFrame": NORMALIZED_COORDINATE_FRAME,
+        "sourceToNormalizedTransform": SOURCE_TO_NORMALIZED_TRANSFORM,
+        "applicationCoordinateFrame": "y_up_meters",
+        "engineeringValidation": "Not established by source import",
+        "brepFaces": face_count,
+        "geometryStatus": geometry_status,
+        "geometryDetail": role if geometry_status == "available" else "unavailable",
+    }
+    node: dict[str, Any] = {
+        "id": node_id,
+        "parentId": parent_id,
+        "name": source_name,
+        "level": "component",
+        "depth": depth,
+        "category": category,
+        "colorHex": "#aeb9c6",
+        "dimensionsMm": dimensions,
+        "restPositionMeters": rest_position,
+        "explodeDirection": [0.0, 0.0, 0.0],
+        "explodeDistanceMeters": 0.0,
+        "materialHint": "unspecified",
+        "origin": "open_step_catalog",
+        "spdxLicense": SOURCE_LICENSE,
+        "sourceUrl": SOURCE_ARCHIVE_URL,
+        "sourceName": SOURCE_NAME,
+        "stepFixtureName": fixture_name,
+        "geometry": geometry,
+        "specifications": specifications,
+    }
+    if expected_step_sha256 is not None:
+        node["expectedStepSha256"] = expected_step_sha256
+        specifications["normalizedStepSha256"] = expected_step_sha256
+    return node
+
+
 def _build_catalog(step_bytes: bytes, cache_dir: Path) -> dict[str, Any]:
     document = _read_document(step_bytes)
     shape_tool = XCAFDoc_DocumentTool.ShapeTool_s(document.Main())
@@ -150,75 +240,83 @@ def _build_catalog(step_bytes: bytes, cache_dir: Path) -> dict[str, Any]:
     for index, label in enumerate(root_children, start=1):
         source_name = _label_name(label)
         source_path = f"hexapod/{index:02d}/{source_name}"
-        node_id = _component_id(source_path, source_name)
         shape = shape_tool.GetShape_s(label)
         if shape.IsNull():
             raise ValueError(f"HEX-B12 source occurrence has no geometry: {source_path}")
         source_bounds_min, source_bounds_max = exact_bounds_mm(shape)
         child_bounds.append((source_bounds_min, source_bounds_max))
-        shape = _source_to_normalized_frame(shape)
-        face_count, brep_valid, role = _component_geometry(shape)
-        fixture_name = f"{ARCHETYPE_ID}_{hashlib.sha256(source_path.encode('utf-8')).hexdigest()[:20]}.step"
-        if brep_valid and face_count >= 4:
-            metadata = center_and_write_step(shape, cache_dir / fixture_name)
-            geometry = {"kind": "available", "role": role}
-            fixture_name = metadata["stepFixtureName"]
-            expected_step_sha256 = metadata["stepSha256"]
-            dimensions = [metadata["dimensionsMm"][0], metadata["dimensionsMm"][2], metadata["dimensionsMm"][1]]
-            rest_position = metadata["restPositionMeters"]
-            geometry_status = "available"
-        else:
-            minimum, maximum = exact_bounds_mm(shape)
-            dimensions = [
-                round(maximum[0] - minimum[0], 2),
-                round(maximum[2] - minimum[2], 2),
-                round(maximum[1] - minimum[1], 2),
+        if source_name == ELECTRONICS_SUBASSEMBLY_NAME:
+            parent_loc = shape_tool.GetLocation_s(label)
+            referred = TDF_Label()
+            shape_tool.GetReferredShape_s(label, referred)
+            sub_children = Sequence_TDF_Label()
+            if not shape_tool.GetComponents_s(referred, sub_children) or sub_children.Length() == 0:
+                raise ValueError("HEX-B12 electronics mounting subassembly has no children")
+            subsystem_id = _component_id(source_path, source_name)
+            sub_dims = [
+                round(source_bounds_max[0] - source_bounds_min[0], 2),
+                round(source_bounds_max[1] - source_bounds_min[1], 2),
+                round(source_bounds_max[2] - source_bounds_min[2], 2),
             ]
-            center = [(minimum[axis] + maximum[axis]) / 2 for axis in range(3)]
-            rest_position = [round(center[0] / 1000, 6), round(center[2] / 1000, 6), round(-center[1] / 1000, 6)]
-            geometry = {"kind": "unavailable", "reason": "Source STEP topology failed validation or has insufficient geometric detail"}
-            fixture_name = None
-            expected_step_sha256 = None
-            geometry_status = "unavailable"
-        specifications: dict[str, Any] = {
-            "sourceSha256": SOURCE_STEP_SHA256,
-            "sourceOccurrencePath": source_path,
-            "sourceArchiveSha256": SOURCE_ARCHIVE_SHA256,
-            "sourceLicenseSha256": SOURCE_LICENSE_SHA256,
-            "sourceCoordinateFrame": SOURCE_COORDINATE_FRAME,
-            "normalizedCoordinateFrame": NORMALIZED_COORDINATE_FRAME,
-            "sourceToNormalizedTransform": SOURCE_TO_NORMALIZED_TRANSFORM,
-            "applicationCoordinateFrame": "y_up_meters",
-            "engineeringValidation": "Not established by source import",
-            "brepFaces": face_count,
-            "geometryStatus": geometry_status,
-            "geometryDetail": role if geometry_status == "available" else "unavailable",
-        }
-        node: dict[str, Any] = {
-            "id": node_id,
-            "parentId": SOURCE_ROOT_ID,
-            "name": source_name,
-            "level": "component",
-            "depth": 1,
-            "category": "cad_part",
-            "colorHex": "#aeb9c6",
-            "dimensionsMm": dimensions,
-            "restPositionMeters": rest_position,
-            "explodeDirection": [0.0, 0.0, 0.0],
-            "explodeDistanceMeters": 0.0,
-            "materialHint": "unspecified",
-            "origin": "open_step_catalog",
-            "spdxLicense": SOURCE_LICENSE,
-            "sourceUrl": SOURCE_ARCHIVE_URL,
-            "sourceName": SOURCE_NAME,
-            "stepFixtureName": fixture_name,
-            "geometry": geometry,
-            "specifications": specifications,
-        }
-        if expected_step_sha256 is not None:
-            node["expectedStepSha256"] = expected_step_sha256
-            specifications["normalizedStepSha256"] = expected_step_sha256
-        nodes.append(node)
+            nodes.append({
+                "id": subsystem_id,
+                "parentId": SOURCE_ROOT_ID,
+                "name": source_name,
+                "level": "subsystem",
+                "depth": 1,
+                "category": "assembly",
+                "colorHex": "#aeb9c6",
+                "dimensionsMm": sub_dims,
+                "restPositionMeters": [0.0, 0.0, 0.0],
+                "explodeDirection": [0.0, 0.0, 0.0],
+                "explodeDistanceMeters": 0.0,
+                "materialHint": "unspecified",
+                "origin": "open_step_catalog",
+                "spdxLicense": SOURCE_LICENSE,
+                "sourceUrl": SOURCE_ARCHIVE_URL,
+                "sourceName": SOURCE_NAME,
+                "stepFixtureName": None,
+                "geometry": {"kind": "assembly"},
+                "specifications": {
+                    "sourceSha256": SOURCE_STEP_SHA256,
+                    "sourceOccurrencePath": source_path,
+                    "sourceArchiveSha256": SOURCE_ARCHIVE_SHA256,
+                    "sourceLicenseSha256": SOURCE_LICENSE_SHA256,
+                    "sourceCoordinateFrame": SOURCE_COORDINATE_FRAME,
+                    "normalizedCoordinateFrame": NORMALIZED_COORDINATE_FRAME,
+                    "sourceToNormalizedTransform": SOURCE_TO_NORMALIZED_TRANSFORM,
+                    "applicationCoordinateFrame": "y_up_meters",
+                    "engineeringValidation": "Not established by source import",
+                    "geometryStatus": "assembly",
+                    "geometryDetail": "hierarchy",
+                },
+            })
+            for sub_index in range(1, sub_children.Length() + 1):
+                sub_label = sub_children.Value(sub_index)
+                sub_name = _label_name(sub_label)
+                sub_path = f"{source_path}/{sub_index:02d}/{sub_name}"
+                sub_shape = shape_tool.GetShape_s(sub_label).Moved(parent_loc)
+                if sub_shape.IsNull():
+                    raise ValueError(f"HEX-B12 subassembly occurrence has no geometry: {sub_path}")
+                nodes.append(_build_component_node(
+                    sub_path,
+                    sub_name,
+                    subsystem_id,
+                    2,
+                    _electronics_child_category(sub_name),
+                    sub_shape,
+                    cache_dir,
+                ))
+            continue
+        nodes.append(_build_component_node(
+            source_path,
+            source_name,
+            SOURCE_ROOT_ID,
+            1,
+            "cad_part",
+            shape,
+            cache_dir,
+        ))
 
     root_min = [min(bounds[0][axis] for bounds in child_bounds) for axis in range(3)]
     root_max = [max(bounds[1][axis] for bounds in child_bounds) for axis in range(3)]
@@ -263,17 +361,19 @@ def _build_catalog(step_bytes: bytes, cache_dir: Path) -> dict[str, Any]:
         },
     }
     for node in nodes:
+        if node["level"] != "component":
+            continue
         delta = [node["restPositionMeters"][axis] - root_center[axis] for axis in range(3)]
         length = sum(value * value for value in delta) ** 0.5
         if length > 1e-9:
             node["explodeDirection"] = [round(value / length, 9) for value in delta]
         node["explodeDistanceMeters"] = max(0.025, min(0.12, max(node["dimensionsMm"]) / 2000))
-    return {
+    catalog = {
         "semantics": "source_inspection",
         "archetypeId": ARCHETYPE_ID,
         "title": "HEX-B12 source CAD inspection",
         "commercialName": "HEX-B12 Hexapod",
-        "summary": "Pinned HEX-B12 STEP occurrence hierarchy with source placements preserved. CAD topology and render export are inspected; engineering validation, powered kinematics, electrical compatibility, and assembly instructions are not established.",
+        "summary": "Pinned HEX-B12 STEP occurrence hierarchy with unpacked internal electronics and proposed wiring harnesses. CAD topology and render export are inspected; engineering validation, powered kinematics, electrical compatibility, and assembly instructions are not established.",
         "keywords": ["hex b12", "hex-b12", "hexapod", "six-legged robot", "robotheca hex b12"],
         "rootNodeId": SOURCE_ROOT_ID,
         "spdxLicense": SOURCE_LICENSE,
@@ -281,6 +381,7 @@ def _build_catalog(step_bytes: bytes, cache_dir: Path) -> dict[str, Any]:
         "relationships": [],
         "assemblySteps": [],
     }
+    return apply_hex_b12_electronics(catalog, cache_dir)
 
 
 def _read_catalog(catalog_path: Path) -> dict[str, Any]:
@@ -295,16 +396,17 @@ def prepare_pinned_source(archive_path: Path, cache_dir: Path, catalog_path: Pat
     if _sha256(nested_archive) != SOURCE_ARCHIVE_SHA256:
         raise ValueError("HEX-B12 source archive SHA-256 does not match the pinned catalog")
     catalog = _read_catalog(catalog_path)
+    prepare_hex_b12_board_fixtures(catalog, cache_dir)
     imported = _build_catalog(step_bytes, cache_dir)
     expected = {
         node["specifications"]["sourceOccurrencePath"]: node
         for node in catalog["nodes"]
-        if node["level"] == "component"
+        if node["level"] == "component" and node["origin"] == "open_step_catalog"
     }
     actual = {
         node["specifications"]["sourceOccurrencePath"]: node
         for node in imported["nodes"]
-        if node["level"] == "component"
+        if node["level"] == "component" and node["origin"] == "open_step_catalog"
     }
     if expected.keys() != actual.keys():
         raise ValueError("HEX-B12 source STEP occurrence list differs from the pinned catalog")
@@ -325,6 +427,12 @@ def prepare_pinned_source(archive_path: Path, cache_dir: Path, catalog_path: Pat
 
 
 def download_pinned_archive(destination: Path) -> Path:
+    if destination.is_file():
+        try:
+            _source_payloads(destination)
+            return destination
+        except (ValueError, zipfile.BadZipFile, KeyError):
+            pass
     headers = {"User-Agent": "zappd-cad-ingestor/1.0", "Accept": "application/zip"}
     payloads = []
     for url, expected_sha256 in (

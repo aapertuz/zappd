@@ -1,4 +1,6 @@
 export { AssemblyExplorerView } from './components/AssemblyExplorerView';
+export { resolveAssemblyDisplayStyles } from './model/assemblyDisplayStyle';
+export type { CadDisplayStyle } from './model/dualScorpionDisplayStyle';
 export { getAssemblyValidationFailures } from './model/parameterControls';
 export {
   type AnimatedNodePose,

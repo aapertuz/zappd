@@ -5,6 +5,8 @@ from pathlib import Path
 from typing import Any
 
 from geometry_pipeline import run_cad_pipeline
+from hex_b12_electronics import ELECTRICAL_LIMITS
+from validation_checks import electrical_failures
 
 
 SOURCE_INSPECTION_FAILURES = (
@@ -49,6 +51,15 @@ def run_hex_b12_pipeline(
     validation["interferenceCheck"] = "not_performed"
     validation["sourceInspection"] = True
     validation["valid"] = False
+    if any(
+        node["level"] == "component" and node.get("origin") in {"kicad_pcb_step", "procedural_harness"}
+        for node in spec["nodes"]
+    ):
+        electrical = [*electrical_failures(spec["nodes"], spec.get("relationships", [])), *ELECTRICAL_LIMITS]
+        validation["connectivityValid"] = False
+        validation["electricalValid"] = False
+        validation["electricalFailures"] = electrical
+        validation["failures"] = list(dict.fromkeys([*validation["failures"], *electrical]))
     validation["failures"] = list(dict.fromkeys([*validation["failures"], *SOURCE_INSPECTION_FAILURES]))
     solid_count = sum(
         node["level"] == "component"
