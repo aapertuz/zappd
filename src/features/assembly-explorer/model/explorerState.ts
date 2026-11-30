@@ -377,7 +377,7 @@ export function computeCircuitComponentIds(
 function applyRebuiltAssembly(
   state: AssemblyExplorerState,
   assembly: VerifiedProjectAssembly,
-  glbArrayBuffer: ArrayBuffer,
+  glbArrayBuffer: ArrayBuffer | null,
 ): AssemblyExplorerState {
   const nodeIds = new Set<string>(assembly.nodes.map(({ id }) => id));
   const retainId = (id: ComponentId | null) => (id !== null && nodeIds.has(id) ? id : null);
