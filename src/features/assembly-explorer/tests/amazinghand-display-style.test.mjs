@@ -9,10 +9,18 @@ it('styles AmazingHand parts with a muted matte palette', () => {
   const catalog = getCatalogArchetypeById('amazinghand_v1');
   const styles = resolveAmazingHandDisplayStyles(catalog);
   const components = catalog.nodes.filter(({ level }) => level === 'component');
-  const styledComponents = components.filter(({ category }) => category !== 'actuator');
+  const styledComponents = components.filter(
+    ({ category }) =>
+      category !== 'actuator' && category !== 'electronics' && category !== 'wiring',
+  );
+  const electronicsComponents = components.filter(
+    ({ category }) => category === 'electronics' || category === 'wiring',
+  );
 
   assert.equal(styles.size, styledComponents.length);
   assert.ok(styledComponents.every(({ id }) => styles.has(id)));
+  assert.ok(electronicsComponents.length > 0);
+  assert.ok(electronicsComponents.every(({ id }) => !styles.has(id)));
   assert.equal(
     styles.get(styledComponents.find(({ category }) => category === 'hand_frame')?.id)?.colorHex,
     '#337994',

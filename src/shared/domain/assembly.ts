@@ -274,6 +274,7 @@ export const engineeringReportSchema = z.object({
 });
 
 export type ValidationReport = {
+  readonly sourceInspection?: boolean;
   readonly sourceInterferenceReport?: z.infer<typeof sourceInterferenceSchema>;
   readonly engineeringReport?: z.infer<typeof engineeringReportSchema>;
   readonly valid: boolean;
@@ -959,6 +960,7 @@ export function parseInstructionStep(raw: unknown): AssemblyInstructionStep {
 }
 
 const validationReportSchema = z.object({
+  sourceInspection: z.boolean().optional(),
   sourceInterferenceReport: sourceInterferenceSchema.optional(),
   engineeringReport: engineeringReportSchema.optional(),
   valid: z.boolean(),
