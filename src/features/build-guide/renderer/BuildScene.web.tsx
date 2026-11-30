@@ -4,6 +4,8 @@ import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 
 import { disposeObjectSubtree } from '@/shared/ui/cadStudio';
 
+import { resolveAssemblyDisplayStyles } from '@/features/assembly-explorer';
+
 import { createBuildCueAnnotations, positionBuildAnnotations } from './buildAnnotations';
 import styles from './BuildScene.web.module.css';
 import { createBuildWorkbench, type BuildWorkbench } from './buildWorkbench';
@@ -146,7 +148,15 @@ export function BuildScene(props: BuildSceneProps) {
           return;
         }
         try {
-          workbench = createBuildWorkbench(renderer, scene, guide);
+          workbench = createBuildWorkbench(
+            renderer,
+            scene,
+            guide,
+            resolveAssemblyDisplayStyles({
+              archetypeId: assembly.archetypeId,
+              nodes: assembly.nodes,
+            }),
+          );
         } catch {
           disposeObjectSubtree(scene);
           fail();
@@ -176,7 +186,7 @@ export function BuildScene(props: BuildSceneProps) {
       renderer.forceContextLoss();
       canvas.remove();
     };
-  }, [assembly.nodes, glbArrayBuffer, guide]);
+  }, [assembly.archetypeId, assembly.nodes, glbArrayBuffer, guide]);
 
   return (
     <div ref={root} className={styles.workbench} data-build-scene="loading">
