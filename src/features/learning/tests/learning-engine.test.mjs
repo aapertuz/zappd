@@ -127,6 +127,33 @@ function isolateProviderKeys(test) {
 }
 
 describe('component learning context', () => {
+  it('orders assembly steps on runtimes without Array.toSorted', async () => {
+    class AssemblyStepsWithoutToSorted extends Array {
+      toSorted = undefined;
+    }
+
+    const { repository } = await seedLearningRecords();
+    const context = await retrieveComponentLearningContext({
+      assembly,
+      componentId: assembly.rootNodeId,
+      repository: {
+        tryFetchProjectLearningDocsFromFirestore: async () => ({
+          nodes: assembly.nodes,
+          relationships: assembly.relationships,
+          assemblySteps: AssemblyStepsWithoutToSorted.from(assembly.assemblySteps).reverse(),
+          explanations: [
+            repository.readComponentExplanation(assembly.projectId, assembly.rootNodeId),
+          ],
+        }),
+      },
+    });
+
+    assert.deepEqual(
+      Array.from(context.assemblySteps, ({ id }) => id),
+      assembly.assemblySteps.map(({ id }) => id),
+    );
+  });
+
   it('hydrates verified nodes, relationships, steps, and explanations into repository and offline storage', async () => {
     const { repository, offlineStorage } = await seedLearningRecords();
     const explanation = repository.readComponentExplanation(assembly.projectId, componentId);

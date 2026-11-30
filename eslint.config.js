@@ -463,6 +463,7 @@ module.exports = defineConfig([
     '.expo/**',
     'ios/**',
     'android/**',
+    'modules/filament-view/android/build/**',
     'node_modules/**',
     '.serena/**',
     'coverage/**',

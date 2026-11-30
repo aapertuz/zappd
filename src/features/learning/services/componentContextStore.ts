@@ -178,7 +178,7 @@ function resolveContext(
           step.componentIds.includes(component.id) ||
           step.relationshipIds.some((id) => relationshipIds.has(id)),
       )
-      .toSorted((left, right) => left.order - right.order),
+      .sort((left, right) => left.order - right.order),
     storedExplanation:
       componentId === assembly.rootNodeId && assembly.archetypeId === AERO_X4_BUILD_GUIDE_ID
         ? {
