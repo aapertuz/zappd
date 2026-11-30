@@ -27,9 +27,9 @@ remain inspection approximations; they do not establish manufacturing tolerances
 or dimensionally certified production geometry. Successful topology and
 mesh mapping checks establish inspection availability, not manufacturing validity.
 Source-placement volumetric interference analysis is reported separately in
-`interference.json`. The current report has 249 solids, 887 candidate pairs,
+`interference.json`. The current report has 249 solids, 978 candidate pairs,
 102 intersections between original source parts, and zero unresolved pairs.
-All 292 candidate pairs involving an added PCB, battery, or cable have zero measured overlap.
+All 383 candidate pairs involving an added PCB, battery, or cable have zero measured overlap.
 Open surface bodies are excluded from volumetric checks.
 The catalog has no mechanical assembly instructions. Deterministic
 inspection explode offsets are computed from source component centers for
@@ -90,15 +90,25 @@ To regenerate the overlay and refresh the exact OpenCascade check:
 backend/.venv/bin/python backend/cad_worker/poppy_electronics.py --verify-clear
 ```
 
-The check rebuilds the candidate set from placed STEP fixtures and measures
-every candidate involving an added PCB, battery, or cable. It can reuse prior
-source-to-source results when both fixture digests and placements match.
-The USB2AX boards clear the head shell and Odroid XU4 by at least 2.5 mm.
-The upper hub clears the chest and its SMPS2Dynamixel by at least 2.5 mm.
-The four new electronics placements clear the pinned solids and existing cables
-by at least 2.5 mm. The front shell remains visual only. The overlay records
-reference wiring geometry. Battery protection, power budgeting, materials,
-tolerances, loads, and assembly constraints remain unverified.
+The check rebuilds the candidate set from placed STEP fixtures (applying
+`restRotationDeg` and pinning it in provenance) and measures every candidate
+involving an added PCB, battery, or cable. It can reuse prior source-to-source
+results when both fixture digests and placements match. Both USB2AX interfaces
+and the stereo audio amplifier sit inside the head cavity (`head_shell`, with
+`comp_poppy_usb2ax_upper` and `comp_poppy_audio_amp` between the Odroid XU4 and
+screen, and `comp_poppy_usb2ax_lower` in the pocket below the Odroid XU4). The
+12 V distribution board, upper 3P hub, and 5 V buck regulator sit inside the
+rear torso cavity (`torso_neck_head`), and the 3S 18650 battery pack is seated
+vertically against the rear torso recess (`rear_battery_recess`,
+`Z[-78.37, -53.63]` mm). All seven placed electronics and battery solids clear
+all other non-cable solids by at least 3.85 mm (above the 2.5 mm test minimum),
+and all 50 added boards, battery, and routed cables pass strict 0.0 mm
+enclosure containment with zero violations. `poppy_1_28_1`, `poppy_1_28_5`,
+`poppy_1_17_1`, and `poppy_1_14` are marked `enclosureRole: "shell"` and the 50
+added boards, battery, and harnesses are marked `enclosureRole: "internal"`.
+The front shell remains visual only. The overlay records reference wiring
+geometry. Battery protection, power budgeting, materials, tolerances, loads,
+and assembly constraints remain unverified.
 
 ## Import
 
@@ -350,20 +360,25 @@ Its 0.1 mm comparison threshold is a rendering check, not a manufacturing tolera
 Material properties, manufacturing tolerances, loads and constraints remain unknown or unverified.
 The report always retains `manufacturingReadiness: not_established` for this partial source assembly.
 
-The captured `cad_worker/tests/evidence/poppy-interference.json` analyzes 199
-source solids and excludes the two surface thighs and rejected head CAD.
-AABB filtering reduces 19,701 possible pairs to 595 candidates.
-The original 30-second run found 101 intersections above 0.001 mm³, 491
-below-threshold results and three timed-out pairs. A bounded 180-second retry
-resolved all three using the same OCCT common algorithm and default settings.
-Two measured 0 mm³; `poppy_1_28_1 / poppy_1_28_3` measured 115.96055272186521 mm³.
-The final report records 102 intersections, 493 below-threshold results and zero
-unresolved pairs. `retryHistory` preserves all original timeout results and retry
-deadlines. No fuzzy tolerance, geometry repair or source change was applied.
-The largest reported common volume is 486.074918567 mm³.
-These are source-placement measurements, not an intended-fit classification.
-No overlap has been removed by changing placement or CAD.
-The report pins its input catalog and each analyzed fixture by SHA-256.
+The source-only baseline analyzed 199 source solids (excluding the two surface
+thighs and rejected head CAD), where AABB filtering reduced 19,701 possible
+pairs to 595 candidates. The original 30-second run found 101 intersections
+above 0.001 mm³, 491 below-threshold results and three timed-out pairs. A
+bounded 180-second retry resolved all three using the same OCCT common
+algorithm and default settings. Two measured 0 mm³; `poppy_1_28_1 / poppy_1_28_3`
+measured 115.96055272186521 mm³. That source baseline recorded 102
+intersections, 493 below-threshold results and zero unresolved pairs. With the
+50 added electronics, battery, and harness solids included, the captured
+`cad_worker/tests/evidence/poppy-interference.json` now analyzes 249 solids
+(30,876 possible pairs) and 978 candidate pairs (595 source-to-source plus 383
+involving added parts), retaining the same 102 source intersections, zero
+measured overlap across all 383 added-part pairs, and zero unresolved pairs.
+`retryHistory` preserves all original timeout results and retry deadlines. No
+fuzzy tolerance, geometry repair or source change was applied. The largest
+reported common volume is 486.074918567 mm³. These are source-placement
+measurements, not an intended-fit classification. No overlap has been removed
+by changing placement or CAD. The report pins its input catalog and each
+analyzed fixture by SHA-256.
 
 ## Published inspection reports
 

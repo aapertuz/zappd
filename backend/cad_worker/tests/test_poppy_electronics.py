@@ -27,15 +27,11 @@ from poppy_visual import HEAD_ID
 from validation_checks import bounds_distance_mm, electrical_failures
 
 
-NEW_ELECTRONICS_IDS = {
+PLACED_ELECTRONICS_IDS = {
     "comp_poppy_battery", "comp_poppy_power_dist", "comp_poppy_5v_buck", "comp_poppy_audio_amp",
+    "comp_poppy_usb2ax_upper", "comp_poppy_usb2ax_lower", "comp_poppy_upper_3p_hub",
 }
-NEW_CABLE_IDS = {
-    f"comp_poppy_cable_{name}" for name in (
-        "batt_main", "smps_upper_in", "smps_lower_in", "buck_in", "xu4_power",
-        "amp_power", "audio_in", "spk_left", "spk_right", "display",
-    )
-}
+SHELL_IDS = {"poppy_1_28_1", "poppy_1_28_5", "poppy_1_17_1", "poppy_1_14"}
 
 
 @pytest.fixture(scope="module")
@@ -59,16 +55,15 @@ def test_source_occurrences_and_cable_topology(spec, by_id):
         assert by_id[subsystem]["geometry"] == {"kind": "assembly"}
     boards = [node for node in by_id.values() if node["parentId"] == ELECTRONICS_ID]
     cables = [node for node in by_id.values() if node["parentId"] == WIRING_ID]
-    assert {node["id"] for node in boards} == {
-        "comp_poppy_usb2ax_upper", "comp_poppy_usb2ax_lower", "comp_poppy_upper_3p_hub",
-        *NEW_ELECTRONICS_IDS,
-    }
+    assert {node["id"] for node in boards} == PLACED_ELECTRONICS_IDS
     battery = by_id["comp_poppy_battery"]
     assert battery["category"] == "power"
     assert battery["origin"] == "cots_library_step"
     assert battery["sourceUrl"].startswith("https://")
     assert len(cables) == 43
     assert all(node["explodeDistanceMeters"] > 0 for node in [*boards, *cables])
+    assert {node["id"] for node in by_id.values() if node.get("enclosureRole") == "shell"} == SHELL_IDS
+    assert all(node["enclosureRole"] == "internal" for node in [*boards, *cables])
     assert all(node["geometry"] == {"kind": "available", "role": "solid"} for node in [*boards, *cables])
     relationships = {rel["id"]: rel for rel in spec["relationships"]}
     assert len(relationships) == len(spec["relationships"]) == 93
@@ -137,14 +132,14 @@ def test_source_port_anchors_are_on_or_near_their_pinned_cad(by_id, tmp_path):
             assert past_port.Value() > 0.05, (node["id"], port["portId"])
 
 
-def test_new_electronics_have_at_least_2_5_mm_of_clearance(by_id, tmp_path):
+def test_boards_and_battery_have_at_least_2_5_mm_of_clearance_from_other_non_cable_solids(by_id, tmp_path):
     def placement(node):
         shape = place_shape(resolve_component_step(node, tmp_path)["shape"], node)
         return shape, shape_bounds_mm(shape)
 
-    placements = {node_id: placement(by_id[node_id]) for node_id in NEW_ELECTRONICS_IDS}
+    placements = {node_id: placement(by_id[node_id]) for node_id in PLACED_ELECTRONICS_IDS}
     for node in by_id.values():
-        if node["id"] in NEW_CABLE_IDS or node["geometry"] != {"kind": "available", "role": "solid"}:
+        if node["origin"] == "procedural_harness" or node["geometry"] != {"kind": "available", "role": "solid"}:
             continue
         other, other_bounds = placements[node["id"]] if node["id"] in placements else placement(node)
         for node_id, (shape, bounds) in placements.items():
@@ -154,13 +149,15 @@ def test_new_electronics_have_at_least_2_5_mm_of_clearance(by_id, tmp_path):
             clearance.LoadS1(shape)
             clearance.LoadS2(other)
             clearance.SetMultiThread(True)
-            assert clearance.Perform() and clearance.Value() >= 2.5, (node_id, node["id"])
+            assert clearance.Perform(), (node_id, node["id"])
+            assert clearance.Value() >= 2.5, (node_id, node["id"], clearance.Value())
 
 
 def test_composition_preserves_source_and_regenerates_the_same_cables(spec, tmp_path):
     deannotated_nodes = deepcopy([node for node in spec["nodes"] if node["id"].startswith("poppy_")])
     for node in deannotated_nodes:
         node.pop("ports", None)
+        node.pop("enclosureRole", None)
         for key in set(node["specifications"]) - {
             "sourceSha256", "sourceOccurrencePath", "engineeringValidation", "brepFaces", "geometryStatus", "geometryDetail",
         }:
@@ -194,6 +191,7 @@ def test_pipeline_exports_added_boards_and_cables_with_unverified_provenance(spe
     assert validation["rejectedCadComponentIds"] == [HEAD_ID]
     assert not any("declared solid contains open surface" in failure for failure in validation["failures"])
     assert next(node for node in result["nodes"] if node["id"] == HEAD_ID)["geometry"]["kind"] == "visual_only"
+    assert {node["id"] for node in result["nodes"] if node.get("enclosureRole") == "shell"} == SHELL_IDS
 
     added_ids = {cid for cid in by_id if cid.startswith("comp_poppy_")}
     glb = GLTF2().load(str(output / "model.glb"))

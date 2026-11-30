@@ -3,9 +3,11 @@ import { it } from 'node:test';
 
 import { deleteApp, initializeApp } from 'firebase/app';
 
+import { loadFirebaseWebAuth } from '../firebaseAuth.ts';
 import {
   FIREBASE_EMULATOR_CONFIG,
   buildFirebaseStorageMediaUrl,
+  getFirebaseApp,
   resolveAssemblyAssetUrls,
 } from '../firebaseClient.ts';
 
@@ -45,5 +47,30 @@ it('uses a local URL if the cloud app has no bucket configured', async (test) =>
 it('preserves absolute asset URLs', () => {
   for (const publicUrl of ['http://localhost/model.glb', 'https://example.test/model.glb']) {
     assert.deepEqual(resolveAssemblyAssetUrls({ ...file, publicUrl }), [publicUrl]);
+  }
+});
+
+it('configures a loopback Auth domain for the emulator popup', async (t) => {
+  const previous = process.env.EXPO_PUBLIC_FIREBASE_USE_EMULATORS;
+  process.env.EXPO_PUBLIC_FIREBASE_USE_EMULATORS = '1';
+  const app = getFirebaseApp();
+  t.after(async () => {
+    if (previous === undefined) delete process.env.EXPO_PUBLIC_FIREBASE_USE_EMULATORS;
+    else process.env.EXPO_PUBLIC_FIREBASE_USE_EMULATORS = previous;
+    await deleteApp(app);
+  });
+  assert.equal(app.options.authDomain, '127.0.0.1');
+});
+
+it('keeps browser sign-in unavailable when cloud Auth is missing a key or domain', async (t) => {
+  Object.defineProperty(globalThis, 'document', { configurable: true, value: {} });
+  t.after(() => Reflect.deleteProperty(globalThis, 'document'));
+  for (const options of [{ apiKey: 'cloud-key' }, { authDomain: 'cloud.firebaseapp.com' }]) {
+    const app = initializeApp({ projectId: 'cloud', ...options });
+    try {
+      assert.equal(await loadFirebaseWebAuth(), null);
+    } finally {
+      await deleteApp(app);
+    }
   }
 });

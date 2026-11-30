@@ -1,6 +1,6 @@
 # Dual Scorpion source inspection
 
-The catalog imports the 70 follower STEP parts from [momoiorg-repository/dual_scorpion](https://github.com/momoiorg-repository/dual_scorpion) at commit [`cc5b46ca9611ea5568b017bc5bff9f01945d25a3`](https://github.com/momoiorg-repository/dual_scorpion/commit/cc5b46ca9611ea5568b017bc5bff9f01945d25a3). The archive includes the Apache-2.0 license. Source files keep their upstream URLs and SHA-256 values in `src/shared/domain/data/dual_scorpion_v1.json`.
+The catalog imports the 70 follower STEP parts from [momoiorg-repository/dual_scorpion](https://github.com/momoiorg-repository/dual_scorpion) at commit [`cc5b46ca9611ea5568b017bc5bff9f01945d25a3`](https://github.com/momoiorg-repository/dual_scorpion/commit/cc5b46ca9611ea5568b017bc5bff9f01945d25a3). The archive includes the Apache-2.0 license. Source files keep their upstream URLs and SHA-256 values in `src/shared/domain/catalog/assemblies/dual_scorpion_v1.json`.
 
 ## Import the source archive
 
@@ -21,7 +21,7 @@ backend/.venv/bin/python backend/cad_worker/cli.py \
   --public-dir public/assemblies
 ```
 
-The importer checks the pinned STEP names and hashes, Apache-2.0 license, URDF collision-part mapping, and URDF joint translations. It writes centered STEP fixtures to `backend/data/open_step_cache/` and the GLB, USDZ, STEP, manifest, and inspection reports to `backend/data/exports/dual_scorpion_v1/`. The `--public-dir` flag also copies the export to `public/assemblies/<manifestHash>/`. Git ignores these generated directories.
+The importer checks the pinned STEP names and hashes, Apache-2.0 license, URDF collision-part mapping, and URDF joint translations. It writes centered STEP fixtures to `backend/data/open_step_cache/dual_scorpion_*.step` and GLB, USDZ, STEP, manifest, and inspection-result files to `public/assemblies/dual_scorpion_v1/`. Both output directories are generated and ignored by Git.
 
 To fetch the same commit-pinned archive instead of using a local ZIP, replace `--source-archive ...` with `--download-source`.
 

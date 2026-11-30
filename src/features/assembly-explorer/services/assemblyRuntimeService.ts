@@ -20,6 +20,27 @@ export type LoadedAssemblyBundle = {
   readonly glbArrayBuffer: ArrayBuffer;
 };
 
+let lastConfiguredBundle: LoadedAssemblyBundle | undefined;
+
+export function peekConfiguredAssemblyBundle(
+  archetypeId: CatalogArchetypeId,
+  parameterValues: Readonly<Record<string, number>>,
+): LoadedAssemblyBundle | undefined {
+  const assembly = lastConfiguredBundle?.assembly;
+  if (assembly?.archetypeId !== archetypeId || assembly.parameterValues === undefined) {
+    return undefined;
+  }
+  const values = assembly.parameterValues;
+  const requested = Object.entries(parameterValues);
+  if (
+    requested.length === Object.keys(values).length &&
+    requested.every(([name, value]) => values[name] === value)
+  ) {
+    return lastConfiguredBundle;
+  }
+  return undefined;
+}
+
 type ReportProgress = (progress: AssemblyLoadingProgress) => void;
 
 async function readGlbWithProgress(
@@ -148,11 +169,18 @@ async function requestAssemblyBundle(
     binaries: { glb: new Uint8Array(glbArrayBuffer) },
   });
 
+  const bundle = { assembly, glbArrayBuffer };
+  if (
+    !signal?.aborted &&
+    assembly.parameters?.some(
+      ({ name, defaultValue }) =>
+        (assembly.parameterValues?.[name] ?? defaultValue) !== defaultValue,
+    )
+  ) {
+    lastConfiguredBundle = bundle;
+  }
   onProgress?.({ phase: 'ready', progress: 1 });
-  return {
-    assembly,
-    glbArrayBuffer,
-  };
+  return bundle;
 }
 
 export function loadVerifiedAssemblyForPrompt({

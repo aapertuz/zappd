@@ -4,29 +4,26 @@ import { createHash } from 'node:crypto';
 import { registerHooks } from 'node:module';
 import { it } from 'node:test';
 
+import { buildGuideDocumentPath } from '@/shared/domain/buildGuide';
+
 import {
   assembly,
   glbBytes,
   pipeline,
 } from '../../../src/shared/firebase/tests/catalogFixture.mjs';
 
+import { fixtureGuide, memoryFirestore } from './buildGuideFixture.mjs';
+
 const documents = new Map();
 const objects = new Map();
 const batchSizes = [];
 let failSecondBatch = true;
+let failGuide = true;
+let guideGenerations = 0;
 
 const firestore = {
   settings() {},
-  doc(path) {
-    return {
-      path,
-      get: async () => ({
-        data: () => documents.get(path),
-        get: (field) => documents.get(path)?.[field],
-      }),
-      set: async (value) => documents.set(path, value),
-    };
-  },
+  ...memoryFirestore(documents),
   batch() {
     const pending = new Map();
     return {
@@ -55,6 +52,11 @@ const bucket = {
   },
 };
 
+globalThis.zappdTestBuildGuide = async ({ assembly }) => {
+  guideGenerations++;
+  if (failGuide) throw new Error('Guide generation interrupted');
+  return fixtureGuide(assembly);
+};
 globalThis.zappdTestAdmin = {
   applicationDefault: () => ({ getAccessToken: async () => ({ access_token: 'test' }) }),
   getApps: () => [],
@@ -69,6 +71,10 @@ const adminExports = new Map([
 ]);
 registerHooks({
   resolve(specifier, context, nextResolve) {
+    if (specifier === './aeroBuildGuide' && context.parentURL?.endsWith('/firebaseCloudStore.ts')) {
+      const script = 'export const generateAeroX4BuildGuide = globalThis.zappdTestBuildGuide;';
+      return { url: 'data:text/javascript,' + encodeURIComponent(script), shortCircuit: true };
+    }
     const exports = adminExports.get(specifier);
     if (exports !== undefined && context.parentURL?.endsWith('/firebaseCloudStore.ts')) {
       const script = `export const { ${exports} } = globalThis.zappdTestAdmin;`;
@@ -88,6 +94,7 @@ const { publishAssemblyToFirebaseCloud } = await import('../firebaseCloudStore.t
 it('retries a partially published assembly and skips all writes once published', async () => {
   const projectPath = `projects/${assembly.projectId}`;
   const catalogPath = `catalogAssemblies/${assembly.archetypeId}`;
+  const guidePath = buildGuideDocumentPath(assembly.manifest.manifestHash);
   const nodes = Array.from({ length: 325 }, (_, index) => ({
     ...assembly.nodes[index % assembly.nodes.length],
     id: `comp_test_${index}`,
@@ -113,13 +120,23 @@ it('retries a partially published assembly and skips all writes once published',
   assert.equal(documents.has(catalogPath), false);
 
   failSecondBatch = false;
+  await assert.rejects(publishAssemblyToFirebaseCloud(input), /Guide generation interrupted/);
+  assert.equal(documents.has(projectPath), true);
+  assert.equal(documents.has(guidePath), false);
+  assert.equal(documents.has(catalogPath), false);
+
+  await publishAssemblyToFirebaseCloud({ ...input, updateCatalogPointer: false });
+  assert.equal(guideGenerations, 1);
+  assert.equal(documents.has(guidePath), false);
+  assert.equal(documents.has(catalogPath), false);
+
+  failGuide = false;
   const result = await publishAssemblyToFirebaseCloud(input);
   assert.equal(result.uploadedFiles, 0);
   assert.equal(result.skippedFiles, 6);
-  assert.equal(
-    result.firestoreDocsWritten,
-    652 + assembly.relationships.length + assembly.assemblySteps.length,
-  );
+  assert.equal(result.firestoreDocsWritten, 2);
+  assert.equal(guideGenerations, 2);
+  assert.equal(typeof documents.get(guidePath).guideJson, 'string');
   assert.ok(batchSizes.every((size) => size <= 400));
   assert.equal(documents.get(projectPath).learningDocumentVersion, 1);
   assert.equal([...documents.keys()].at(-1), catalogPath);
@@ -133,4 +150,5 @@ it('retries a partially published assembly and skips all writes once published',
   assert.equal(completed.uploadedFiles, 0);
   assert.equal(completed.firestoreDocsWritten, 0);
   assert.deepEqual(completed.pointer, result.pointer);
+  assert.equal(guideGenerations, 2);
 });

@@ -17,6 +17,7 @@ import {
   isAssetChecksum,
   isVerificationStatus,
 } from '@/shared/domain';
+import { AERO_X4_BUILD_GUIDE_ID } from '@/shared/domain/buildGuide';
 import {
   DEFAULT_FIREBASE_PROJECT,
   buildFirebaseStorageMediaUrl,
@@ -28,6 +29,8 @@ import {
 
 import { buildGroundedComponentExplanation } from '@/features/learning/catalog';
 
+import { generateAeroX4BuildGuide } from './aeroBuildGuide';
+import { ensureAeroX4BuildGuide } from './buildGuideStore';
 import {
   type CadExportArtifacts,
   type InspectionReportName,
@@ -418,6 +421,20 @@ export async function publishAssemblyToFirebaseCloud({
     );
   }
   if (updateCatalogPointer) {
+    if (archetypeId === AERO_X4_BUILD_GUIDE_ID) {
+      const guide = await ensureAeroX4BuildGuide({
+        firestore,
+        assembly,
+        generate: () =>
+          generateAeroX4BuildGuide({
+            assembly,
+            step: artifacts.step,
+            rawPipelineResult,
+            useGenkit: true,
+          }),
+      });
+      if (guide.action === 'created') firestoreDocsWritten += 1;
+    }
     const reference = firestore.doc(`catalogAssemblies/${archetypeId}`);
     const previous = cloudCatalogPointerSchema.safeParse((await reference.get()).data());
     if (

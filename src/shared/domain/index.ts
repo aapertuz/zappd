@@ -1,4 +1,15 @@
 export {
+  AERO_X4_BUILD_GUIDE_ID,
+  BUILD_GUIDE_SCHEMA_VERSION,
+  buildGuideDocumentPath,
+  buildGuideSchema,
+  buildGuideTrackSchema,
+  guideComponentIds,
+  parseBuildGuide,
+  type BuildGuide,
+  type BuildGuideTrack,
+} from './buildGuide';
+export {
   AI_PROVIDER_REGISTRY,
   DEFAULT_AI_PROVIDER,
   SUPPORTED_AI_PROVIDERS,

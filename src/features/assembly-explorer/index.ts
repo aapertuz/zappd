@@ -1,4 +1,5 @@
 export { AssemblyExplorerView } from './components/AssemblyExplorerView';
+export { getAssemblyValidationFailures } from './model/parameterControls';
 export {
   type AnimatedNodePose,
   type AssemblyAnimationController,
@@ -38,5 +39,7 @@ export {
   loadVerifiedAssemblyByArchetypeId,
   type LoadedAssemblyBundle,
   peekCachedCatalogBundle,
+  peekConfiguredAssemblyBundle,
   preloadCatalogAssemblyBundle,
+  rebuildAssemblyForParameters,
 } from './services/assemblyRuntimeService';

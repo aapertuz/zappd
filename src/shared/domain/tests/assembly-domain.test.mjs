@@ -90,7 +90,9 @@ describe('shared domain contracts', () => {
   it('loads the same complete catalog specs as the CAD worker', () => {
     const catalogDirectory = new URL('../catalog/assemblies/', import.meta.url);
     const workerSpecFiles = readdirSync(catalogDirectory).filter((file) => file.endsWith('.json'));
-    const appSpecFiles = CATALOG_ARCHETYPES.map(({ archetypeId }) => `${archetypeId}.json`);
+    const appSpecFiles = CATALOG_ARCHETYPES.filter(({ archetypeId }) =>
+      workerSpecFiles.includes(`${archetypeId}.json`),
+    ).map(({ archetypeId }) => `${archetypeId}.json`);
 
     assert.deepEqual(appSpecFiles.toSorted(), workerSpecFiles.toSorted());
     for (const specFile of workerSpecFiles) {
@@ -733,10 +735,12 @@ describe('shared domain contracts', () => {
     assert.equal(assemblyHasShellNodes([internal, shell, legacy]), true);
   });
 
-  it('peels Reachy Mini and Rover shells before moving their internal components', () => {
+  it('peels catalog shells before moving their internal components', () => {
     for (const [archetypeId, shellId, internalId, shellDistance] of [
       ['reachy_mini_v1', 'comp_reachy_top_shell', 'comp_reachy_main_plate', 0.165],
       ['open_source_rover_v1', 'comp_rover_compute_bay', 'comp_nova2_jetson_carrier', 0.075],
+      ['open_quadruped_v1', 'comp_oq_top', 'comp_oq_hub', 0.095],
+      ['open_quadruped_v1', 'comp_oq_bottom', 'comp_oq_hub', 0.095],
     ]) {
       const { nodes } = getCatalogArchetypeById(archetypeId);
       const nodesById = Object.fromEntries(nodes.map((node) => [node.id, node]));

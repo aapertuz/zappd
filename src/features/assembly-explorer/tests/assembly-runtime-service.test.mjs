@@ -3,6 +3,7 @@ import { Buffer } from 'node:buffer';
 import { registerHooks } from 'node:module';
 import { it } from 'node:test';
 
+import { getCatalogArchetypeById } from '@/shared/domain';
 import {
   FirebaseEmulatorRepository,
   buildFirebaseStorageMediaUrl,
@@ -36,7 +37,9 @@ const {
   loadVerifiedAssemblyByArchetypeId,
   loadVerifiedAssemblyForPrompt,
   peekCachedCatalogBundle,
+  peekConfiguredAssemblyBundle,
   preloadCatalogAssemblyBundle,
+  rebuildAssemblyForParameters,
 } = await import('../services/assemblyRuntimeService.ts');
 
 const localUrl = assembly.manifest.files.glb.publicUrl;
@@ -203,4 +206,44 @@ it('forwards the chosen archetype and numeric parameters to orchestration', asyn
     parameterValues: { rotor_count: 6, wheelbase_mm: 320, deck_gap_mm: 26, arm_thickness_mm: 4 },
   });
   await result;
+});
+
+it('hands off the loaded configuration and GLB only to a guide for the same parameters', async (test) => {
+  const { parameters, archetypeId } = getCatalogArchetypeById('parametric_multirotor_v1');
+  const parameterValues = {
+    rotor_count: 6,
+    wheelbase_mm: 260,
+    deck_gap_mm: 26,
+    arm_thickness_mm: 4,
+  };
+  const repository = new FirebaseEmulatorRepository();
+  test.mock.method(repository, 'saveProjectAssembly', async () => {});
+  const fetch = test.mock.method(globalThis, 'fetch', async (url) => {
+    if (url === '/api/rebuild') {
+      return Response.json({ ...assembly, archetypeId, parameters, parameterValues });
+    }
+    if (url === cloudUrl) return new Response(glbBytes);
+    throw new Error(`Unexpected request for ${url}`);
+  });
+
+  await rebuildAssemblyForParameters({
+    assembly: { ...assembly, archetypeId },
+    parameterValues,
+    repository,
+  });
+
+  const bundle = peekConfiguredAssemblyBundle(archetypeId, {
+    ...parameterValues,
+    rotor_count: 6,
+  });
+  assert.deepEqual(bundle?.assembly.parameterValues, parameterValues);
+  assert.equal(bundle.assembly.manifest.manifestHash, assembly.manifest.manifestHash);
+  assert.deepEqual(Buffer.from(bundle.glbArrayBuffer), glbBytes);
+  assert.equal(
+    peekConfiguredAssemblyBundle(archetypeId, { ...parameterValues, rotor_count: 4 }),
+    undefined,
+  );
+  assert.equal(peekConfiguredAssemblyBundle(archetypeId, { rotor_count: 6 }), undefined);
+  assert.equal(peekConfiguredAssemblyBundle(assembly.archetypeId, parameterValues), undefined);
+  assert.equal(fetch.mock.callCount(), 2);
 });
