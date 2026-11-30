@@ -11,6 +11,7 @@ import {
 } from '@/shared/firebase';
 
 import { assembly, glbBytes } from '../../../shared/firebase/tests/catalogFixture.mjs';
+import { resolveUsdzAssemblySource } from '../services/usdzAssemblySource.ts';
 
 const learningService = new URL(
   '../../learning/services/componentContextStore.ts',
@@ -40,6 +41,7 @@ const {
   peekConfiguredAssemblyBundle,
   preloadCatalogAssemblyBundle,
   rebuildAssemblyForParameters,
+  usdzAssemblyRuntime,
 } = await import('../services/assemblyRuntimeService.ts');
 
 const localUrl = assembly.manifest.files.glb.publicUrl;
@@ -246,4 +248,103 @@ it('hands off the loaded configuration and GLB only to a guide for the same para
   assert.equal(peekConfiguredAssemblyBundle(archetypeId, { rotor_count: 6 }), undefined);
   assert.equal(peekConfiguredAssemblyBundle(assembly.archetypeId, parameterValues), undefined);
   assert.equal(fetch.mock.callCount(), 2);
+});
+
+it('passes the catalog, replacement, and rebuilt manifests to the USDZ renderer without loading GLB', async (test) => {
+  const repository = new FirebaseEmulatorRepository();
+  const save = test.mock.method(repository, 'saveProjectAssembly', async () => {});
+  const origin = 'http://127.0.0.1:18081';
+  const replacement = {
+    ...assembly,
+    archetypeId: 'parametric_multirotor_v1',
+  };
+  const manifestHash = 'b'.repeat(64);
+  const rebuilt = {
+    ...replacement,
+    manifest: {
+      ...replacement.manifest,
+      manifestHash,
+      files: {
+        ...replacement.manifest.files,
+        usdz: {
+          ...replacement.manifest.files.usdz,
+          storagePath: `assemblies/${manifestHash}/model.usdz`,
+          publicUrl: `/assemblies/${manifestHash}/model.usdz`,
+        },
+      },
+    },
+  };
+  const responses = new Map([
+    [catalogEndpoint, assembly],
+    ['/api/orchestrate', replacement],
+    ['/api/rebuild', rebuilt],
+  ]);
+  const fetch = test.mock.method(globalThis, 'fetch', async (url) => {
+    assert.ok(responses.has(url), `Unexpected request for ${url}`);
+    return Response.json(responses.get(url));
+  });
+
+  const catalog = await usdzAssemblyRuntime.loadVerifiedAssemblyByArchetypeId({
+    archetypeId: assembly.archetypeId,
+    repository,
+  });
+  const switched = await usdzAssemblyRuntime.loadVerifiedAssemblyForPrompt({
+    prompt: 'Switch to a configurable multirotor',
+    provider: 'gemini',
+    repository,
+  });
+  const updated = await usdzAssemblyRuntime.rebuildAssemblyForParameters({
+    assembly: switched.assembly,
+    parameterValues: { rotor_count: 6 },
+    repository,
+  });
+
+  assert.equal(catalog.glbArrayBuffer, null);
+  assert.equal(switched.assembly.archetypeId, replacement.archetypeId);
+  const source = resolveUsdzAssemblySource(updated.assembly, origin);
+  assert.deepEqual(source.urls, [
+    buildFirebaseStorageMediaUrl('test-bucket', rebuilt.manifest.files.usdz.storagePath),
+    `${origin}/assemblies/${manifestHash}/model.usdz`,
+  ]);
+  assert.deepEqual(source.components[0], {
+    id: updated.assembly.nodes[0].id,
+    path: updated.assembly.nodes[0].usdzPrimPath,
+    kind: 'group',
+  });
+  assert.equal(source.sha256, rebuilt.manifest.files.usdz.sha256);
+  assert.ok(save.mock.calls.every(({ arguments: [, binaries] }) => binaries === undefined));
+  assert.deepEqual(
+    fetch.mock.calls.map(({ arguments: [url] }) => url),
+    [...responses.keys()],
+  );
+});
+
+it('discards cancelled USDZ replacement results after a new request starts', async (test) => {
+  const repository = new FirebaseEmulatorRepository();
+  test.mock.method(repository, 'saveProjectAssembly', async () => {});
+  const stale = Promise.withResolvers();
+  const controller = new AbortController();
+  const progress = [];
+  test.mock.method(globalThis, 'fetch', async (url) => {
+    if (url === '/api/orchestrate') return stale.promise;
+    assert.equal(url, catalogEndpoint);
+    return Response.json(assembly);
+  });
+
+  const previous = usdzAssemblyRuntime.loadVerifiedAssemblyForPrompt({
+    prompt: 'Build a quadcopter',
+    provider: 'gemini',
+    repository,
+    signal: controller.signal,
+    onProgress: (status) => progress.push(status.phase),
+  });
+  controller.abort();
+  const current = await usdzAssemblyRuntime.loadVerifiedAssemblyByArchetypeId({
+    archetypeId: assembly.archetypeId,
+    repository,
+  });
+  stale.resolve(Response.json(assembly));
+  await assert.rejects(previous, { name: 'AbortError' });
+  assert.ok(!progress.includes('ready'));
+  assert.equal(current.assembly.manifest.manifestHash, assembly.manifest.manifestHash);
 });

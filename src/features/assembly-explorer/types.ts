@@ -72,7 +72,7 @@ export type AssemblyExplorerAction =
       readonly type: 'loadAssemblySuccess';
       readonly requestId: number;
       readonly assembly: VerifiedProjectAssembly;
-      readonly glbArrayBuffer: ArrayBuffer;
+      readonly glbArrayBuffer: ArrayBuffer | null;
     }
   | { readonly type: 'loadAssemblyError'; readonly requestId: number; readonly message: string }
   | { readonly type: 'startParameterRebuild'; readonly requestId: number }
@@ -80,7 +80,7 @@ export type AssemblyExplorerAction =
       readonly type: 'rebuildParametersSuccess';
       readonly requestId: number;
       readonly assembly: VerifiedProjectAssembly;
-      readonly glbArrayBuffer: ArrayBuffer;
+      readonly glbArrayBuffer: ArrayBuffer | null;
     }
   | {
       readonly type: 'rebuildParametersError';
