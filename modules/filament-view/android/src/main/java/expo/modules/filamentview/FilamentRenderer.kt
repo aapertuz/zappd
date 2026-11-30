@@ -135,6 +135,30 @@ internal class FilamentRenderer {
     return true
   }
 
+  fun computeProjectedBounds(density: Float): ProjectedBoundsSnapshot? {
+    val current = model ?: return null
+    val viewport = view.viewport
+    if (viewport.width <= 0 || viewport.height <= 0 || !density.isFinite() || density <= 0) return null
+
+    val width = viewport.width.toDouble() / density
+    val height = viewport.height.toDouble() / density
+    val viewMatrix = camera.getViewMatrix(DoubleArray(16))
+    val projection = camera.getProjectionMatrix(DoubleArray(16))
+    val viewProjection = multiplyMat4ColMajor(projection, viewMatrix)
+    fun project(box: Pair<FloatArray, FloatArray>): ProjectedRect? =
+      projectWorldBoxToViewport(box.first, box.second, viewProjection, width, height)
+
+    val worldBoxes = current.visibleComponentWorldBoxes()
+    val components = buildMap {
+      for ((id, box) in worldBoxes) project(box)?.let { put(id, it) }
+    }
+    val assembly = if (components.isEmpty()) null else {
+      val projectedBox = worldBoxes.values.reduceOrNull(::unionWorldBoxes)?.let(::project)
+      components.values.fold(projectedBox) { bounds, component -> bounds?.union(component) ?: component }
+    }
+    return ProjectedBoundsSnapshot(width, height, assembly, components)
+  }
+
   fun pick(x: Int, viewY: Int, onPicked: (String) -> Unit) {
     val viewport = view.viewport
     if (swapChain == null || x !in 0 until viewport.width || viewY !in 0 until viewport.height) return

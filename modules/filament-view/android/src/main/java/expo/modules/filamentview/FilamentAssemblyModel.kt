@@ -1,5 +1,6 @@
 package expo.modules.filamentview
 
+import com.google.android.filament.Box
 import com.google.android.filament.Engine
 import com.google.android.filament.EntityManager
 import com.google.android.filament.gltfio.FilamentAsset
@@ -101,6 +102,26 @@ internal class FilamentAssemblyModel(
   fun componentAt(renderable: Int): String? = componentIdsByRenderable[renderable]
 
   fun manifestOwnedRenderables(): IntArray = componentIdsByRenderable.keys.toIntArray()
+
+  fun visibleComponentWorldBoxes(): Map<String, Pair<FloatArray, FloatArray>> = buildMap {
+    val box = Box()
+    val worldMatrix = FloatArray(16)
+    for ((componentId, componentMeshes) in meshes) {
+      var componentBounds: Pair<FloatArray, FloatArray>? = null
+      for (mesh in componentMeshes) {
+        if (!mesh.visible) continue
+        renderables.getAxisAlignedBoundingBox(mesh.instance, box)
+        transforms.getWorldTransform(mesh.transform.instance, worldMatrix)
+        val center = box.center
+        val halfExtent = box.halfExtent
+        val min = FloatArray(3) { center[it] - halfExtent[it] }
+        val max = FloatArray(3) { center[it] + halfExtent[it] }
+        val worldBox = transformBoxToWorld(min, max, worldMatrix)
+        componentBounds = componentBounds?.let { unionWorldBoxes(it, worldBox) } ?: worldBox
+      }
+      if (componentBounds != null) put(componentId, componentBounds)
+    }
+  }
 
   fun destroyExtraAnchors() {
     for (anchor in extraAnchors) {

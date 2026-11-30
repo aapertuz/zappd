@@ -28,7 +28,7 @@ public final class RealityKitViewModule: Module {
   @available(iOS 18.0, *)
   private func viewportDefinition() -> ViewDefinition<RealityKitAssemblyView> {
     View(RealityKitAssemblyView.self) {
-      Events("onViewReady", "onPartPicked", "onCameraGesture", "onCameraGestureEnd")
+      Events("onViewReady", "onPartPicked", "onCameraGesture", "onCameraGestureEnd", "onProjectedBounds")
 
       Prop("active", true) { (view: RealityKitAssemblyView, active: Bool) in
         view.isUserInteractionEnabled = active
