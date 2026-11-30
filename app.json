@@ -27,6 +27,7 @@
     },
     "plugins": [
       "expo-router",
+      "./modules/firebase-ai-logic/app.plugin.js",
       [
         "expo-splash-screen",
         {

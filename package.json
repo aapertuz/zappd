@@ -63,7 +63,7 @@
     "typecheck": "tsc --noEmit",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "test:ios": "swift test --package-path modules/realitykit-view --scratch-path .expo/realitykit-tests",
+    "test:ios": "swift test --package-path modules/realitykit-view --scratch-path .expo/realitykit-tests && swift test --package-path modules/firebase-ai-logic --scratch-path .expo/firebase-ai-tests",
     "test:lint": "node --test scripts/tests/*.test.mjs",
     "test:unit": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --import ./scripts/tests/resolve-src-alias.mjs --test \"src/{features,shared}/**/*.test.mjs\" \"backend/orchestrator/tests/*.unit.test.mjs\"",
     "check": "pnpm run lint -- --max-warnings=0 && pnpm run typecheck && pnpm run format:check && pnpm run test:lint && pnpm run test:unit",

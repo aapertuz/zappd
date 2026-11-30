@@ -464,6 +464,7 @@ module.exports = defineConfig([
     'ios/**',
     'android/**',
     'modules/filament-view/android/build/**',
+    'modules/firebase-ai-logic/android/build/**',
     'node_modules/**',
     '.serena/**',
     'coverage/**',
@@ -836,7 +837,7 @@ module.exports = defineConfig([
   },
 
   {
-    files: ['scripts/**/*.{js,mjs,cjs}', '*.config.{js,cjs,mjs}'],
+    files: ['scripts/**/*.{js,mjs,cjs}', '*.config.{js,cjs,mjs}', 'modules/*/app.plugin.js'],
     languageOptions: {
       globals: globals.node,
     },
