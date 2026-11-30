@@ -25,6 +25,8 @@ from OCP.TopExp import TopExp_Explorer
 from OCP.TopoDS import TopoDS
 from OCP.gp import gp_Trsf
 
+from amazinghand_electronics import apply_amazinghand_electronics, prepare_amazinghand_board_fixtures
+from cable_router import route_harness_for_node
 from ingest_upstream_catalog import center_and_write_step
 
 
@@ -44,7 +46,8 @@ KEYFRAME_PATH = "Demo/AHSimulation/AHSimulation/AH_Right/mjcf/keyframes.xml"
 ASSET_DIRECTORY = "Demo/AHSimulation/AHSimulation/AH_Right/mjcf/assets"
 SOURCE_STEP_PREFIX = "cad/step/"
 ROOT_ID = "amazinghand_right_hand"
-CATALOG_PATH = REPO_ROOT / "src" / "shared" / "domain" / "data" / "amazinghand_v1.json"
+CATALOG_PATH = REPO_ROOT / "src" / "shared" / "domain" / "catalog" / "assemblies" / "amazinghand_v1.json"
+SOURCE_DATA_CATALOG_PATH = REPO_ROOT / "src" / "shared" / "domain" / "data" / "amazinghand_v1.json"
 APP_AXIS = np.array(
     [[1.0, 0.0, 0.0, 0.0], [0.0, 0.0, 1.0, 0.0], [0.0, -1.0, 0.0, 0.0], [0.0, 0.0, 0.0, 1.0]],
     dtype=np.float64,
@@ -550,18 +553,38 @@ def _build_catalog_from_archive(archive_path: Path) -> dict[str, Any]:
         archive.close()
 
 
+def _load_catalog(catalog_path: Path) -> dict[str, Any]:
+    catalog = json.loads(catalog_path.read_text(encoding="utf-8"))
+    if "sourceCommit" not in catalog and SOURCE_DATA_CATALOG_PATH.is_file():
+        source_metadata = json.loads(SOURCE_DATA_CATALOG_PATH.read_text(encoding="utf-8"))
+        for field in (
+            "sourceCommit",
+            "sourceRepository",
+            "sourceArchiveSha256",
+            "sourceLicense",
+            "softwareLicense",
+            "sourceAssembly",
+            "coordinateMapping",
+            "inspectionLayout",
+        ):
+            if field in source_metadata and field not in catalog:
+                catalog[field] = source_metadata[field]
+    return catalog
+
+
 def prepare_pinned_source(
     archive_path: Path,
     cache_dir: Path,
     catalog_path: Path = CATALOG_PATH,
 ) -> dict[str, Any]:
-    catalog = json.loads(catalog_path.read_text(encoding="utf-8"))
+    catalog = _load_catalog(catalog_path)
     if catalog.get("archetypeId") != ARCHETYPE_ID or catalog.get("sourceCommit") != SOURCE_COMMIT:
         raise ValueError("AmazingHand catalog is not pinned to the supported source commit")
     archive_sha256 = _sha256(archive_path.read_bytes())
     if archive_sha256 != catalog.get("sourceArchiveSha256") or archive_sha256 != SOURCE_ARCHIVE_SHA256:
         raise ValueError("AmazingHand source archive SHA-256 does not match the pinned catalog")
 
+    prepare_amazinghand_board_fixtures(catalog, cache_dir)
     archive, prefix = _read_archive(archive_path)
     try:
         step_members = {
@@ -577,6 +600,11 @@ def prepare_pinned_source(
         step_payloads: dict[str, bytes] = {}
         for node in catalog["nodes"]:
             if node["level"] != "component":
+                continue
+            if node["origin"] == "kicad_pcb_step":
+                continue
+            if node["origin"] == "procedural_harness":
+                route_harness_for_node(node, catalog, cache_dir)
                 continue
             specifications = node["specifications"]
             if node["geometry"]["kind"] == "visual_only":

@@ -15,10 +15,14 @@ it('matches AmazingHand prompts to its pinned assembled source catalog', () => {
     'amazinghand_v1',
   );
   assert.equal(catalog.semantics, 'source_inspection');
-  assert.equal(catalog.nodes.filter((node) => node.level === 'component').length, 162);
-  assert.equal(catalog.nodes.filter((node) => node.level === 'subsystem').length, 33);
+  const allComponents = catalog.nodes.filter((node) => node.level === 'component');
+  const components = allComponents.filter((node) => node.origin === 'open_step_catalog');
+  const proposedComponents = allComponents.filter((node) => node.origin !== 'open_step_catalog');
+  assert.equal(components.length, 162);
+  assert.equal(proposedComponents.length, 9);
+  assert.equal(catalog.nodes.filter((node) => node.level === 'subsystem').length, 35);
   assert.equal(catalog.nodes.filter((node) => node.parentId === null).length, 1);
-  assert.deepEqual(catalog.relationships, []);
+  assert.equal(catalog.relationships.length, 9);
   assert.deepEqual(catalog.assemblySteps, []);
 
   const ids = new Set(catalog.nodes.map((node) => node.id));
@@ -28,10 +32,12 @@ it('matches AmazingHand prompts to its pinned assembled source catalog', () => {
 
   const bodyNodes = new Map(
     catalog.nodes
-      .filter((node) => node.level === 'subsystem')
+      .filter(
+        (node) =>
+          node.level === 'subsystem' && typeof node.specifications.mjcfBodyPath === 'string',
+      )
       .map((node) => [node.specifications.mjcfBodyPath, node]),
   );
-  const components = catalog.nodes.filter((node) => node.level === 'component');
   const occurrencePaths = new Set(
     components.map(
       (node) => `${node.specifications.mjcfBodyPath}/geom[${node.specifications.mjcfGeomIndex}]`,
