@@ -1,14 +1,25 @@
 import assert from 'node:assert/strict';
+import { Buffer } from 'node:buffer';
 import { createRequire } from 'node:module';
 import { describe, it } from 'node:test';
 
+import { deleteApp, initializeApp } from 'firebase/app';
+
+import { ensurePlayableAudioPayload } from '../firebaseAiAudio.ts';
+import {
+  createFirebaseAiLogicMultimodalRunner,
+  createFirebaseAiLogicSpeechRunner,
+} from '../firebaseAiLogic.ts';
 import {
   DEFAULT_FIREBASE_AI_CLOUD_MODEL,
+  DEFAULT_FIREBASE_AI_TTS_MODEL,
   buildNativeFirebaseAiConfig,
 } from '../firebaseAiLogicContract.ts';
 import {
   createNativeFirebaseAiLogicCloudRunner,
   createNativeFirebaseAiLogicLocalRunner,
+  createNativeFirebaseAiLogicMultimodalRunner,
+  createNativeFirebaseAiLogicSpeechRunner,
 } from '../firebaseAiLogicNative.ts';
 
 const require = createRequire(import.meta.url);
@@ -79,6 +90,7 @@ describe('buildNativeFirebaseAiConfig', () => {
       projectId: 'zappd-7e788',
       storageBucket: 'zappd-7e788.firebasestorage.app',
       cloudModelName: DEFAULT_FIREBASE_AI_CLOUD_MODEL,
+      ttsModelName: DEFAULT_FIREBASE_AI_TTS_MODEL,
     });
   });
 
@@ -88,6 +100,298 @@ describe('buildNativeFirebaseAiConfig', () => {
       ' gemini-2.5-flash-lite ',
     );
     assert.equal(config.cloudModelName, 'gemini-2.5-flash-lite');
+  });
+});
+
+const responseJsonSchema = {
+  type: 'object',
+  properties: { part: { type: 'string' } },
+  required: ['part'],
+};
+const voiceInput = { dataBase64: 'AQIDBA==', mimeType: 'audio/wav' };
+const structuredResponse = '{"part":"Gear"}';
+
+function setupCloudApp(test, options = {}) {
+  const app = initializeApp({ ...sampleConfig, ...options });
+  test.after(() => deleteApp(app));
+}
+
+function firebaseResponse(parts) {
+  return { candidates: [{ index: 0, content: { role: 'model', parts } }] };
+}
+
+function firebaseTextStream(...chunks) {
+  const data = chunks.map((text) => `data: ${JSON.stringify(firebaseResponse([{ text }]))}\n\n`);
+  return new Response(data.join(''), { headers: { 'content-type': 'text/event-stream' } });
+}
+
+function verifyWavPayload(result) {
+  assert.equal(result.mimeType, 'audio/wav');
+  const bytes = Buffer.from(result.audioBase64, 'base64');
+  assert.equal(bytes.length, 48);
+  assert.equal(bytes.toString('ascii', 0, 4), 'RIFF');
+  assert.equal(bytes.readUInt32LE(4), 40);
+  assert.equal(bytes.toString('ascii', 8, 16), 'WAVEfmt ');
+  assert.equal(bytes.readUInt32LE(16), 16);
+  assert.equal(bytes.readUInt16LE(20), 1);
+  assert.equal(bytes.readUInt16LE(22), 1);
+  assert.equal(bytes.readUInt32LE(24), 24000);
+  assert.equal(bytes.readUInt32LE(28), 48000);
+  assert.equal(bytes.readUInt16LE(32), 2);
+  assert.equal(bytes.readUInt16LE(34), 16);
+  assert.equal(bytes.toString('ascii', 36, 40), 'data');
+  assert.equal(bytes.readUInt32LE(40), 4);
+  assert.deepEqual([...bytes.subarray(44)], [1, 2, 3, 4]);
+}
+
+describe('web Firebase AI Logic multimodal and speech runners', () => {
+  it('sends inline audio, text, and JSON Schema and streams the generated deltas', async (test) => {
+    setupCloudApp(test);
+    const fetch = test.mock.method(globalThis, 'fetch', async () =>
+      firebaseTextStream('{"part":', '', '"Gear"}'),
+    );
+
+    const chunks = [];
+    const result = await createFirebaseAiLogicMultimodalRunner()({
+      prompt: 'Name the part in this recording.',
+      systemInstruction: 'Identify a single part.',
+      audio: voiceInput,
+      responseJsonSchema,
+      onChunk: (delta) => chunks.push(delta),
+    });
+
+    assert.equal(fetch.mock.callCount(), 1);
+    const [url, request] = fetch.mock.calls[0].arguments;
+    assert.match(url, /:streamGenerateContent/);
+    const body = JSON.parse(request.body);
+    assert.deepEqual(body.contents[0].parts, [
+      { inlineData: { data: voiceInput.dataBase64, mimeType: voiceInput.mimeType } },
+      { text: 'Name the part in this recording.' },
+    ]);
+    assert.deepEqual(body.systemInstruction.parts, [{ text: 'Identify a single part.' }]);
+    assert.deepEqual(body.generationConfig, {
+      responseMimeType: 'application/json',
+      responseJsonSchema,
+    });
+    assert.deepEqual(chunks, ['{"part":', '"Gear"}']);
+    assert.equal(result.available, true);
+    assert.equal(result.text, structuredResponse);
+    assert.equal(result.providerName, 'Firebase AI Logic');
+    assert.ok(result.modelName);
+  });
+
+  it('requests a configured TTS model and voice and returns playable audio', async (test) => {
+    setupCloudApp(test);
+    test.mock.property(process, 'env', {
+      ...process.env,
+      EXPO_PUBLIC_FIREBASE_AI_TTS_MODEL: 'test-tts-model',
+    });
+    const fetch = test.mock.method(globalThis, 'fetch', async () =>
+      Response.json(
+        firebaseResponse([
+          { text: 'Audio follows' },
+          { inlineData: { mimeType: 'image/png', data: 'AAAA' } },
+          { inlineData: { mimeType: 'audio/L16;rate=24000', data: 'AQIDBA==' } },
+        ]),
+      ),
+    );
+    const result = await createFirebaseAiLogicSpeechRunner()({ text: 'Gear', voiceName: 'Puck' });
+
+    assert.equal(fetch.mock.callCount(), 1);
+    const [url, request] = fetch.mock.calls[0].arguments;
+    assert.match(url, /test-tts-model:generateContent/);
+    const body = JSON.parse(request.body);
+    assert.deepEqual(body.contents[0].parts, [{ text: 'Gear' }]);
+    assert.deepEqual(body.generationConfig, {
+      responseModalities: ['AUDIO'],
+      speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: 'Puck' } } },
+    });
+    assert.equal(result.available, true);
+    assert.equal(result.modelName, 'test-tts-model');
+    verifyWavPayload(result);
+  });
+
+  it('rejects emulator credentials without sending requests', async (test) => {
+    setupCloudApp(test, { apiKey: 'local-emulator-api-key' });
+    const fetch = test.mock.method(globalThis, 'fetch', async () => Response.json({}));
+    const results = [
+      await createFirebaseAiLogicMultimodalRunner()({ prompt: 'Gear' }),
+      await createFirebaseAiLogicSpeechRunner()({ text: 'Gear' }),
+    ];
+
+    for (const result of results) {
+      assert.equal(result.available, false);
+      assert.match(result.reason, /credentials/);
+    }
+    assert.equal(fetch.mock.callCount(), 0);
+  });
+
+  it('returns unavailable when the service rejects a request or returns no audio', async (test) => {
+    setupCloudApp(test);
+    test.mock.method(globalThis, 'fetch', async (url) =>
+      url.includes('streamGenerateContent')
+        ? Response.json({ error: { message: 'Invalid App Check token' } }, { status: 401 })
+        : Response.json(firebaseResponse([{ text: 'Gear' }])),
+    );
+
+    assert.equal(
+      (await createFirebaseAiLogicMultimodalRunner()({ prompt: 'Gear' })).available,
+      false,
+    );
+    assert.match(
+      (await createFirebaseAiLogicSpeechRunner()({ text: 'Gear' })).reason,
+      /speech audio/,
+    );
+  });
+
+  it('aborts an in-flight Firebase fetch and resolves as unavailable', async (test) => {
+    setupCloudApp(test);
+    const fetchStarted = Promise.withResolvers();
+    const controller = new AbortController();
+    test.mock.method(globalThis, 'fetch', (_url, { signal }) => {
+      fetchStarted.resolve(signal);
+      return new Promise((_resolve, reject) => {
+        signal.addEventListener('abort', () => reject(signal.reason), { once: true });
+      });
+    });
+    const request = createFirebaseAiLogicMultimodalRunner()({
+      prompt: 'Gear',
+      signal: controller.signal,
+    });
+    const fetchSignal = await fetchStarted.promise;
+    controller.abort();
+    const result = await request;
+    assert.equal(result.available, false);
+    assert.match(result.reason, /aborted/);
+    assert.equal(fetchSignal.aborted, true);
+  });
+
+  it('wraps raw PCM and passes through an existing WAV payload', () => {
+    verifyWavPayload(ensurePlayableAudioPayload('AQIDBA==', 'audio/pcm'));
+    verifyWavPayload(ensurePlayableAudioPayload('AQIDBA==', 'audio/L16;rate=24000'));
+    const wav = ensurePlayableAudioPayload('AQIDBA==', 'audio/pcm');
+    assert.deepEqual(ensurePlayableAudioPayload(wav.audioBase64, 'audio/wav'), wav);
+  });
+});
+
+describe('native Firebase AI Logic multimodal and speech runners', () => {
+  it('streams only cloud deltas for the matching request and forwards structured audio input', async () => {
+    const module = createMockNativeModule();
+    const chunks = [];
+    module.generateMultimodalContent = async (
+      requestId,
+      prompt,
+      instruction,
+      audio,
+      mime,
+      responseMime,
+      config,
+    ) => {
+      assert.equal(prompt, 'Gear');
+      assert.equal(instruction, 'Name a part.');
+      assert.equal(audio, voiceInput.dataBase64);
+      assert.equal(mime, voiceInput.mimeType);
+      assert.equal(responseMime, 'application/json');
+      assert.deepEqual(JSON.parse(config.responseJsonSchema), responseJsonSchema);
+      module.emitChunk({ requestId: 'other', chunk: 'ignore', inferenceSource: 'in_cloud' });
+      module.emitChunk({ requestId, chunk: 'ignore', inferenceSource: 'on_device' });
+      module.emitChunk({ requestId, chunk: '', inferenceSource: 'in_cloud' });
+      module.emitChunk({ requestId, chunk: '{"part":', inferenceSource: 'in_cloud' });
+      module.emitChunk({ requestId, chunk: '"Gear"}', inferenceSource: 'in_cloud' });
+      return {
+        available: true,
+        text: structuredResponse,
+        inferenceSource: 'in_cloud',
+        modelName: 'test-cloud-model',
+      };
+    };
+    const result = await createNativeFirebaseAiLogicMultimodalRunner({
+      module,
+      readConfig: () => sampleConfig,
+    })({
+      prompt: 'Gear',
+      systemInstruction: 'Name a part.',
+      audio: voiceInput,
+      responseJsonSchema,
+      onChunk: (chunk) => chunks.push(chunk),
+    });
+
+    assert.deepEqual(result, {
+      available: true,
+      text: structuredResponse,
+      providerName: 'Firebase AI Logic',
+      modelName: 'test-cloud-model',
+    });
+    assert.deepEqual(chunks, ['{"part":', '"Gear"}']);
+    assert.equal(module.activeListenerCount, 0);
+  });
+
+  for (const stop of ['timeout', 'abort']) {
+    it(`drops native deltas and removes the listener after ${stop}`, async () => {
+      const module = createMockNativeModule();
+      const started = Promise.withResolvers();
+      module.generateMultimodalContent = (requestId) => {
+        started.resolve(requestId);
+        return new Promise(() => {});
+      };
+      const controller = new AbortController();
+      const chunks = [];
+      const request = createNativeFirebaseAiLogicMultimodalRunner({
+        module,
+        readConfig: () => sampleConfig,
+        inferenceTimeoutMs: stop === 'timeout' ? 0 : 10000,
+      })({ prompt: 'Gear', signal: controller.signal, onChunk: (chunk) => chunks.push(chunk) });
+      const requestId = await started.promise;
+      if (stop === 'abort') controller.abort();
+      const result = await request;
+      module.emitChunk({ requestId, chunk: 'late', inferenceSource: 'in_cloud' });
+      assert.equal(result.available, false);
+      assert.match(result.reason, stop === 'timeout' ? /timed out/ : /aborted/);
+      assert.deepEqual(chunks, []);
+      assert.equal(module.activeListenerCount, 0);
+    });
+  }
+
+  it('returns unavailable for missing modules or methods on older builds', async () => {
+    for (const module of [null, createMockNativeModule()]) {
+      const options = { module, readConfig: () => assert.fail('Config should not be accessed.') };
+      const generate = createNativeFirebaseAiLogicMultimodalRunner(options);
+      const synthesize = createNativeFirebaseAiLogicSpeechRunner(options);
+      for (const response of [
+        await generate({ prompt: 'Gear' }),
+        await synthesize({ text: 'Gear' }),
+      ]) {
+        assert.equal(response.available, false);
+        assert.match(response.reason, /unavailable in this build/);
+      }
+    }
+  });
+
+  it('returns native speech audio and skips dispatch when already aborted', async () => {
+    const module = createMockNativeModule();
+    const expected = {
+      available: true,
+      ...ensurePlayableAudioPayload('AQIDBA==', 'audio/pcm'),
+      modelName: DEFAULT_FIREBASE_AI_TTS_MODEL,
+    };
+    let callCount = 0;
+    module.synthesizeSpeechAudio = async (requestId, text, voice, config) => {
+      callCount += 1;
+      assert.ok(requestId);
+      assert.equal(text, 'Gear');
+      assert.equal(voice, 'Puck');
+      assert.equal(config.ttsModelName, DEFAULT_FIREBASE_AI_TTS_MODEL);
+      return expected;
+    };
+    const synthesize = createNativeFirebaseAiLogicSpeechRunner({
+      module,
+      readConfig: () => sampleConfig,
+    });
+    assert.deepEqual(await synthesize({ text: 'Gear', voiceName: 'Puck' }), expected);
+    const result = await synthesize({ text: 'Gear', signal: AbortSignal.abort() });
+    assert.equal(result.available, false);
+    assert.match(result.reason, /aborted/);
+    assert.equal(callCount, 1);
   });
 });
 

@@ -73,4 +73,20 @@ final class FirebaseAiLogicCoreTests: XCTestCase {
       XCTAssertNotNil(payload.reason)
     }
   }
+
+  func testTtsModelResolvesDefaultAndOverride() {
+    XCTAssertEqual(resolveFirebaseCloudOptions(RawFirebaseCloudConfig()).ttsModelName, "gemini-2.5-flash-preview-tts")
+    XCTAssertEqual(resolveFirebaseCloudOptions(RawFirebaseCloudConfig(ttsModelName: "  ")).ttsModelName, "gemini-2.5-flash-preview-tts")
+    XCTAssertEqual(resolveFirebaseCloudOptions(RawFirebaseCloudConfig(ttsModelName: " test-tts ")).ttsModelName, "test-tts")
+  }
+
+  func testWavContainsRiffHeaderAndPreservesPcmSamples() {
+    let wav = wrapPcm16ToWav(pcmData: Data([1, 2, 3, 4]), sampleRate: 24000, channels: 1)
+    XCTAssertEqual(
+      Array(wav),
+      Array("RIFF".utf8) + [40, 0, 0, 0] + Array("WAVEfmt ".utf8) +
+        [16, 0, 0, 0, 1, 0, 1, 0, 192, 93, 0, 0, 128, 187, 0, 0, 2, 0, 16, 0] +
+        Array("data".utf8) + [4, 0, 0, 0, 1, 2, 3, 4]
+    )
+  }
 }

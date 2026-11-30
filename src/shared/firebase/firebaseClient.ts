@@ -1,4 +1,5 @@
 import { type FirebaseApp, type FirebaseOptions, getApps, initializeApp } from 'firebase/app';
+import { ReCaptchaV3Provider, initializeAppCheck } from 'firebase/app-check';
 import {
   type Firestore,
   connectFirestoreEmulator,
@@ -31,6 +32,7 @@ export type FirebaseEmulatorClients = {
 };
 
 let cachedClients: FirebaseEmulatorClients | null = null;
+const appCheckAttempts = new WeakSet<FirebaseApp>();
 
 function readNonEmptyOption(value: string | undefined): string | undefined {
   const trimmed = value?.trim();
@@ -69,6 +71,25 @@ function getFirebaseOptions(): FirebaseOptions {
 
 export function getFirebaseApp(): FirebaseApp {
   return getApps().find((app) => app.name === '[DEFAULT]') ?? initializeApp(getFirebaseOptions());
+}
+
+export function ensureFirebaseAppCheck(app: FirebaseApp): void {
+  const siteKey = readNonEmptyOption(process.env.EXPO_PUBLIC_FIREBASE_APP_CHECK_SITE_KEY);
+  if (typeof document === 'undefined' || typeof self === 'undefined' || !siteKey) return;
+  if (appCheckAttempts.has(app)) return;
+  appCheckAttempts.add(app);
+
+  try {
+    const debugToken = readNonEmptyOption(process.env.EXPO_PUBLIC_FIREBASE_APP_CHECK_DEBUG_TOKEN);
+    if (debugToken !== undefined)
+      Object.assign(self, { FIREBASE_APPCHECK_DEBUG_TOKEN: debugToken });
+    initializeAppCheck(app, {
+      provider: new ReCaptchaV3Provider(siteKey),
+      isTokenAutoRefreshEnabled: true,
+    });
+  } catch {
+    return;
+  }
 }
 
 export function usesFirebaseEmulators(): boolean {
