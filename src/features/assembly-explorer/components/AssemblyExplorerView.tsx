@@ -110,6 +110,7 @@ export function AssemblyExplorerView({
     reduceAssemblyExplorerState,
     INITIAL_ASSEMBLY_EXPLORER_STATE,
   );
+  const [loadAttempt, retryLoad] = useReducer((attempt: number) => attempt + 1, 0);
   const parameterRequest = useRef<AbortController | null>(null);
   const nextParameterRequestId = useRef(0);
   const lastSubmittedParameterEditId = useRef<number | null>(null);
@@ -239,7 +240,7 @@ export function AssemblyExplorerView({
       controller.abort();
       parameterRequest.current?.abort();
     };
-  }, [request, promptProvider, explicitPromptProvider, onResolveProvider]);
+  }, [request, loadAttempt, promptProvider, explicitPromptProvider, onResolveProvider]);
 
   useEffect(() => {
     if (
@@ -284,7 +285,11 @@ export function AssemblyExplorerView({
           <Text accessibilityRole="alert" style={styles.errorText}>
             {state.errorMessage}
           </Text>
-          {request.kind === 'prompt' && (
+          {request.kind === 'archetype' ? (
+            <Pressable accessibilityRole="button" style={styles.retryButton} onPress={retryLoad}>
+              <Text style={styles.providerLabelActive}>Retry assembly load</Text>
+            </Pressable>
+          ) : (
             <ProviderSwitcher
               selectedProvider={state.selectedProvider}
               onSelectProvider={onSelectProvider}
@@ -316,6 +321,7 @@ export function AssemblyExplorerView({
         onToggleExplodePreset={() => dispatch({ type: 'toggleExplodePreset' })}
         onCycleWiringVisibility={() => dispatch({ type: 'cycleWiringVisibility' })}
         onCycleShellVisibility={() => dispatch({ type: 'cycleShellVisibility' })}
+        onSetShellVisibility={(mode) => dispatch({ type: 'setShellVisibility', mode })}
         onFocusComponent={(componentId) => dispatch({ type: 'focusComponent', componentId })}
         onExitPartFocus={exitPartFocus}
         onSetExplodeStage={(stage: ExplodeStageFilter) =>
@@ -399,6 +405,16 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     gap: 8,
     marginTop: 16,
+  },
+  retryButton: {
+    alignSelf: 'center',
+    marginTop: 16,
+    paddingHorizontal: 14,
+    paddingVertical: 8,
+    borderRadius: 999,
+    borderWidth: 1,
+    borderColor: '#F5C451',
+    backgroundColor: '#332914',
   },
   providerButton: {
     paddingHorizontal: 12,

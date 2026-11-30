@@ -127,6 +127,7 @@ export type AssemblySceneProps = {
   readonly onToggleExplodePreset: () => void;
   readonly onCycleWiringVisibility: () => void;
   readonly onCycleShellVisibility: () => void;
+  readonly onSetShellVisibility: (mode: ShellVisibilityMode) => void;
   readonly onFocusComponent: (componentId: ComponentId) => void;
   readonly onExitPartFocus: () => void;
   readonly onSetExplodeStage: (stage: ExplodeStageFilter) => void;
