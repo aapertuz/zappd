@@ -3,8 +3,20 @@
   "method": "source placement AABB then OCCT common",
   "solidCount": 249,
   "excludedComponents": [
-    { "componentId": "poppy_1_6_1", "reason": { "kind": "available", "role": "surface" } },
-    { "componentId": "poppy_1_7_1", "reason": { "kind": "available", "role": "surface" } },
+    {
+      "componentId": "poppy_1_6_1",
+      "reason": {
+        "kind": "available",
+        "role": "surface"
+      }
+    },
+    {
+      "componentId": "poppy_1_7_1",
+      "reason": {
+        "kind": "available",
+        "role": "surface"
+      }
+    },
     {
       "componentId": "poppy_1_28_5",
       "reason": {
@@ -7411,7 +7423,22 @@
       },
       "timeoutSeconds": 180,
       "algorithm": "OCCT BRepAlgoAPI_Common default settings; no fuzzy tolerance or geometry modification"
+    },
+    {
+      "original": {
+        "componentIds": ["poppy_1_28_1", "comp_poppy_usb2ax_lower"],
+        "status": "timeout",
+        "volumeMm3": null,
+        "error": "Pair worker produced no result within deadline"
+      },
+      "result": {
+        "componentIds": ["poppy_1_28_1", "comp_poppy_usb2ax_lower"],
+        "status": "contact_or_below_threshold",
+        "volumeMm3": 0.0,
+        "error": null
+      },
+      "timeoutSeconds": 180.0
     }
   ],
-  "catalogSha256": "dc1f3855b54d1198f5ca7b66464dc1b870f2fd76d375104aa80036e9a78135ff"
+  "catalogSha256": "b827a8bddac7f2ccbfd801b053405ad77b20d8e3a58d485226a789450c38fca8"
 }
