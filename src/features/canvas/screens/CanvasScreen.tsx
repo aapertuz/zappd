@@ -1,6 +1,6 @@
 import { useEffect, useReducer, useRef, useState } from 'react';
 
-import { AERO_X4_BUILD_GUIDE_ID, type AiProviderId, DEFAULT_AI_PROVIDER } from '@/shared/domain';
+import { type AiProviderId, DEFAULT_AI_PROVIDER, getCatalogArchetypeById } from '@/shared/domain';
 
 import {
   AssemblyExplorerView,
@@ -43,6 +43,8 @@ export function CanvasScreen({
   const [unsupportedNotice, setUnsupportedNotice] = useState<string | null>(null);
   const routingRequest = useRef<AbortController | null>(null);
   const canSubmit = canSubmitPrompt(state.draft);
+  const activeAssembly = activeLearningContext?.assembly;
+  const activeCatalog = activeAssembly && getCatalogArchetypeById(activeAssembly.archetypeId);
   const focusedName = activeLearningContext?.focusedComponentName ?? null;
   const placeholder =
     focusedName !== null
@@ -140,10 +142,15 @@ export function CanvasScreen({
       canSubmit={canSubmit}
       surfaceContent={surfaceContent}
       onBackToCatalog={onBackToCatalog}
-      onOpenBuildGuide={
-        activeLearningContext?.assembly.archetypeId === AERO_X4_BUILD_GUIDE_ID
-          ? onOpenBuildGuide
-          : undefined
+      guideEntry={
+        activeAssembly === undefined ||
+        activeCatalog === undefined ||
+        onOpenBuildGuide === undefined
+          ? undefined
+          : {
+              label: activeCatalog.semantics === 'source_inspection' ? 'Walkthrough' : 'Build',
+              onOpen: () => onOpenBuildGuide(activeAssembly),
+            }
       }
       notice={unsupportedNotice}
       onDismissNotice={() => setUnsupportedNotice(null)}

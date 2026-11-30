@@ -99,11 +99,12 @@ export function BuildScene(props: BuildSceneProps) {
         if (frameHandle !== null) window.cancelAnimationFrame(frameHandle);
         previous = null;
         draw();
-        if (index + 1 >= workbench.thumbnailCount) {
-          latest.current.onThumbnails(thumbnails);
-          return;
-        }
         index++;
+        const complete = index >= workbench.thumbnailCount;
+        if (complete || index === 1 || index % 4 === 0) {
+          latest.current.onThumbnails({ ...thumbnails });
+        }
+        if (complete) return;
       }
       thumbnailTimer = window.setTimeout(() => capture(index), 80);
     }

@@ -4,7 +4,10 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { type BuildGuide, getCatalogArchetypeById } from '@/shared/domain';
 import type { FirebaseWebAccount } from '@/shared/firebase';
 
-import type { LoadedAssemblyBundle } from '@/features/assembly-explorer';
+import {
+  type LoadedAssemblyBundle,
+  getAssemblyValidationFailures,
+} from '@/features/assembly-explorer';
 
 import { GuideDetails } from './GuideDetails';
 import { GuideQuestion } from './GuideQuestion';
@@ -46,7 +49,8 @@ function reloadedAccountStep(): boolean {
 
 function readLinkedStep(timeline: BuildTimeline): string | undefined {
   const slug = window.location.hash.slice(1);
-  return resolveBuildSlug(slug, timeline) === slug ? slug : undefined;
+  const resolved = resolveBuildSlug(slug, timeline);
+  return resolved !== PARTS_SLUG || slug === PARTS_SLUG ? resolved : undefined;
 }
 
 function replaceStepHash(slug: string | undefined, belongsToAccount = false) {
@@ -189,9 +193,12 @@ export function GuideWorkspace({ bundle, guide }: WorkspaceProps) {
     setPlayback(initialBuildPlayback(timing, reducedMotion));
   }
   const { assembly, glbArrayBuffer } = bundle;
-  const name = getCatalogArchetypeById(assembly.archetypeId)?.commercialName ?? assembly.title;
+  const catalog = getCatalogArchetypeById(assembly.archetypeId);
+  const name = catalog?.commercialName ?? assembly.title;
+  const reference = catalog?.semantics === 'source_inspection';
   const stepIndex = guide.steps.findIndex((step) => step.slug === slug);
   const step = guide.steps[stepIndex];
+  const hasAnimation = step !== undefined && step.substeps.length > 0;
   const previous = stepIndex > 0 ? guide.steps[stepIndex - 1] : undefined;
   const next = guide.steps[stepIndex + 1];
   const playing = playback.kind === 'playing' && ready;
@@ -284,7 +291,7 @@ export function GuideWorkspace({ bundle, guide }: WorkspaceProps) {
         </Link>
         <div className={classes.identity}>
           <strong>{name}</strong>
-          <span>Build guide</span>
+          <span>{reference ? 'Model walkthrough' : 'Build guide'}</span>
         </div>
         <div className={classes.account}>
           <span role={accountError ? 'alert' : 'status'}>{accountStatus}</span>
@@ -326,7 +333,7 @@ export function GuideWorkspace({ bundle, guide }: WorkspaceProps) {
                       ? 'Replay'
                       : 'Play'
                 }
-                disabled={step === undefined || !ready}
+                disabled={!hasAnimation || !ready}
                 onClick={() =>
                   setPlayback((current) => reduceBuildPlayback(timing, current, { type: 'toggle' }))
                 }>
@@ -337,7 +344,7 @@ export function GuideWorkspace({ bundle, guide }: WorkspaceProps) {
               <button
                 type="button"
                 aria-label="Next animation substep"
-                disabled={step === undefined || playback.kind === 'complete' || !ready}
+                disabled={!hasAnimation || playback.kind === 'complete' || !ready}
                 onClick={() =>
                   setPlayback((current) => reduceBuildPlayback(timing, current, { type: 'skip' }))
                 }>
@@ -366,23 +373,31 @@ export function GuideWorkspace({ bundle, guide }: WorkspaceProps) {
                 ▱
               </button>
             </div>
-            {step === undefined ? null : (
+            {hasAnimation ? (
               <progress
                 className={classes.progress}
                 aria-label="Step animation progress"
                 max={1}
                 value={progress}
               />
-            )}
+            ) : null}
           </div>
           <StepCards guide={guide} slug={slug} thumbnails={thumbnails} onSelect={selectStep} />
         </section>
-        <aside className={classes.panel} aria-label="Build instructions">
+        <aside
+          className={classes.panel}
+          aria-label={reference ? 'Model walkthrough' : 'Build instructions'}>
           <div className={classes.details} key={slug}>
             {assembly.verificationStatus === 'unverified' ? (
               <aside className={classes.warning} role="alert">
                 <h2>Unverified assembly</h2>
-                {assembly.validation.failures.map((failure) => (
+                {reference ? (
+                  <p>
+                    Explore the source CAD as a visual reference. Its assembly sequence and
+                    clearances are unverified.
+                  </p>
+                ) : null}
+                {getAssemblyValidationFailures(assembly.validation).map((failure) => (
                   <p key={failure}>{failure}</p>
                 ))}
               </aside>
@@ -395,6 +410,7 @@ export function GuideWorkspace({ bundle, guide }: WorkspaceProps) {
               highlightedIds={frame.highlightedIds}
               activeSubstep={activeSubstep}
               activeBatch={frame.placement?.batch}
+              reference={reference}
               checked={guideProgress.checkedParts}
               canCheckParts={guideProgress.canCheckParts}
               onCheck={guideProgress.checkPart}

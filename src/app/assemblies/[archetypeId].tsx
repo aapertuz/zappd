@@ -1,8 +1,6 @@
 import { Link, useIsFocused, useLocalSearchParams, useRouter } from 'expo-router';
 import { StyleSheet, Text, View } from 'react-native';
 
-import { AERO_X4_BUILD_GUIDE_ID } from '@/shared/domain';
-
 import { CanvasScreen } from '@/features/canvas';
 import { resolveRequestedArchetypeId } from '@/features/projects';
 
@@ -30,12 +28,19 @@ export default function AssemblyRoute() {
       key={requestedId}
       initialArchetypeId={requestedId}
       onBackToCatalog={() => router.replace('/')}
-      onOpenBuildGuide={() =>
+      onOpenBuildGuide={(assembly) => {
+        const configured = assembly.parameters?.some(
+          ({ name, defaultValue }) =>
+            (assembly.parameterValues?.[name] ?? defaultValue) !== defaultValue,
+        );
         router.push({
           pathname: '/assemblies/[archetypeId]/build',
-          params: { archetypeId: AERO_X4_BUILD_GUIDE_ID },
-        })
-      }
+          params: {
+            archetypeId: assembly.archetypeId,
+            ...(configured ? { configuration: JSON.stringify(assembly.parameterValues) } : {}),
+          },
+        });
+      }}
     />
   );
 }

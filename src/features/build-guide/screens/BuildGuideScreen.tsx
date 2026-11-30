@@ -3,12 +3,13 @@ import { StyleSheet, Text, View } from 'react-native';
 
 type BuildGuideScreenProps = {
   readonly archetypeId?: string;
+  readonly configuration?: string;
 };
 
 export function BuildGuideScreen({ archetypeId }: BuildGuideScreenProps) {
   return (
     <View style={styles.page}>
-      <Text style={styles.text}>The Aero X4 build guide is available on the web.</Text>
+      <Text style={styles.text}>Interactive guides are available on the web.</Text>
       <Link
         dismissTo
         href={

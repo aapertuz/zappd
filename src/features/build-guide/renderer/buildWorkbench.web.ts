@@ -1,6 +1,11 @@
 import * as THREE from 'three';
 
-import { toComponentId, type BuildGuide, type ComponentId } from '@/shared/domain';
+import {
+  AERO_X4_BUILD_GUIDE_ID,
+  toComponentId,
+  type BuildGuide,
+  type ComponentId,
+} from '@/shared/domain';
 import {
   addCadStudioLights,
   configureCadStudioRenderer,
@@ -48,10 +53,10 @@ function thumbnailFrames(guide: BuildGuide): [string, BuildSceneFrame][] {
     entries.push([
       slug,
       {
-        stage: 'assembly',
-        cameraBlend: 1,
-        cameraTravel: 1,
-        undersideView: slug === 'battery',
+        stage: installedIds.size > 0 ? 'assembly' : 'inventory',
+        cameraBlend: installedIds.size > 0 ? 1 : 0,
+        cameraTravel: installedIds.size > 0 ? 1 : 0,
+        undersideView: guide.archetypeId === AERO_X4_BUILD_GUIDE_ID && slug === 'battery',
         installedIds: new Set(installedIds),
         dimmedIds: new Set(),
         highlightedIds: new Set(),
@@ -84,8 +89,9 @@ export function createBuildWorkbench(
   const scene = new THREE.Scene();
   scene.background = new THREE.Color(background);
   scene.add(inventoryMat, assemblyMat, model.pieces, model.assembly);
-  const plate = model.parts.get(plateId);
-  const holder = model.parts.get(holderId);
+  const isAero = guide.archetypeId === AERO_X4_BUILD_GUIDE_ID;
+  const plate = isAero ? model.parts.get(plateId) : undefined;
+  const holder = isAero ? model.parts.get(holderId) : undefined;
   const rest = new THREE.Mesh(
     new THREE.BoxGeometry(1, 1, 1),
     new THREE.MeshStandardMaterial({ color: '#655a47', roughness: 1 }),
