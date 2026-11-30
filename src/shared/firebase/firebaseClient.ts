@@ -1,5 +1,5 @@
 import { type FirebaseApp, type FirebaseOptions, getApps, initializeApp } from 'firebase/app';
-import { ReCaptchaV3Provider, initializeAppCheck } from 'firebase/app-check';
+import { ReCaptchaEnterpriseProvider, initializeAppCheck } from 'firebase/app-check';
 import {
   type Firestore,
   connectFirestoreEmulator,
@@ -84,7 +84,7 @@ export function ensureFirebaseAppCheck(app: FirebaseApp): void {
     if (debugToken !== undefined)
       Object.assign(self, { FIREBASE_APPCHECK_DEBUG_TOKEN: debugToken });
     initializeAppCheck(app, {
-      provider: new ReCaptchaV3Provider(siteKey),
+      provider: new ReCaptchaEnterpriseProvider(siteKey),
       isTokenAutoRefreshEnabled: true,
     });
   } catch {
