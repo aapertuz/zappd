@@ -9,7 +9,7 @@ Install the backend dependencies once:
 ```bash
 python3.11 -m venv backend/.venv
 uv pip install --python backend/.venv/bin/python \
-  cadquery-ocp==7.8.1.1.post1 numpy==2.4.6 pygltflib==1.16.5 pytest==9.0.2
+  cadquery-ocp==8.0.1.1.0 numpy==2.4.6 pygltflib==1.16.5 pytest==9.0.2
 ```
 
 Import the supplied source archive and produce the app assets:
@@ -32,3 +32,11 @@ The source STEP files are in global, Z-up millimeters. Their part positions alig
 The catalog is source inspection only. It retains separate component IDs for all 70 STEP parts. The 57 parts with valid BReps are rendered from STEP; 13 motor-case STEP files fail BRep topology validation and remain explicitly unavailable. The importer does not substitute URDF meshes or leader/follower print STLs for those rejected parts, and it does not add assembly instructions or mechanical validation claims.
 
 The design derives from SO-101. Keep the upstream Apache-2.0 license and attribution with any redistributed source or derived assets.
+
+## Proposed follower electronics
+
+The pinned driver and build guide document a separate bus for each arm, with eight addressed 7.4 V STS3215 servos per bus. The rendered model adds two proposed Zappd KiCad controller layouts and three-conductor cable runs. The proposed chain follows servo IDs as a routing choice. The source leaves the physical cable order, mounting, power supply, and load budget unspecified.
+
+The build guide points to a Waveshare adapter. Waveshare publishes a STEP download without a stated CAD license and describes direct servo power pass-through with a 5 A board limit. Zappd's reference layout uses KiCad package models. Its DRC checks the component placement. The controller circuit, power ratings, and physical fit remain unverified. [Waveshare adapter specifications](https://docs.waveshare.com/Bus_Servo_Adapter_A) and [Waveshare adapter FAQ](https://docs.waveshare.com/Bus_Servo_Adapter_A/FAQ).
+
+On a cold cache, the worker needs `uvx` and network access to rebuild the controller STEP from pinned KiCad inputs. The worker checks the rebuilt digest before using it. Board and harness geometry appears in STEP, GLB, and USDZ under the same component IDs.

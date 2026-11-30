@@ -38,6 +38,9 @@ import {
 import { AssemblyParameters } from './AssemblyParameters';
 import classes from './AssemblyScene.web.module.css';
 import { resolveRenderQuality } from './renderQuality';
+import { FollowerCircuitControls } from '../components/FollowerCircuitControls';
+import { resolveAmazingHandDisplayStyles } from '../model/amazingHandDisplayStyle';
+import { AMAZING_HAND_SOURCE_PRESENTATION } from '../model/amazingHandSourcePresentation';
 import {
   type AnimatedNodePose,
   type AssemblyAnimationController,
@@ -50,8 +53,12 @@ import {
 import { type CalloutAnchor, computePartCalloutRect } from '../model/calloutPlacement';
 import {
   resolveDualScorpionDisplayStyles,
-  type DualScorpionDisplayStyle,
+  type CadDisplayStyle,
 } from '../model/dualScorpionDisplayStyle';
+import {
+  getDualScorpionFollowerCircuit,
+  getFollowerCircuitSelection,
+} from '../model/dualScorpionFollowerCircuit';
 import {
   type AssemblyBoundingBoxMeters,
   computeAssemblyBoundingBoxMeters,
@@ -513,7 +520,7 @@ function buildPhysicalCadMaterial(
   baseMaterial: THREE.Material,
   materialHint: string,
   maxAnisotropy: number,
-  displayStyle?: DualScorpionDisplayStyle,
+  displayStyle?: CadDisplayStyle,
 ): THREE.MeshPhysicalMaterial {
   const profile = SURFACE_PROFILES[materialHint] ?? DEFAULT_SURFACE_PROFILE;
   const upgraded =
@@ -562,15 +569,15 @@ function buildPhysicalCadMaterial(
     });
   }
 
+  upgraded.setValues({
+    color: displayStyle?.colorHex ?? upgraded.color,
+    metalness: displayStyle?.metalness ?? upgraded.metalness,
+    roughness: displayStyle?.roughness ?? upgraded.roughness,
+    clearcoat: displayStyle?.clearcoat ?? profile.clearcoat,
+    clearcoatRoughness: displayStyle?.clearcoatRoughness ?? profile.clearcoatRoughness,
+  });
   upgraded.envMapIntensity = displayStyle?.envMapIntensity ?? profile.envMapIntensity;
   upgraded.ior = displayStyle?.ior ?? profile.ior;
-  if (displayStyle !== undefined) {
-    upgraded.color.set(displayStyle.colorHex);
-    upgraded.metalness = displayStyle.metalness;
-    upgraded.roughness = displayStyle.roughness;
-    upgraded.clearcoat = displayStyle.clearcoat;
-    upgraded.clearcoatRoughness = displayStyle.clearcoatRoughness;
-  }
   for (const texture of materialTextures(upgraded)) {
     if (texture.anisotropy === maxAnisotropy) continue;
     texture.anisotropy = maxAnisotropy;
@@ -592,7 +599,7 @@ type MeshBinding = {
   readonly ownerId: ComponentId;
   readonly restScale: THREE.Vector3;
   readonly materials: readonly CadMaterialBinding[];
-  readonly displayStyle?: DualScorpionDisplayStyle;
+  readonly displayStyle?: CadDisplayStyle;
   edgeMaterial?: THREE.LineBasicMaterial;
 };
 
@@ -682,7 +689,7 @@ function bindAssemblyModel(
   buildEdges: boolean,
   maxAnisotropy: number,
   environmentMap: THREE.Texture | undefined,
-  displayStyles: ReadonlyMap<ComponentId, DualScorpionDisplayStyle>,
+  displayStyles: ReadonlyMap<ComponentId, CadDisplayStyle>,
 ): WebAssemblyModel {
   const objectsById = new Map<ComponentId, THREE.Object3D>();
   const meshes: { readonly mesh: THREE.Mesh; readonly ownerId: ComponentId }[] = [];
@@ -696,12 +703,12 @@ function bindAssemblyModel(
 
   const bindings = meshes.map(({ mesh, ownerId }): MeshBinding => {
     const materialHint = findAncestorUserDataString(mesh, 'materialHint') ?? 'default';
+    const displayStyle = displayStyles.get(ownerId);
     if (objectsById.get(ownerId) === mesh) {
       const anchor = separateMeshFromPartAnchor(mesh);
       objectsById.set(ownerId, anchor);
     }
     mesh.userData.componentId = ownerId;
-    const displayStyle = displayStyles.get(ownerId);
     const hasMaterialGroups = Array.isArray(mesh.material);
     const upgraded = [mesh.material]
       .flat()
@@ -778,16 +785,15 @@ function buildQueuedEdges(model: WebAssemblyModel): void {
       model.circuitHighlightIds,
     );
     const pose = model.lastPoses?.[binding.ownerId];
-    const { color, opacity } = pose?.isShellXRay
-      ? SHELL_XRAY_EDGE
-      : highlight === 'normal' && binding.displayStyle !== undefined
-        ? { color: binding.displayStyle.edgeColorHex, opacity: binding.displayStyle.edgeOpacity }
-        : EDGE_HIGHLIGHTS[highlight];
+    const { color, opacity } = pose?.isShellXRay ? SHELL_XRAY_EDGE : EDGE_HIGHLIGHTS[highlight];
     const material = new THREE.LineBasicMaterial({
-      color,
+      color: highlight === 'normal' ? (binding.displayStyle?.edgeColorHex ?? color) : color,
       transparent: true,
       depthWrite: false,
-      opacity: pose?.isShellXRay ? opacity : opacity * (pose?.opacity ?? 1),
+      opacity: pose?.isShellXRay
+        ? opacity
+        : (highlight === 'normal' ? (binding.displayStyle?.edgeOpacity ?? opacity) : opacity) *
+          (pose?.opacity ?? 1),
     });
     const lines = new THREE.LineSegments(geometry, material);
     lines.raycast = () => {};
@@ -803,7 +809,7 @@ function applyMeshPose(
   hoveredComponentId: ComponentId | null,
   circuitHighlightIds: ReadonlySet<ComponentId>,
 ): void {
-  const { mesh, ownerId, restScale, materials, edgeMaterial } = binding;
+  const { mesh, ownerId, restScale, materials, displayStyle, edgeMaterial } = binding;
   const highlight = getMeshHighlight(
     ownerId,
     selectedComponentId,
@@ -842,13 +848,14 @@ function applyMeshPose(
     }
   }
   if (edgeMaterial !== undefined) {
-    const { color, opacity } = pose.isShellXRay
-      ? SHELL_XRAY_EDGE
-      : highlight === 'normal' && binding.displayStyle !== undefined
-        ? { color: binding.displayStyle.edgeColorHex, opacity: binding.displayStyle.edgeOpacity }
-        : EDGE_HIGHLIGHTS[highlight];
-    edgeMaterial.color.set(color);
-    edgeMaterial.opacity = pose.isShellXRay ? opacity : opacity * pose.opacity;
+    const { color, opacity } = pose.isShellXRay ? SHELL_XRAY_EDGE : EDGE_HIGHLIGHTS[highlight];
+    edgeMaterial.color.set(
+      !pose.isShellXRay && highlight === 'normal' ? (displayStyle?.edgeColorHex ?? color) : color,
+    );
+    edgeMaterial.opacity =
+      pose.isShellXRay || highlight !== 'normal'
+        ? opacity * pose.opacity
+        : (displayStyle?.edgeOpacity ?? opacity) * pose.opacity;
   }
 }
 
@@ -947,7 +954,15 @@ export function AssemblyScene({
       ? shellNodeIds
       : undefined;
   const focusedId = state.viewMode.kind === 'part_focus' ? state.viewMode.componentId : null;
-  const activeCircuitId = focusedId ?? hoveredComponentId;
+  const followerCircuit = getDualScorpionFollowerCircuit(assembly.archetypeId);
+  const selectedFollowerCircuit =
+    followerCircuit === undefined
+      ? undefined
+      : getFollowerCircuitSelection(followerCircuit, state.selectedComponentId);
+  const activeCircuitId =
+    focusedId ??
+    (selectedFollowerCircuit === undefined ? null : state.selectedComponentId) ??
+    hoveredComponentId;
   const circuitHighlightIds = useMemo(() => {
     const ids = computeCircuitComponentIds(assembly, activeCircuitId);
     return ids.size === 0 ? EMPTY_CIRCUIT_IDS : ids;
@@ -1491,6 +1506,10 @@ export function AssemblyScene({
     const runtime = runtimeRef.current;
     if (runtime === null) return;
     const { rootGroup } = runtime;
+    if (runtime.renderer !== null) {
+      runtime.renderer.toneMappingExposure =
+        assembly.archetypeId === 'dual_scorpion_v1' ? 0.55 : 1.18;
+    }
     runtime.configureStudio(propsRef.current.cameraGeometry.bounds);
     runtime.shadowDirty = true;
     runtime.requestRender();
@@ -1527,7 +1546,10 @@ export function AssemblyScene({
           runtime.webglActive && quality.edges,
           runtime.maxAnisotropy,
           runtime.environmentMap,
-          resolveDualScorpionDisplayStyles(assembly),
+          new Map([
+            ...resolveDualScorpionDisplayStyles(assembly),
+            ...resolveAmazingHandDisplayStyles(assembly),
+          ]),
         );
         rootGroup.add(gltf.scene);
         const glbBounds = new THREE.Box3().setFromObject(rootGroup, true);
@@ -1552,11 +1574,13 @@ export function AssemblyScene({
   const parameters = assembly.parameters;
   const hasParameters = parameters !== undefined && parameters.length > 0;
   const hasPartialInspection =
+    followerCircuit === undefined &&
     !state.dismissedWarnings.partial_inspection &&
     assembly.nodes.some(
       (node) => node.geometry?.kind === 'unavailable' || node.geometry?.kind === 'visual_only',
     );
-  const hasInspectionControls = unverified || hasParameters || hasPartialInspection;
+  const hasInspectionControls =
+    unverified || hasParameters || hasPartialInspection || followerCircuit !== undefined;
 
   useEffect(() => {
     runtimeRef.current?.requestRender();
@@ -1568,7 +1592,7 @@ export function AssemblyScene({
       observer.observe(child);
     }
     return () => observer.disconnect();
-  }, [unverified, hasParameters, hasPartialInspection]);
+  }, [followerCircuit, unverified, hasParameters, hasPartialInspection]);
 
   const hasExplanation = learningState.explanation.kind !== 'idle';
   const hasAnswer = learningState.answer.kind !== 'idle';
@@ -1692,6 +1716,22 @@ export function AssemblyScene({
     onFocusComponent(componentId);
   }
 
+  const visualOnlyAssets = new Map<
+    string,
+    { readonly name: string; readonly sourceUrl: string; readonly spdxLicense: string }
+  >();
+  let visualOnlyOccurrenceCount = 0;
+  for (const node of assembly.nodes) {
+    const geometry = node.geometry;
+    if (geometry?.kind !== 'visual_only') continue;
+    visualOnlyOccurrenceCount += 1;
+    if (visualOnlyAssets.has(geometry.sourceUrl)) continue;
+    visualOnlyAssets.set(geometry.sourceUrl, {
+      name: node.name,
+      sourceUrl: geometry.sourceUrl,
+      spdxLicense: geometry.spdxLicense,
+    });
+  }
   const supportsExplode = assembly.nodes.some((node) => node.explodeDistanceMeters > 0);
   const explodePercent = Math.round(state.explodeFactor * 100);
   const wiringLabels = WIRING_HUD_LABELS[state.wiringVisibility];
@@ -1704,8 +1744,194 @@ export function AssemblyScene({
     '--peel-stage': `${SHELL_PEEL_END_EXPLODE_FACTOR * 100}%`,
   };
 
+  const sourceInspection =
+    followerCircuit !== undefined ||
+    assembly.nodes.some(
+      (node) => node.geometry?.kind === 'unavailable' || node.geometry?.kind === 'visual_only',
+    ) ? (
+      <div
+        role={followerCircuit === undefined ? 'status' : undefined}
+        className={classes.inspectionStatus}>
+        <p
+          role={followerCircuit === undefined ? undefined : 'status'}
+          className={classes.inspectionHeadline}>
+          {assembly.archetypeId === 'amazinghand_v1'
+            ? AMAZING_HAND_SOURCE_PRESENTATION.description
+            : assembly.archetypeId === 'dual_scorpion_v1'
+              ? 'Source CAD inspection · engineering unverified. Thirteen motor-case STEP files are unavailable because their source topology is invalid.'
+              : 'Partial CAD inspection · engineering unverified. Head shell is visual only; two thighs are surfaces.'}
+        </p>
+        <div className={classes.inspectionLinks}>
+          <a
+            className={classes.inspectionLink}
+            href={
+              assembly.archetypeId === 'amazinghand_v1'
+                ? AMAZING_HAND_SOURCE_PRESENTATION.assemblyGuideUrl
+                : assembly.nodes.find((node) => node.id === assembly.rootNodeId)?.provenance
+                    .sourceUrl
+            }>
+            {assembly.archetypeId === 'amazinghand_v1'
+              ? AMAZING_HAND_SOURCE_PRESENTATION.attribution
+              : assembly.archetypeId === 'dual_scorpion_v1'
+                ? 'Momoi Open Source Organization · Apache-2.0 · Official source URDF'
+                : 'Poppy project and authors · CC-BY-SA-4.0 · Official source STEP'}
+          </a>
+          {assembly.archetypeId === 'amazinghand_v1' ? (
+            <a
+              className={classes.inspectionLink}
+              href={
+                assembly.nodes.find((node) => node.id === assembly.rootNodeId)?.provenance.sourceUrl
+              }>
+              Pinned right-hand MJCF placements
+            </a>
+          ) : null}
+          {visualOnlyAssets.size > 0 ? (
+            <details className={classes.inspectionDetails}>
+              <summary className={classes.inspectionSummary}>
+                {`Visual-only source meshes · ${visualOnlyOccurrenceCount} occurrences · ${visualOnlyAssets.size} files`}
+              </summary>
+              <div className={classes.inspectionScrollList}>
+                {[...visualOnlyAssets.entries()].map(([sourceUrl, asset]) => (
+                  <p key={sourceUrl}>
+                    <a className={classes.inspectionLink} href={asset.sourceUrl}>
+                      Official {asset.name} STL · visual only · {asset.spdxLicense}
+                    </a>
+                  </p>
+                ))}
+              </div>
+            </details>
+          ) : null}
+        </div>
+        {followerCircuit === undefined ? null : (
+          <details className={classes.inspectionDetails}>
+            <summary className={classes.inspectionSummary}>Follower circuit</summary>
+            <FollowerCircuitControls
+              circuit={followerCircuit}
+              nodes={assembly.nodes}
+              selectedComponentId={state.selectedComponentId}
+              onSelectComponent={(componentId) => {
+                exitPartFocus();
+                onSelectComponent(componentId);
+              }}
+            />
+            <div className={classes.inspectionLinks}>
+              <a className={classes.inspectionLink} href={followerCircuit.driver.url}>
+                Pinned follower driver
+              </a>
+              <a className={classes.inspectionLink} href={followerCircuit.buildGuide.url}>
+                Pinned build guide
+              </a>
+              <a
+                className={classes.inspectionLink}
+                href={followerCircuit.proposedLayout.controllerReferenceUrl}>
+                Waveshare adapter reference
+              </a>
+            </div>
+          </details>
+        )}
+        <details className={classes.inspectionDetails}>
+          <summary className={classes.inspectionSummary}>Inspection validation limits</summary>
+          {assembly.validation.sourceInterferenceReport ? (
+            <div className={classes.inspectionBody}>
+              <p>
+                {assembly.validation.sourceInterferenceReport.solidCount} solids examined ·{' '}
+                {assembly.validation.sourceInterferenceReport.candidatePairCount} candidate pairs ·{' '}
+                {assembly.validation.sourceInterferenceReport.intersectionCount} intersections ·{' '}
+                {assembly.validation.sourceInterferenceReport.unresolvedPairCount} unresolved ·{' '}
+                {assembly.validation.sourceInterferenceReport.excludedComponents.length} excluded
+              </p>
+              <p>
+                {
+                  assembly.validation.sourceInterferenceReport.pairs.filter(
+                    (pair) => pair.status === 'contact_or_below_threshold',
+                  ).length
+                }{' '}
+                pairs below the reporting threshold. Common-volume threshold{' '}
+                {assembly.validation.sourceInterferenceReport.volumeThresholdMm3} mm³; bounds
+                tolerance {assembly.validation.sourceInterferenceReport.aabbToleranceMm} mm. These
+                measurements do not establish intended fits or manufacturing readiness. Materials
+                and manufacturing tolerances remain unknown.
+              </p>
+              <details className={classes.inspectionNestedDetails}>
+                <summary className={classes.inspectionSummary}>
+                  Measured and unresolved pairs
+                </summary>
+                <p>
+                  Excluded CAD:{' '}
+                  {assembly.validation.sourceInterferenceReport.excludedComponents
+                    .map((component) => component.componentId)
+                    .join(', ')}
+                </p>
+                <div className={classes.inspectionScrollList}>
+                  {assembly.validation.sourceInterferenceReport.pairs
+                    .filter((pair) => pair.status !== 'contact_or_below_threshold')
+                    .map((pair) => (
+                      <p key={pair.componentIds.join(':')}>
+                        {pair.componentIds.join(' / ')} · {pair.status}
+                        {pair.volumeMm3 === null
+                          ? pair.error
+                          : ` · ${pair.volumeMm3.toFixed(4)} mm³`}
+                      </p>
+                    ))}
+                </div>
+              </details>
+            </div>
+          ) : null}
+          <div className={classes.inspectionScrollList}>
+            {assembly.validation.engineeringReport ? (
+              <p>
+                Render bounds error{' '}
+                {assembly.validation.engineeringReport.renderDimensionComparison.maximumErrorMm.toFixed(
+                  4,
+                )}{' '}
+                mm against{' '}
+                {assembly.validation.engineeringReport.renderDimensionComparison.thresholdMm} mm.
+                This is a render comparison, not a manufacturing tolerance. Node mapping{' '}
+                {assembly.validation.engineeringReport.nodeMappingComplete
+                  ? 'complete'
+                  : 'incomplete'}
+                .
+              </p>
+            ) : null}
+            {assembly.validation.failures.map((failure) => (
+              <p key={failure}>{failure}</p>
+            ))}
+          </div>
+        </details>
+        <details className={classes.inspectionDetails}>
+          <summary className={classes.inspectionSummary}>Source component hierarchy</summary>
+          <div className={classes.inspectionHierarchyList}>
+            {assembly.nodes.map((node) => (
+              <button
+                key={node.id}
+                type="button"
+                className={classes.inspectionNodeButton}
+                aria-label={`Select source component ${node.id}`}
+                aria-pressed={state.selectedComponentId === node.id}
+                onClick={() =>
+                  node.geometry?.kind === 'available' || node.geometry?.kind === 'visual_only'
+                    ? onFocusComponent(node.id)
+                    : onSelectComponent(node.id)
+                }
+                style={{ paddingInlineStart: 6 + node.depth * 8 }}>
+                {node.name} ·{' '}
+                {node.geometry?.kind === 'unavailable'
+                  ? 'geometry unavailable: source validation failed'
+                  : node.geometry?.kind === 'visual_only'
+                    ? 'official STL · visual only · CAD rejected'
+                    : node.geometry?.kind === 'available'
+                      ? node.geometry.role
+                      : 'assembly'}
+              </button>
+            ))}
+          </div>
+        </details>
+      </div>
+    ) : null;
+
   return (
     <section className={classes.explorerRoot} aria-label="3D Assembly Explorer">
+      {followerCircuit === undefined ? sourceInspection : null}
       <div
         ref={mountRef}
         className={classes.canvasMount}
@@ -1757,6 +1983,7 @@ export function AssemblyScene({
 
       {hasInspectionControls ? (
         <div ref={inspectionControlsRef} className={classes.inspectionControls}>
+          {followerCircuit === undefined ? null : sourceInspection}
           {unverified ? (
             <div
               className={classes.unverifiedWarning}
@@ -1790,9 +2017,8 @@ export function AssemblyScene({
               className={classes.inspectionStatus}>
               <div className={classes.warningHeader}>
                 <p className={classes.inspectionHeadline}>
-                  {assembly.archetypeId === 'dual_scorpion_v1'
-                    ? `Source CAD inspection · ${assembly.nodes.filter((node) => node.geometry?.kind === 'unavailable').length} motor-case STEP files are unavailable after source topology validation. Engineering remains unverified.`
-                    : 'Partial CAD inspection · engineering unverified. Head shell is visual only; two thighs are surfaces.'}
+                  Partial CAD inspection · engineering unverified. Head shell is visual only; two
+                  thighs are surfaces.
                 </p>
                 <button
                   type="button"
@@ -1809,9 +2035,7 @@ export function AssemblyScene({
                     assembly.nodes.find((node) => node.id === assembly.rootNodeId)?.provenance
                       .sourceUrl
                   }>
-                  {assembly.archetypeId === 'dual_scorpion_v1'
-                    ? 'Dual Scorpion source · Apache-2.0 · Official URDF and pinned STEP files'
-                    : 'Poppy project and authors · CC-BY-SA-4.0 · Official source STEP'}
+                  Poppy project and authors · CC-BY-SA-4.0 · Official source STEP
                 </a>
                 {assembly.nodes.map((node) =>
                   node.geometry?.kind === 'visual_only' ? (

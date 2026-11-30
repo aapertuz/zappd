@@ -33,3 +33,43 @@ it('rejects the cached source payload without reports and accepts the measured e
     true,
   );
 });
+
+it('rejects stale source exports with missing controller geometry or a different circuit', () => {
+  const staleGeometry = {
+    ...exportedResult,
+    nodes: exportedResult.nodes.filter((node) => node.provenance.origin === 'open_step_catalog'),
+    relationships: [],
+  };
+  const staleCircuit = { ...exportedResult, relationships: [] };
+  for (const stale of [staleGeometry, staleCircuit]) {
+    assert.equal(
+      matchesVerifiedCatalogExport(parseCadWorkerPayload(stale, archetype), archetype),
+      false,
+    );
+  }
+});
+
+it('keeps the measured electronics geometry inspectable with unverified electrical limits', () => {
+  const payload = parseCadWorkerPayload(exportedResult, archetype);
+  const electronics = payload.nodes.filter((node) =>
+    ['electronics', 'wiring'].includes(node.category),
+  );
+  assert.equal(electronics.length, 18);
+  assert.equal(payload.validation.electricalValid, false);
+  assert.equal(payload.validation.connectivityValid, false);
+  const componentIds = new Set(electronics.map((node) => node.id));
+  for (const node of electronics) {
+    assert.ok(payload.glbNodeIds.includes(node.id));
+    assert.ok(payload.usdzPrimPaths.includes(node.usdzPrimPath));
+  }
+  const report = payload.validation.sourceInterferenceReport;
+  assert.ok(report);
+  assert.equal(report.unresolvedPairCount, 0);
+  assert.ok(
+    report.pairs.every(
+      (pair) =>
+        pair.status === 'contact_or_below_threshold' ||
+        pair.componentIds.every((id) => !componentIds.has(id)),
+    ),
+  );
+});

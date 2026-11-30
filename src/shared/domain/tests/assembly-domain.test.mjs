@@ -115,6 +115,8 @@ describe('shared domain contracts', () => {
         reachy_mini_v1: 'Reachy Mini',
         poppy_humanoid_v1: 'Poppy Mark I',
         dual_scorpion_v1: 'Dual Scorpion',
+        amazinghand_v1: 'AmazingHand',
+        hex_b12_v1: 'HEX-B12 Hexapod',
       },
     );
     for (const { commercialName: _name, ...spec } of CATALOG_ARCHETYPES) {

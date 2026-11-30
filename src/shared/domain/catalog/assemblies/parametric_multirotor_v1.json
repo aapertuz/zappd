@@ -284,7 +284,7 @@
       "materialHint": "anodized_aluminum",
       "origin": "open_step_catalog",
       "spdxLicense": "NOASSERTION",
-      "sourceUrl": "https://github.com/AnupAdhikari64/Drone-CAD/blob/main/3.%20Motor.FCStd",
+      "sourceUrl": "https://github.com/AnupAdhikari64/Drone-CAD/blob/f15f1a9cad6f901fee5460a1a3e9ce545ccbbcf8/3.%20Motor.FCStd",
       "sourceName": "Drone-CAD 3. Motor.FCStd",
       "stepFixtureName": "drone_cad_motor_fl.step",
       "specifications": {
@@ -294,7 +294,7 @@
         "brepFaces": 44,
         "configuredPhaseCurrentLimitA": 2
       },
-      "expectedStepSha256": "2bd49bfe9aec6b1d4650e3c5c9ea6b4316b94b0946e6b5dbc56aec87870de761",
+      "expectedStepSha256": "0aac67cd6a0c3ba2e0058e17af053af01ea398bc45392f613494bdff43be24e8",
       "ports": [
         {
           "portId": "port_phase_in",
@@ -327,7 +327,7 @@
       "materialHint": "polycarbonate",
       "origin": "open_step_catalog",
       "spdxLicense": "NOASSERTION",
-      "sourceUrl": "https://github.com/AnupAdhikari64/Drone-CAD/blob/main/5.%20Propeller.FCStd",
+      "sourceUrl": "https://github.com/AnupAdhikari64/Drone-CAD/blob/f15f1a9cad6f901fee5460a1a3e9ce545ccbbcf8/5.%20Propeller.FCStd",
       "sourceName": "Drone-CAD 5. Propeller.FCStd",
       "stepFixtureName": "drone_cad_prop_fl.step",
       "specifications": {
@@ -335,7 +335,7 @@
         "hubHeightMm": 9.0,
         "brepFaces": 38
       },
-      "expectedStepSha256": "dcad0051725d0ff1ea72f11055aac0d3f836a781ed8191a3a10c2df2c6cc63e9",
+      "expectedStepSha256": "aa7aabb9b6520f81e73b29ab5719eae15cd0a554283b3f7f2d2906f845789e7d",
       "restRotationDeg": [0, 0, 0]
     },
     {
@@ -377,7 +377,7 @@
       "materialHint": "anodized_aluminum",
       "origin": "open_step_catalog",
       "spdxLicense": "NOASSERTION",
-      "sourceUrl": "https://github.com/AnupAdhikari64/Drone-CAD/blob/main/3.%20Motor.FCStd",
+      "sourceUrl": "https://github.com/AnupAdhikari64/Drone-CAD/blob/f15f1a9cad6f901fee5460a1a3e9ce545ccbbcf8/3.%20Motor.FCStd",
       "sourceName": "Drone-CAD 3. Motor.FCStd",
       "stepFixtureName": "drone_cad_motor_fl.step",
       "specifications": {
@@ -387,7 +387,7 @@
         "brepFaces": 44,
         "configuredPhaseCurrentLimitA": 2
       },
-      "expectedStepSha256": "2bd49bfe9aec6b1d4650e3c5c9ea6b4316b94b0946e6b5dbc56aec87870de761",
+      "expectedStepSha256": "0aac67cd6a0c3ba2e0058e17af053af01ea398bc45392f613494bdff43be24e8",
       "ports": [
         {
           "portId": "port_phase_in",
@@ -420,7 +420,7 @@
       "materialHint": "polycarbonate",
       "origin": "open_step_catalog",
       "spdxLicense": "NOASSERTION",
-      "sourceUrl": "https://github.com/AnupAdhikari64/Drone-CAD/blob/main/5.%20Propeller.FCStd",
+      "sourceUrl": "https://github.com/AnupAdhikari64/Drone-CAD/blob/f15f1a9cad6f901fee5460a1a3e9ce545ccbbcf8/5.%20Propeller.FCStd",
       "sourceName": "Drone-CAD 5. Propeller.FCStd",
       "stepFixtureName": "drone_cad_prop_fl.step",
       "specifications": {
@@ -428,7 +428,7 @@
         "hubHeightMm": 9.0,
         "brepFaces": 38
       },
-      "expectedStepSha256": "dcad0051725d0ff1ea72f11055aac0d3f836a781ed8191a3a10c2df2c6cc63e9",
+      "expectedStepSha256": "aa7aabb9b6520f81e73b29ab5719eae15cd0a554283b3f7f2d2906f845789e7d",
       "restRotationDeg": [0, 270, 0]
     },
     {
@@ -470,7 +470,7 @@
       "materialHint": "anodized_aluminum",
       "origin": "open_step_catalog",
       "spdxLicense": "NOASSERTION",
-      "sourceUrl": "https://github.com/AnupAdhikari64/Drone-CAD/blob/main/3.%20Motor.FCStd",
+      "sourceUrl": "https://github.com/AnupAdhikari64/Drone-CAD/blob/f15f1a9cad6f901fee5460a1a3e9ce545ccbbcf8/3.%20Motor.FCStd",
       "sourceName": "Drone-CAD 3. Motor.FCStd",
       "stepFixtureName": "drone_cad_motor_fl.step",
       "specifications": {
@@ -480,7 +480,7 @@
         "brepFaces": 44,
         "configuredPhaseCurrentLimitA": 2
       },
-      "expectedStepSha256": "2bd49bfe9aec6b1d4650e3c5c9ea6b4316b94b0946e6b5dbc56aec87870de761",
+      "expectedStepSha256": "0aac67cd6a0c3ba2e0058e17af053af01ea398bc45392f613494bdff43be24e8",
       "ports": [
         {
           "portId": "port_phase_in",
@@ -513,7 +513,7 @@
       "materialHint": "polycarbonate",
       "origin": "open_step_catalog",
       "spdxLicense": "NOASSERTION",
-      "sourceUrl": "https://github.com/AnupAdhikari64/Drone-CAD/blob/main/5.%20Propeller.FCStd",
+      "sourceUrl": "https://github.com/AnupAdhikari64/Drone-CAD/blob/f15f1a9cad6f901fee5460a1a3e9ce545ccbbcf8/5.%20Propeller.FCStd",
       "sourceName": "Drone-CAD 5. Propeller.FCStd",
       "stepFixtureName": "drone_cad_prop_fl.step",
       "specifications": {
@@ -521,7 +521,7 @@
         "hubHeightMm": 9.0,
         "brepFaces": 38
       },
-      "expectedStepSha256": "dcad0051725d0ff1ea72f11055aac0d3f836a781ed8191a3a10c2df2c6cc63e9",
+      "expectedStepSha256": "aa7aabb9b6520f81e73b29ab5719eae15cd0a554283b3f7f2d2906f845789e7d",
       "restRotationDeg": [0, 180, 0]
     },
     {
@@ -563,7 +563,7 @@
       "materialHint": "anodized_aluminum",
       "origin": "open_step_catalog",
       "spdxLicense": "NOASSERTION",
-      "sourceUrl": "https://github.com/AnupAdhikari64/Drone-CAD/blob/main/3.%20Motor.FCStd",
+      "sourceUrl": "https://github.com/AnupAdhikari64/Drone-CAD/blob/f15f1a9cad6f901fee5460a1a3e9ce545ccbbcf8/3.%20Motor.FCStd",
       "sourceName": "Drone-CAD 3. Motor.FCStd",
       "stepFixtureName": "drone_cad_motor_fl.step",
       "specifications": {
@@ -573,7 +573,7 @@
         "brepFaces": 44,
         "configuredPhaseCurrentLimitA": 2
       },
-      "expectedStepSha256": "2bd49bfe9aec6b1d4650e3c5c9ea6b4316b94b0946e6b5dbc56aec87870de761",
+      "expectedStepSha256": "0aac67cd6a0c3ba2e0058e17af053af01ea398bc45392f613494bdff43be24e8",
       "ports": [
         {
           "portId": "port_phase_in",
@@ -606,7 +606,7 @@
       "materialHint": "polycarbonate",
       "origin": "open_step_catalog",
       "spdxLicense": "NOASSERTION",
-      "sourceUrl": "https://github.com/AnupAdhikari64/Drone-CAD/blob/main/5.%20Propeller.FCStd",
+      "sourceUrl": "https://github.com/AnupAdhikari64/Drone-CAD/blob/f15f1a9cad6f901fee5460a1a3e9ce545ccbbcf8/5.%20Propeller.FCStd",
       "sourceName": "Drone-CAD 5. Propeller.FCStd",
       "stepFixtureName": "drone_cad_prop_fl.step",
       "specifications": {
@@ -614,7 +614,7 @@
         "hubHeightMm": 9.0,
         "brepFaces": 38
       },
-      "expectedStepSha256": "dcad0051725d0ff1ea72f11055aac0d3f836a781ed8191a3a10c2df2c6cc63e9",
+      "expectedStepSha256": "aa7aabb9b6520f81e73b29ab5719eae15cd0a554283b3f7f2d2906f845789e7d",
       "restRotationDeg": [0, 90, 0]
     },
     {

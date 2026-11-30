@@ -1801,6 +1801,70 @@
     ]
   },
   {
+    "cotsId": "kicad_dual_scorpion_follower_controller",
+    "name": "Proposed Dual Scorpion follower controller",
+    "origin": "kicad_pcb_step",
+    "spdxLicense": "CC-BY-SA-4.0",
+    "sourceUrl": "kicad://zappd/kicad_dual_scorpion_follower_controller",
+    "sourceName": "Zappd kicad_dual_scorpion_follower_controller.kicad_pcb with KiCad kicad-packages3D models",
+    "stepFixtureName": "kicad_dual_scorpion_follower_controller.step",
+    "expectedStepSha256": "111f40524d8bb9175f5418974e720b73a955f546645a25105e77639d382ccea2",
+    "dimensionsMm": [44.0, 14.6, 34.475],
+    "materialHint": "fr4_pcb",
+    "colorHex": "#247052",
+    "category": "servo_controller",
+    "tags": ["dual-scorpion", "ttl-serial", "reference-layout"],
+    "mountingInterfaces": [
+      {
+        "interfaceId": "mount_board",
+        "label": "Proposed four-hole PCB mount",
+        "kind": "m2_5_standoff",
+        "holeDiameterMm": 2.5,
+        "boltPitchMm": [37, 27],
+        "localPositionMeters": [0, 0, 0],
+        "normalDirection": [0, 0, 1]
+      }
+    ],
+    "specifications": {
+      "pcbWidthMm": 44,
+      "pcbLengthMm": 34,
+      "pcbThicknessMm": 1.6,
+      "brepFaces": 1878,
+      "xcafColors": 10,
+      "referenceLayout": true
+    },
+    "ports": [
+      {
+        "portId": "port_host",
+        "label": "Host USB data",
+        "connectorType": "USB-C",
+        "busKind": "usb_data",
+        "role": "bidirectional",
+        "localPositionMeters": [0.008, -0.0172375, -0.00175],
+        "exitDirection": [0.0, -1.0, 0.0]
+      },
+      {
+        "portId": "port_servo_power",
+        "label": "Proposed external servo power input",
+        "connectorType": "DC barrel jack",
+        "busKind": "dc_power",
+        "role": "sink",
+        "localPositionMeters": [-0.0188, -0.0047625, 0.003],
+        "exitDirection": [-1.0, 0.0, -0.0]
+      },
+      {
+        "portId": "port_servo_bus",
+        "label": "Proposed TTL servo bus",
+        "connectorType": "JST-PH 3-pin",
+        "busKind": "ttl_serial",
+        "role": "source",
+        "wireColorsHex": ["#dc3939", "#222428", "#f4c452"],
+        "localPositionMeters": [-0.007, 0.0087375, 0.0026],
+        "exitDirection": [0.0, 0.0, 1.0]
+      }
+    ]
+  },
+  {
     "cotsId": "cots_battery_3s_18650",
     "name": "3S 18650 battery holder with cells",
     "spdxLicense": "NOASSERTION",

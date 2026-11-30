@@ -115,13 +115,16 @@ describe('geometry-driven camera framing', () => {
 
   const catalogDistanceBounds = {
     open_quadruped_v1: [1.4, 1.7],
+    hex_b12_v1: [1.45, 1.9],
     reachy_mini_v1: [1.25, 1.4],
     poppy_humanoid_v1: [2.8, 3.4],
     dual_scorpion_v1: [1.95, 2.15],
   };
 
   for (const [name, assembly, minDistance, maxDistance] of [
-    ...CATALOG_ARCHETYPES.map((assembly) => [
+    ...CATALOG_ARCHETYPES.filter(
+      ({ archetypeId }) => !['dual_scorpion_v1', 'amazinghand_v1'].includes(archetypeId),
+    ).map((assembly) => [
       assembly.archetypeId,
       assembly,
       ...(catalogDistanceBounds[assembly.archetypeId] ?? [0.6, 1.25]),

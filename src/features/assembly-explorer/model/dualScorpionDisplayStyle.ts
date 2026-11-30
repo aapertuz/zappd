@@ -1,7 +1,6 @@
 import type { AssemblyNode, ComponentId, VerifiedProjectAssembly } from '@/shared/domain';
 
-export type DualScorpionDisplayStyle = {
-  readonly role: 'base' | 'left_arm' | 'right_arm' | 'joint' | 'gripper';
+export type CadDisplayStyle = {
   readonly colorHex: string;
   readonly metalness: number;
   readonly roughness: number;
@@ -13,7 +12,12 @@ export type DualScorpionDisplayStyle = {
   readonly edgeOpacity: number;
 };
 
-type DisplayStyleNode = Pick<AssemblyNode, 'id' | 'parentId'>;
+export type DualScorpionDisplayStyle = CadDisplayStyle & {
+  readonly role: 'base' | 'left_arm' | 'right_arm' | 'joint' | 'gripper';
+};
+
+type DisplayStyleNode = Pick<AssemblyNode, 'id' | 'parentId'> &
+  Partial<Pick<AssemblyNode, 'category'>>;
 
 type DisplayStyleAssembly = Pick<VerifiedProjectAssembly, 'archetypeId'> & {
   readonly nodes: readonly DisplayStyleNode[];
@@ -104,6 +108,7 @@ function resolveRole(
   node: DisplayStyleNode,
   nodesById: ReadonlyMap<ComponentId, DisplayStyleNode>,
 ): DualScorpionDisplayStyle['role'] | null {
+  if (node.category === 'wiring' || node.category === 'electronics') return null;
   if (!node.id.startsWith(DUAL_SCORPION_PART_PREFIX)) {
     return findAncestorRole(node, nodesById);
   }

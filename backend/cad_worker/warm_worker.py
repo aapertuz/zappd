@@ -27,24 +27,38 @@ def _build(request: dict, cache: CadAssetCache) -> dict:
     archetype_id = request["archetypeId"]
     output_dir = Path(request["outputDir"])
     cache_dir = Path(request["cacheDir"])
-    spec = resolve_catalog_spec(archetype_id)
+    if archetype_id in {"dual_scorpion_v1", "amazinghand_v1"}:
+        if params is not None or request["cmd"] == "rebuild_params":
+            raise ValueError(f"CAD archetype {archetype_id!r} does not support parameter rebuilds")
+        if archetype_id == "dual_scorpion_v1":
+            from dual_scorpion_catalog import download_pinned_archive, prepare_pinned_source
+            from dual_scorpion_pipeline import run_dual_scorpion_pipeline
+
+            cache_dir.mkdir(parents=True, exist_ok=True)
+            source_archive = download_pinned_archive(cache_dir / "dual_scorpion_source.zip")
+            spec = prepare_pinned_source(source_archive, cache_dir)
+            pipeline = run_dual_scorpion_pipeline
+        else:
+            from amazinghand_catalog import download_pinned_archive, prepare_pinned_source
+            from amazinghand_pipeline import run_amazinghand_pipeline
+
+            source_archive = download_pinned_archive(cache_dir / "amazinghand_pinned_source.zip")
+            spec = prepare_pinned_source(source_archive, cache_dir)
+            pipeline = run_amazinghand_pipeline
+        return pipeline(
+            spec,
+            output_dir,
+            cache_dir,
+            inject_collision_test=inject_collision,
+        )
+
     pipeline = run_cad_pipeline
     if archetype_id == "poppy_humanoid_v1":
         from poppy_pipeline import run_poppy_pipeline
 
         pipeline = run_poppy_pipeline
-    elif archetype_id == "dual_scorpion_v1":
-        from dual_scorpion_catalog import CATALOG_PATH, download_pinned_archive, prepare_pinned_source
-        from dual_scorpion_pipeline import run_dual_scorpion_pipeline
-
-        cache_dir.mkdir(parents=True, exist_ok=True)
-        archive_path = cache_dir / "dual_scorpion_source.zip"
-        if not archive_path.is_file():
-            download_pinned_archive(archive_path)
-        spec = prepare_pinned_source(archive_path, cache_dir, CATALOG_PATH)
-        pipeline = run_dual_scorpion_pipeline
     return pipeline(
-        spec,
+        resolve_catalog_spec(archetype_id),
         output_dir,
         cache_dir,
         inject_collision_test=inject_collision,

@@ -31,7 +31,7 @@
       "materialHint": "assembly_root",
       "origin": "open_step_catalog",
       "spdxLicense": "Apache-2.0",
-      "sourceUrl": "https://github.com/TheRobotStudio/SO-ARM100/blob/main/STEP/SO100/Follower_Specific/SO_5DOF_ARM100_Assembly.step",
+      "sourceUrl": "https://github.com/TheRobotStudio/SO-ARM100/blob/141aea7bcac2744d92998e30268c413202a56f96/STEP/SO100/Follower_Specific/SO_5DOF_ARM100_Assembly.step",
       "sourceName": "TheRobotStudio SO-ARM100 Follower STEP Assembly",
       "stepFixtureName": null,
       "specifications": {
@@ -55,7 +55,7 @@
       "materialHint": "pla_3d_printed",
       "origin": "open_step_catalog",
       "spdxLicense": "Apache-2.0",
-      "sourceUrl": "https://github.com/TheRobotStudio/SO-ARM100/blob/main/STEP/SO100/Base_08q.step",
+      "sourceUrl": "https://github.com/TheRobotStudio/SO-ARM100/blob/141aea7bcac2744d92998e30268c413202a56f96/STEP/SO100/Base_08q.step",
       "sourceName": "SO-ARM100 Base Housing & Controller Mount",
       "stepFixtureName": null,
       "specifications": {
@@ -77,7 +77,7 @@
       "materialHint": "pla_3d_printed",
       "origin": "open_step_catalog",
       "spdxLicense": "Apache-2.0",
-      "sourceUrl": "https://github.com/TheRobotStudio/SO-ARM100/blob/main/STEP/SO100/SO_ARM100_08k%20(1).step",
+      "sourceUrl": "https://github.com/TheRobotStudio/SO-ARM100/blob/141aea7bcac2744d92998e30268c413202a56f96/STEP/SO100/SO_ARM100_08k%20(1).step",
       "sourceName": "SO-ARM100 Shoulder Pitch & Upper Link",
       "stepFixtureName": null,
       "specifications": {
@@ -99,7 +99,7 @@
       "materialHint": "pla_3d_printed",
       "origin": "open_step_catalog",
       "spdxLicense": "Apache-2.0",
-      "sourceUrl": "https://github.com/TheRobotStudio/SO-ARM100/blob/main/STEP/SO100/SO_ARM100_08k%20(2).step",
+      "sourceUrl": "https://github.com/TheRobotStudio/SO-ARM100/blob/141aea7bcac2744d92998e30268c413202a56f96/STEP/SO100/SO_ARM100_08k%20(2).step",
       "sourceName": "SO-ARM100 Elbow Actuator & Forearm Link",
       "stepFixtureName": null,
       "specifications": {
@@ -121,7 +121,7 @@
       "materialHint": "pla_3d_printed",
       "origin": "open_step_catalog",
       "spdxLicense": "Apache-2.0",
-      "sourceUrl": "https://github.com/TheRobotStudio/SO-ARM100/blob/main/STEP/SO100/Follower_Specific/Wrist_Roll_08c%20v1.step",
+      "sourceUrl": "https://github.com/TheRobotStudio/SO-ARM100/blob/141aea7bcac2744d92998e30268c413202a56f96/STEP/SO100/Follower_Specific/Wrist_Roll_08c%20v1.step",
       "sourceName": "SO-ARM100 Wrist Differential & Parallel Jaw",
       "stepFixtureName": null,
       "specifications": {
@@ -143,14 +143,14 @@
       "materialHint": "pla_3d_printed",
       "origin": "open_step_catalog",
       "spdxLicense": "Apache-2.0",
-      "sourceUrl": "https://github.com/TheRobotStudio/SO-ARM100/blob/main/STEP/SO100/Base_08q.step",
+      "sourceUrl": "https://github.com/TheRobotStudio/SO-ARM100/blob/141aea7bcac2744d92998e30268c413202a56f96/STEP/SO100/Base_08q.step",
       "sourceName": "SO-ARM100 Base_08q.step",
       "stepFixtureName": "so100_base_housing.step",
       "specifications": {
         "brepFaces": 653,
         "footprintMm": 110.9
       },
-      "expectedStepSha256": "8e98ae733a5774147a9b2c54260c65f5029157944cec059ad76be7ff5b754229"
+      "expectedStepSha256": "8f6e660968fcd4879087b191f20699b98524c6cca4286b57f1fabd7a5b5a1a63"
     },
     {
       "id": "subcomp_base_clamp",
@@ -167,13 +167,13 @@
       "materialHint": "pla_3d_printed",
       "origin": "open_step_catalog",
       "spdxLicense": "Apache-2.0",
-      "sourceUrl": "https://github.com/TheRobotStudio/SO-ARM100/blob/main/STEP/SO100/Base_attachment.step",
+      "sourceUrl": "https://github.com/TheRobotStudio/SO-ARM100/blob/141aea7bcac2744d92998e30268c413202a56f96/STEP/SO100/Base_attachment.step",
       "sourceName": "SO-ARM100 Base_attachment.step",
       "stepFixtureName": "so100_base_attachment.step",
       "specifications": {
         "brepFaces": 26
       },
-      "expectedStepSha256": "0d7495d383f33c109a78eafdb1f9468ea545135489d9fbbdd193b519de4b4186"
+      "expectedStepSha256": "304cc695a2952db2abd18cc9d7baf1897d94e276367d6e6e52aebaa891dbfd36"
     },
     {
       "id": "subcomp_motor1_holder",
@@ -190,13 +190,13 @@
       "materialHint": "pla_3d_printed",
       "origin": "open_step_catalog",
       "spdxLicense": "Apache-2.0",
-      "sourceUrl": "https://github.com/TheRobotStudio/SO-ARM100/blob/main/STEP/SO100/Motor1_holder.step",
+      "sourceUrl": "https://github.com/TheRobotStudio/SO-ARM100/blob/141aea7bcac2744d92998e30268c413202a56f96/STEP/SO100/Motor1_holder.step",
       "sourceName": "SO-ARM100 Motor1_holder.step",
       "stepFixtureName": "so100_motor1_holder.step",
       "specifications": {
         "brepFaces": 135
       },
-      "expectedStepSha256": "515ed5774b9b685b6dddd5319047767562a25b000c0d9100f41a918f8e6d8af2"
+      "expectedStepSha256": "68769328842f7f14fd00335fc82ce4378ee8483f493388fe8bab0e1407926b49"
     },
     {
       "id": "subcomp_waveshare_mount",
@@ -213,13 +213,13 @@
       "materialHint": "fr4_pcb",
       "origin": "open_step_catalog",
       "spdxLicense": "Apache-2.0",
-      "sourceUrl": "https://github.com/TheRobotStudio/SO-ARM100/blob/main/STEP/SO100/Follower_Specific/SO_5DOF_ARM100_Assembly.step",
+      "sourceUrl": "https://github.com/TheRobotStudio/SO-ARM100/blob/141aea7bcac2744d92998e30268c413202a56f96/STEP/SO100/Follower_Specific/SO_5DOF_ARM100_Assembly.step",
       "sourceName": "SO-ARM100 WaveShare_Mounting_Plate_01d",
       "stepFixtureName": "so100_waveshare_mount.step",
       "specifications": {
         "brepFaces": 37
       },
-      "expectedStepSha256": "28052ff29d861ff5c8c887d9d28bfe52c9ffad0e48c11529599e3790497204f7"
+      "expectedStepSha256": "3bcdc4a9804ac6f305c9eed7a9b5420ce425626efe5cd26ee97c8716fbb7cd11"
     },
     {
       "id": "subcomp_passive_horn",
@@ -236,14 +236,14 @@
       "materialHint": "machined_aluminum",
       "origin": "open_step_catalog",
       "spdxLicense": "Apache-2.0",
-      "sourceUrl": "https://github.com/TheRobotStudio/SO-ARM100/blob/main/STEP/SO100/Passive_Horn_01.step",
+      "sourceUrl": "https://github.com/TheRobotStudio/SO-ARM100/blob/141aea7bcac2744d92998e30268c413202a56f96/STEP/SO100/Passive_Horn_01.step",
       "sourceName": "SO-ARM100 Passive_Horn_01.step",
       "stepFixtureName": "so100_passive_horn.step",
       "specifications": {
         "diameterMm": 20.0,
         "brepFaces": 6
       },
-      "expectedStepSha256": "5fc3e69d20d0005ff9d8eb7b014a5041f6439e27ed7e01a1e846167d5b686712"
+      "expectedStepSha256": "123015ddea4fa037a172bea73dc3a059b656ada23c7936a19ef8d369850417c2"
     },
     {
       "id": "comp_base_servo",
@@ -260,7 +260,7 @@
       "materialHint": "servo_housing",
       "origin": "open_step_catalog",
       "spdxLicense": "Apache-2.0",
-      "sourceUrl": "https://github.com/TheRobotStudio/SO-ARM100/blob/main/STEP/SO100/STS3215_03a.step",
+      "sourceUrl": "https://github.com/TheRobotStudio/SO-ARM100/blob/141aea7bcac2744d92998e30268c413202a56f96/STEP/SO100/STS3215_03a.step",
       "sourceName": "SO-ARM100 STS3215_03a.step",
       "stepFixtureName": "so100_base_servo.step",
       "specifications": {
@@ -268,7 +268,7 @@
         "bus": "TTL Serial",
         "brepFaces": 182
       },
-      "expectedStepSha256": "a911808be63dd36e2ec821770a7363ea90b5389383946c7c5dbb7d566466eab5",
+      "expectedStepSha256": "d5b76d5a54c4529718a036b9e3f7175ea48c291a566d219605557fc4a2fa2ea0",
       "ports": [
         {
           "portId": "port_ttl_in",
@@ -303,13 +303,13 @@
       "materialHint": "pla_3d_printed",
       "origin": "open_step_catalog",
       "spdxLicense": "Apache-2.0",
-      "sourceUrl": "https://github.com/TheRobotStudio/SO-ARM100/blob/main/STEP/SO100/Rotation_Pitch_08i.step",
+      "sourceUrl": "https://github.com/TheRobotStudio/SO-ARM100/blob/141aea7bcac2744d92998e30268c413202a56f96/STEP/SO100/Rotation_Pitch_08i.step",
       "sourceName": "SO-ARM100 Rotation_Pitch_08i.step",
       "stepFixtureName": "so100_shoulder_turntable.step",
       "specifications": {
         "brepFaces": 288
       },
-      "expectedStepSha256": "eb41cb31ac7f5b0799fb458dc3abc4a38629aee5b9e69ac9ca042716b10b3dd4"
+      "expectedStepSha256": "9868fb2fe52fb31038031d654548260a02004ddcdee262c5b53f624af7faabf4"
     },
     {
       "id": "subcomp_shoulder_clip",
@@ -326,13 +326,13 @@
       "materialHint": "pla_3d_printed",
       "origin": "open_step_catalog",
       "spdxLicense": "Apache-2.0",
-      "sourceUrl": "https://github.com/TheRobotStudio/SO-ARM100/blob/main/STEP/SO100/SO_ARM100_08k.step",
+      "sourceUrl": "https://github.com/TheRobotStudio/SO-ARM100/blob/141aea7bcac2744d92998e30268c413202a56f96/STEP/SO100/SO_ARM100_08k.step",
       "sourceName": "SO-ARM100 SO_ARM100_08k.step",
       "stepFixtureName": "so100_shoulder_clip.step",
       "specifications": {
         "brepFaces": 175
       },
-      "expectedStepSha256": "f9f77932846da0f889f05832850371e164aff4db78b63295c6be2714daf5b4d4"
+      "expectedStepSha256": "f96360d7f4094c7e07dde78b54723c05cbfb6aebbac18fedd0b1b21fb1adc79f"
     },
     {
       "id": "comp_shoulder_servo",
@@ -349,14 +349,14 @@
       "materialHint": "servo_housing",
       "origin": "open_step_catalog",
       "spdxLicense": "Apache-2.0",
-      "sourceUrl": "https://github.com/TheRobotStudio/SO-ARM100/blob/main/STEP/SO100/STS3215_03a.step",
+      "sourceUrl": "https://github.com/TheRobotStudio/SO-ARM100/blob/141aea7bcac2744d92998e30268c413202a56f96/STEP/SO100/STS3215_03a.step",
       "sourceName": "SO-ARM100 STS3215_03a.step",
       "stepFixtureName": "so100_shoulder_servo.step",
       "specifications": {
         "torqueKgCm": 30,
         "brepFaces": 229
       },
-      "expectedStepSha256": "210ef9bdf810193e0cc72618990e18a56c715e661bb6ba06258eda06c8a5bdcf",
+      "expectedStepSha256": "70763c7f55c6e959d4b58a39e4ef29c52abd69b3ebf078670911c46fa47cefd0",
       "ports": [
         {
           "portId": "port_ttl_in",
@@ -391,13 +391,13 @@
       "materialHint": "pla_3d_printed",
       "origin": "open_step_catalog",
       "spdxLicense": "Apache-2.0",
-      "sourceUrl": "https://github.com/TheRobotStudio/SO-ARM100/blob/main/STEP/SO100/SO_ARM100_08k%20(1).step",
+      "sourceUrl": "https://github.com/TheRobotStudio/SO-ARM100/blob/141aea7bcac2744d92998e30268c413202a56f96/STEP/SO100/SO_ARM100_08k%20(1).step",
       "sourceName": "SO-ARM100 SO_ARM100_08k (1).step",
       "stepFixtureName": "so100_upper_arm_link.step",
       "specifications": {
         "brepFaces": 340
       },
-      "expectedStepSha256": "c09b38b07f444e77210342d0d8b3dd753c8c8ca70af973ec6182cacd1210d679"
+      "expectedStepSha256": "18a7b3ae7cb7ef04ab6d0dacb628f556508d3097e2e1d07af015fae4934f69f9"
     },
     {
       "id": "comp_elbow_servo",
@@ -414,14 +414,14 @@
       "materialHint": "servo_housing",
       "origin": "open_step_catalog",
       "spdxLicense": "Apache-2.0",
-      "sourceUrl": "https://github.com/TheRobotStudio/SO-ARM100/blob/main/STEP/SO100/STS3215_03a.step",
+      "sourceUrl": "https://github.com/TheRobotStudio/SO-ARM100/blob/141aea7bcac2744d92998e30268c413202a56f96/STEP/SO100/STS3215_03a.step",
       "sourceName": "SO-ARM100 STS3215_03a.step",
       "stepFixtureName": "so100_elbow_servo.step",
       "specifications": {
         "torqueKgCm": 30,
         "brepFaces": 182
       },
-      "expectedStepSha256": "b966a9a70bb9592af02924219ea38730ab2b4608884e14f0d640c5d813ca522a",
+      "expectedStepSha256": "97ee06f056c6c12579acf0cd6900c89fdd546e77c88b8f1553679092aabbb975",
       "ports": [
         {
           "portId": "port_ttl_in",
@@ -456,13 +456,13 @@
       "materialHint": "pla_3d_printed",
       "origin": "open_step_catalog",
       "spdxLicense": "Apache-2.0",
-      "sourceUrl": "https://github.com/TheRobotStudio/SO-ARM100/blob/main/STEP/SO100/SO_ARM100_08k%20(2).step",
+      "sourceUrl": "https://github.com/TheRobotStudio/SO-ARM100/blob/141aea7bcac2744d92998e30268c413202a56f96/STEP/SO100/SO_ARM100_08k%20(2).step",
       "sourceName": "SO-ARM100 SO_ARM100_08k (2).step",
       "stepFixtureName": "so100_lower_forearm_link.step",
       "specifications": {
         "brepFaces": 266
       },
-      "expectedStepSha256": "0bb493f9bbdc28430e26a87e42645280a04b83559a6575cc410a3017bcde86bf"
+      "expectedStepSha256": "be014cf655ad301519af3ead6308621782ee4d84985d746f60a8e57767b9dec8"
     },
     {
       "id": "subcomp_elbow_clip",
@@ -479,13 +479,13 @@
       "materialHint": "pla_3d_printed",
       "origin": "open_step_catalog",
       "spdxLicense": "Apache-2.0",
-      "sourceUrl": "https://github.com/TheRobotStudio/SO-ARM100/blob/main/STEP/SO100/SO_ARM100_08k.step",
+      "sourceUrl": "https://github.com/TheRobotStudio/SO-ARM100/blob/141aea7bcac2744d92998e30268c413202a56f96/STEP/SO100/SO_ARM100_08k.step",
       "sourceName": "SO-ARM100 SO_ARM100_08k.step",
       "stepFixtureName": "so100_elbow_clip.step",
       "specifications": {
         "brepFaces": 163
       },
-      "expectedStepSha256": "09bbf1b56f31b0ae0ad624ba9b6af730785da83c396e9fa88b9c8c850d83fb42"
+      "expectedStepSha256": "a3c65ee3c8f447644d8090bea14fe8a344e154b04bea85d952aa4559df8357c5"
     },
     {
       "id": "comp_wrist_pitch_servo",
@@ -502,14 +502,14 @@
       "materialHint": "servo_housing",
       "origin": "open_step_catalog",
       "spdxLicense": "Apache-2.0",
-      "sourceUrl": "https://github.com/TheRobotStudio/SO-ARM100/blob/main/STEP/SO100/STS3215_03a.step",
+      "sourceUrl": "https://github.com/TheRobotStudio/SO-ARM100/blob/141aea7bcac2744d92998e30268c413202a56f96/STEP/SO100/STS3215_03a.step",
       "sourceName": "SO-ARM100 STS3215_03a.step",
       "stepFixtureName": "so100_wrist_pitch_servo.step",
       "specifications": {
         "torqueKgCm": 30,
         "brepFaces": 182
       },
-      "expectedStepSha256": "1c1f1866b7bdae1035bd8933791723d4b83d90a3324c5c9dfdd1bc177a9b672c",
+      "expectedStepSha256": "a09e4f58ec94886f29f9272704d05f650b59bc57360afa1ee68d301d4ed235bc",
       "ports": [
         {
           "portId": "port_ttl_in",
@@ -544,13 +544,13 @@
       "materialHint": "pla_3d_printed",
       "origin": "open_step_catalog",
       "spdxLicense": "Apache-2.0",
-      "sourceUrl": "https://github.com/TheRobotStudio/SO-ARM100/blob/main/STEP/SO100/Wrist_Roll_Pitch_08i.step",
+      "sourceUrl": "https://github.com/TheRobotStudio/SO-ARM100/blob/141aea7bcac2744d92998e30268c413202a56f96/STEP/SO100/Wrist_Roll_Pitch_08i.step",
       "sourceName": "SO-ARM100 Wrist_Roll_Pitch_08i.step",
       "stepFixtureName": "so100_wrist_clevis.step",
       "specifications": {
         "brepFaces": 336
       },
-      "expectedStepSha256": "a8941911ef46100bb2e6f0fe5b180f312e4c8eebf99833a311e3c74c984191b3"
+      "expectedStepSha256": "afb7df875a8ec6ec7392efa1d290fe587457678d97c234c59dd2edb5ae0bcda9"
     },
     {
       "id": "subcomp_wrist_roll_servo",
@@ -567,14 +567,14 @@
       "materialHint": "servo_housing",
       "origin": "open_step_catalog",
       "spdxLicense": "Apache-2.0",
-      "sourceUrl": "https://github.com/TheRobotStudio/SO-ARM100/blob/main/STEP/SO100/Follower_Specific/SO_5DOF_ARM100_Assembly.step",
+      "sourceUrl": "https://github.com/TheRobotStudio/SO-ARM100/blob/141aea7bcac2744d92998e30268c413202a56f96/STEP/SO100/Follower_Specific/SO_5DOF_ARM100_Assembly.step",
       "sourceName": "SO-ARM100 STS3215_03a_Wrist_Roll",
       "stepFixtureName": "so100_wrist_roll_servo.step",
       "specifications": {
         "torqueKgCm": 30,
         "brepFaces": 174
       },
-      "expectedStepSha256": "6aa65e9524415d70654149dffd408a5f5124d62ae5f8178f9b7e3a7a0ad1a208",
+      "expectedStepSha256": "8003e990b622c6dd485a553f784ac33658b2332bca89fd37f88fc6202491b7ae",
       "ports": [
         {
           "portId": "port_ttl_in",
@@ -609,13 +609,13 @@
       "materialHint": "pla_3d_printed",
       "origin": "open_step_catalog",
       "spdxLicense": "Apache-2.0",
-      "sourceUrl": "https://github.com/TheRobotStudio/SO-ARM100/blob/main/STEP/SO100/Follower_Specific/Wrist_Roll_08c%20v1.step",
+      "sourceUrl": "https://github.com/TheRobotStudio/SO-ARM100/blob/141aea7bcac2744d92998e30268c413202a56f96/STEP/SO100/Follower_Specific/Wrist_Roll_08c%20v1.step",
       "sourceName": "SO-ARM100 Wrist_Roll_08c v1.step",
       "stepFixtureName": "so100_wrist_roll_palm.step",
       "specifications": {
         "brepFaces": 275
       },
-      "expectedStepSha256": "2137cd69f521acd4c10f3e08a8dbffef5ae69e07a83611e59482f26b7d7205b1"
+      "expectedStepSha256": "2eb32e3af4429b6a9c7a686fbc736febb5250eee4d972111d6609af6a5a5fb72"
     },
     {
       "id": "subcomp_gripper_servo",
@@ -632,14 +632,14 @@
       "materialHint": "servo_housing",
       "origin": "open_step_catalog",
       "spdxLicense": "Apache-2.0",
-      "sourceUrl": "https://github.com/TheRobotStudio/SO-ARM100/blob/main/STEP/SO100/STS3215_03a.step",
+      "sourceUrl": "https://github.com/TheRobotStudio/SO-ARM100/blob/141aea7bcac2744d92998e30268c413202a56f96/STEP/SO100/STS3215_03a.step",
       "sourceName": "SO-ARM100 STS3215_03a.step",
       "stepFixtureName": "so100_gripper_servo.step",
       "specifications": {
         "torqueKgCm": 30,
         "brepFaces": 182
       },
-      "expectedStepSha256": "82c20c3bcda82aecd36c607819fd42dfb17c688c544901da9eb10037b8f6084b",
+      "expectedStepSha256": "6dbe7a8b14799aaf035111619935cf42342d19fdbb98744d1db7cde34d292912",
       "ports": [
         {
           "portId": "port_ttl_in",
@@ -674,13 +674,13 @@
       "materialHint": "pla_3d_printed",
       "origin": "open_step_catalog",
       "spdxLicense": "Apache-2.0",
-      "sourceUrl": "https://github.com/TheRobotStudio/SO-ARM100/blob/main/STEP/SO100/Follower_Specific/Moving_Jaw_08d%20v1.step",
+      "sourceUrl": "https://github.com/TheRobotStudio/SO-ARM100/blob/141aea7bcac2744d92998e30268c413202a56f96/STEP/SO100/Follower_Specific/Moving_Jaw_08d%20v1.step",
       "sourceName": "SO-ARM100 Moving_Jaw_08d v1.step",
       "stepFixtureName": "so100_moving_jaw.step",
       "specifications": {
         "brepFaces": 176
       },
-      "expectedStepSha256": "86ca7321f7205c8263f556e9698dfcfcfddcce8ed5fe46e41f9e7b9678877b4d"
+      "expectedStepSha256": "4bd01b4a1dd9bb8d04059c67d9aa6c48af7b3d561375988b3d88c5a1cbd2694f"
     },
     {
       "id": "comp_waveshare_bus_adapter",
@@ -1028,7 +1028,7 @@
       "toComponentId": "comp_base_servo",
       "connectionType": "revolute_joint",
       "howConnected": "Dual-sided STS3215 output spline bolted into the yaw turntable base pocket",
-      "whyConnected": "Transmits 30 kg\u00b7cm yaw rotation torque from the grounded base into the shoulder stage."
+      "whyConnected": "Transmits 30 kg·cm yaw rotation torque from the grounded base into the shoulder stage."
     },
     {
       "id": "rel_so100_shoulder_pitch",

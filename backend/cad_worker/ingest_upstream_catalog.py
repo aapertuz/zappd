@@ -38,9 +38,9 @@ from OCP.gp import gp_Ax1, gp_Dir, gp_Extrinsic_XYZ, gp_Pnt, gp_Quaternion, gp_T
 REPO_ROOT = Path(__file__).resolve().parents[2]
 CACHE_DIR = REPO_ROOT / "backend" / "data" / "open_step_cache"
 
-DRONE_RAW_BASE = "https://raw.githubusercontent.com/AnupAdhikari64/Drone-CAD/main"
-SO100_RAW_BASE = "https://raw.githubusercontent.com/TheRobotStudio/SO-ARM100/main"
-NOVA2_RAW_BASE = "https://raw.githubusercontent.com/AstroX-OpenRover/NOVA2/main"
+DRONE_RAW_BASE = "https://raw.githubusercontent.com/AnupAdhikari64/Drone-CAD/f15f1a9cad6f901fee5460a1a3e9ce545ccbbcf8"
+SO100_RAW_BASE = "https://raw.githubusercontent.com/TheRobotStudio/SO-ARM100/141aea7bcac2744d92998e30268c413202a56f96"
+NOVA2_RAW_BASE = "https://raw.githubusercontent.com/AstroX-OpenRover/NOVA2/fe8a0007f777db0a178e83316323c4a500da7589"
 OPEN_QUADRUPED_SOURCES = REPO_ROOT / "src/shared/domain/catalog/sources/open_quadruped.json"
 OPEN_QUADRUPED_STEP_TIMESTAMP = "2026-01-01T00:00:00"
 
@@ -67,6 +67,17 @@ def count_faces(shape: Any) -> int:
         count += 1
         exp.Next()
     return count
+
+
+def normalize_step_file_timestamp(step_bytes: bytes) -> bytes:
+    timestamp_prefix = b"FILE_NAME('Open CASCADE Shape Model','"
+    timestamp_start = step_bytes.index(timestamp_prefix) + len(timestamp_prefix)
+    timestamp_end = step_bytes.index(b"'", timestamp_start)
+    return (
+        step_bytes[:timestamp_start]
+        + b"2000-01-01T00:00:00"
+        + step_bytes[timestamp_end:]
+    )
 
 
 def center_and_write_step(
@@ -111,7 +122,9 @@ def center_and_write_step(
     if status != IFSelect_RetDone:
         raise RuntimeError(f"Failed to write STEP file: {step_path}")
 
-    sha256_hex = hashlib.sha256(step_path.read_bytes()).hexdigest()
+    step_bytes = normalize_step_file_timestamp(step_path.read_bytes())
+    step_path.write_bytes(step_bytes)
+    sha256_hex = hashlib.sha256(step_bytes).hexdigest()
     return {
         "stepFixtureName": step_path.name,
         "dimensionsMm": dims_mm,

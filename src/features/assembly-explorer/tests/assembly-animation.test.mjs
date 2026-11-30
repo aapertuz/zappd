@@ -767,3 +767,32 @@ it('explodes Poppy inspection with stable identities and restores source placeme
   );
   assert.deepEqual(controller.step(0, TARGETS).nodePoses, rest.nodePoses);
 });
+
+it('explodes every AmazingHand occurrence and restores its source pose', () => {
+  const assembly = getCatalogAssembly('amazinghand_v1');
+  const controller = createAssemblyAnimationController({
+    assembly,
+    targets: TARGETS,
+    prefersReducedMotion: true,
+  });
+  const rest = controller.step(0, TARGETS);
+  const exploded = controller.step(0, { ...TARGETS, explodeFactor: 1 });
+  const collapsed = controller.step(0, TARGETS);
+  const components = assembly.nodes.filter(({ level }) => level === 'component');
+
+  assert.equal(components.length, 162);
+  assert.equal(Object.keys(rest.nodePoses).length, assembly.nodes.length);
+  assert.equal(Object.keys(exploded.nodePoses).length, assembly.nodes.length);
+  assert.equal(new Set(components.map(({ id }) => id)).size, components.length);
+  for (const component of components) {
+    assert.equal(
+      distance(rest.nodePoses[component.id].worldPositionMeters, component.restPositionMeters),
+      0,
+    );
+    assert.ok(
+      distance(exploded.nodePoses[component.id].worldPositionMeters, component.restPositionMeters) >
+        0.001,
+    );
+  }
+  assert.deepEqual(collapsed.nodePoses, rest.nodePoses);
+});

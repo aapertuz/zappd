@@ -18,6 +18,10 @@ import type {
   ShellVisibilityMode,
   WiringVisibilityMode,
 } from '../types';
+import {
+  getDualScorpionFollowerCircuit,
+  getFollowerCircuitHighlightIds,
+} from './dualScorpionFollowerCircuit';
 import { extrinsicXyzRotationRows } from './restRotation';
 
 export const DEFAULT_EXPLODE_PRESET = 0.65;
@@ -157,9 +161,30 @@ export function computeFramedCameraForBoundingBox(
 export function computeDefaultCameraForAssembly(
   assembly: VerifiedProjectAssembly | null,
 ): ExplorerCameraState {
-  return assembly === null
-    ? DEFAULT_EXPLORER_CAMERA
-    : computeFramedCameraForBoundingBox(computeAssemblyBoundingBoxMeters(assembly));
+  if (assembly === null) return DEFAULT_EXPLORER_CAMERA;
+
+  switch (assembly.archetypeId) {
+    case 'dual_scorpion_v1':
+      return { azimuthDeg: 28, elevationDeg: 20, distanceMeters: 1.5, targetMeters: [0, 0.23, 0] };
+    case 'amazinghand_v1': {
+      const rootNode = assembly.nodes.find(({ id }) => id === assembly.rootNodeId);
+      if (rootNode === undefined) return DEFAULT_EXPLORER_CAMERA;
+      const largestDimensionMeters = Math.max(...rootNode.dimensionsMm) / 1000;
+      const fieldOfViewRadians = (40 * Math.PI) / 180;
+      const distanceMeters = Math.max(
+        DEFAULT_EXPLORER_CAMERA.distanceMeters,
+        (largestDimensionMeters / (2 * Math.tan(fieldOfViewRadians / 2))) * 1.5,
+      );
+      return {
+        azimuthDeg: 38,
+        elevationDeg: 28,
+        distanceMeters,
+        targetMeters: rootNode.restPositionMeters,
+      };
+    }
+    default:
+      return computeFramedCameraForBoundingBox(computeAssemblyBoundingBoxMeters(assembly));
+  }
 }
 
 const INITIAL_EXPLORER_PROVIDER: AiProviderId = 'deepseek';
@@ -342,6 +367,11 @@ export function computeCircuitComponentIds(
   if (assembly === null || activeComponentId === null) return new Set();
   const activeNode = assembly.nodes.find(({ id }) => id === activeComponentId);
   if (activeNode === undefined) return new Set();
+
+  const followerCircuit = getDualScorpionFollowerCircuit(assembly.archetypeId);
+  if (followerCircuit !== undefined) {
+    return getFollowerCircuitHighlightIds(assembly, followerCircuit, activeComponentId);
+  }
 
   const drivingRelationshipId =
     activeNode.category === 'wiring' ? activeNode.specifications.relationshipId : undefined;

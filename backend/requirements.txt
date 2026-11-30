@@ -1,0 +1,4 @@
+cadquery-ocp==8.0.1.1.0
+numpy==2.4.6
+pygltflib==1.16.5
+pytest==9.0.2
