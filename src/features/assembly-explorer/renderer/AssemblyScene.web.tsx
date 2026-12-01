@@ -2047,7 +2047,7 @@ export function AssemblyScene({
                       key={node.id}
                       className={classes.inspectionLink}
                       href={node.geometry.sourceUrl}>
-                      Official {node.name} STL · visual only · CC-BY-SA-4.0
+                      Official {node.name} STL · visual only · {node.provenance.spdxLicense}
                     </a>
                   ) : null,
                 )}
