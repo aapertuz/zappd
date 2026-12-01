@@ -8,7 +8,8 @@
     "scheme": "zappd",
     "userInterfaceStyle": "automatic",
     "ios": {
-      "icon": "./assets/expo.icon"
+      "icon": "./assets/expo.icon",
+      "bundleIdentifier": "com.zappd.app"
     },
     "android": {
       "package": "com.zappd.app",
@@ -26,6 +27,7 @@
     },
     "plugins": [
       "expo-router",
+      "./modules/firebase-ai-logic/app.plugin.js",
       [
         "expo-splash-screen",
         {

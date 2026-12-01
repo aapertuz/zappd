@@ -2,6 +2,8 @@ import * as THREE from 'three';
 
 import { isComponentId, type BuildGuide, type ComponentId } from '@/shared/domain';
 
+import type { CadDisplayStyle } from '@/features/assembly-explorer';
+
 import type { BuildSceneFrame } from './types';
 
 type MaterialState = {
@@ -61,9 +63,33 @@ function staticMesh(mesh: THREE.Mesh, material: THREE.Material | THREE.Material[
   return copy;
 }
 
+function applyDisplayStyle(
+  material: THREE.Material,
+  displayStyle: CadDisplayStyle | undefined,
+): THREE.Material {
+  if (displayStyle === undefined) return material;
+  if (
+    material instanceof THREE.MeshStandardMaterial ||
+    material instanceof THREE.MeshPhysicalMaterial
+  ) {
+    material.color.set(displayStyle.colorHex);
+    material.metalness = displayStyle.metalness;
+    material.roughness = displayStyle.roughness;
+    material.envMapIntensity = displayStyle.envMapIntensity;
+    if (material instanceof THREE.MeshPhysicalMaterial) {
+      material.clearcoat = displayStyle.clearcoat;
+      material.clearcoatRoughness = displayStyle.clearcoatRoughness;
+      material.ior = displayStyle.ior;
+    }
+    material.needsUpdate = true;
+  }
+  return material;
+}
+
 export function bindBuildModel(
   source: THREE.Group,
   workbench: BuildGuide['workbench'],
+  displayStyles: ReadonlyMap<ComponentId, CadDisplayStyle> = new Map(),
 ): BuildModel {
   const meshesById = new Map<ComponentId, THREE.Mesh[]>();
   source.updateMatrixWorld(true);
@@ -92,9 +118,12 @@ export function bindBuildModel(
 
   for (const { componentId, xMeters, zMeters, rotationDeg, meshes } of placements) {
     const object = new THREE.Group();
+    const displayStyle = displayStyles.get(componentId);
     const materialCopies = new Map<THREE.Material, MaterialState>();
     function cloneMaterial(original: THREE.Material) {
-      const state = materialCopies.get(original) ?? captureMaterial(original.clone());
+      const state =
+        materialCopies.get(original) ??
+        captureMaterial(applyDisplayStyle(original.clone(), displayStyle));
       materialCopies.set(original, state);
       return state.material;
     }

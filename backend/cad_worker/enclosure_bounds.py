@@ -258,6 +258,73 @@ PACKAGING_SPECS: dict[str, ArchetypePackagingSpec] = {
             )),
         ),
     ),
+    "hex_b12_v1": ArchetypePackagingSpec(
+        "hex_b12_v1",
+        (
+            PackagingZone(
+                "body_bay",
+                x_mm=AxisRange(-84.1, 83.9),
+                y_mm=AxisRange(-28.8, 37.4),
+                z_mm=AxisRange(-50.0, 50.0),
+                component_ids=frozenset({"comp_hex_b12_power_dist", "comp_hex_b12_imu"})
+                | _ids(
+                    "comp_hex_b12_cable_",
+                    "pdb_fuse", "pdb_tester", "fuse_relay",
+                    "relay_ubec1", "relay_ubec2", "relay_ubec3",
+                    "ubec1_pca1", "ubec2_pca2", "ubec3_nano",
+                    "nano_pca1", "nano_pca2", "nano_imu", "nano_rf", "rf_radio",
+                ),
+            ),
+            PackagingZone(
+                "leg_pwm",
+                y_mm=AxisRange(-38.0, 23.0),
+                component_ids=_ids(
+                    "comp_hex_b12_cable_leg_", "l1", "l2", "l3", "r1", "r2", "r3",
+                ),
+            ),
+        ),
+    ),
+    "amazinghand_v1": ArchetypePackagingSpec(
+        "amazinghand_v1",
+        (
+            PackagingZone(
+                "palm_bay",
+                x_mm=AxisRange(-45.0, 30.0),
+                y_mm=AxisRange(18.0, 90.0),
+                z_mm=AxisRange(-50.0, 62.0),
+                component_ids=frozenset({"comp_amazinghand_bus_controller"})
+                | _ids(
+                    "comp_amazinghand_cable_",
+                    "bus1_thumb1", "bus1_thumb2", "bus1_index1", "bus1_index2",
+                    "bus2_ring1", "bus2_ring2", "bus2_middle1", "bus2_middle2",
+                ),
+            ),
+        ),
+    ),
+    "dual_scorpion_v1": ArchetypePackagingSpec(
+        "dual_scorpion_v1",
+        (
+            PackagingZone(
+                "left_shoulder_controller",
+                x_mm=AxisRange(-180.0, -125.0),
+                y_mm=AxisRange(410.0, 455.0),
+                z_mm=AxisRange(25.0, 50.0),
+                component_ids=frozenset({"dual_scorpion_left_follower_controller"}),
+            ),
+            PackagingZone(
+                "right_shoulder_controller",
+                x_mm=AxisRange(125.0, 180.0),
+                y_mm=AxisRange(410.0, 455.0),
+                z_mm=AxisRange(25.0, 50.0),
+                component_ids=frozenset({"dual_scorpion_right_follower_controller"}),
+            ),
+        ),
+        frozenset(
+            f"dual_scorpion_{side}_bus_to_servo_{index}"
+            for side in ("left", "right")
+            for index in range(1, 9)
+        ),
+    ),
 }
 
 _PACKAGING_ORIGINS = frozenset({"kicad_pcb_step", "cots_library_step", "procedural_harness"})

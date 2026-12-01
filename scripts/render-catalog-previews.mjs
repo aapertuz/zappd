@@ -26,6 +26,8 @@ const { fetchCloudCatalogPayload, resolveFirebaseCloudConfig } =
   await import('../backend/orchestrator/firebaseCloudStore.ts');
 const { buildFirebaseStorageMediaUrl } = await import('../src/shared/firebase/firebaseProject.ts');
 const { listCatalogArchetypes } = await import('../src/shared/domain/catalog.ts');
+const { resolveAssemblyDisplayStyles } =
+  await import('../src/features/assembly-explorer/model/assemblyDisplayStyle.ts');
 
 const repoRoot = fileURLToPath(new URL('../', import.meta.url));
 const outputDir = path.join(repoRoot, 'assets/images/assembly-previews');
@@ -50,8 +52,37 @@ renderer.setSize(640, 400);
 const studio = createCadStudioTurntable(renderer);
 const loader = new GLTFLoader();
 
-export async function renderPreview(archetypeId) {
+function findComponentId(object) {
+  let current = object;
+  while (current !== null) {
+    if (typeof current.userData?.componentId === 'string') return current.userData.componentId;
+    current = current.parent;
+  }
+  return null;
+}
+
+function applyDisplayStyles(scene, styleMap) {
+  if (!styleMap || Object.keys(styleMap).length === 0) return;
+  scene.traverse((object) => {
+    if (!object.isMesh) return;
+    const componentId = findComponentId(object);
+    if (componentId === null) return;
+    const style = styleMap[componentId];
+    if (!style) return;
+    const materials = Array.isArray(object.material) ? object.material : [object.material];
+    for (const material of materials) {
+      if (material?.color) material.color.set(style.colorHex);
+      if ('metalness' in material) material.metalness = style.metalness;
+      if ('roughness' in material) material.roughness = style.roughness;
+      if ('envMapIntensity' in material) material.envMapIntensity = style.envMapIntensity;
+      material.needsUpdate = true;
+    }
+  });
+}
+
+export async function renderPreview(archetypeId, styleMap) {
   const model = await loader.loadAsync('/glb/' + encodeURIComponent(archetypeId));
+  applyDisplayStyles(model.scene, styleMap);
   try {
     studio.setModel(model.scene);
     studio.render(CAD_PREVIEW_INITIAL_ANGLE, 640 / 400);
@@ -125,7 +156,20 @@ async function renderCatalogPreviews() {
   let browser;
   let server;
   try {
-    const catalog = listCatalogArchetypes();
+    const requestedArg = process.argv.find((arg) => arg.startsWith('--archetypes='));
+    const requestedIds =
+      requestedArg === undefined
+        ? null
+        : new Set(
+            requestedArg
+              .slice('--archetypes='.length)
+              .split(',')
+              .map((value) => value.trim())
+              .filter(Boolean),
+          );
+    const catalog = listCatalogArchetypes().filter(
+      ({ archetypeId }) => requestedIds === null || requestedIds.has(archetypeId),
+    );
     const glbs = new Map(
       await Promise.all(
         catalog.map(async ({ archetypeId }) => [
@@ -189,11 +233,13 @@ async function renderCatalogPreviews() {
     await withCdpPage(target, async (cdp) => {
       await cdp.send('Page.enable');
       await cdp.send('Page.navigate', { url: `http://127.0.0.1:${port}/` });
-      for (const { archetypeId } of catalog) {
+      for (const archetype of catalog) {
+        const { archetypeId } = archetype;
+        const styleMap = Object.fromEntries(resolveAssemblyDisplayStyles(archetype));
         const { result, exceptionDetails } = await cdp.send(
           'Runtime.evaluate',
           {
-            expression: `import('/render.mjs').then(({ renderPreview }) => renderPreview(${JSON.stringify(archetypeId)}))`,
+            expression: `import('/render.mjs').then(({ renderPreview }) => renderPreview(${JSON.stringify(archetypeId)}, ${JSON.stringify(styleMap)}))`,
             awaitPromise: true,
             returnByValue: true,
           },

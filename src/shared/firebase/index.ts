@@ -12,5 +12,11 @@ export {
   type StoredBinaryFormat,
   type StoredStorageObject,
 } from './emulatorStore';
-export { createFirebaseAiLogicLocalRunner, type LocalInferenceRunner } from './firebaseAiLogic';
+export {
+  createFirebaseAiLogicCloudRunner,
+  createFirebaseAiLogicLocalRunner,
+  type FirebaseAiLogicCloudRunner,
+  type LocalInferenceModelRuntime,
+  type LocalInferenceRunner,
+} from './firebaseAiLogic';
 export { loadFirebaseWebAuth, type FirebaseWebAccount, type FirebaseWebAuth } from './firebaseAuth';

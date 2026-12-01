@@ -108,7 +108,9 @@ function resolveRole(
   node: DisplayStyleNode,
   nodesById: ReadonlyMap<ComponentId, DisplayStyleNode>,
 ): DualScorpionDisplayStyle['role'] | null {
-  if (node.category === 'wiring' || node.category === 'electronics') return null;
+  if (node.category === 'wiring' || node.category === 'electronics' || node.category === 'power') {
+    return null;
+  }
   if (!node.id.startsWith(DUAL_SCORPION_PART_PREFIX)) {
     return findAncestorRole(node, nodesById);
   }

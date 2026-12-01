@@ -3,7 +3,7 @@
   "archetypeId": "amazinghand_v1",
   "title": "AmazingHand assembled right hand",
   "commercialName": "AmazingHand",
-  "summary": "Right-hand visual assembly placed from Pollen Robotics MJCF body and geom transforms. STEP-backed occurrences use pinned source solids; remaining source mesh occurrences are visual only. Assembly guide attribution is preserved. Engineering validation and powered kinematics are not established.",
+  "summary": "Right-hand visual assembly placed from Pollen Robotics MJCF body and geom transforms with a proposed Waveshare-compatible serial bus controller and SCS0009 daisy-chain wiring harnesses. STEP-backed occurrences use pinned source solids; remaining source mesh occurrences are visual only. Engineering validation and powered kinematics are not established.",
   "keywords": [
     "amazinghand",
     "amazing hand",
@@ -33,9 +33,7 @@
       "sourceUrl": "https://raw.githubusercontent.com/pollen-robotics/AmazingHand/3e8241074df3436a3044ced4881e3bb2133aa725/Demo/AHSimulation/AHSimulation/AH_Right/mjcf/robot.xml",
       "sourceName": "Pollen Robotics, AmazingHand at 3e8241074df3436a3044ced4881e3bb2133aa725",
       "stepFixtureName": null,
-      "geometry": {
-        "kind": "assembly"
-      },
+      "geometry": { "kind": "assembly" },
       "specifications": {
         "sourceSha256": "d21366e7c9a1f5debe04b8abb5ea1ade7fade42e493e09d003f5db196548b098",
         "sourceOccurrencePath": "Demo/AHSimulation/AHSimulation/AH_Right/mjcf/robot.xml",
@@ -64,9 +62,7 @@
       "sourceUrl": "https://raw.githubusercontent.com/pollen-robotics/AmazingHand/3e8241074df3436a3044ced4881e3bb2133aa725/Demo/AHSimulation/AHSimulation/AH_Right/mjcf/robot.xml",
       "sourceName": "Pollen Robotics, AmazingHand at 3e8241074df3436a3044ced4881e3bb2133aa725",
       "stepFixtureName": null,
-      "geometry": {
-        "kind": "assembly"
-      },
+      "geometry": { "kind": "assembly" },
       "specifications": {
         "sourceSha256": "d21366e7c9a1f5debe04b8abb5ea1ade7fade42e493e09d003f5db196548b098",
         "sourceOccurrencePath": "Demo/AHSimulation/AHSimulation/AH_Right/mjcf/robot.xml",
@@ -118,8 +114,39 @@
         "sourceMeshSha256": "8a663fa3796995ac1b2c7186f8d67b1ae7af8e6c7a415d16b7ee832233449ac2",
         "mjcfWorldTransform": "2.22044604925e-16,-1,-5.01528057281e-16,-0.022075,8.33050726411e-16,-5.01528057281e-16,1,0.0698,-1,-2.22044604925e-16,8.33050726411e-16,-0.03055,0,0,0,1",
         "poseSource": "MJCF robot.xml body and visual geom transforms at reference pose",
-        "geometryDetail": "visual_only_source_stl_no_mapped_step_solid"
-      }
+        "geometryDetail": "visual_only_source_stl_no_mapped_step_solid",
+        "servoBusModel": "Feetech SCS0009 TTL"
+      },
+      "ports": [
+        {
+          "portId": "port_servo_in",
+          "label": "Proposed incoming SCS0009 TTL bus",
+          "connectorType": "3-pin JST-PH serial servo lead",
+          "busKind": "ttl_serial",
+          "role": "bidirectional",
+          "minVoltageV": 4.8,
+          "nominalVoltageV": 5.5,
+          "maxVoltageV": 6.0,
+          "maxCurrentA": 1.0,
+          "wireColorsHex": ["#cc2929", "#222428", "#e5c158"],
+          "localPositionMeters": [-0.015, -0.006, 0.0],
+          "exitDirection": [-1.0, 0.0, 0.0]
+        },
+        {
+          "portId": "port_servo_out",
+          "label": "Proposed outgoing SCS0009 TTL bus",
+          "connectorType": "3-pin JST-PH serial servo lead",
+          "busKind": "ttl_serial",
+          "role": "bidirectional",
+          "minVoltageV": 4.8,
+          "nominalVoltageV": 5.5,
+          "maxVoltageV": 6.0,
+          "maxCurrentA": 1.0,
+          "wireColorsHex": ["#cc2929", "#222428", "#e5c158"],
+          "localPositionMeters": [-0.015, 0.006, 0.0],
+          "exitDirection": [-1.0, 0.0, 0.0]
+        }
+      ]
     },
     {
       "id": "amazinghand_occ_r_wrist_interface_a91ec14549ced6cb_geom_1",
@@ -139,10 +166,7 @@
       "sourceUrl": "https://raw.githubusercontent.com/pollen-robotics/AmazingHand/3e8241074df3436a3044ced4881e3bb2133aa725/cad/step/Amazing%20Hand%20Parts%20-%20Finger_Frame-1.step",
       "sourceName": "Pollen Robotics, AmazingHand at 3e8241074df3436a3044ced4881e3bb2133aa725",
       "stepFixtureName": null,
-      "geometry": {
-        "kind": "available",
-        "role": "solid"
-      },
+      "geometry": { "kind": "available", "role": "solid" },
       "specifications": {
         "sourceSha256": "32f92268cd440cd742101b1716363ce32260c23f3f1513f79e9fcb5d662ad76a",
         "sourceOccurrencePath": "cad/step/Amazing Hand Parts - Finger_Frame-1.step",
@@ -181,10 +205,7 @@
       "sourceUrl": "https://raw.githubusercontent.com/pollen-robotics/AmazingHand/3e8241074df3436a3044ced4881e3bb2133aa725/cad/step/Amazing%20Hand%20Parts%20-%20R-Hand_Plate.step",
       "sourceName": "Pollen Robotics, AmazingHand at 3e8241074df3436a3044ced4881e3bb2133aa725",
       "stepFixtureName": null,
-      "geometry": {
-        "kind": "available",
-        "role": "solid"
-      },
+      "geometry": { "kind": "available", "role": "solid" },
       "specifications": {
         "sourceSha256": "933cc8a07883ce9b2549a1d4b63bc208ea4a991d0d2ab5041c316ca3269aeb53",
         "sourceOccurrencePath": "cad/step/Amazing Hand Parts - R-Hand_Plate.step",
@@ -247,8 +268,39 @@
         "sourceMeshSha256": "8a663fa3796995ac1b2c7186f8d67b1ae7af8e6c7a415d16b7ee832233449ac2",
         "mjcfWorldTransform": "0.342019733889,0,0.939692769809,-0.00443741,0,-1,0,0.019125,0.939692769809,0,-0.342019733889,-0.0191037,0,0,0,1",
         "poseSource": "MJCF robot.xml body and visual geom transforms at reference pose",
-        "geometryDetail": "visual_only_source_stl_no_mapped_step_solid"
-      }
+        "geometryDetail": "visual_only_source_stl_no_mapped_step_solid",
+        "servoBusModel": "Feetech SCS0009 TTL"
+      },
+      "ports": [
+        {
+          "portId": "port_servo_in",
+          "label": "Proposed incoming SCS0009 TTL bus",
+          "connectorType": "3-pin JST-PH serial servo lead",
+          "busKind": "ttl_serial",
+          "role": "bidirectional",
+          "minVoltageV": 4.8,
+          "nominalVoltageV": 5.5,
+          "maxVoltageV": 6.0,
+          "maxCurrentA": 1.0,
+          "wireColorsHex": ["#cc2929", "#222428", "#e5c158"],
+          "localPositionMeters": [-0.017, 0.004, 0.004],
+          "exitDirection": [-1.0, 0.0, 0.0]
+        },
+        {
+          "portId": "port_servo_out",
+          "label": "Proposed outgoing SCS0009 TTL bus",
+          "connectorType": "3-pin JST-PH serial servo lead",
+          "busKind": "ttl_serial",
+          "role": "bidirectional",
+          "minVoltageV": 4.8,
+          "nominalVoltageV": 5.5,
+          "maxVoltageV": 6.0,
+          "maxCurrentA": 1.0,
+          "wireColorsHex": ["#cc2929", "#222428", "#e5c158"],
+          "localPositionMeters": [0.002, 0.004, -0.012],
+          "exitDirection": [0.0, 0.0, -1.0]
+        }
+      ]
     },
     {
       "id": "amazinghand_occ_r_wrist_interface_a91ec14549ced6cb_geom_4",
@@ -268,10 +320,7 @@
       "sourceUrl": "https://raw.githubusercontent.com/pollen-robotics/AmazingHand/3e8241074df3436a3044ced4881e3bb2133aa725/cad/step/Amazing%20Hand%20Parts%20-%20Finger_Frame-2.step",
       "sourceName": "Pollen Robotics, AmazingHand at 3e8241074df3436a3044ced4881e3bb2133aa725",
       "stepFixtureName": null,
-      "geometry": {
-        "kind": "available",
-        "role": "solid"
-      },
+      "geometry": { "kind": "available", "role": "solid" },
       "specifications": {
         "sourceSha256": "aaf979d0bfd60702780d1b3ebf4c67e1a1d8cce9399c13e4c8db9c78ea72bfda",
         "sourceOccurrencePath": "cad/step/Amazing Hand Parts - Finger_Frame-2.step",
@@ -310,10 +359,7 @@
       "sourceUrl": "https://raw.githubusercontent.com/pollen-robotics/AmazingHand/3e8241074df3436a3044ced4881e3bb2133aa725/cad/step/Amazing%20Hand%20Parts%20-%20Finger_Frame-2.step",
       "sourceName": "Pollen Robotics, AmazingHand at 3e8241074df3436a3044ced4881e3bb2133aa725",
       "stepFixtureName": null,
-      "geometry": {
-        "kind": "available",
-        "role": "solid"
-      },
+      "geometry": { "kind": "available", "role": "solid" },
       "specifications": {
         "sourceSha256": "aaf979d0bfd60702780d1b3ebf4c67e1a1d8cce9399c13e4c8db9c78ea72bfda",
         "sourceOccurrencePath": "cad/step/Amazing Hand Parts - Finger_Frame-2.step",
@@ -532,10 +578,7 @@
       "sourceUrl": "https://raw.githubusercontent.com/pollen-robotics/AmazingHand/3e8241074df3436a3044ced4881e3bb2133aa725/cad/step/Amazing%20Hand%20Parts%20-%20Finger_Frame-2.step",
       "sourceName": "Pollen Robotics, AmazingHand at 3e8241074df3436a3044ced4881e3bb2133aa725",
       "stepFixtureName": null,
-      "geometry": {
-        "kind": "available",
-        "role": "solid"
-      },
+      "geometry": { "kind": "available", "role": "solid" },
       "specifications": {
         "sourceSha256": "aaf979d0bfd60702780d1b3ebf4c67e1a1d8cce9399c13e4c8db9c78ea72bfda",
         "sourceOccurrencePath": "cad/step/Amazing Hand Parts - Finger_Frame-2.step",
@@ -598,8 +641,39 @@
         "sourceMeshSha256": "8a663fa3796995ac1b2c7186f8d67b1ae7af8e6c7a415d16b7ee832233449ac2",
         "mjcfWorldTransform": "1.11022302463e-16,-1,0,-0.022075,0.104528394593,0,0.994521902586,0.0632994,-0.994521902586,-1.11022302463e-16,0.104528394593,0.0109301,0,0,0,1",
         "poseSource": "MJCF robot.xml body and visual geom transforms at reference pose",
-        "geometryDetail": "visual_only_source_stl_no_mapped_step_solid"
-      }
+        "geometryDetail": "visual_only_source_stl_no_mapped_step_solid",
+        "servoBusModel": "Feetech SCS0009 TTL"
+      },
+      "ports": [
+        {
+          "portId": "port_servo_in",
+          "label": "Proposed incoming SCS0009 TTL bus",
+          "connectorType": "3-pin JST-PH serial servo lead",
+          "busKind": "ttl_serial",
+          "role": "bidirectional",
+          "minVoltageV": 4.8,
+          "nominalVoltageV": 5.5,
+          "maxVoltageV": 6.0,
+          "maxCurrentA": 1.0,
+          "wireColorsHex": ["#cc2929", "#222428", "#e5c158"],
+          "localPositionMeters": [-0.015, -0.006, 0.0],
+          "exitDirection": [-1.0, 0.0, 0.0]
+        },
+        {
+          "portId": "port_servo_out",
+          "label": "Proposed outgoing SCS0009 TTL bus",
+          "connectorType": "3-pin JST-PH serial servo lead",
+          "busKind": "ttl_serial",
+          "role": "bidirectional",
+          "minVoltageV": 4.8,
+          "nominalVoltageV": 5.5,
+          "maxVoltageV": 6.0,
+          "maxCurrentA": 1.0,
+          "wireColorsHex": ["#cc2929", "#222428", "#e5c158"],
+          "localPositionMeters": [-0.015, 0.006, 0.0],
+          "exitDirection": [-1.0, 0.0, 0.0]
+        }
+      ]
     },
     {
       "id": "amazinghand_occ_r_wrist_interface_a91ec14549ced6cb_geom_12",
@@ -643,8 +717,25 @@
         "sourceMeshSha256": "8a663fa3796995ac1b2c7186f8d67b1ae7af8e6c7a415d16b7ee832233449ac2",
         "mjcfWorldTransform": "2.22044604925e-16,-1,-4.25707000496e-16,-0.022075,6.83171853765e-16,-4.25707000496e-16,1,0.0698,-1,-2.22044604925e-16,6.83171853765e-16,-0.01845,0,0,0,1",
         "poseSource": "MJCF robot.xml body and visual geom transforms at reference pose",
-        "geometryDetail": "visual_only_source_stl_no_mapped_step_solid"
-      }
+        "geometryDetail": "visual_only_source_stl_no_mapped_step_solid",
+        "servoBusModel": "Feetech SCS0009 TTL"
+      },
+      "ports": [
+        {
+          "portId": "port_servo_in",
+          "label": "Proposed incoming SCS0009 TTL bus",
+          "connectorType": "3-pin JST-PH serial servo lead",
+          "busKind": "ttl_serial",
+          "role": "bidirectional",
+          "minVoltageV": 4.8,
+          "nominalVoltageV": 5.5,
+          "maxVoltageV": 6.0,
+          "maxCurrentA": 1.0,
+          "wireColorsHex": ["#cc2929", "#222428", "#e5c158"],
+          "localPositionMeters": [-0.015, 0.006, 0.0],
+          "exitDirection": [-1.0, 0.0, 0.0]
+        }
+      ]
     },
     {
       "id": "amazinghand_occ_r_wrist_interface_a91ec14549ced6cb_geom_13",
@@ -664,10 +755,7 @@
       "sourceUrl": "https://raw.githubusercontent.com/pollen-robotics/AmazingHand/3e8241074df3436a3044ced4881e3bb2133aa725/cad/step/Amazing%20Hand%20Parts%20-%20Finger_Frame-2.step",
       "sourceName": "Pollen Robotics, AmazingHand at 3e8241074df3436a3044ced4881e3bb2133aa725",
       "stepFixtureName": null,
-      "geometry": {
-        "kind": "available",
-        "role": "solid"
-      },
+      "geometry": { "kind": "available", "role": "solid" },
       "specifications": {
         "sourceSha256": "aaf979d0bfd60702780d1b3ebf4c67e1a1d8cce9399c13e4c8db9c78ea72bfda",
         "sourceOccurrencePath": "cad/step/Amazing Hand Parts - Finger_Frame-2.step",
@@ -730,8 +818,25 @@
         "sourceMeshSha256": "8a663fa3796995ac1b2c7186f8d67b1ae7af8e6c7a415d16b7ee832233449ac2",
         "mjcfWorldTransform": "1.11022302463e-16,-1,0,-0.022075,0.104528394593,0,0.994521902586,0.0645642,-0.994521902586,-1.11022302463e-16,0.104528394593,-0.00110358,0,0,0,1",
         "poseSource": "MJCF robot.xml body and visual geom transforms at reference pose",
-        "geometryDetail": "visual_only_source_stl_no_mapped_step_solid"
-      }
+        "geometryDetail": "visual_only_source_stl_no_mapped_step_solid",
+        "servoBusModel": "Feetech SCS0009 TTL"
+      },
+      "ports": [
+        {
+          "portId": "port_servo_in",
+          "label": "Proposed incoming SCS0009 TTL bus",
+          "connectorType": "3-pin JST-PH serial servo lead",
+          "busKind": "ttl_serial",
+          "role": "bidirectional",
+          "minVoltageV": 4.8,
+          "nominalVoltageV": 5.5,
+          "maxVoltageV": 6.0,
+          "maxCurrentA": 1.0,
+          "wireColorsHex": ["#cc2929", "#222428", "#e5c158"],
+          "localPositionMeters": [-0.015, 0.006, 0.0],
+          "exitDirection": [-1.0, 0.0, 0.0]
+        }
+      ]
     },
     {
       "id": "amazinghand_occ_r_wrist_interface_a91ec14549ced6cb_geom_15",
@@ -775,8 +880,39 @@
         "sourceMeshSha256": "8a663fa3796995ac1b2c7186f8d67b1ae7af8e6c7a415d16b7ee832233449ac2",
         "mjcfWorldTransform": "-2.22044604925e-16,-1,0,-0.022075,0.233445531288,0,0.972369880201,0.0522246,-0.972369880201,2.22044604925e-16,0.233445531288,0.0388192,0,0,0,1",
         "poseSource": "MJCF robot.xml body and visual geom transforms at reference pose",
-        "geometryDetail": "visual_only_source_stl_no_mapped_step_solid"
-      }
+        "geometryDetail": "visual_only_source_stl_no_mapped_step_solid",
+        "servoBusModel": "Feetech SCS0009 TTL"
+      },
+      "ports": [
+        {
+          "portId": "port_servo_in",
+          "label": "Proposed incoming SCS0009 TTL bus",
+          "connectorType": "3-pin JST-PH serial servo lead",
+          "busKind": "ttl_serial",
+          "role": "bidirectional",
+          "minVoltageV": 4.8,
+          "nominalVoltageV": 5.5,
+          "maxVoltageV": 6.0,
+          "maxCurrentA": 1.0,
+          "wireColorsHex": ["#cc2929", "#222428", "#e5c158"],
+          "localPositionMeters": [-0.015, -0.006, 0.0],
+          "exitDirection": [-1.0, 0.0, 0.0]
+        },
+        {
+          "portId": "port_servo_out",
+          "label": "Proposed outgoing SCS0009 TTL bus",
+          "connectorType": "3-pin JST-PH serial servo lead",
+          "busKind": "ttl_serial",
+          "role": "bidirectional",
+          "minVoltageV": 4.8,
+          "nominalVoltageV": 5.5,
+          "maxVoltageV": 6.0,
+          "maxCurrentA": 1.0,
+          "wireColorsHex": ["#cc2929", "#222428", "#e5c158"],
+          "localPositionMeters": [-0.015, 0.006, 0.0],
+          "exitDirection": [-1.0, 0.0, 0.0]
+        }
+      ]
     },
     {
       "id": "amazinghand_occ_r_wrist_interface_a91ec14549ced6cb_geom_16",
@@ -796,10 +932,7 @@
       "sourceUrl": "https://raw.githubusercontent.com/pollen-robotics/AmazingHand/3e8241074df3436a3044ced4881e3bb2133aa725/cad/step/Amazing%20Hand%20Parts%20-%20Finger_Frame-1.step",
       "sourceName": "Pollen Robotics, AmazingHand at 3e8241074df3436a3044ced4881e3bb2133aa725",
       "stepFixtureName": null,
-      "geometry": {
-        "kind": "available",
-        "role": "solid"
-      },
+      "geometry": { "kind": "available", "role": "solid" },
       "specifications": {
         "sourceSha256": "32f92268cd440cd742101b1716363ce32260c23f3f1513f79e9fcb5d662ad76a",
         "sourceOccurrencePath": "cad/step/Amazing Hand Parts - Finger_Frame-1.step",
@@ -907,8 +1040,39 @@
         "sourceMeshSha256": "8a663fa3796995ac1b2c7186f8d67b1ae7af8e6c7a415d16b7ee832233449ac2",
         "mjcfWorldTransform": "-2.22044604925e-16,-1,0,-0.022075,0.233445531288,0,0.972369880201,0.0550493,-0.972369880201,2.22044604925e-16,0.233445531288,0.0270535,0,0,0,1",
         "poseSource": "MJCF robot.xml body and visual geom transforms at reference pose",
-        "geometryDetail": "visual_only_source_stl_no_mapped_step_solid"
-      }
+        "geometryDetail": "visual_only_source_stl_no_mapped_step_solid",
+        "servoBusModel": "Feetech SCS0009 TTL"
+      },
+      "ports": [
+        {
+          "portId": "port_servo_in",
+          "label": "Proposed incoming SCS0009 TTL bus",
+          "connectorType": "3-pin JST-PH serial servo lead",
+          "busKind": "ttl_serial",
+          "role": "bidirectional",
+          "minVoltageV": 4.8,
+          "nominalVoltageV": 5.5,
+          "maxVoltageV": 6.0,
+          "maxCurrentA": 1.0,
+          "wireColorsHex": ["#cc2929", "#222428", "#e5c158"],
+          "localPositionMeters": [-0.015, 0.006, 0.0],
+          "exitDirection": [-1.0, 0.0, 0.0]
+        },
+        {
+          "portId": "port_servo_out",
+          "label": "Proposed outgoing SCS0009 TTL bus",
+          "connectorType": "3-pin JST-PH serial servo lead",
+          "busKind": "ttl_serial",
+          "role": "bidirectional",
+          "minVoltageV": 4.8,
+          "nominalVoltageV": 5.5,
+          "maxVoltageV": 6.0,
+          "maxCurrentA": 1.0,
+          "wireColorsHex": ["#cc2929", "#222428", "#e5c158"],
+          "localPositionMeters": [-0.015, -0.006, 0.0],
+          "exitDirection": [-1.0, 0.0, 0.0]
+        }
+      ]
     },
     {
       "id": "amazinghand_occ_r_wrist_interface_a91ec14549ced6cb_geom_19",
@@ -928,10 +1092,7 @@
       "sourceUrl": "https://raw.githubusercontent.com/pollen-robotics/AmazingHand/3e8241074df3436a3044ced4881e3bb2133aa725/cad/step/Amazing%20Hand%20Parts%20-%20R-Wrist_Interface.step",
       "sourceName": "Pollen Robotics, AmazingHand at 3e8241074df3436a3044ced4881e3bb2133aa725",
       "stepFixtureName": null,
-      "geometry": {
-        "kind": "available",
-        "role": "solid"
-      },
+      "geometry": { "kind": "available", "role": "solid" },
       "specifications": {
         "sourceSha256": "6eb6f932d877948ef7fe3d23608fd02aaa9b2dfb8cefb5d3e2550b44c12f8b8f",
         "sourceOccurrencePath": "cad/step/Amazing Hand Parts - R-Wrist_Interface.step",
@@ -994,8 +1155,39 @@
         "sourceMeshSha256": "8a663fa3796995ac1b2c7186f8d67b1ae7af8e6c7a415d16b7ee832233449ac2",
         "mjcfWorldTransform": "0.342019733889,0,0.939692769809,-0.000298971,0,-1,0,0.019125,0.939692769809,0,-0.342019733889,-0.00773341,0,0,0,1",
         "poseSource": "MJCF robot.xml body and visual geom transforms at reference pose",
-        "geometryDetail": "visual_only_source_stl_no_mapped_step_solid"
-      }
+        "geometryDetail": "visual_only_source_stl_no_mapped_step_solid",
+        "servoBusModel": "Feetech SCS0009 TTL"
+      },
+      "ports": [
+        {
+          "portId": "port_servo_in",
+          "label": "Proposed incoming SCS0009 TTL bus",
+          "connectorType": "3-pin JST-PH serial servo lead",
+          "busKind": "ttl_serial",
+          "role": "bidirectional",
+          "minVoltageV": 4.8,
+          "nominalVoltageV": 5.5,
+          "maxVoltageV": 6.0,
+          "maxCurrentA": 1.0,
+          "wireColorsHex": ["#cc2929", "#222428", "#e5c158"],
+          "localPositionMeters": [0.012, 0.004, 0.011],
+          "exitDirection": [0.0, 0.0, 1.0]
+        },
+        {
+          "portId": "port_servo_out",
+          "label": "Proposed outgoing SCS0009 TTL bus",
+          "connectorType": "3-pin JST-PH serial servo lead",
+          "busKind": "ttl_serial",
+          "role": "bidirectional",
+          "minVoltageV": 4.8,
+          "nominalVoltageV": 5.5,
+          "maxVoltageV": 6.0,
+          "maxCurrentA": 1.0,
+          "wireColorsHex": ["#cc2929", "#222428", "#e5c158"],
+          "localPositionMeters": [-0.017, 0.004, 0.002],
+          "exitDirection": [-1.0, 0.0, 0.0]
+        }
+      ]
     },
     {
       "id": "amazinghand_occ_r_wrist_interface_a91ec14549ced6cb_geom_21",
@@ -1150,10 +1342,7 @@
       "sourceUrl": "https://raw.githubusercontent.com/pollen-robotics/AmazingHand/3e8241074df3436a3044ced4881e3bb2133aa725/cad/step/Amazing%20Hand%20Parts%20-%20Finger_Frame-1.step",
       "sourceName": "Pollen Robotics, AmazingHand at 3e8241074df3436a3044ced4881e3bb2133aa725",
       "stepFixtureName": null,
-      "geometry": {
-        "kind": "available",
-        "role": "solid"
-      },
+      "geometry": { "kind": "available", "role": "solid" },
       "specifications": {
         "sourceSha256": "32f92268cd440cd742101b1716363ce32260c23f3f1513f79e9fcb5d662ad76a",
         "sourceOccurrencePath": "cad/step/Amazing Hand Parts - Finger_Frame-1.step",
@@ -1192,10 +1381,7 @@
       "sourceUrl": "https://raw.githubusercontent.com/pollen-robotics/AmazingHand/3e8241074df3436a3044ced4881e3bb2133aa725/cad/step/Amazing%20Hand%20Parts%20-%20Finger_Frame-1.step",
       "sourceName": "Pollen Robotics, AmazingHand at 3e8241074df3436a3044ced4881e3bb2133aa725",
       "stepFixtureName": null,
-      "geometry": {
-        "kind": "available",
-        "role": "solid"
-      },
+      "geometry": { "kind": "available", "role": "solid" },
       "specifications": {
         "sourceSha256": "32f92268cd440cd742101b1716363ce32260c23f3f1513f79e9fcb5d662ad76a",
         "sourceOccurrencePath": "cad/step/Amazing Hand Parts - Finger_Frame-1.step",
@@ -1234,9 +1420,7 @@
       "sourceUrl": "https://raw.githubusercontent.com/pollen-robotics/AmazingHand/3e8241074df3436a3044ced4881e3bb2133aa725/Demo/AHSimulation/AHSimulation/AH_Right/mjcf/robot.xml",
       "sourceName": "Pollen Robotics, AmazingHand at 3e8241074df3436a3044ced4881e3bb2133aa725",
       "stepFixtureName": null,
-      "geometry": {
-        "kind": "assembly"
-      },
+      "geometry": { "kind": "assembly" },
       "specifications": {
         "sourceSha256": "d21366e7c9a1f5debe04b8abb5ea1ade7fade42e493e09d003f5db196548b098",
         "sourceOccurrencePath": "Demo/AHSimulation/AHSimulation/AH_Right/mjcf/robot.xml",
@@ -1399,9 +1583,7 @@
       "sourceUrl": "https://raw.githubusercontent.com/pollen-robotics/AmazingHand/3e8241074df3436a3044ced4881e3bb2133aa725/Demo/AHSimulation/AHSimulation/AH_Right/mjcf/robot.xml",
       "sourceName": "Pollen Robotics, AmazingHand at 3e8241074df3436a3044ced4881e3bb2133aa725",
       "stepFixtureName": null,
-      "geometry": {
-        "kind": "assembly"
-      },
+      "geometry": { "kind": "assembly" },
       "specifications": {
         "sourceSha256": "d21366e7c9a1f5debe04b8abb5ea1ade7fade42e493e09d003f5db196548b098",
         "sourceOccurrencePath": "Demo/AHSimulation/AHSimulation/AH_Right/mjcf/robot.xml",
@@ -1564,10 +1746,7 @@
       "sourceUrl": "https://raw.githubusercontent.com/pollen-robotics/AmazingHand/3e8241074df3436a3044ced4881e3bb2133aa725/cad/step/BallJoint_Rod%20-%20Spacer.step",
       "sourceName": "Pollen Robotics, AmazingHand at 3e8241074df3436a3044ced4881e3bb2133aa725",
       "stepFixtureName": null,
-      "geometry": {
-        "kind": "available",
-        "role": "solid"
-      },
+      "geometry": { "kind": "available", "role": "solid" },
       "specifications": {
         "sourceSha256": "9e9932f4753cfff536b4e4ddc9f6d48f478dcb93b1a46ce3c7747e9aa91ccf5c",
         "sourceOccurrencePath": "cad/step/BallJoint_Rod - Spacer.step",
@@ -1606,9 +1785,7 @@
       "sourceUrl": "https://raw.githubusercontent.com/pollen-robotics/AmazingHand/3e8241074df3436a3044ced4881e3bb2133aa725/Demo/AHSimulation/AHSimulation/AH_Right/mjcf/robot.xml",
       "sourceName": "Pollen Robotics, AmazingHand at 3e8241074df3436a3044ced4881e3bb2133aa725",
       "stepFixtureName": null,
-      "geometry": {
-        "kind": "assembly"
-      },
+      "geometry": { "kind": "assembly" },
       "specifications": {
         "sourceSha256": "d21366e7c9a1f5debe04b8abb5ea1ade7fade42e493e09d003f5db196548b098",
         "sourceOccurrencePath": "Demo/AHSimulation/AHSimulation/AH_Right/mjcf/robot.xml",
@@ -1636,10 +1813,7 @@
       "sourceUrl": "https://raw.githubusercontent.com/pollen-robotics/AmazingHand/3e8241074df3436a3044ced4881e3bb2133aa725/cad/step/Amazing%20Hand%20Parts%20-%20Link.step",
       "sourceName": "Pollen Robotics, AmazingHand at 3e8241074df3436a3044ced4881e3bb2133aa725",
       "stepFixtureName": null,
-      "geometry": {
-        "kind": "available",
-        "role": "solid"
-      },
+      "geometry": { "kind": "available", "role": "solid" },
       "specifications": {
         "sourceSha256": "682d87c9be4d2ac59f3996d6c2a98cb98c512b73698959d61d604a67a283ece6",
         "sourceOccurrencePath": "cad/step/Amazing Hand Parts - Link.step",
@@ -1858,9 +2032,7 @@
       "sourceUrl": "https://raw.githubusercontent.com/pollen-robotics/AmazingHand/3e8241074df3436a3044ced4881e3bb2133aa725/Demo/AHSimulation/AHSimulation/AH_Right/mjcf/robot.xml",
       "sourceName": "Pollen Robotics, AmazingHand at 3e8241074df3436a3044ced4881e3bb2133aa725",
       "stepFixtureName": null,
-      "geometry": {
-        "kind": "assembly"
-      },
+      "geometry": { "kind": "assembly" },
       "specifications": {
         "sourceSha256": "d21366e7c9a1f5debe04b8abb5ea1ade7fade42e493e09d003f5db196548b098",
         "sourceOccurrencePath": "Demo/AHSimulation/AHSimulation/AH_Right/mjcf/robot.xml",
@@ -1933,10 +2105,7 @@
       "sourceUrl": "https://raw.githubusercontent.com/pollen-robotics/AmazingHand/3e8241074df3436a3044ced4881e3bb2133aa725/cad/step/Amazing%20Hand%20Parts%20-%20Gimbal.step",
       "sourceName": "Pollen Robotics, AmazingHand at 3e8241074df3436a3044ced4881e3bb2133aa725",
       "stepFixtureName": null,
-      "geometry": {
-        "kind": "available",
-        "role": "solid"
-      },
+      "geometry": { "kind": "available", "role": "solid" },
       "specifications": {
         "sourceSha256": "460519cfe9251d671675709d1e64281581efbf432d92ba94a5eba1b38f8b32e6",
         "sourceOccurrencePath": "cad/step/Amazing Hand Parts - Gimbal.step",
@@ -2065,9 +2234,7 @@
       "sourceUrl": "https://raw.githubusercontent.com/pollen-robotics/AmazingHand/3e8241074df3436a3044ced4881e3bb2133aa725/Demo/AHSimulation/AHSimulation/AH_Right/mjcf/robot.xml",
       "sourceName": "Pollen Robotics, AmazingHand at 3e8241074df3436a3044ced4881e3bb2133aa725",
       "stepFixtureName": null,
-      "geometry": {
-        "kind": "assembly"
-      },
+      "geometry": { "kind": "assembly" },
       "specifications": {
         "sourceSha256": "d21366e7c9a1f5debe04b8abb5ea1ade7fade42e493e09d003f5db196548b098",
         "sourceOccurrencePath": "Demo/AHSimulation/AHSimulation/AH_Right/mjcf/robot.xml",
@@ -2185,10 +2352,7 @@
       "sourceUrl": "https://raw.githubusercontent.com/pollen-robotics/AmazingHand/3e8241074df3436a3044ced4881e3bb2133aa725/cad/step/Amazing%20Hand%20Parts%20-%20Distal.step",
       "sourceName": "Pollen Robotics, AmazingHand at 3e8241074df3436a3044ced4881e3bb2133aa725",
       "stepFixtureName": null,
-      "geometry": {
-        "kind": "available",
-        "role": "solid"
-      },
+      "geometry": { "kind": "available", "role": "solid" },
       "specifications": {
         "sourceSha256": "ae09a65851c28b787eec80f31879315f6e34fe7798ca586805a6387f6917ebdf",
         "sourceOccurrencePath": "cad/step/Amazing Hand Parts - Distal.step",
@@ -2227,10 +2391,7 @@
       "sourceUrl": "https://raw.githubusercontent.com/pollen-robotics/AmazingHand/3e8241074df3436a3044ced4881e3bb2133aa725/cad/step/Amazing%20Hand%20Parts%20-%20Distal_Shell.step",
       "sourceName": "Pollen Robotics, AmazingHand at 3e8241074df3436a3044ced4881e3bb2133aa725",
       "stepFixtureName": null,
-      "geometry": {
-        "kind": "available",
-        "role": "solid"
-      },
+      "geometry": { "kind": "available", "role": "solid" },
       "specifications": {
         "sourceSha256": "b85f679bde54e8e1fe44cc4b012422d0598ad25e5e05608642f6b644d0e2e8af",
         "sourceOccurrencePath": "cad/step/Amazing Hand Parts - Distal_Shell.step",
@@ -2314,9 +2475,7 @@
       "sourceUrl": "https://raw.githubusercontent.com/pollen-robotics/AmazingHand/3e8241074df3436a3044ced4881e3bb2133aa725/Demo/AHSimulation/AHSimulation/AH_Right/mjcf/robot.xml",
       "sourceName": "Pollen Robotics, AmazingHand at 3e8241074df3436a3044ced4881e3bb2133aa725",
       "stepFixtureName": null,
-      "geometry": {
-        "kind": "assembly"
-      },
+      "geometry": { "kind": "assembly" },
       "specifications": {
         "sourceSha256": "d21366e7c9a1f5debe04b8abb5ea1ade7fade42e493e09d003f5db196548b098",
         "sourceOccurrencePath": "Demo/AHSimulation/AHSimulation/AH_Right/mjcf/robot.xml",
@@ -2524,10 +2683,7 @@
       "sourceUrl": "https://raw.githubusercontent.com/pollen-robotics/AmazingHand/3e8241074df3436a3044ced4881e3bb2133aa725/cad/step/Amazing%20Hand%20Parts%20-%20Proximal_Shell.step",
       "sourceName": "Pollen Robotics, AmazingHand at 3e8241074df3436a3044ced4881e3bb2133aa725",
       "stepFixtureName": null,
-      "geometry": {
-        "kind": "available",
-        "role": "solid"
-      },
+      "geometry": { "kind": "available", "role": "solid" },
       "specifications": {
         "sourceSha256": "190c0f3b43161776c541aebc0ec82f35a19dd93396cb3baf9c8380354193cb14",
         "sourceOccurrencePath": "cad/step/Amazing Hand Parts - Proximal_Shell.step",
@@ -2566,10 +2722,7 @@
       "sourceUrl": "https://raw.githubusercontent.com/pollen-robotics/AmazingHand/3e8241074df3436a3044ced4881e3bb2133aa725/cad/step/Amazing%20Hand%20Parts%20-%20Proximal.step",
       "sourceName": "Pollen Robotics, AmazingHand at 3e8241074df3436a3044ced4881e3bb2133aa725",
       "stepFixtureName": null,
-      "geometry": {
-        "kind": "available",
-        "role": "solid"
-      },
+      "geometry": { "kind": "available", "role": "solid" },
       "specifications": {
         "sourceSha256": "979b42106da4a165b5731f92c9277bac7a038cc42d3dcb67721214c976078a1e",
         "sourceOccurrencePath": "cad/step/Amazing Hand Parts - Proximal.step",
@@ -2608,9 +2761,7 @@
       "sourceUrl": "https://raw.githubusercontent.com/pollen-robotics/AmazingHand/3e8241074df3436a3044ced4881e3bb2133aa725/Demo/AHSimulation/AHSimulation/AH_Right/mjcf/robot.xml",
       "sourceName": "Pollen Robotics, AmazingHand at 3e8241074df3436a3044ced4881e3bb2133aa725",
       "stepFixtureName": null,
-      "geometry": {
-        "kind": "assembly"
-      },
+      "geometry": { "kind": "assembly" },
       "specifications": {
         "sourceSha256": "d21366e7c9a1f5debe04b8abb5ea1ade7fade42e493e09d003f5db196548b098",
         "sourceOccurrencePath": "Demo/AHSimulation/AHSimulation/AH_Right/mjcf/robot.xml",
@@ -2773,9 +2924,7 @@
       "sourceUrl": "https://raw.githubusercontent.com/pollen-robotics/AmazingHand/3e8241074df3436a3044ced4881e3bb2133aa725/Demo/AHSimulation/AHSimulation/AH_Right/mjcf/robot.xml",
       "sourceName": "Pollen Robotics, AmazingHand at 3e8241074df3436a3044ced4881e3bb2133aa725",
       "stepFixtureName": null,
-      "geometry": {
-        "kind": "assembly"
-      },
+      "geometry": { "kind": "assembly" },
       "specifications": {
         "sourceSha256": "d21366e7c9a1f5debe04b8abb5ea1ade7fade42e493e09d003f5db196548b098",
         "sourceOccurrencePath": "Demo/AHSimulation/AHSimulation/AH_Right/mjcf/robot.xml",
@@ -2848,10 +2997,7 @@
       "sourceUrl": "https://raw.githubusercontent.com/pollen-robotics/AmazingHand/3e8241074df3436a3044ced4881e3bb2133aa725/cad/step/BallJoint_Rod%20-%20Spacer.step",
       "sourceName": "Pollen Robotics, AmazingHand at 3e8241074df3436a3044ced4881e3bb2133aa725",
       "stepFixtureName": null,
-      "geometry": {
-        "kind": "available",
-        "role": "solid"
-      },
+      "geometry": { "kind": "available", "role": "solid" },
       "specifications": {
         "sourceSha256": "9e9932f4753cfff536b4e4ddc9f6d48f478dcb93b1a46ce3c7747e9aa91ccf5c",
         "sourceOccurrencePath": "cad/step/BallJoint_Rod - Spacer.step",
@@ -2980,9 +3126,7 @@
       "sourceUrl": "https://raw.githubusercontent.com/pollen-robotics/AmazingHand/3e8241074df3436a3044ced4881e3bb2133aa725/Demo/AHSimulation/AHSimulation/AH_Right/mjcf/robot.xml",
       "sourceName": "Pollen Robotics, AmazingHand at 3e8241074df3436a3044ced4881e3bb2133aa725",
       "stepFixtureName": null,
-      "geometry": {
-        "kind": "assembly"
-      },
+      "geometry": { "kind": "assembly" },
       "specifications": {
         "sourceSha256": "d21366e7c9a1f5debe04b8abb5ea1ade7fade42e493e09d003f5db196548b098",
         "sourceOccurrencePath": "Demo/AHSimulation/AHSimulation/AH_Right/mjcf/robot.xml",
@@ -3145,9 +3289,7 @@
       "sourceUrl": "https://raw.githubusercontent.com/pollen-robotics/AmazingHand/3e8241074df3436a3044ced4881e3bb2133aa725/Demo/AHSimulation/AHSimulation/AH_Right/mjcf/robot.xml",
       "sourceName": "Pollen Robotics, AmazingHand at 3e8241074df3436a3044ced4881e3bb2133aa725",
       "stepFixtureName": null,
-      "geometry": {
-        "kind": "assembly"
-      },
+      "geometry": { "kind": "assembly" },
       "specifications": {
         "sourceSha256": "d21366e7c9a1f5debe04b8abb5ea1ade7fade42e493e09d003f5db196548b098",
         "sourceOccurrencePath": "Demo/AHSimulation/AHSimulation/AH_Right/mjcf/robot.xml",
@@ -3310,10 +3452,7 @@
       "sourceUrl": "https://raw.githubusercontent.com/pollen-robotics/AmazingHand/3e8241074df3436a3044ced4881e3bb2133aa725/cad/step/BallJoint_Rod%20-%20Spacer.step",
       "sourceName": "Pollen Robotics, AmazingHand at 3e8241074df3436a3044ced4881e3bb2133aa725",
       "stepFixtureName": null,
-      "geometry": {
-        "kind": "available",
-        "role": "solid"
-      },
+      "geometry": { "kind": "available", "role": "solid" },
       "specifications": {
         "sourceSha256": "9e9932f4753cfff536b4e4ddc9f6d48f478dcb93b1a46ce3c7747e9aa91ccf5c",
         "sourceOccurrencePath": "cad/step/BallJoint_Rod - Spacer.step",
@@ -3352,9 +3491,7 @@
       "sourceUrl": "https://raw.githubusercontent.com/pollen-robotics/AmazingHand/3e8241074df3436a3044ced4881e3bb2133aa725/Demo/AHSimulation/AHSimulation/AH_Right/mjcf/robot.xml",
       "sourceName": "Pollen Robotics, AmazingHand at 3e8241074df3436a3044ced4881e3bb2133aa725",
       "stepFixtureName": null,
-      "geometry": {
-        "kind": "assembly"
-      },
+      "geometry": { "kind": "assembly" },
       "specifications": {
         "sourceSha256": "d21366e7c9a1f5debe04b8abb5ea1ade7fade42e493e09d003f5db196548b098",
         "sourceOccurrencePath": "Demo/AHSimulation/AHSimulation/AH_Right/mjcf/robot.xml",
@@ -3472,10 +3609,7 @@
       "sourceUrl": "https://raw.githubusercontent.com/pollen-robotics/AmazingHand/3e8241074df3436a3044ced4881e3bb2133aa725/cad/step/Amazing%20Hand%20Parts%20-%20Link.step",
       "sourceName": "Pollen Robotics, AmazingHand at 3e8241074df3436a3044ced4881e3bb2133aa725",
       "stepFixtureName": null,
-      "geometry": {
-        "kind": "available",
-        "role": "solid"
-      },
+      "geometry": { "kind": "available", "role": "solid" },
       "specifications": {
         "sourceSha256": "682d87c9be4d2ac59f3996d6c2a98cb98c512b73698959d61d604a67a283ece6",
         "sourceOccurrencePath": "cad/step/Amazing Hand Parts - Link.step",
@@ -3604,9 +3738,7 @@
       "sourceUrl": "https://raw.githubusercontent.com/pollen-robotics/AmazingHand/3e8241074df3436a3044ced4881e3bb2133aa725/Demo/AHSimulation/AHSimulation/AH_Right/mjcf/robot.xml",
       "sourceName": "Pollen Robotics, AmazingHand at 3e8241074df3436a3044ced4881e3bb2133aa725",
       "stepFixtureName": null,
-      "geometry": {
-        "kind": "assembly"
-      },
+      "geometry": { "kind": "assembly" },
       "specifications": {
         "sourceSha256": "d21366e7c9a1f5debe04b8abb5ea1ade7fade42e493e09d003f5db196548b098",
         "sourceOccurrencePath": "Demo/AHSimulation/AHSimulation/AH_Right/mjcf/robot.xml",
@@ -3769,10 +3901,7 @@
       "sourceUrl": "https://raw.githubusercontent.com/pollen-robotics/AmazingHand/3e8241074df3436a3044ced4881e3bb2133aa725/cad/step/Amazing%20Hand%20Parts%20-%20Gimbal.step",
       "sourceName": "Pollen Robotics, AmazingHand at 3e8241074df3436a3044ced4881e3bb2133aa725",
       "stepFixtureName": null,
-      "geometry": {
-        "kind": "available",
-        "role": "solid"
-      },
+      "geometry": { "kind": "available", "role": "solid" },
       "specifications": {
         "sourceSha256": "460519cfe9251d671675709d1e64281581efbf432d92ba94a5eba1b38f8b32e6",
         "sourceOccurrencePath": "cad/step/Amazing Hand Parts - Gimbal.step",
@@ -3811,9 +3940,7 @@
       "sourceUrl": "https://raw.githubusercontent.com/pollen-robotics/AmazingHand/3e8241074df3436a3044ced4881e3bb2133aa725/Demo/AHSimulation/AHSimulation/AH_Right/mjcf/robot.xml",
       "sourceName": "Pollen Robotics, AmazingHand at 3e8241074df3436a3044ced4881e3bb2133aa725",
       "stepFixtureName": null,
-      "geometry": {
-        "kind": "assembly"
-      },
+      "geometry": { "kind": "assembly" },
       "specifications": {
         "sourceSha256": "d21366e7c9a1f5debe04b8abb5ea1ade7fade42e493e09d003f5db196548b098",
         "sourceOccurrencePath": "Demo/AHSimulation/AHSimulation/AH_Right/mjcf/robot.xml",
@@ -3841,10 +3968,7 @@
       "sourceUrl": "https://raw.githubusercontent.com/pollen-robotics/AmazingHand/3e8241074df3436a3044ced4881e3bb2133aa725/cad/step/Amazing%20Hand%20Parts%20-%20Distal.step",
       "sourceName": "Pollen Robotics, AmazingHand at 3e8241074df3436a3044ced4881e3bb2133aa725",
       "stepFixtureName": null,
-      "geometry": {
-        "kind": "available",
-        "role": "solid"
-      },
+      "geometry": { "kind": "available", "role": "solid" },
       "specifications": {
         "sourceSha256": "ae09a65851c28b787eec80f31879315f6e34fe7798ca586805a6387f6917ebdf",
         "sourceOccurrencePath": "cad/step/Amazing Hand Parts - Distal.step",
@@ -3928,10 +4052,7 @@
       "sourceUrl": "https://raw.githubusercontent.com/pollen-robotics/AmazingHand/3e8241074df3436a3044ced4881e3bb2133aa725/cad/step/Amazing%20Hand%20Parts%20-%20Distal_Shell.step",
       "sourceName": "Pollen Robotics, AmazingHand at 3e8241074df3436a3044ced4881e3bb2133aa725",
       "stepFixtureName": null,
-      "geometry": {
-        "kind": "available",
-        "role": "solid"
-      },
+      "geometry": { "kind": "available", "role": "solid" },
       "specifications": {
         "sourceSha256": "b85f679bde54e8e1fe44cc4b012422d0598ad25e5e05608642f6b644d0e2e8af",
         "sourceOccurrencePath": "cad/step/Amazing Hand Parts - Distal_Shell.step",
@@ -4060,9 +4181,7 @@
       "sourceUrl": "https://raw.githubusercontent.com/pollen-robotics/AmazingHand/3e8241074df3436a3044ced4881e3bb2133aa725/Demo/AHSimulation/AHSimulation/AH_Right/mjcf/robot.xml",
       "sourceName": "Pollen Robotics, AmazingHand at 3e8241074df3436a3044ced4881e3bb2133aa725",
       "stepFixtureName": null,
-      "geometry": {
-        "kind": "assembly"
-      },
+      "geometry": { "kind": "assembly" },
       "specifications": {
         "sourceSha256": "d21366e7c9a1f5debe04b8abb5ea1ade7fade42e493e09d003f5db196548b098",
         "sourceOccurrencePath": "Demo/AHSimulation/AHSimulation/AH_Right/mjcf/robot.xml",
@@ -4225,10 +4344,7 @@
       "sourceUrl": "https://raw.githubusercontent.com/pollen-robotics/AmazingHand/3e8241074df3436a3044ced4881e3bb2133aa725/cad/step/Amazing%20Hand%20Parts%20-%20Proximal.step",
       "sourceName": "Pollen Robotics, AmazingHand at 3e8241074df3436a3044ced4881e3bb2133aa725",
       "stepFixtureName": null,
-      "geometry": {
-        "kind": "available",
-        "role": "solid"
-      },
+      "geometry": { "kind": "available", "role": "solid" },
       "specifications": {
         "sourceSha256": "979b42106da4a165b5731f92c9277bac7a038cc42d3dcb67721214c976078a1e",
         "sourceOccurrencePath": "cad/step/Amazing Hand Parts - Proximal.step",
@@ -4267,10 +4383,7 @@
       "sourceUrl": "https://raw.githubusercontent.com/pollen-robotics/AmazingHand/3e8241074df3436a3044ced4881e3bb2133aa725/cad/step/Amazing%20Hand%20Parts%20-%20Proximal_Shell.step",
       "sourceName": "Pollen Robotics, AmazingHand at 3e8241074df3436a3044ced4881e3bb2133aa725",
       "stepFixtureName": null,
-      "geometry": {
-        "kind": "available",
-        "role": "solid"
-      },
+      "geometry": { "kind": "available", "role": "solid" },
       "specifications": {
         "sourceSha256": "190c0f3b43161776c541aebc0ec82f35a19dd93396cb3baf9c8380354193cb14",
         "sourceOccurrencePath": "cad/step/Amazing Hand Parts - Proximal_Shell.step",
@@ -4354,9 +4467,7 @@
       "sourceUrl": "https://raw.githubusercontent.com/pollen-robotics/AmazingHand/3e8241074df3436a3044ced4881e3bb2133aa725/Demo/AHSimulation/AHSimulation/AH_Right/mjcf/robot.xml",
       "sourceName": "Pollen Robotics, AmazingHand at 3e8241074df3436a3044ced4881e3bb2133aa725",
       "stepFixtureName": null,
-      "geometry": {
-        "kind": "assembly"
-      },
+      "geometry": { "kind": "assembly" },
       "specifications": {
         "sourceSha256": "d21366e7c9a1f5debe04b8abb5ea1ade7fade42e493e09d003f5db196548b098",
         "sourceOccurrencePath": "Demo/AHSimulation/AHSimulation/AH_Right/mjcf/robot.xml",
@@ -4519,9 +4630,7 @@
       "sourceUrl": "https://raw.githubusercontent.com/pollen-robotics/AmazingHand/3e8241074df3436a3044ced4881e3bb2133aa725/Demo/AHSimulation/AHSimulation/AH_Right/mjcf/robot.xml",
       "sourceName": "Pollen Robotics, AmazingHand at 3e8241074df3436a3044ced4881e3bb2133aa725",
       "stepFixtureName": null,
-      "geometry": {
-        "kind": "assembly"
-      },
+      "geometry": { "kind": "assembly" },
       "specifications": {
         "sourceSha256": "d21366e7c9a1f5debe04b8abb5ea1ade7fade42e493e09d003f5db196548b098",
         "sourceOccurrencePath": "Demo/AHSimulation/AHSimulation/AH_Right/mjcf/robot.xml",
@@ -4684,10 +4793,7 @@
       "sourceUrl": "https://raw.githubusercontent.com/pollen-robotics/AmazingHand/3e8241074df3436a3044ced4881e3bb2133aa725/cad/step/BallJoint_Rod%20-%20Spacer.step",
       "sourceName": "Pollen Robotics, AmazingHand at 3e8241074df3436a3044ced4881e3bb2133aa725",
       "stepFixtureName": null,
-      "geometry": {
-        "kind": "available",
-        "role": "solid"
-      },
+      "geometry": { "kind": "available", "role": "solid" },
       "specifications": {
         "sourceSha256": "9e9932f4753cfff536b4e4ddc9f6d48f478dcb93b1a46ce3c7747e9aa91ccf5c",
         "sourceOccurrencePath": "cad/step/BallJoint_Rod - Spacer.step",
@@ -4726,9 +4832,7 @@
       "sourceUrl": "https://raw.githubusercontent.com/pollen-robotics/AmazingHand/3e8241074df3436a3044ced4881e3bb2133aa725/Demo/AHSimulation/AHSimulation/AH_Right/mjcf/robot.xml",
       "sourceName": "Pollen Robotics, AmazingHand at 3e8241074df3436a3044ced4881e3bb2133aa725",
       "stepFixtureName": null,
-      "geometry": {
-        "kind": "assembly"
-      },
+      "geometry": { "kind": "assembly" },
       "specifications": {
         "sourceSha256": "d21366e7c9a1f5debe04b8abb5ea1ade7fade42e493e09d003f5db196548b098",
         "sourceOccurrencePath": "Demo/AHSimulation/AHSimulation/AH_Right/mjcf/robot.xml",
@@ -4891,9 +4995,7 @@
       "sourceUrl": "https://raw.githubusercontent.com/pollen-robotics/AmazingHand/3e8241074df3436a3044ced4881e3bb2133aa725/Demo/AHSimulation/AHSimulation/AH_Right/mjcf/robot.xml",
       "sourceName": "Pollen Robotics, AmazingHand at 3e8241074df3436a3044ced4881e3bb2133aa725",
       "stepFixtureName": null,
-      "geometry": {
-        "kind": "assembly"
-      },
+      "geometry": { "kind": "assembly" },
       "specifications": {
         "sourceSha256": "d21366e7c9a1f5debe04b8abb5ea1ade7fade42e493e09d003f5db196548b098",
         "sourceOccurrencePath": "Demo/AHSimulation/AHSimulation/AH_Right/mjcf/robot.xml",
@@ -5056,10 +5158,7 @@
       "sourceUrl": "https://raw.githubusercontent.com/pollen-robotics/AmazingHand/3e8241074df3436a3044ced4881e3bb2133aa725/cad/step/BallJoint_Rod%20-%20Spacer.step",
       "sourceName": "Pollen Robotics, AmazingHand at 3e8241074df3436a3044ced4881e3bb2133aa725",
       "stepFixtureName": null,
-      "geometry": {
-        "kind": "available",
-        "role": "solid"
-      },
+      "geometry": { "kind": "available", "role": "solid" },
       "specifications": {
         "sourceSha256": "9e9932f4753cfff536b4e4ddc9f6d48f478dcb93b1a46ce3c7747e9aa91ccf5c",
         "sourceOccurrencePath": "cad/step/BallJoint_Rod - Spacer.step",
@@ -5098,9 +5197,7 @@
       "sourceUrl": "https://raw.githubusercontent.com/pollen-robotics/AmazingHand/3e8241074df3436a3044ced4881e3bb2133aa725/Demo/AHSimulation/AHSimulation/AH_Right/mjcf/robot.xml",
       "sourceName": "Pollen Robotics, AmazingHand at 3e8241074df3436a3044ced4881e3bb2133aa725",
       "stepFixtureName": null,
-      "geometry": {
-        "kind": "assembly"
-      },
+      "geometry": { "kind": "assembly" },
       "specifications": {
         "sourceSha256": "d21366e7c9a1f5debe04b8abb5ea1ade7fade42e493e09d003f5db196548b098",
         "sourceOccurrencePath": "Demo/AHSimulation/AHSimulation/AH_Right/mjcf/robot.xml",
@@ -5263,10 +5360,7 @@
       "sourceUrl": "https://raw.githubusercontent.com/pollen-robotics/AmazingHand/3e8241074df3436a3044ced4881e3bb2133aa725/cad/step/Amazing%20Hand%20Parts%20-%20Link.step",
       "sourceName": "Pollen Robotics, AmazingHand at 3e8241074df3436a3044ced4881e3bb2133aa725",
       "stepFixtureName": null,
-      "geometry": {
-        "kind": "available",
-        "role": "solid"
-      },
+      "geometry": { "kind": "available", "role": "solid" },
       "specifications": {
         "sourceSha256": "682d87c9be4d2ac59f3996d6c2a98cb98c512b73698959d61d604a67a283ece6",
         "sourceOccurrencePath": "cad/step/Amazing Hand Parts - Link.step",
@@ -5350,9 +5444,7 @@
       "sourceUrl": "https://raw.githubusercontent.com/pollen-robotics/AmazingHand/3e8241074df3436a3044ced4881e3bb2133aa725/Demo/AHSimulation/AHSimulation/AH_Right/mjcf/robot.xml",
       "sourceName": "Pollen Robotics, AmazingHand at 3e8241074df3436a3044ced4881e3bb2133aa725",
       "stepFixtureName": null,
-      "geometry": {
-        "kind": "assembly"
-      },
+      "geometry": { "kind": "assembly" },
       "specifications": {
         "sourceSha256": "d21366e7c9a1f5debe04b8abb5ea1ade7fade42e493e09d003f5db196548b098",
         "sourceOccurrencePath": "Demo/AHSimulation/AHSimulation/AH_Right/mjcf/robot.xml",
@@ -5380,10 +5472,7 @@
       "sourceUrl": "https://raw.githubusercontent.com/pollen-robotics/AmazingHand/3e8241074df3436a3044ced4881e3bb2133aa725/cad/step/Amazing%20Hand%20Parts%20-%20Gimbal.step",
       "sourceName": "Pollen Robotics, AmazingHand at 3e8241074df3436a3044ced4881e3bb2133aa725",
       "stepFixtureName": null,
-      "geometry": {
-        "kind": "available",
-        "role": "solid"
-      },
+      "geometry": { "kind": "available", "role": "solid" },
       "specifications": {
         "sourceSha256": "460519cfe9251d671675709d1e64281581efbf432d92ba94a5eba1b38f8b32e6",
         "sourceOccurrencePath": "cad/step/Amazing Hand Parts - Gimbal.step",
@@ -5557,9 +5646,7 @@
       "sourceUrl": "https://raw.githubusercontent.com/pollen-robotics/AmazingHand/3e8241074df3436a3044ced4881e3bb2133aa725/Demo/AHSimulation/AHSimulation/AH_Right/mjcf/robot.xml",
       "sourceName": "Pollen Robotics, AmazingHand at 3e8241074df3436a3044ced4881e3bb2133aa725",
       "stepFixtureName": null,
-      "geometry": {
-        "kind": "assembly"
-      },
+      "geometry": { "kind": "assembly" },
       "specifications": {
         "sourceSha256": "d21366e7c9a1f5debe04b8abb5ea1ade7fade42e493e09d003f5db196548b098",
         "sourceOccurrencePath": "Demo/AHSimulation/AHSimulation/AH_Right/mjcf/robot.xml",
@@ -5722,10 +5809,7 @@
       "sourceUrl": "https://raw.githubusercontent.com/pollen-robotics/AmazingHand/3e8241074df3436a3044ced4881e3bb2133aa725/cad/step/Amazing%20Hand%20Parts%20-%20Distal.step",
       "sourceName": "Pollen Robotics, AmazingHand at 3e8241074df3436a3044ced4881e3bb2133aa725",
       "stepFixtureName": null,
-      "geometry": {
-        "kind": "available",
-        "role": "solid"
-      },
+      "geometry": { "kind": "available", "role": "solid" },
       "specifications": {
         "sourceSha256": "ae09a65851c28b787eec80f31879315f6e34fe7798ca586805a6387f6917ebdf",
         "sourceOccurrencePath": "cad/step/Amazing Hand Parts - Distal.step",
@@ -5764,10 +5848,7 @@
       "sourceUrl": "https://raw.githubusercontent.com/pollen-robotics/AmazingHand/3e8241074df3436a3044ced4881e3bb2133aa725/cad/step/Amazing%20Hand%20Parts%20-%20Distal_Shell.step",
       "sourceName": "Pollen Robotics, AmazingHand at 3e8241074df3436a3044ced4881e3bb2133aa725",
       "stepFixtureName": null,
-      "geometry": {
-        "kind": "available",
-        "role": "solid"
-      },
+      "geometry": { "kind": "available", "role": "solid" },
       "specifications": {
         "sourceSha256": "b85f679bde54e8e1fe44cc4b012422d0598ad25e5e05608642f6b644d0e2e8af",
         "sourceOccurrencePath": "cad/step/Amazing Hand Parts - Distal_Shell.step",
@@ -5806,9 +5887,7 @@
       "sourceUrl": "https://raw.githubusercontent.com/pollen-robotics/AmazingHand/3e8241074df3436a3044ced4881e3bb2133aa725/Demo/AHSimulation/AHSimulation/AH_Right/mjcf/robot.xml",
       "sourceName": "Pollen Robotics, AmazingHand at 3e8241074df3436a3044ced4881e3bb2133aa725",
       "stepFixtureName": null,
-      "geometry": {
-        "kind": "assembly"
-      },
+      "geometry": { "kind": "assembly" },
       "specifications": {
         "sourceSha256": "d21366e7c9a1f5debe04b8abb5ea1ade7fade42e493e09d003f5db196548b098",
         "sourceOccurrencePath": "Demo/AHSimulation/AHSimulation/AH_Right/mjcf/robot.xml",
@@ -5836,10 +5915,7 @@
       "sourceUrl": "https://raw.githubusercontent.com/pollen-robotics/AmazingHand/3e8241074df3436a3044ced4881e3bb2133aa725/cad/step/Amazing%20Hand%20Parts%20-%20Proximal_Shell.step",
       "sourceName": "Pollen Robotics, AmazingHand at 3e8241074df3436a3044ced4881e3bb2133aa725",
       "stepFixtureName": null,
-      "geometry": {
-        "kind": "available",
-        "role": "solid"
-      },
+      "geometry": { "kind": "available", "role": "solid" },
       "specifications": {
         "sourceSha256": "190c0f3b43161776c541aebc0ec82f35a19dd93396cb3baf9c8380354193cb14",
         "sourceOccurrencePath": "cad/step/Amazing Hand Parts - Proximal_Shell.step",
@@ -5923,10 +5999,7 @@
       "sourceUrl": "https://raw.githubusercontent.com/pollen-robotics/AmazingHand/3e8241074df3436a3044ced4881e3bb2133aa725/cad/step/Amazing%20Hand%20Parts%20-%20Proximal.step",
       "sourceName": "Pollen Robotics, AmazingHand at 3e8241074df3436a3044ced4881e3bb2133aa725",
       "stepFixtureName": null,
-      "geometry": {
-        "kind": "available",
-        "role": "solid"
-      },
+      "geometry": { "kind": "available", "role": "solid" },
       "specifications": {
         "sourceSha256": "979b42106da4a165b5731f92c9277bac7a038cc42d3dcb67721214c976078a1e",
         "sourceOccurrencePath": "cad/step/Amazing Hand Parts - Proximal.step",
@@ -6100,9 +6173,7 @@
       "sourceUrl": "https://raw.githubusercontent.com/pollen-robotics/AmazingHand/3e8241074df3436a3044ced4881e3bb2133aa725/Demo/AHSimulation/AHSimulation/AH_Right/mjcf/robot.xml",
       "sourceName": "Pollen Robotics, AmazingHand at 3e8241074df3436a3044ced4881e3bb2133aa725",
       "stepFixtureName": null,
-      "geometry": {
-        "kind": "assembly"
-      },
+      "geometry": { "kind": "assembly" },
       "specifications": {
         "sourceSha256": "d21366e7c9a1f5debe04b8abb5ea1ade7fade42e493e09d003f5db196548b098",
         "sourceOccurrencePath": "Demo/AHSimulation/AHSimulation/AH_Right/mjcf/robot.xml",
@@ -6265,9 +6336,7 @@
       "sourceUrl": "https://raw.githubusercontent.com/pollen-robotics/AmazingHand/3e8241074df3436a3044ced4881e3bb2133aa725/Demo/AHSimulation/AHSimulation/AH_Right/mjcf/robot.xml",
       "sourceName": "Pollen Robotics, AmazingHand at 3e8241074df3436a3044ced4881e3bb2133aa725",
       "stepFixtureName": null,
-      "geometry": {
-        "kind": "assembly"
-      },
+      "geometry": { "kind": "assembly" },
       "specifications": {
         "sourceSha256": "d21366e7c9a1f5debe04b8abb5ea1ade7fade42e493e09d003f5db196548b098",
         "sourceOccurrencePath": "Demo/AHSimulation/AHSimulation/AH_Right/mjcf/robot.xml",
@@ -6430,10 +6499,7 @@
       "sourceUrl": "https://raw.githubusercontent.com/pollen-robotics/AmazingHand/3e8241074df3436a3044ced4881e3bb2133aa725/cad/step/BallJoint_Rod%20-%20Spacer.step",
       "sourceName": "Pollen Robotics, AmazingHand at 3e8241074df3436a3044ced4881e3bb2133aa725",
       "stepFixtureName": null,
-      "geometry": {
-        "kind": "available",
-        "role": "solid"
-      },
+      "geometry": { "kind": "available", "role": "solid" },
       "specifications": {
         "sourceSha256": "9e9932f4753cfff536b4e4ddc9f6d48f478dcb93b1a46ce3c7747e9aa91ccf5c",
         "sourceOccurrencePath": "cad/step/BallJoint_Rod - Spacer.step",
@@ -6472,9 +6538,7 @@
       "sourceUrl": "https://raw.githubusercontent.com/pollen-robotics/AmazingHand/3e8241074df3436a3044ced4881e3bb2133aa725/Demo/AHSimulation/AHSimulation/AH_Right/mjcf/robot.xml",
       "sourceName": "Pollen Robotics, AmazingHand at 3e8241074df3436a3044ced4881e3bb2133aa725",
       "stepFixtureName": null,
-      "geometry": {
-        "kind": "assembly"
-      },
+      "geometry": { "kind": "assembly" },
       "specifications": {
         "sourceSha256": "d21366e7c9a1f5debe04b8abb5ea1ade7fade42e493e09d003f5db196548b098",
         "sourceOccurrencePath": "Demo/AHSimulation/AHSimulation/AH_Right/mjcf/robot.xml",
@@ -6637,9 +6701,7 @@
       "sourceUrl": "https://raw.githubusercontent.com/pollen-robotics/AmazingHand/3e8241074df3436a3044ced4881e3bb2133aa725/Demo/AHSimulation/AHSimulation/AH_Right/mjcf/robot.xml",
       "sourceName": "Pollen Robotics, AmazingHand at 3e8241074df3436a3044ced4881e3bb2133aa725",
       "stepFixtureName": null,
-      "geometry": {
-        "kind": "assembly"
-      },
+      "geometry": { "kind": "assembly" },
       "specifications": {
         "sourceSha256": "d21366e7c9a1f5debe04b8abb5ea1ade7fade42e493e09d003f5db196548b098",
         "sourceOccurrencePath": "Demo/AHSimulation/AHSimulation/AH_Right/mjcf/robot.xml",
@@ -6802,10 +6864,7 @@
       "sourceUrl": "https://raw.githubusercontent.com/pollen-robotics/AmazingHand/3e8241074df3436a3044ced4881e3bb2133aa725/cad/step/BallJoint_Rod%20-%20Spacer.step",
       "sourceName": "Pollen Robotics, AmazingHand at 3e8241074df3436a3044ced4881e3bb2133aa725",
       "stepFixtureName": null,
-      "geometry": {
-        "kind": "available",
-        "role": "solid"
-      },
+      "geometry": { "kind": "available", "role": "solid" },
       "specifications": {
         "sourceSha256": "9e9932f4753cfff536b4e4ddc9f6d48f478dcb93b1a46ce3c7747e9aa91ccf5c",
         "sourceOccurrencePath": "cad/step/BallJoint_Rod - Spacer.step",
@@ -6844,9 +6903,7 @@
       "sourceUrl": "https://raw.githubusercontent.com/pollen-robotics/AmazingHand/3e8241074df3436a3044ced4881e3bb2133aa725/Demo/AHSimulation/AHSimulation/AH_Right/mjcf/robot.xml",
       "sourceName": "Pollen Robotics, AmazingHand at 3e8241074df3436a3044ced4881e3bb2133aa725",
       "stepFixtureName": null,
-      "geometry": {
-        "kind": "assembly"
-      },
+      "geometry": { "kind": "assembly" },
       "specifications": {
         "sourceSha256": "d21366e7c9a1f5debe04b8abb5ea1ade7fade42e493e09d003f5db196548b098",
         "sourceOccurrencePath": "Demo/AHSimulation/AHSimulation/AH_Right/mjcf/robot.xml",
@@ -6919,10 +6976,7 @@
       "sourceUrl": "https://raw.githubusercontent.com/pollen-robotics/AmazingHand/3e8241074df3436a3044ced4881e3bb2133aa725/cad/step/Amazing%20Hand%20Parts%20-%20Link.step",
       "sourceName": "Pollen Robotics, AmazingHand at 3e8241074df3436a3044ced4881e3bb2133aa725",
       "stepFixtureName": null,
-      "geometry": {
-        "kind": "available",
-        "role": "solid"
-      },
+      "geometry": { "kind": "available", "role": "solid" },
       "specifications": {
         "sourceSha256": "682d87c9be4d2ac59f3996d6c2a98cb98c512b73698959d61d604a67a283ece6",
         "sourceOccurrencePath": "cad/step/Amazing Hand Parts - Link.step",
@@ -7096,9 +7150,7 @@
       "sourceUrl": "https://raw.githubusercontent.com/pollen-robotics/AmazingHand/3e8241074df3436a3044ced4881e3bb2133aa725/Demo/AHSimulation/AHSimulation/AH_Right/mjcf/robot.xml",
       "sourceName": "Pollen Robotics, AmazingHand at 3e8241074df3436a3044ced4881e3bb2133aa725",
       "stepFixtureName": null,
-      "geometry": {
-        "kind": "assembly"
-      },
+      "geometry": { "kind": "assembly" },
       "specifications": {
         "sourceSha256": "d21366e7c9a1f5debe04b8abb5ea1ade7fade42e493e09d003f5db196548b098",
         "sourceOccurrencePath": "Demo/AHSimulation/AHSimulation/AH_Right/mjcf/robot.xml",
@@ -7216,10 +7268,7 @@
       "sourceUrl": "https://raw.githubusercontent.com/pollen-robotics/AmazingHand/3e8241074df3436a3044ced4881e3bb2133aa725/cad/step/Amazing%20Hand%20Parts%20-%20Gimbal.step",
       "sourceName": "Pollen Robotics, AmazingHand at 3e8241074df3436a3044ced4881e3bb2133aa725",
       "stepFixtureName": null,
-      "geometry": {
-        "kind": "available",
-        "role": "solid"
-      },
+      "geometry": { "kind": "available", "role": "solid" },
       "specifications": {
         "sourceSha256": "460519cfe9251d671675709d1e64281581efbf432d92ba94a5eba1b38f8b32e6",
         "sourceOccurrencePath": "cad/step/Amazing Hand Parts - Gimbal.step",
@@ -7303,9 +7352,7 @@
       "sourceUrl": "https://raw.githubusercontent.com/pollen-robotics/AmazingHand/3e8241074df3436a3044ced4881e3bb2133aa725/Demo/AHSimulation/AHSimulation/AH_Right/mjcf/robot.xml",
       "sourceName": "Pollen Robotics, AmazingHand at 3e8241074df3436a3044ced4881e3bb2133aa725",
       "stepFixtureName": null,
-      "geometry": {
-        "kind": "assembly"
-      },
+      "geometry": { "kind": "assembly" },
       "specifications": {
         "sourceSha256": "d21366e7c9a1f5debe04b8abb5ea1ade7fade42e493e09d003f5db196548b098",
         "sourceOccurrencePath": "Demo/AHSimulation/AHSimulation/AH_Right/mjcf/robot.xml",
@@ -7333,10 +7380,7 @@
       "sourceUrl": "https://raw.githubusercontent.com/pollen-robotics/AmazingHand/3e8241074df3436a3044ced4881e3bb2133aa725/cad/step/Amazing%20Hand%20Parts%20-%20Distal_Shell.step",
       "sourceName": "Pollen Robotics, AmazingHand at 3e8241074df3436a3044ced4881e3bb2133aa725",
       "stepFixtureName": null,
-      "geometry": {
-        "kind": "available",
-        "role": "solid"
-      },
+      "geometry": { "kind": "available", "role": "solid" },
       "specifications": {
         "sourceSha256": "b85f679bde54e8e1fe44cc4b012422d0598ad25e5e05608642f6b644d0e2e8af",
         "sourceOccurrencePath": "cad/step/Amazing Hand Parts - Distal_Shell.step",
@@ -7465,10 +7509,7 @@
       "sourceUrl": "https://raw.githubusercontent.com/pollen-robotics/AmazingHand/3e8241074df3436a3044ced4881e3bb2133aa725/cad/step/Amazing%20Hand%20Parts%20-%20Distal.step",
       "sourceName": "Pollen Robotics, AmazingHand at 3e8241074df3436a3044ced4881e3bb2133aa725",
       "stepFixtureName": null,
-      "geometry": {
-        "kind": "available",
-        "role": "solid"
-      },
+      "geometry": { "kind": "available", "role": "solid" },
       "specifications": {
         "sourceSha256": "ae09a65851c28b787eec80f31879315f6e34fe7798ca586805a6387f6917ebdf",
         "sourceOccurrencePath": "cad/step/Amazing Hand Parts - Distal.step",
@@ -7552,9 +7593,7 @@
       "sourceUrl": "https://raw.githubusercontent.com/pollen-robotics/AmazingHand/3e8241074df3436a3044ced4881e3bb2133aa725/Demo/AHSimulation/AHSimulation/AH_Right/mjcf/robot.xml",
       "sourceName": "Pollen Robotics, AmazingHand at 3e8241074df3436a3044ced4881e3bb2133aa725",
       "stepFixtureName": null,
-      "geometry": {
-        "kind": "assembly"
-      },
+      "geometry": { "kind": "assembly" },
       "specifications": {
         "sourceSha256": "d21366e7c9a1f5debe04b8abb5ea1ade7fade42e493e09d003f5db196548b098",
         "sourceOccurrencePath": "Demo/AHSimulation/AHSimulation/AH_Right/mjcf/robot.xml",
@@ -7717,10 +7756,7 @@
       "sourceUrl": "https://raw.githubusercontent.com/pollen-robotics/AmazingHand/3e8241074df3436a3044ced4881e3bb2133aa725/cad/step/Amazing%20Hand%20Parts%20-%20Proximal_Shell.step",
       "sourceName": "Pollen Robotics, AmazingHand at 3e8241074df3436a3044ced4881e3bb2133aa725",
       "stepFixtureName": null,
-      "geometry": {
-        "kind": "available",
-        "role": "solid"
-      },
+      "geometry": { "kind": "available", "role": "solid" },
       "specifications": {
         "sourceSha256": "190c0f3b43161776c541aebc0ec82f35a19dd93396cb3baf9c8380354193cb14",
         "sourceOccurrencePath": "cad/step/Amazing Hand Parts - Proximal_Shell.step",
@@ -7759,10 +7795,7 @@
       "sourceUrl": "https://raw.githubusercontent.com/pollen-robotics/AmazingHand/3e8241074df3436a3044ced4881e3bb2133aa725/cad/step/Amazing%20Hand%20Parts%20-%20Proximal.step",
       "sourceName": "Pollen Robotics, AmazingHand at 3e8241074df3436a3044ced4881e3bb2133aa725",
       "stepFixtureName": null,
-      "geometry": {
-        "kind": "available",
-        "role": "solid"
-      },
+      "geometry": { "kind": "available", "role": "solid" },
       "specifications": {
         "sourceSha256": "979b42106da4a165b5731f92c9277bac7a038cc42d3dcb67721214c976078a1e",
         "sourceOccurrencePath": "cad/step/Amazing Hand Parts - Proximal.step",
@@ -7846,9 +7879,7 @@
       "sourceUrl": "https://raw.githubusercontent.com/pollen-robotics/AmazingHand/3e8241074df3436a3044ced4881e3bb2133aa725/Demo/AHSimulation/AHSimulation/AH_Right/mjcf/robot.xml",
       "sourceName": "Pollen Robotics, AmazingHand at 3e8241074df3436a3044ced4881e3bb2133aa725",
       "stepFixtureName": null,
-      "geometry": {
-        "kind": "assembly"
-      },
+      "geometry": { "kind": "assembly" },
       "specifications": {
         "sourceSha256": "d21366e7c9a1f5debe04b8abb5ea1ade7fade42e493e09d003f5db196548b098",
         "sourceOccurrencePath": "Demo/AHSimulation/AHSimulation/AH_Right/mjcf/robot.xml",
@@ -8011,9 +8042,7 @@
       "sourceUrl": "https://raw.githubusercontent.com/pollen-robotics/AmazingHand/3e8241074df3436a3044ced4881e3bb2133aa725/Demo/AHSimulation/AHSimulation/AH_Right/mjcf/robot.xml",
       "sourceName": "Pollen Robotics, AmazingHand at 3e8241074df3436a3044ced4881e3bb2133aa725",
       "stepFixtureName": null,
-      "geometry": {
-        "kind": "assembly"
-      },
+      "geometry": { "kind": "assembly" },
       "specifications": {
         "sourceSha256": "d21366e7c9a1f5debe04b8abb5ea1ade7fade42e493e09d003f5db196548b098",
         "sourceOccurrencePath": "Demo/AHSimulation/AHSimulation/AH_Right/mjcf/robot.xml",
@@ -8176,10 +8205,7 @@
       "sourceUrl": "https://raw.githubusercontent.com/pollen-robotics/AmazingHand/3e8241074df3436a3044ced4881e3bb2133aa725/cad/step/BallJoint_Rod%20-%20Spacer.step",
       "sourceName": "Pollen Robotics, AmazingHand at 3e8241074df3436a3044ced4881e3bb2133aa725",
       "stepFixtureName": null,
-      "geometry": {
-        "kind": "available",
-        "role": "solid"
-      },
+      "geometry": { "kind": "available", "role": "solid" },
       "specifications": {
         "sourceSha256": "9e9932f4753cfff536b4e4ddc9f6d48f478dcb93b1a46ce3c7747e9aa91ccf5c",
         "sourceOccurrencePath": "cad/step/BallJoint_Rod - Spacer.step",
@@ -8199,8 +8225,523 @@
         "sourceMeshStepAlignmentMaxMm": 0.0005,
         "geometryDetail": "solid"
       }
+    },
+    {
+      "id": "sub_amazinghand_electronics",
+      "parentId": "amazinghand_right_hand",
+      "name": "Proposed bus electronics",
+      "level": "subsystem",
+      "depth": 1,
+      "category": "assembly",
+      "colorHex": "#cbd5e1",
+      "dimensionsMm": [0.0, 0.0, 0.0],
+      "restPositionMeters": [0.0, 0.0, 0.0],
+      "explodeDirection": [0.0, 0.0, 1.0],
+      "explodeDistanceMeters": 0.035,
+      "materialHint": "unspecified",
+      "origin": "open_step_catalog",
+      "spdxLicense": "CC-BY-4.0",
+      "sourceUrl": "https://raw.githubusercontent.com/pollen-robotics/AmazingHand/3e8241074df3436a3044ced4881e3bb2133aa725/Demo/AHSimulation/AHSimulation/AH_Right/mjcf/robot.xml",
+      "sourceName": "Pollen Robotics, AmazingHand at 3e8241074df3436a3044ced4881e3bb2133aa725",
+      "stepFixtureName": null,
+      "geometry": { "kind": "assembly" },
+      "specifications": {
+        "sourceSha256": "d21366e7c9a1f5debe04b8abb5ea1ade7fade42e493e09d003f5db196548b098",
+        "engineeringValidation": "Not established by source import"
+      }
+    },
+    {
+      "id": "sub_amazinghand_wiring",
+      "parentId": "amazinghand_right_hand",
+      "name": "Proposed servo wiring harnesses",
+      "level": "subsystem",
+      "depth": 1,
+      "category": "assembly",
+      "colorHex": "#cbd5e1",
+      "dimensionsMm": [0.0, 0.0, 0.0],
+      "restPositionMeters": [0.0, 0.0, 0.0],
+      "explodeDirection": [0.0, 0.0, 1.0],
+      "explodeDistanceMeters": 0.035,
+      "materialHint": "unspecified",
+      "origin": "open_step_catalog",
+      "spdxLicense": "CC-BY-4.0",
+      "sourceUrl": "https://raw.githubusercontent.com/pollen-robotics/AmazingHand/3e8241074df3436a3044ced4881e3bb2133aa725/Demo/AHSimulation/AHSimulation/AH_Right/mjcf/robot.xml",
+      "sourceName": "Pollen Robotics, AmazingHand at 3e8241074df3436a3044ced4881e3bb2133aa725",
+      "stepFixtureName": null,
+      "geometry": { "kind": "assembly" },
+      "specifications": {
+        "sourceSha256": "d21366e7c9a1f5debe04b8abb5ea1ade7fade42e493e09d003f5db196548b098",
+        "engineeringValidation": "Not established by source import"
+      }
+    },
+    {
+      "id": "comp_amazinghand_bus_controller",
+      "parentId": "sub_amazinghand_electronics",
+      "name": "Proposed Waveshare serial bus servo adapter",
+      "level": "component",
+      "depth": 2,
+      "category": "electronics",
+      "colorHex": "#247052",
+      "dimensionsMm": [36.6, 44.175, 14.6],
+      "restPositionMeters": [0.015, 0.042, 0.022],
+      "restRotationDeg": [180.0, -90.0, 0.0],
+      "explodeDirection": [1.0, 0.0, 0.0],
+      "explodeDistanceMeters": 0.045,
+      "materialHint": "fr4_pcb",
+      "origin": "kicad_pcb_step",
+      "spdxLicense": "CC-BY-SA-4.0",
+      "sourceUrl": "kicad://zappd/kicad_so100_bus_servo_adapter",
+      "sourceName": "Zappd kicad_so100_bus_servo_adapter.kicad_pcb with KiCad kicad-packages3D models",
+      "stepFixtureName": "kicad_so100_bus_servo_adapter.step",
+      "expectedStepSha256": "915f69472d58e5ac5b9ad13fa0e80e30009b29b1d86b0d9f15c232aa6c67a478",
+      "geometry": { "kind": "available", "role": "solid" },
+      "ports": [
+        {
+          "portId": "port_usb",
+          "label": "USB data",
+          "connectorType": "USB-C",
+          "busKind": "usb_data",
+          "role": "bidirectional",
+          "minVoltageV": 4.75,
+          "nominalVoltageV": 5,
+          "maxVoltageV": 5.25,
+          "maxCurrentA": 0.5,
+          "localPositionMeters": [0.0053, 0.0220875, 0.00175],
+          "exitDirection": [0.0, 1.0, 0.0]
+        },
+        {
+          "portId": "port_dc_in",
+          "label": "DC power input",
+          "connectorType": "DC barrel jack",
+          "busKind": "dc_power",
+          "role": "sink",
+          "minVoltageV": 5,
+          "nominalVoltageV": 5.5,
+          "maxVoltageV": 6,
+          "maxCurrentA": 3,
+          "wireColorsHex": ["#cc2929", "#222428"],
+          "localPositionMeters": [-0.0183, 0.0074125, -0.003],
+          "exitDirection": [-1.0, 0.0, -0.0]
+        },
+        {
+          "portId": "port_servo_1",
+          "label": "Servo bus 1",
+          "connectorType": "JST-PH 3-pin",
+          "busKind": "ttl_serial",
+          "role": "source",
+          "minVoltageV": 5,
+          "nominalVoltageV": 5.5,
+          "maxVoltageV": 6,
+          "maxCurrentA": 1,
+          "wireColorsHex": ["#cc2929", "#222428", "#e5c158"],
+          "localPositionMeters": [-0.0087, -0.0090875, -0.0026],
+          "exitDirection": [0.0, 0.0, -1.0]
+        },
+        {
+          "portId": "port_servo_2",
+          "label": "Servo bus 2",
+          "connectorType": "JST-PH 3-pin",
+          "busKind": "ttl_serial",
+          "role": "source",
+          "minVoltageV": 5,
+          "nominalVoltageV": 5.5,
+          "maxVoltageV": 6,
+          "maxCurrentA": 1,
+          "wireColorsHex": ["#cc2929", "#222428", "#e5c158"],
+          "localPositionMeters": [0.0043, -0.0090875, -0.0026],
+          "exitDirection": [0.0, 0.0, -1.0]
+        }
+      ],
+      "mountingInterfaces": [
+        {
+          "interfaceId": "mount_board",
+          "label": "Four-hole PCB mount",
+          "kind": "m2_5_standoff",
+          "holeDiameterMm": 2.5,
+          "boltPitchMm": [29, 37],
+          "localPositionMeters": [0, 0, 0],
+          "normalDirection": [0, 0, -1]
+        }
+      ],
+      "specifications": {
+        "pcbWidthMm": 36,
+        "pcbLengthMm": 44,
+        "pcbThicknessMm": 1.6,
+        "brepFaces": 2066,
+        "xcafColors": 11,
+        "referenceLayout": true,
+        "electricalLayout": "Proposed Zappd palm-bay serial bus controller placement",
+        "servoModel": "Feetech SCS0009",
+        "engineeringValidation": "Not established by source import"
+      }
+    },
+    {
+      "id": "comp_amazinghand_cable_bus1_thumb1",
+      "parentId": "sub_amazinghand_wiring",
+      "name": "Bus 1 controller to inner thumb servo",
+      "level": "component",
+      "depth": 2,
+      "category": "wiring",
+      "colorHex": "#222428",
+      "materialHint": "silicone_wire",
+      "explodeDirection": [-1.0, 0.0, 0.0],
+      "explodeDistanceMeters": 0.04,
+      "origin": "procedural_harness",
+      "spdxLicense": "CC-BY-4.0",
+      "sourceUrl": "harness://zappd/amazinghand_v1/rel_amazinghand_cable_bus1_thumb1",
+      "sourceName": "Zappd AmazingHand inspection wiring overlay",
+      "stepFixtureName": "comp_amazinghand_cable_bus1_thumb1.step",
+      "geometry": { "kind": "available", "role": "solid" },
+      "specifications": {
+        "relationshipId": "rel_amazinghand_cable_bus1_thumb1",
+        "fromConnectorClearanceMm": 1.0,
+        "toConnectorClearanceMm": 1.0,
+        "electricalLayout": "Proposed unverified SCS0009 serial bus routing",
+        "engineeringValidation": "Not established by source import"
+      },
+      "expectedStepSha256": "aef314ac721e3c8f8452eaed03791203330ae98138b9351974ee55c28d7fd772",
+      "restPositionMeters": [0.01188402516819484, 0.03857023486956375, 0.008508943254860247],
+      "dimensionsMm": [12.766380067616723, 25.907135131071016, 12.485184756833164]
+    },
+    {
+      "id": "comp_amazinghand_cable_bus1_thumb2",
+      "parentId": "sub_amazinghand_wiring",
+      "name": "Inner thumb to outer thumb servo daisy chain",
+      "level": "component",
+      "depth": 2,
+      "category": "wiring",
+      "colorHex": "#222428",
+      "materialHint": "silicone_wire",
+      "explodeDirection": [-1.0, 0.0, 0.0],
+      "explodeDistanceMeters": 0.04,
+      "origin": "procedural_harness",
+      "spdxLicense": "CC-BY-4.0",
+      "sourceUrl": "harness://zappd/amazinghand_v1/rel_amazinghand_cable_bus1_thumb2",
+      "sourceName": "Zappd AmazingHand inspection wiring overlay",
+      "stepFixtureName": "comp_amazinghand_cable_bus1_thumb2.step",
+      "geometry": { "kind": "available", "role": "solid" },
+      "specifications": {
+        "relationshipId": "rel_amazinghand_cable_bus1_thumb2",
+        "fromConnectorClearanceMm": 1.0,
+        "toConnectorClearanceMm": 1.0,
+        "electricalLayout": "Proposed unverified SCS0009 serial bus routing",
+        "engineeringValidation": "Not established by source import"
+      },
+      "expectedStepSha256": "2eb4ed3be90c5da1766944747911b22844f1c598da8799bac381168bf7c36bf9",
+      "restPositionMeters": [-0.018264666455280253, 0.026609950133222794, -0.012318418022332744],
+      "dimensionsMm": [10.47066061294696, 0.9251958629451238, 12.394621196088455]
+    },
+    {
+      "id": "comp_amazinghand_cable_bus1_index1",
+      "parentId": "sub_amazinghand_wiring",
+      "name": "Outer thumb to outer index servo daisy chain",
+      "level": "component",
+      "depth": 2,
+      "category": "wiring",
+      "colorHex": "#222428",
+      "materialHint": "silicone_wire",
+      "explodeDirection": [-1.0, 0.0, 0.0],
+      "explodeDistanceMeters": 0.04,
+      "origin": "procedural_harness",
+      "spdxLicense": "CC-BY-4.0",
+      "sourceUrl": "harness://zappd/amazinghand_v1/rel_amazinghand_cable_bus1_index1",
+      "sourceName": "Zappd AmazingHand inspection wiring overlay",
+      "stepFixtureName": "comp_amazinghand_cable_bus1_index1.step",
+      "geometry": { "kind": "available", "role": "solid" },
+      "specifications": {
+        "relationshipId": "rel_amazinghand_cable_bus1_index1",
+        "fromConnectorClearanceMm": 1.0,
+        "toConnectorClearanceMm": 1.0,
+        "electricalLayout": "Proposed unverified SCS0009 serial bus routing",
+        "engineeringValidation": "Not established by source import"
+      },
+      "expectedStepSha256": "084496da5c2c605bf713430e25e42ba7b3ec032fea5e50586dd6d0d3621fd472",
+      "restPositionMeters": [-0.01856506647497889, 0.04852368666072149, -0.037302058768836084],
+      "dimensionsMm": [45.775114052637136, 44.75262032403789, 14.395876107808693]
+    },
+    {
+      "id": "comp_amazinghand_cable_bus1_index2",
+      "parentId": "sub_amazinghand_wiring",
+      "name": "Outer index to inner index servo daisy chain",
+      "level": "component",
+      "depth": 2,
+      "category": "wiring",
+      "colorHex": "#222428",
+      "materialHint": "silicone_wire",
+      "explodeDirection": [-1.0, 0.0, 0.0],
+      "explodeDistanceMeters": 0.04,
+      "origin": "procedural_harness",
+      "spdxLicense": "CC-BY-4.0",
+      "sourceUrl": "harness://zappd/amazinghand_v1/rel_amazinghand_cable_bus1_index2",
+      "sourceName": "Zappd AmazingHand inspection wiring overlay",
+      "stepFixtureName": "comp_amazinghand_cable_bus1_index2.step",
+      "geometry": { "kind": "available", "role": "solid" },
+      "specifications": {
+        "relationshipId": "rel_amazinghand_cable_bus1_index2",
+        "fromConnectorClearanceMm": 1.0,
+        "toConnectorClearanceMm": 1.0,
+        "electricalLayout": "Proposed unverified SCS0009 serial bus routing",
+        "engineeringValidation": "Not established by source import"
+      },
+      "expectedStepSha256": "05e3f48715321c265e315420563c454af4dc5a268b21a346a6edf753c56011c3",
+      "restPositionMeters": [-0.03853243832313171, 0.0814, -0.024518034833993993],
+      "dimensionsMm": [7.935123553736567, 0.9000001999999938, 15.122533941918807]
+    },
+    {
+      "id": "comp_amazinghand_cable_bus2_ring1",
+      "parentId": "sub_amazinghand_wiring",
+      "name": "Bus 2 controller to outer ring servo",
+      "level": "component",
+      "depth": 2,
+      "category": "wiring",
+      "colorHex": "#222428",
+      "materialHint": "silicone_wire",
+      "explodeDirection": [-1.0, 0.0, 0.0],
+      "explodeDistanceMeters": 0.04,
+      "origin": "procedural_harness",
+      "spdxLicense": "CC-BY-4.0",
+      "sourceUrl": "harness://zappd/amazinghand_v1/rel_amazinghand_cable_bus2_ring1",
+      "sourceName": "Zappd AmazingHand inspection wiring overlay",
+      "stepFixtureName": "comp_amazinghand_cable_bus2_ring1.step",
+      "geometry": { "kind": "available", "role": "solid" },
+      "specifications": {
+        "relationshipId": "rel_amazinghand_cable_bus2_ring1",
+        "fromConnectorClearanceMm": 1.0,
+        "toConnectorClearanceMm": 1.0,
+        "electricalLayout": "Proposed unverified SCS0009 serial bus routing",
+        "engineeringValidation": "Not established by source import"
+      },
+      "expectedStepSha256": "e32a543b6b721336cee03831a4332c45032534a8b98fb1c3410828cecf32d110",
+      "restPositionMeters": [-0.015315687672441817, 0.0423399138784979, 0.04155878821718329],
+      "dimensionsMm": [53.57597782619247, 21.657611889817957, 33.88098271400604]
+    },
+    {
+      "id": "comp_amazinghand_cable_bus2_ring2",
+      "parentId": "sub_amazinghand_wiring",
+      "name": "Outer ring to inner ring servo daisy chain",
+      "level": "component",
+      "depth": 2,
+      "category": "wiring",
+      "colorHex": "#222428",
+      "materialHint": "silicone_wire",
+      "explodeDirection": [-1.0, 0.0, 0.0],
+      "explodeDistanceMeters": 0.04,
+      "origin": "procedural_harness",
+      "spdxLicense": "CC-BY-4.0",
+      "sourceUrl": "harness://zappd/amazinghand_v1/rel_amazinghand_cable_bus2_ring2",
+      "sourceName": "Zappd AmazingHand inspection wiring overlay",
+      "stepFixtureName": "comp_amazinghand_cable_bus2_ring2.step",
+      "geometry": { "kind": "available", "role": "solid" },
+      "specifications": {
+        "relationshipId": "rel_amazinghand_cable_bus2_ring2",
+        "fromConnectorClearanceMm": 1.0,
+        "toConnectorClearanceMm": 1.0,
+        "electricalLayout": "Proposed unverified SCS0009 serial bus routing",
+        "engineeringValidation": "Not established by source import"
+      },
+      "expectedStepSha256": "667dad54ee9ec3f16c27f3fd576f74100e62e4b5547adc4132b89173bc3dcc72",
+      "restPositionMeters": [-0.03751777382352201, 0.06532524823302967, 0.0343019839072405],
+      "dimensionsMm": [5.904693303883207, 4.199423093796526, 14.638412735699188]
+    },
+    {
+      "id": "comp_amazinghand_cable_bus2_middle1",
+      "parentId": "sub_amazinghand_wiring",
+      "name": "Inner ring to outer middle servo daisy chain",
+      "level": "component",
+      "depth": 2,
+      "category": "wiring",
+      "colorHex": "#222428",
+      "materialHint": "silicone_wire",
+      "explodeDirection": [-1.0, 0.0, 0.0],
+      "explodeDistanceMeters": 0.04,
+      "origin": "procedural_harness",
+      "spdxLicense": "CC-BY-4.0",
+      "sourceUrl": "harness://zappd/amazinghand_v1/rel_amazinghand_cable_bus2_middle1",
+      "sourceName": "Zappd AmazingHand inspection wiring overlay",
+      "stepFixtureName": "comp_amazinghand_cable_bus2_middle1.step",
+      "geometry": { "kind": "available", "role": "solid" },
+      "specifications": {
+        "relationshipId": "rel_amazinghand_cable_bus2_middle1",
+        "fromConnectorClearanceMm": 1.0,
+        "toConnectorClearanceMm": 1.0,
+        "electricalLayout": "Proposed unverified SCS0009 serial bus routing",
+        "engineeringValidation": "Not established by source import"
+      },
+      "expectedStepSha256": "452aee5b11253705f2fc24aab74470c622ae3705b23703029b6a6bf25ab8df77",
+      "restPositionMeters": [-0.03747626344383716, 0.05911048719363175, 0.0201534036358299],
+      "dimensionsMm": [5.824198630700813, 10.129130735469403, 19.462775973661252]
+    },
+    {
+      "id": "comp_amazinghand_cable_bus2_middle2",
+      "parentId": "sub_amazinghand_wiring",
+      "name": "Outer middle to inner middle servo daisy chain",
+      "level": "component",
+      "depth": 2,
+      "category": "wiring",
+      "colorHex": "#222428",
+      "materialHint": "silicone_wire",
+      "explodeDirection": [-1.0, 0.0, 0.0],
+      "explodeDistanceMeters": 0.04,
+      "origin": "procedural_harness",
+      "spdxLicense": "CC-BY-4.0",
+      "sourceUrl": "harness://zappd/amazinghand_v1/rel_amazinghand_cable_bus2_middle2",
+      "sourceName": "Zappd AmazingHand inspection wiring overlay",
+      "stepFixtureName": "comp_amazinghand_cable_bus2_middle2.step",
+      "geometry": { "kind": "available", "role": "solid" },
+      "specifications": {
+        "relationshipId": "rel_amazinghand_cable_bus2_middle2",
+        "fromConnectorClearanceMm": 1.0,
+        "toConnectorClearanceMm": 1.0,
+        "electricalLayout": "Proposed unverified SCS0009 serial bus routing",
+        "engineeringValidation": "Not established by source import"
+      },
+      "expectedStepSha256": "98b7f9d3c909b53f2c34a1ffdc1248367f817ea5610d6b484fa54bc8dcf23054",
+      "restPositionMeters": [-0.03753060581884444, 0.07561097790463887, 0.005510381152751057],
+      "dimensionsMm": [5.927209179685235, 2.372512774712078, 15.003696384532654]
     }
   ],
-  "relationships": [],
+  "relationships": [
+    {
+      "id": "rel_amazinghand_mount_controller",
+      "fromComponentId": "amazinghand_occ_r_wrist_interface_a91ec14549ced6cb_geom_2",
+      "toComponentId": "comp_amazinghand_bus_controller",
+      "connectionType": "assembly_mount",
+      "howConnected": "Proposed placement in the open palm cavity above the wrist interface.",
+      "whyConnected": "Hosts the Feetech SCS0009 TTL serial bus adapter for all eight finger servos."
+    },
+    {
+      "id": "rel_amazinghand_cable_bus1_thumb1",
+      "fromComponentId": "comp_amazinghand_bus_controller",
+      "fromPortId": "port_servo_1",
+      "toComponentId": "amazinghand_occ_r_wrist_interface_a91ec14549ced6cb_geom_20",
+      "toPortId": "port_servo_in",
+      "connectionType": "electrical_bus",
+      "howConnected": "Proposed three-conductor SCS0009 TTL servo bus (bus 1 controller to inner thumb servo).",
+      "whyConnected": "Connects Proposed Waveshare serial bus servo adapter to scs0009 on the AmazingHand serial bus.",
+      "routingStyle": "filleted_polyline",
+      "routingWaypointsMeters": [
+        [0.006, 0.051, 0.013],
+        [0.006, 0.027, 0.013],
+        [0.017, 0.027, 0.006]
+      ],
+      "wireBundleDiameterMm": 1.8
+    },
+    {
+      "id": "rel_amazinghand_cable_bus1_thumb2",
+      "fromComponentId": "amazinghand_occ_r_wrist_interface_a91ec14549ced6cb_geom_20",
+      "fromPortId": "port_servo_out",
+      "toComponentId": "amazinghand_occ_r_wrist_interface_a91ec14549ced6cb_geom_3",
+      "toPortId": "port_servo_in",
+      "connectionType": "electrical_bus",
+      "howConnected": "Proposed three-conductor SCS0009 TTL servo bus (inner thumb to outer thumb servo daisy chain).",
+      "whyConnected": "Connects scs0009 to scs0009 on the AmazingHand serial bus.",
+      "routingStyle": "filleted_polyline",
+      "routingWaypointsMeters": [
+        [-0.022, 0.0266, -0.0076],
+        [-0.022, 0.0266, -0.017]
+      ],
+      "wireBundleDiameterMm": 1.8
+    },
+    {
+      "id": "rel_amazinghand_cable_bus1_index1",
+      "fromComponentId": "amazinghand_occ_r_wrist_interface_a91ec14549ced6cb_geom_3",
+      "fromPortId": "port_servo_out",
+      "toComponentId": "amazinghand_occ_r_wrist_interface_a91ec14549ced6cb_geom_0",
+      "toPortId": "port_servo_in",
+      "connectionType": "electrical_bus",
+      "howConnected": "Proposed three-conductor SCS0009 TTL servo bus (outer thumb to outer index servo daisy chain).",
+      "whyConnected": "Connects scs0009 to scs0009 on the AmazingHand serial bus.",
+      "routingStyle": "filleted_polyline",
+      "routingWaypointsMeters": [
+        [0.0028, 0.0266, -0.043],
+        [-0.041, 0.0266, -0.043],
+        [-0.041, 0.0694, -0.043],
+        [-0.041, 0.0694, -0.0306]
+      ],
+      "wireBundleDiameterMm": 1.8
+    },
+    {
+      "id": "rel_amazinghand_cable_bus1_index2",
+      "fromComponentId": "amazinghand_occ_r_wrist_interface_a91ec14549ced6cb_geom_0",
+      "fromPortId": "port_servo_out",
+      "toComponentId": "amazinghand_occ_r_wrist_interface_a91ec14549ced6cb_geom_12",
+      "toPortId": "port_servo_in",
+      "connectionType": "electrical_bus",
+      "howConnected": "Proposed three-conductor SCS0009 TTL servo bus (outer index to inner index servo daisy chain).",
+      "whyConnected": "Connects scs0009 to scs0009 on the AmazingHand serial bus.",
+      "routingStyle": "filleted_polyline",
+      "routingWaypointsMeters": [
+        [-0.041, 0.0814, -0.0306],
+        [-0.041, 0.0814, -0.0185]
+      ],
+      "wireBundleDiameterMm": 1.8
+    },
+    {
+      "id": "rel_amazinghand_cable_bus2_ring1",
+      "fromComponentId": "comp_amazinghand_bus_controller",
+      "fromPortId": "port_servo_2",
+      "toComponentId": "amazinghand_occ_r_wrist_interface_a91ec14549ced6cb_geom_15",
+      "toPortId": "port_servo_in",
+      "connectionType": "electrical_bus",
+      "howConnected": "Proposed three-conductor SCS0009 TTL servo bus (bus 2 controller to outer ring servo).",
+      "whyConnected": "Connects Proposed Waveshare serial bus servo adapter to scs0009 on the AmazingHand serial bus.",
+      "routingStyle": "filleted_polyline",
+      "routingWaypointsMeters": [
+        [0.006, 0.051, 0.026],
+        [0.006, 0.032, 0.057],
+        [-0.041, 0.032, 0.057],
+        [-0.041, 0.0517, 0.0401]
+      ],
+      "wireBundleDiameterMm": 1.8
+    },
+    {
+      "id": "rel_amazinghand_cable_bus2_ring2",
+      "fromComponentId": "amazinghand_occ_r_wrist_interface_a91ec14549ced6cb_geom_15",
+      "fromPortId": "port_servo_out",
+      "toComponentId": "amazinghand_occ_r_wrist_interface_a91ec14549ced6cb_geom_18",
+      "toPortId": "port_servo_in",
+      "connectionType": "electrical_bus",
+      "howConnected": "Proposed three-conductor SCS0009 TTL servo bus (outer ring to inner ring servo daisy chain).",
+      "whyConnected": "Connects scs0009 to scs0009 on the AmazingHand serial bus.",
+      "routingStyle": "filleted_polyline",
+      "routingWaypointsMeters": [
+        [-0.039, 0.0637, 0.0401],
+        [-0.039, 0.0665, 0.0284]
+      ],
+      "wireBundleDiameterMm": 1.8
+    },
+    {
+      "id": "rel_amazinghand_cable_bus2_middle1",
+      "fromComponentId": "amazinghand_occ_r_wrist_interface_a91ec14549ced6cb_geom_18",
+      "fromPortId": "port_servo_out",
+      "toComponentId": "amazinghand_occ_r_wrist_interface_a91ec14549ced6cb_geom_11",
+      "toPortId": "port_servo_in",
+      "connectionType": "electrical_bus",
+      "howConnected": "Proposed three-conductor SCS0009 TTL servo bus (inner ring to outer middle servo daisy chain).",
+      "whyConnected": "Connects scs0009 to scs0009 on the AmazingHand serial bus.",
+      "routingStyle": "filleted_polyline",
+      "routingWaypointsMeters": [
+        [-0.039, 0.0545, 0.0284],
+        [-0.039, 0.0629, 0.0115]
+      ],
+      "wireBundleDiameterMm": 1.8
+    },
+    {
+      "id": "rel_amazinghand_cable_bus2_middle2",
+      "fromComponentId": "amazinghand_occ_r_wrist_interface_a91ec14549ced6cb_geom_11",
+      "fromPortId": "port_servo_out",
+      "toComponentId": "amazinghand_occ_r_wrist_interface_a91ec14549ced6cb_geom_14",
+      "toPortId": "port_servo_in",
+      "connectionType": "electrical_bus",
+      "howConnected": "Proposed three-conductor SCS0009 TTL servo bus (outer middle to inner middle servo daisy chain).",
+      "whyConnected": "Connects scs0009 to scs0009 on the AmazingHand serial bus.",
+      "routingStyle": "filleted_polyline",
+      "routingWaypointsMeters": [
+        [-0.039, 0.0749, 0.0115],
+        [-0.039, 0.0761, -0.0005]
+      ],
+      "wireBundleDiameterMm": 1.8
+    }
+  ],
   "assemblySteps": []
 }

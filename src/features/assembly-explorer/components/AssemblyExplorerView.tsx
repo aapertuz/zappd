@@ -18,10 +18,12 @@ import {
   reduceAssemblyExplorerState,
 } from '../model/explorerState';
 import { AssemblyScene } from '../renderer/AssemblyScene';
+import { supportsRealityKitAssembly } from '../renderer/realityKitSupport';
 import {
   loadVerifiedAssemblyByArchetypeId,
   loadVerifiedAssemblyForPrompt,
   rebuildAssemblyForParameters,
+  usdzAssemblyRuntime,
 } from '../services/assemblyRuntimeService';
 import {
   type AssemblyExplorerProps,
@@ -32,6 +34,13 @@ import {
 } from '../types';
 
 const LOADING_CAPTION = 'Loading CAD assembly';
+const assemblyRuntime = supportsRealityKitAssembly
+  ? usdzAssemblyRuntime
+  : {
+      loadVerifiedAssemblyByArchetypeId,
+      loadVerifiedAssemblyForPrompt,
+      rebuildAssemblyForParameters,
+    };
 
 function AssemblyLoadingBar({
   progress,
@@ -158,7 +167,8 @@ export function AssemblyExplorerView({
       const requestId = ++nextParameterRequestId.current;
       dispatch({ type: 'startParameterRebuild', requestId });
 
-      void rebuildAssemblyForParameters({ assembly, parameterValues, signal: controller.signal })
+      void assemblyRuntime
+        .rebuildAssemblyForParameters({ assembly, parameterValues, signal: controller.signal })
         .then(({ assembly: updatedAssembly, glbArrayBuffer }) => {
           if (controller.signal.aborted) return;
           dispatch({
@@ -203,12 +213,12 @@ export function AssemblyExplorerView({
 
     const bundleRequest =
       request.kind === 'archetype'
-        ? loadVerifiedAssemblyByArchetypeId({
+        ? assemblyRuntime.loadVerifiedAssemblyByArchetypeId({
             archetypeId: request.archetypeId,
             onProgress,
             signal,
           })
-        : loadVerifiedAssemblyForPrompt({
+        : assemblyRuntime.loadVerifiedAssemblyForPrompt({
             prompt: request.text,
             archetypeId: request.archetypeId,
             parameterValues: request.parameterValues,

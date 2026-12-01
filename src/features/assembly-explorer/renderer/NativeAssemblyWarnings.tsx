@@ -55,6 +55,7 @@ export function NativeAssemblyWarnings({
   const partialInspection =
     !state.dismissedWarnings.partial_inspection &&
     (unavailableCount > 0 ||
+      assembly.validation.sourceInspection === true ||
       assembly.nodes.some(({ geometry }) => geometry?.kind === 'visual_only'));
 
   return (
@@ -77,7 +78,11 @@ export function NativeAssemblyWarnings({
           title={
             assembly.archetypeId === 'dual_scorpion_v1'
               ? `Source CAD inspection · ${unavailableCount} motor-case STEP files are unavailable after source topology validation. Engineering remains unverified.`
-              : inspectionPresentation.headline
+              : assembly.archetypeId === 'amazinghand_v1'
+                ? 'Source CAD inspection · engineering unverified. STEP-backed parts are shown alongside visual-only source STL occurrences.'
+                : assembly.archetypeId === 'hex_b12_v1'
+                  ? 'Source CAD inspection · engineering unverified. Source STEP occurrences are shown with proposed internal electronics.'
+                  : inspectionPresentation.headline
           }
           warning="partial_inspection"
           messages={[]}

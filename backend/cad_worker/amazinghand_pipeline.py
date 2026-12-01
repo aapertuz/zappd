@@ -8,9 +8,11 @@ from typing import Any
 
 import numpy as np
 
+from amazinghand_electronics import ELECTRICAL_LIMITS
 from catalog_ingestor import InvalidBRepError, resolve_component_step
 from geometry_pipeline import run_cad_pipeline
 from poppy_interference import analyze as analyze_source_interference
+from validation_checks import electrical_failures
 from xbf_cache import CadAssetCache
 
 
@@ -64,11 +66,17 @@ def run_amazinghand_pipeline(
     output_dir: Path,
     cache_dir: Path,
     inject_collision_test: bool = False,
+    *,
+    asset_cache=None,
+    xbf_cache_dir: Path | None = None,
+    parameter_overrides: dict[str, float | int] | None = None,
+    render_views_dir: Path | None = None,
 ) -> dict[str, Any]:
+    del parameter_overrides
     output_dir.mkdir(parents=True, exist_ok=True)
     visual_geometry = _visual_geometry(spec, cache_dir)
     inspection_spec = deepcopy(spec)
-    asset_cache = CadAssetCache()
+    asset_cache = asset_cache or (CadAssetCache(xbf_cache_dir) if xbf_cache_dir is not None else CadAssetCache())
     unavailable_failures: dict[str, str] = {}
     for node in inspection_spec["nodes"]:
         if (
@@ -95,6 +103,8 @@ def run_amazinghand_pipeline(
         visual_geometry_by_id=visual_geometry,
         allow_partial_geometry=True,
         asset_cache=asset_cache,
+        xbf_cache_dir=xbf_cache_dir,
+        render_views_dir=render_views_dir,
     )
     result_nodes = {node["id"]: node for node in result["nodes"]}
     for source_node in inspection_spec["nodes"]:
@@ -139,6 +149,13 @@ def run_amazinghand_pipeline(
     validation["inspectionLayout"] = "source_mjcf_assembled_pose"
     validation["stepBackedComponentIds"] = step_backed_ids
     validation["assemblyPoseSource"] = "pinned MJCF reference pose and composed body/geom transforms"
+    if any(node.get("origin") in {"kicad_pcb_step", "procedural_harness"} for node in component_nodes):
+        electrical = [*electrical_failures(spec["nodes"], spec.get("relationships", [])), *ELECTRICAL_LIMITS]
+        result["validation"]["connectivityValid"] = False
+        result["validation"]["electricalValid"] = False
+        result["validation"]["electricalFailures"] = electrical
+        result["validation"]["failures"].extend(electrical)
+
     result["manifest"]["componentGeometry"] = {
         node["id"]: node["geometry"]
         for node in component_nodes

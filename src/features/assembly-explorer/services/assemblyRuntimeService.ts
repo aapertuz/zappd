@@ -15,31 +15,10 @@ import { hydrateComponentLearningContext } from '@/features/learning';
 
 import type { AssemblyLoadingProgress } from '../types';
 
-export type LoadedAssemblyBundle = {
+export type LoadedAssemblyBundle<Buffer extends ArrayBuffer | null = ArrayBuffer> = {
   readonly assembly: VerifiedProjectAssembly;
-  readonly glbArrayBuffer: ArrayBuffer;
+  readonly glbArrayBuffer: Buffer;
 };
-
-let lastConfiguredBundle: LoadedAssemblyBundle | undefined;
-
-export function peekConfiguredAssemblyBundle(
-  archetypeId: CatalogArchetypeId,
-  parameterValues: Readonly<Record<string, number>>,
-): LoadedAssemblyBundle | undefined {
-  const assembly = lastConfiguredBundle?.assembly;
-  if (assembly?.archetypeId !== archetypeId || assembly.parameterValues === undefined) {
-    return undefined;
-  }
-  const values = assembly.parameterValues;
-  const requested = Object.entries(parameterValues);
-  if (
-    requested.length === Object.keys(values).length &&
-    requested.every(([name, value]) => values[name] === value)
-  ) {
-    return lastConfiguredBundle;
-  }
-  return undefined;
-}
 
 type ReportProgress = (progress: AssemblyLoadingProgress) => void;
 
@@ -139,197 +118,252 @@ function postAssemblyRequest(body: object): RequestInit {
   };
 }
 
-async function requestAssemblyBundle(
-  endpoint: string,
-  request: RequestInit,
-  action: string,
-  { repository = defaultFirebaseEmulatorRepository, onProgress, signal }: BundleOptions,
-  expectedArchetypeId?: CatalogArchetypeId,
-): Promise<LoadedAssemblyBundle> {
-  onProgress?.({ phase: 'orchestrating', progress: 0.12 });
-  const response = await fetch(endpoint, { ...request, signal });
-  if (!response.ok) {
-    throw new Error(await readRequestErrorMessage(response, action));
+function createAssemblyRuntime<Buffer extends ArrayBuffer | null>(
+  loadGeometry: (assembly: VerifiedProjectAssembly, options: BundleOptions) => Promise<Buffer>,
+) {
+  let lastConfiguredBundle: LoadedAssemblyBundle<Buffer> | undefined;
+
+  function peekConfiguredAssemblyBundle(
+    archetypeId: CatalogArchetypeId,
+    parameterValues: Readonly<Record<string, number>>,
+  ): LoadedAssemblyBundle<Buffer> | undefined {
+    const assembly = lastConfiguredBundle?.assembly;
+    if (assembly?.archetypeId !== archetypeId || assembly.parameterValues === undefined) {
+      return undefined;
+    }
+    const values = assembly.parameterValues;
+    const requested = Object.entries(parameterValues);
+    if (
+      requested.length === Object.keys(values).length &&
+      requested.every(([name, value]) => values[name] === value)
+    ) {
+      return lastConfiguredBundle;
+    }
+    return undefined;
   }
 
-  const assembly = parseVerifiedProjectAssembly(await response.json());
-  if (expectedArchetypeId !== undefined && assembly.archetypeId !== expectedArchetypeId) {
-    throw new Error(`Catalog returned ${assembly.archetypeId} for ${expectedArchetypeId}`);
+  async function requestAssemblyBundle(
+    endpoint: string,
+    request: RequestInit,
+    action: string,
+    { repository = defaultFirebaseEmulatorRepository, onProgress, signal }: BundleOptions,
+    expectedArchetypeId?: CatalogArchetypeId,
+  ): Promise<LoadedAssemblyBundle<Buffer>> {
+    onProgress?.({ phase: 'orchestrating', progress: 0.12 });
+    const response = await fetch(endpoint, { ...request, signal });
+    if (!response.ok) {
+      throw new Error(await readRequestErrorMessage(response, action));
+    }
+
+    const assembly = parseVerifiedProjectAssembly(await response.json());
+    if (expectedArchetypeId !== undefined && assembly.archetypeId !== expectedArchetypeId) {
+      throw new Error(`Catalog returned ${assembly.archetypeId} for ${expectedArchetypeId}`);
+    }
+    if (!canRenderAssembly(assembly)) {
+      throw new Error(`Assembly ${assembly.archetypeId} failed OpenCascade validation checks`);
+    }
+
+    signal?.throwIfAborted();
+    onProgress?.({ phase: 'downloading', progress: 0.55 });
+    const glbArrayBuffer = await loadGeometry(assembly, { onProgress, signal });
+    signal?.throwIfAborted();
+
+    await hydrateComponentLearningContext({
+      assembly,
+      repository,
+      binaries: glbArrayBuffer === null ? undefined : { glb: new Uint8Array(glbArrayBuffer) },
+    });
+
+    signal?.throwIfAborted();
+    const bundle = { assembly, glbArrayBuffer };
+    if (
+      assembly.parameters?.some(
+        ({ name, defaultValue }) =>
+          (assembly.parameterValues?.[name] ?? defaultValue) !== defaultValue,
+      )
+    ) {
+      lastConfiguredBundle = bundle;
+    }
+    onProgress?.({ phase: 'ready', progress: 1 });
+    return bundle;
   }
-  if (!canRenderAssembly(assembly)) {
-    throw new Error(`Assembly ${assembly.archetypeId} failed OpenCascade validation checks`);
+
+  function loadVerifiedAssemblyForPrompt({
+    prompt,
+    provider,
+    providerExplicitlySelected = false,
+    archetypeId,
+    parameterValues,
+    ...options
+  }: BundleOptions & {
+    readonly prompt: string;
+    readonly provider: AiProviderId;
+    readonly providerExplicitlySelected?: boolean;
+    readonly archetypeId?: CatalogArchetypeId;
+    readonly parameterValues?: Readonly<Record<string, number>>;
+  }): Promise<LoadedAssemblyBundle<Buffer>> {
+    return requestAssemblyBundle(
+      '/api/orchestrate',
+      postAssemblyRequest({
+        prompt,
+        provider,
+        providerExplicitlySelected,
+        archetypeId,
+        parameterValues,
+      }),
+      'Orchestration',
+      options,
+    );
   }
 
-  onProgress?.({ phase: 'downloading', progress: 0.55 });
-  const glbArrayBuffer = await fetchGlb(assembly, { onProgress, signal });
-
-  await hydrateComponentLearningContext({
-    assembly,
-    repository,
-    binaries: { glb: new Uint8Array(glbArrayBuffer) },
-  });
-
-  const bundle = { assembly, glbArrayBuffer };
-  if (
-    !signal?.aborted &&
-    assembly.parameters?.some(
-      ({ name, defaultValue }) =>
-        (assembly.parameterValues?.[name] ?? defaultValue) !== defaultValue,
-    )
-  ) {
-    lastConfiguredBundle = bundle;
-  }
-  onProgress?.({ phase: 'ready', progress: 1 });
-  return bundle;
-}
-
-export function loadVerifiedAssemblyForPrompt({
-  prompt,
-  provider,
-  providerExplicitlySelected = false,
-  archetypeId,
-  parameterValues,
-  ...options
-}: BundleOptions & {
-  readonly prompt: string;
-  readonly provider: AiProviderId;
-  readonly providerExplicitlySelected?: boolean;
-  readonly archetypeId?: CatalogArchetypeId;
-  readonly parameterValues?: Readonly<Record<string, number>>;
-}): Promise<LoadedAssemblyBundle> {
-  return requestAssemblyBundle(
-    '/api/orchestrate',
-    postAssemblyRequest({
-      prompt,
-      provider,
-      providerExplicitlySelected,
+  function rebuildAssemblyForParameters({
+    assembly: { archetypeId, title, userPrompt, orchestration },
+    parameterValues,
+    ...options
+  }: BundleOptions & {
+    readonly assembly: VerifiedProjectAssembly;
+    readonly parameterValues: Readonly<Record<string, number>>;
+  }): Promise<LoadedAssemblyBundle<Buffer>> {
+    return requestAssemblyBundle(
+      '/api/rebuild',
+      postAssemblyRequest({ archetypeId, title, userPrompt, orchestration, parameterValues }),
+      'Parameter rebuild',
+      options,
       archetypeId,
-      parameterValues,
-    }),
-    'Orchestration',
-    options,
-  );
+    );
+  }
+
+  type PendingCatalogBundle = {
+    readonly promise: Promise<LoadedAssemblyBundle<Buffer>>;
+    subscribe(listener: ReportProgress): () => void;
+  };
+
+  type CatalogBundleCache = {
+    readonly resolved: Map<CatalogArchetypeId, LoadedAssemblyBundle<Buffer>>;
+    readonly pending: Map<CatalogArchetypeId, PendingCatalogBundle>;
+  };
+
+  let catalogCaches = new WeakMap<FirebaseEmulatorRepository, CatalogBundleCache>();
+
+  function clearCachedCatalogBundles(): void {
+    catalogCaches = new WeakMap();
+  }
+
+  function peekCachedCatalogBundle(
+    archetypeId: CatalogArchetypeId,
+  ): LoadedAssemblyBundle<Buffer> | undefined {
+    return catalogCaches.get(defaultFirebaseEmulatorRepository)?.resolved.get(archetypeId);
+  }
+
+  function startCatalogDownload(
+    archetypeId: CatalogArchetypeId,
+    repository: FirebaseEmulatorRepository,
+    cache: CatalogBundleCache,
+  ): PendingCatalogBundle {
+    const listeners = new Set<ReportProgress>();
+    let latest: AssemblyLoadingProgress = { phase: 'orchestrating', progress: 0.12 };
+    const promise = requestAssemblyBundle(
+      `/api/assemblies/${encodeURIComponent(archetypeId)}`,
+      { method: 'GET' },
+      'Catalog assembly',
+      {
+        repository,
+        onProgress: (progress) => {
+          latest = progress;
+          for (const report of listeners) report(progress);
+        },
+      },
+      archetypeId,
+    )
+      .then((bundle) => {
+        cache.resolved.set(archetypeId, bundle);
+        return bundle;
+      })
+      .finally(() => {
+        cache.pending.delete(archetypeId);
+      });
+    const pending = {
+      promise,
+      subscribe(listener: ReportProgress) {
+        listener(latest);
+        listeners.add(listener);
+        return () => {
+          listeners.delete(listener);
+        };
+      },
+    };
+    cache.pending.set(archetypeId, pending);
+    return pending;
+  }
+
+  async function loadVerifiedAssemblyByArchetypeId({
+    archetypeId,
+    repository = defaultFirebaseEmulatorRepository,
+    onProgress,
+    signal,
+  }: BundleOptions & {
+    readonly archetypeId: CatalogArchetypeId;
+  }): Promise<LoadedAssemblyBundle<Buffer>> {
+    signal?.throwIfAborted();
+    let cache = catalogCaches.get(repository);
+    if (cache === undefined) {
+      cache = { resolved: new Map(), pending: new Map() };
+      catalogCaches.set(repository, cache);
+    }
+    const cached = cache.resolved.get(archetypeId);
+    if (cached !== undefined) {
+      onProgress?.({ phase: 'ready', progress: 1 });
+      return cached;
+    }
+    const pending =
+      cache.pending.get(archetypeId) ?? startCatalogDownload(archetypeId, repository, cache);
+    const unsubscribe = onProgress === undefined ? undefined : pending.subscribe(onProgress);
+    if (signal === undefined) return pending.promise.finally(unsubscribe);
+
+    return new Promise<LoadedAssemblyBundle<Buffer>>((resolve, reject) => {
+      const abort = () => {
+        unsubscribe?.();
+        reject(signal.reason);
+      };
+      signal.addEventListener('abort', abort, { once: true });
+      void pending.promise.then(resolve, reject).finally(() => {
+        unsubscribe?.();
+        signal.removeEventListener('abort', abort);
+      });
+      if (signal.aborted) abort();
+    });
+  }
+
+  function preloadCatalogAssemblyBundle(
+    archetypeId: CatalogArchetypeId,
+  ): Promise<LoadedAssemblyBundle<Buffer>> {
+    return loadVerifiedAssemblyByArchetypeId({ archetypeId });
+  }
+
+  return {
+    clearCachedCatalogBundles,
+    loadVerifiedAssemblyByArchetypeId,
+    loadVerifiedAssemblyForPrompt,
+    peekCachedCatalogBundle,
+    peekConfiguredAssemblyBundle,
+    preloadCatalogAssemblyBundle,
+    rebuildAssemblyForParameters,
+  };
 }
 
-export function rebuildAssemblyForParameters({
-  assembly: { archetypeId, title, userPrompt, orchestration },
-  parameterValues,
-  ...options
-}: BundleOptions & {
-  readonly assembly: VerifiedProjectAssembly;
-  readonly parameterValues: Readonly<Record<string, number>>;
-}): Promise<LoadedAssemblyBundle> {
-  return requestAssemblyBundle(
-    '/api/rebuild',
-    postAssemblyRequest({ archetypeId, title, userPrompt, orchestration, parameterValues }),
-    'Parameter rebuild',
-    options,
-  );
-}
+const glbAssemblyRuntime = createAssemblyRuntime(fetchGlb);
+export const usdzAssemblyRuntime = createAssemblyRuntime(async () => null);
 
-type PendingCatalogBundle = {
-  readonly promise: Promise<LoadedAssemblyBundle>;
-  subscribe(listener: ReportProgress): () => void;
-};
-
-type CatalogBundleCache = {
-  readonly resolved: Map<CatalogArchetypeId, LoadedAssemblyBundle>;
-  readonly pending: Map<CatalogArchetypeId, PendingCatalogBundle>;
-};
-
-let catalogCaches = new WeakMap<FirebaseEmulatorRepository, CatalogBundleCache>();
+export const {
+  loadVerifiedAssemblyByArchetypeId,
+  loadVerifiedAssemblyForPrompt,
+  peekCachedCatalogBundle,
+  peekConfiguredAssemblyBundle,
+  preloadCatalogAssemblyBundle,
+  rebuildAssemblyForParameters,
+} = glbAssemblyRuntime;
 
 export function clearCachedCatalogBundles(): void {
-  catalogCaches = new WeakMap();
-}
-
-export function peekCachedCatalogBundle(
-  archetypeId: CatalogArchetypeId,
-): LoadedAssemblyBundle | undefined {
-  return catalogCaches.get(defaultFirebaseEmulatorRepository)?.resolved.get(archetypeId);
-}
-
-function startCatalogDownload(
-  archetypeId: CatalogArchetypeId,
-  repository: FirebaseEmulatorRepository,
-  cache: CatalogBundleCache,
-): PendingCatalogBundle {
-  const listeners = new Set<ReportProgress>();
-  let latest: AssemblyLoadingProgress = { phase: 'orchestrating', progress: 0.12 };
-  const promise = requestAssemblyBundle(
-    `/api/assemblies/${encodeURIComponent(archetypeId)}`,
-    { method: 'GET' },
-    'Catalog assembly',
-    {
-      repository,
-      onProgress: (progress) => {
-        latest = progress;
-        for (const report of listeners) report(progress);
-      },
-    },
-    archetypeId,
-  )
-    .then((bundle) => {
-      cache.resolved.set(archetypeId, bundle);
-      return bundle;
-    })
-    .finally(() => {
-      cache.pending.delete(archetypeId);
-    });
-  const pending = {
-    promise,
-    subscribe(listener: ReportProgress) {
-      listener(latest);
-      listeners.add(listener);
-      return () => {
-        listeners.delete(listener);
-      };
-    },
-  };
-  cache.pending.set(archetypeId, pending);
-  return pending;
-}
-
-export async function loadVerifiedAssemblyByArchetypeId({
-  archetypeId,
-  repository = defaultFirebaseEmulatorRepository,
-  onProgress,
-  signal,
-}: BundleOptions & {
-  readonly archetypeId: CatalogArchetypeId;
-}): Promise<LoadedAssemblyBundle> {
-  signal?.throwIfAborted();
-  let cache = catalogCaches.get(repository);
-  if (cache === undefined) {
-    cache = { resolved: new Map(), pending: new Map() };
-    catalogCaches.set(repository, cache);
-  }
-  const cached = cache.resolved.get(archetypeId);
-  if (cached !== undefined) {
-    onProgress?.({ phase: 'ready', progress: 1 });
-    return cached;
-  }
-  const pending =
-    cache.pending.get(archetypeId) ?? startCatalogDownload(archetypeId, repository, cache);
-  const unsubscribe = onProgress === undefined ? undefined : pending.subscribe(onProgress);
-  if (signal === undefined) return pending.promise.finally(unsubscribe);
-
-  return new Promise<LoadedAssemblyBundle>((resolve, reject) => {
-    const abort = () => {
-      unsubscribe?.();
-      reject(signal.reason);
-    };
-    signal.addEventListener('abort', abort, { once: true });
-    void pending.promise.then(resolve, reject).finally(() => {
-      unsubscribe?.();
-      signal.removeEventListener('abort', abort);
-    });
-    if (signal.aborted) abort();
-  });
-}
-
-export function preloadCatalogAssemblyBundle(
-  archetypeId: CatalogArchetypeId,
-): Promise<LoadedAssemblyBundle> {
-  return loadVerifiedAssemblyByArchetypeId({ archetypeId });
+  glbAssemblyRuntime.clearCachedCatalogBundles();
+  usdzAssemblyRuntime.clearCachedCatalogBundles();
 }

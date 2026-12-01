@@ -5,9 +5,14 @@ import {
   type LearningCloudResponse,
   type LearningContextSource,
   type LearningRequest,
+  buildLearningPromptParts,
   parseLearningCloudResponse,
 } from '@/shared/domain';
-import { type LocalInferenceRunner, createFirebaseAiLogicLocalRunner } from '@/shared/firebase';
+import {
+  type LocalInferenceRunner,
+  createFirebaseAiLogicCloudRunner,
+  createFirebaseAiLogicLocalRunner,
+} from '@/shared/firebase';
 
 import { retrieveComponentLearningContext } from './componentContextStore';
 import {
@@ -43,6 +48,28 @@ async function requestCloudLearning(request: LearningCloudRequest): Promise<Lear
     });
     if (!response.ok) throw new Error(`Cloud learning returned HTTP ${response.status}.`);
     return parseLearningCloudResponse(await response.json());
+  } catch (apiError) {
+    if (request.providerExplicitlySelected === true && request.provider !== 'gemini') {
+      throw apiError;
+    }
+    const parts = buildLearningPromptParts(
+      request.context,
+      request.kind === 'question'
+        ? { kind: 'question', question: request.question }
+        : { kind: 'explain' },
+    );
+    const nativeCloud = await createFirebaseAiLogicCloudRunner()({
+      prompt: parts.prompt,
+      systemInstruction: parts.systemInstruction,
+    });
+    if (nativeCloud.available) {
+      return parseLearningCloudResponse({
+        text: nativeCloud.text,
+        inferenceSource: 'cloud',
+        providerName: nativeCloud.providerName,
+      });
+    }
+    throw apiError;
   } finally {
     clearTimeout(timer);
   }
@@ -83,11 +110,14 @@ export async function runLearningRequest({
     scopedStep === undefined ? resolved : { ...resolved, assemblySteps: [scopedStep] };
   const { contextSource } = context;
   const prompt = buildLearningPrompt(context, request);
+  const promptParts = buildLearningPromptParts(context, request);
   let fallbackReason: string;
 
   try {
     const local = await localRunner({
       prompt,
+      systemInstruction: promptParts.systemInstruction,
+      structuredPrompt: promptParts.prompt,
       onChunk:
         onChunk === undefined
           ? undefined

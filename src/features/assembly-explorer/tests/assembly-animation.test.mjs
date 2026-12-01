@@ -780,7 +780,7 @@ it('explodes every AmazingHand occurrence and restores its source pose', () => {
   const collapsed = controller.step(0, TARGETS);
   const components = assembly.nodes.filter(({ level }) => level === 'component');
 
-  assert.equal(components.length, 162);
+  assert.equal(components.length, 171);
   assert.equal(Object.keys(rest.nodePoses).length, assembly.nodes.length);
   assert.equal(Object.keys(exploded.nodePoses).length, assembly.nodes.length);
   assert.equal(new Set(components.map(({ id }) => id)).size, components.length);
