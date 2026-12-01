@@ -255,10 +255,26 @@ describe('whiteboard engine', () => {
           onBeat() {},
           multimodalRunner: async () => ({
             available: false,
-            reason: 'Firebase AI Logic credentials missing.',
+            reason: 'Firebase AI Logic authorization failed: Invalid App Check token',
           }),
         }),
-      /Voice questions require Firebase AI Logic connectivity/,
+      /Firebase AI Logic authorization failed: Invalid App Check token\. Try typing your question instead\./,
+    );
+
+    await assert.rejects(
+      () =>
+        runWhiteboardRequest({
+          assembly,
+          request: { kind: 'voice', targetComponentId, audio },
+          signal: new AbortController().signal,
+          contextLookup: createContextLookup(),
+          onBeat() {},
+          multimodalRunner: async () => ({
+            available: false,
+            reason: '   ',
+          }),
+        }),
+      /Voice questions require Firebase AI Logic connectivity\. Try typing your question instead\./,
     );
 
     await assert.rejects(
@@ -272,7 +288,71 @@ describe('whiteboard engine', () => {
           contextLookup: createContextLookup(),
           onBeat() {},
         }),
-      /Voice questions require Firebase AI Logic connectivity/,
+      /Voice questions require Firebase AI Logic \(Google Gemini\)\. Switch the AI provider to Gemini or type your question instead\./,
+    );
+
+    const originalNavigator = Object.getOwnPropertyDescriptor(globalThis, 'navigator');
+    Object.defineProperty(globalThis, 'navigator', {
+      configurable: true,
+      value: { onLine: false },
+    });
+    try {
+      await assert.rejects(
+        () =>
+          runWhiteboardRequest({
+            assembly,
+            request: { kind: 'voice', targetComponentId, audio },
+            signal: new AbortController().signal,
+            contextLookup: createContextLookup(),
+            onBeat() {},
+          }),
+        /Voice questions require Firebase AI Logic connectivity\. Try typing your question instead\./,
+      );
+    } finally {
+      if (originalNavigator) {
+        Object.defineProperty(globalThis, 'navigator', originalNavigator);
+      } else {
+        Reflect.deleteProperty(globalThis, 'navigator');
+      }
+    }
+
+    await assert.rejects(
+      () =>
+        runWhiteboardRequest({
+          assembly,
+          request: { kind: 'voice', targetComponentId, audio },
+          signal: new AbortController().signal,
+          contextLookup: createContextLookup(),
+          onBeat() {},
+          multimodalRunner: async () => ({
+            available: true,
+            text: JSON.stringify({
+              title: 'Invalid voice beat',
+              transcriptQuestion: 'What is that?',
+              beats: [
+                {
+                  narration: 'Look at this part.',
+                  erase: [],
+                  marks: [
+                    {
+                      id: 'bad-voice-part',
+                      layer: 'component',
+                      componentId: 'comp_nonexistent_part',
+                      kind: 'ellipse',
+                      color: 'red',
+                      text: 'Fake',
+                      revealAt: 0,
+                    },
+                  ],
+                  cues: [],
+                },
+              ],
+            }),
+            providerName: 'Firebase AI Logic',
+            modelName: 'gemini-3.8-flash',
+          }),
+        }),
+      /Unknown componentId.*Try typing your question instead\./,
     );
 
     await assert.rejects(
@@ -287,7 +367,7 @@ describe('whiteboard engine', () => {
             available: true,
             text: validStreamedJson(),
             providerName: 'Firebase AI Logic',
-            modelName: 'gemini-2.5-flash',
+            modelName: 'gemini-3.8-flash',
           }),
         }),
       /spoken question could not be transcribed/,

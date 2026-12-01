@@ -165,16 +165,20 @@ describe('whiteboard domain', () => {
       [program(beat({ erase: ['unknown'] })), /erase inactive mark/],
       [program(beat(), beat({ erase: ['diagram', 'diagram'], marks: [] })), /erase inactive mark/],
       [
-        program(beat({ cues: [{ phrase: 'not spoken', markIds: ['motor'] }] })),
-        /appear in the beat narration/,
-      ],
-      [
         program(
           beat(),
           beat({
             erase: ['diagram'],
             marks: [],
             cues: [{ phrase: 'frame', markIds: ['diagram'] }],
+          }),
+        ),
+        /inactive mark/,
+      ],
+      [
+        program(
+          beat({
+            cues: [{ phrase: 'not spoken', markIds: ['unknown-mark'] }],
           }),
         ),
         /inactive mark/,
@@ -300,20 +304,102 @@ describe('whiteboard domain', () => {
     assert.throws(() => overflow.append('é'.repeat(300)), /1 MB output ceiling/);
   });
 
-  it('constrains structured output to the exact supplied component IDs', () => {
+  it('preserves revealAt when a visual cue phrase is paraphrased while applying matched cues', () => {
+    const opening = beat({
+      marks: [shape('diagram', { revealAt: 0.25 }), component({ revealAt: 0 })],
+      cues: [
+        { phrase: 'paraphrased timing cue', markIds: ['diagram'] },
+        { phrase: 'motor', markIds: ['motor'] },
+      ],
+    });
+    const parsed = parseWhiteboardProgram(program(opening), ids);
+    assert.deepEqual(
+      parsed.beats[0].marks.map((mark) => mark.revealAt),
+      [0.25, opening.narration.indexOf('motor') / opening.narration.length],
+    );
+  });
+
+  it('constrains structured output to the exact supplied component IDs using the Gemini and native schema subset', () => {
     const wheel = toComponentId('front-wheel');
     const schema = buildWhiteboardResponseJsonSchema([motorId, wheel, motorId]);
+    const emptySchema = buildWhiteboardResponseJsonSchema([]);
+
+    const allowedKeysByType = {
+      object: new Set(['type', 'properties', 'required']),
+      array: new Set(['type', 'items', 'minItems']),
+      string: new Set(['type', 'enum']),
+      number: new Set(['type']),
+    };
+
+    function assertNativeGeminiSubset(node, path = '$') {
+      assert.equal(typeof node, 'object', `${path} must be an object`);
+      assert.notEqual(node, null, `${path} must not be null`);
+      const keys = Object.keys(node);
+      assert.equal(keys.includes('maxItems'), false, `${path} must not contain maxItems`);
+      assert.equal(keys.includes('const'), false, `${path} must not contain const`);
+      assert.equal(keys.includes('$schema'), false, `${path} must not contain $schema`);
+      assert.equal(
+        keys.includes('additionalProperties'),
+        false,
+        `${path} must not contain additionalProperties`,
+      );
+      assert.equal(keys.includes('oneOf'), false, `${path} must not contain oneOf`);
+
+      if ('anyOf' in node) {
+        assert.deepEqual(keys, ['anyOf'], `${path} anyOf node must only contain anyOf`);
+        assert.ok(Array.isArray(node.anyOf) && node.anyOf.length > 0, `${path} anyOf non-empty`);
+        node.anyOf.forEach((branch, index) =>
+          assertNativeGeminiSubset(branch, `${path}.anyOf[${index}]`),
+        );
+        return;
+      }
+
+      const allowed = allowedKeysByType[node.type];
+      assert.ok(allowed, `${path} unsupported schema type ${String(node.type)}`);
+      for (const key of keys) {
+        assert.ok(allowed.has(key), `${path} key "${key}" is unsupported for type "${node.type}"`);
+      }
+
+      if (node.type === 'object') {
+        const properties = node.properties ?? {};
+        const propertyNames = new Set(Object.keys(properties));
+        for (const requiredKey of node.required ?? []) {
+          assert.ok(
+            propertyNames.has(requiredKey),
+            `${path}.required "${requiredKey}" missing from properties`,
+          );
+        }
+        for (const [key, child] of Object.entries(properties)) {
+          assertNativeGeminiSubset(child, `${path}.properties.${key}`);
+        }
+      } else if (node.type === 'array') {
+        assertNativeGeminiSubset(node.items, `${path}.items`);
+      } else if (node.type === 'string' && 'enum' in node) {
+        assert.ok(Array.isArray(node.enum) && node.enum.length > 0, `${path}.enum non-empty`);
+        assert.ok(node.enum.every((value) => typeof value === 'string'));
+      }
+    }
+
+    assertNativeGeminiSubset(schema);
+    assertNativeGeminiSubset(emptySchema);
+
     const shapes = schema.properties.beats.items.properties.marks.items;
-    const branches = shapes.oneOf ?? shapes.anyOf;
-    const componentBranch = branches.find(
-      ({ properties }) => properties.layer.const === 'component',
+    assert.ok(Array.isArray(shapes.anyOf));
+    const conceptualBranch = shapes.anyOf.find(({ properties }) =>
+      properties.layer.enum.includes('conceptual'),
     );
+    const componentBranch = shapes.anyOf.find(({ properties }) =>
+      properties.layer.enum.includes('component'),
+    );
+    assert.ok(conceptualBranch);
+    assert.ok(componentBranch);
+    assert.deepEqual(conceptualBranch.properties.layer.enum, ['conceptual']);
+    assert.deepEqual(componentBranch.properties.layer.enum, ['component']);
     assert.deepEqual(componentBranch.properties.componentId.enum, [motorId, wheel]);
     assert.equal(componentBranch.properties.kind.enum.includes('stroke'), false);
-    assert.equal(
-      buildWhiteboardResponseJsonSchema([]).properties.beats.items.properties.marks.items.properties
-        .layer.const,
-      'conceptual',
+    assert.deepEqual(
+      emptySchema.properties.beats.items.properties.marks.items.properties.layer.enum,
+      ['conceptual'],
     );
     const instruction = buildWhiteboardSystemInstruction(context(), [
       { id: motorId, name: 'Drive motor' },

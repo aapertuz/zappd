@@ -34,6 +34,38 @@ it('leaves App Check inactive in a browser without a site key', (test) => {
   assert.deepEqual(browser, {});
 });
 
+it('coerces a true App Check debug token flag to boolean true and preserves literal tokens', (test) => {
+  const firstApp = initializeApp({ projectId: 'cloud-debug-bool' }, 'app-check-bool');
+  const secondApp = initializeApp({ projectId: 'cloud-debug-token' }, 'app-check-token');
+  test.after(async () => {
+    await deleteApp(firstApp);
+    await deleteApp(secondApp);
+  });
+  const browser = {};
+  Object.defineProperty(globalThis, 'document', { configurable: true, value: {} });
+  Object.defineProperty(globalThis, 'self', { configurable: true, value: browser });
+  test.after(() => {
+    Reflect.deleteProperty(globalThis, 'document');
+    Reflect.deleteProperty(globalThis, 'self');
+  });
+
+  test.mock.property(process, 'env', {
+    ...process.env,
+    EXPO_PUBLIC_FIREBASE_APP_CHECK_SITE_KEY: 'site-key-123',
+    EXPO_PUBLIC_FIREBASE_APP_CHECK_DEBUG_TOKEN: ' TRUE ',
+  });
+  ensureFirebaseAppCheck(firstApp);
+  assert.strictEqual(browser.FIREBASE_APPCHECK_DEBUG_TOKEN, true);
+
+  test.mock.property(process, 'env', {
+    ...process.env,
+    EXPO_PUBLIC_FIREBASE_APP_CHECK_SITE_KEY: 'site-key-123',
+    EXPO_PUBLIC_FIREBASE_APP_CHECK_DEBUG_TOKEN: 'debug-token-abc',
+  });
+  ensureFirebaseAppCheck(secondApp);
+  assert.strictEqual(browser.FIREBASE_APPCHECK_DEBUG_TOKEN, 'debug-token-abc');
+});
+
 it('encodes the bucket and the entire Storage object path', () => {
   assert.equal(
     buildFirebaseStorageMediaUrl('bucket/name', file.storagePath),

@@ -76,7 +76,12 @@ const sampleConfig = buildNativeFirebaseAiConfig({
 });
 
 describe('buildNativeFirebaseAiConfig', () => {
-  it('uses the default cloud model and strips blank Firebase options', () => {
+  it('uses the default cloud model, Agent Platform backend, and strips blank Firebase options', (test) => {
+    test.mock.property(process, 'env', {
+      ...process.env,
+      EXPO_PUBLIC_FIREBASE_AI_BACKEND: undefined,
+      EXPO_PUBLIC_FIREBASE_AI_LOCATION: undefined,
+    });
     const config = buildNativeFirebaseAiConfig(
       {
         projectId: ' zappd-7e788 ',
@@ -91,15 +96,33 @@ describe('buildNativeFirebaseAiConfig', () => {
       storageBucket: 'zappd-7e788.firebasestorage.app',
       cloudModelName: DEFAULT_FIREBASE_AI_CLOUD_MODEL,
       ttsModelName: DEFAULT_FIREBASE_AI_TTS_MODEL,
+      cloudBackend: 'agent_platform',
+      cloudLocation: 'global',
     });
   });
 
-  it('honors an explicit cloud model override', () => {
-    const config = buildNativeFirebaseAiConfig(
+  it('honors explicit cloud model, backend, and location overrides', (test) => {
+    test.mock.property(process, 'env', {
+      ...process.env,
+      EXPO_PUBLIC_FIREBASE_AI_BACKEND: ' GOOGLE_AI ',
+      EXPO_PUBLIC_FIREBASE_AI_LOCATION: ' us-central1 ',
+    });
+    const googleAiConfig = buildNativeFirebaseAiConfig(
       { projectId: 'zappd-7e788' },
       ' gemini-2.5-flash-lite ',
     );
-    assert.equal(config.cloudModelName, 'gemini-2.5-flash-lite');
+    assert.equal(googleAiConfig.cloudModelName, 'gemini-2.5-flash-lite');
+    assert.equal(googleAiConfig.cloudBackend, 'google_ai');
+    assert.equal(googleAiConfig.cloudLocation, 'us-central1');
+
+    test.mock.property(process, 'env', {
+      ...process.env,
+      EXPO_PUBLIC_FIREBASE_AI_BACKEND: 'unknown-backend',
+      EXPO_PUBLIC_FIREBASE_AI_LOCATION: '   ',
+    });
+    const fallbackConfig = buildNativeFirebaseAiConfig({ projectId: 'zappd-7e788' });
+    assert.equal(fallbackConfig.cloudBackend, 'agent_platform');
+    assert.equal(fallbackConfig.cloudLocation, 'global');
   });
 });
 
@@ -162,7 +185,7 @@ describe('web Firebase AI Logic multimodal and speech runners', () => {
 
     assert.equal(fetch.mock.callCount(), 1);
     const [url, request] = fetch.mock.calls[0].arguments;
-    assert.match(url, /:streamGenerateContent/);
+    assert.match(url, /\/projects\/zappd-7e788\/locations\/global\/.*:streamGenerateContent/);
     const body = JSON.parse(request.body);
     assert.deepEqual(body.contents[0].parts, [
       { inlineData: { data: voiceInput.dataBase64, mimeType: voiceInput.mimeType } },
@@ -199,7 +222,10 @@ describe('web Firebase AI Logic multimodal and speech runners', () => {
 
     assert.equal(fetch.mock.callCount(), 1);
     const [url, request] = fetch.mock.calls[0].arguments;
-    assert.match(url, /test-tts-model:generateContent/);
+    assert.match(
+      url,
+      /\/projects\/zappd-7e788\/locations\/global\/.*test-tts-model:generateContent/,
+    );
     const body = JSON.parse(request.body);
     assert.deepEqual(body.contents[0].parts, [{ text: 'Gear' }]);
     assert.deepEqual(body.generationConfig, {
@@ -226,22 +252,82 @@ describe('web Firebase AI Logic multimodal and speech runners', () => {
     assert.equal(fetch.mock.callCount(), 0);
   });
 
-  it('returns unavailable when the service rejects a request or returns no audio', async (test) => {
+  it('routes cloud requests to custom Agent Platform location or Google AI backend when configured', async (test) => {
     setupCloudApp(test);
-    test.mock.method(globalThis, 'fetch', async (url) =>
-      url.includes('streamGenerateContent')
-        ? Response.json({ error: { message: 'Invalid App Check token' } }, { status: 401 })
-        : Response.json(firebaseResponse([{ text: 'Gear' }])),
+    test.mock.property(process, 'env', {
+      ...process.env,
+      EXPO_PUBLIC_FIREBASE_AI_BACKEND: 'agent_platform',
+      EXPO_PUBLIC_FIREBASE_AI_LOCATION: 'us-central1',
+    });
+    const fetch = test.mock.method(globalThis, 'fetch', async () =>
+      firebaseTextStream(structuredResponse),
     );
 
-    assert.equal(
-      (await createFirebaseAiLogicMultimodalRunner()({ prompt: 'Gear' })).available,
-      false,
-    );
+    const regionalResult = await createFirebaseAiLogicMultimodalRunner()({ prompt: 'Gear' });
+    assert.equal(regionalResult.available, true);
+    assert.match(fetch.mock.calls[0].arguments[0], /\/locations\/us-central1\//);
+
+    test.mock.property(process, 'env', {
+      ...process.env,
+      EXPO_PUBLIC_FIREBASE_AI_BACKEND: 'google_ai',
+    });
+    const googleAiResult = await createFirebaseAiLogicMultimodalRunner()({ prompt: 'Gear' });
+    assert.equal(googleAiResult.available, true);
+    assert.doesNotMatch(fetch.mock.calls[1].arguments[0], /\/locations\//);
+  });
+
+  it('surfaces actionable redacted diagnostics for quota, authorization, and generic failures', async (test) => {
+    setupCloudApp(test);
+    test.mock.method(globalThis, 'fetch', async (url) => {
+      if (url.includes('streamGenerateContent')) {
+        return Response.json(
+          {
+            error: {
+              message:
+                'RESOURCE_EXHAUSTED: prepayment credits depleted for key=AIzaSecretLeak123456',
+            },
+          },
+          { status: 429 },
+        );
+      }
+      return Response.json(firebaseResponse([{ text: 'Gear' }]));
+    });
+
+    const quotaFailure = await createFirebaseAiLogicMultimodalRunner()({ prompt: 'Gear' });
+    assert.equal(quotaFailure.available, false);
+    assert.match(quotaFailure.reason, /^Firebase AI Logic quota or billing is exhausted/);
+    assert.doesNotMatch(quotaFailure.reason, /AIzaSecretLeak123456/);
     assert.match(
       (await createFirebaseAiLogicSpeechRunner()({ text: 'Gear' })).reason,
       /speech audio/,
     );
+  });
+
+  it('surfaces authorization failure diagnostics when App Check or API permissions fail', async (test) => {
+    setupCloudApp(test);
+    test.mock.method(globalThis, 'fetch', async () =>
+      Response.json({ error: { message: 'Invalid App Check token' } }, { status: 401 }),
+    );
+
+    const authFailure = await createFirebaseAiLogicMultimodalRunner()({ prompt: 'Gear' });
+    assert.equal(authFailure.available, false);
+    assert.match(authFailure.reason, /^Firebase AI Logic authorization failed:/);
+    assert.match(authFailure.reason, /Invalid App Check token/);
+  });
+
+  it('redacts API keys from generic network errors', async (test) => {
+    setupCloudApp(test);
+    test.mock.method(globalThis, 'fetch', async () => {
+      throw new Error(
+        'Upstream socket failed for https://example.test/v1?key=AIzaSuperSecret98765&alt=sse',
+      );
+    });
+
+    const networkFailure = await createFirebaseAiLogicMultimodalRunner()({ prompt: 'Gear' });
+    assert.equal(networkFailure.available, false);
+    assert.match(networkFailure.reason, /^Firebase AI Logic multimodal generation failed:/);
+    assert.match(networkFailure.reason, /Upstream socket failed/);
+    assert.doesNotMatch(networkFailure.reason, /AIzaSuperSecret98765/);
   });
 
   it('aborts an in-flight Firebase fetch and resolves as unavailable', async (test) => {
