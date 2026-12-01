@@ -23,16 +23,19 @@ class FilamentAssemblyView(context: Context, appContext: AppContext) : ExpoView(
   private val onCameraGesture by EventDispatcher<Map<String, Double>>()
   private val onCameraGestureEnd by EventDispatcher<Map<String, String>>()
   private val onRendererError by EventDispatcher<Map<String, String>>()
+  private val onProjectedBounds by EventDispatcher<Map<String, Any?>>()
   private var renderer: FilamentRenderer? = null
   private var active = true
   private var disposed = false
   private var frameScheduled = false
   private var pendingLoad: Promise? = null
+  private var lastProjectedBounds: ProjectedBoundsSnapshot? = null
 
   private val frame = Choreographer.FrameCallback { time ->
     frameScheduled = false
     if (canRender()) withRenderer { current ->
       if (current.render(time)) {
+        current.computeProjectedBounds(resources.displayMetrics.density)?.let(::publishProjectedBounds)
         val loaded = pendingLoad
         pendingLoad = null
         loaded?.resolve()
@@ -162,11 +165,25 @@ class FilamentAssemblyView(context: Context, appContext: AppContext) : ExpoView(
 
   private fun releaseRenderer() {
     pauseRendering()
+    lastProjectedBounds = null
     val current = renderer ?: return
     current.disconnect()
     renderer = null
     helper.detach()
     current.destroy()
+  }
+
+  private fun publishProjectedBounds(snapshot: ProjectedBoundsSnapshot) {
+    if (!shouldEmitProjectedBoundsUpdate(lastProjectedBounds, snapshot)) return
+    lastProjectedBounds = snapshot
+    onProjectedBounds(
+      mapOf(
+        "viewportWidth" to snapshot.viewportWidth,
+        "viewportHeight" to snapshot.viewportHeight,
+        "robotBounds" to snapshot.robotBounds?.eventPayload(),
+        "componentBounds" to snapshot.componentBounds.mapValues { it.value.eventPayload() },
+      ),
+    )
   }
 
   private fun fail(error: Throwable) {
@@ -187,3 +204,6 @@ class FilamentAssemblyView(context: Context, appContext: AppContext) : ExpoView(
     }
   }
 }
+
+private fun ProjectedRect.eventPayload(): Map<String, Double> =
+  mapOf("x" to x, "y" to y, "width" to width, "height" to height)

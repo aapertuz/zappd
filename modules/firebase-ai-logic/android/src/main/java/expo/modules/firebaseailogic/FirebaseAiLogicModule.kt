@@ -18,6 +18,10 @@ class FirebaseAiConfigRecord : Record {
   @Field var storageBucket: String? = null
   @Field var messagingSenderId: String? = null
   @Field var cloudModelName: String? = null
+  @Field var ttsModelName: String? = null
+  @Field var cloudBackend: String? = null
+  @Field var cloudLocation: String? = null
+  @Field var responseJsonSchema: String? = null
 
   fun toRawConfig(): RawFirebaseAiConfig = RawFirebaseAiConfig(
     projectId = projectId,
@@ -26,6 +30,10 @@ class FirebaseAiConfigRecord : Record {
     storageBucket = storageBucket,
     messagingSenderId = messagingSenderId,
     cloudModelName = cloudModelName,
+    ttsModelName = ttsModelName,
+    cloudBackend = cloudBackend,
+    cloudLocation = cloudLocation,
+    responseJsonSchema = responseJsonSchema,
   )
 }
 
@@ -117,8 +125,55 @@ class FirebaseAiLogicModule : Module() {
       }
     }
 
+    AsyncFunction("generateMultimodalContent") {
+      requestId: String,
+      prompt: String,
+      systemInstruction: String?,
+      audioBase64: String?,
+      audioMimeType: String?,
+      responseMimeType: String?,
+      config: FirebaseAiConfigRecord,
+      promise: Promise ->
+      val currentEngine = engine
+      if (currentEngine == null) {
+        promise.resolve(unavailableContext())
+        return@AsyncFunction
+      }
+      moduleScope.launch {
+        val result = currentEngine.generateMultimodalContent(
+          requestId, prompt, systemInstruction, audioBase64, audioMimeType, responseMimeType,
+          config.toRawConfig(),
+        ) { id, chunk, source ->
+          sendEvent(
+            "onInferenceChunk",
+            mapOf("requestId" to id, "chunk" to chunk, "inferenceSource" to source),
+          )
+        }
+        promise.resolve(result)
+      }
+    }
+
+    AsyncFunction("synthesizeSpeechAudio") {
+      _: String,
+      text: String,
+      voiceName: String?,
+      config: FirebaseAiConfigRecord,
+      promise: Promise ->
+      val currentEngine = engine
+      if (currentEngine == null) {
+        promise.resolve(unavailableContext())
+        return@AsyncFunction
+      }
+      moduleScope.launch {
+        promise.resolve(currentEngine.synthesizeSpeechAudio(text, voiceName, config.toRawConfig()))
+      }
+    }
+
     OnDestroy {
       moduleScope.cancel()
     }
   }
+
+  private fun unavailableContext() =
+    mapOf("available" to false, "reason" to "Android application context is unavailable.")
 }

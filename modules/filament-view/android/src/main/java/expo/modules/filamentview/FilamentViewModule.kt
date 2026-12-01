@@ -9,7 +9,9 @@ class FilamentViewModule : Module() {
   override fun definition() = ModuleDefinition {
     Name("ZappdFilament")
     View(FilamentAssemblyView::class) {
-      Events("onViewReady", "onPartPicked", "onCameraGesture", "onCameraGestureEnd", "onRendererError")
+      Events(
+        "onViewReady", "onPartPicked", "onCameraGesture", "onCameraGestureEnd", "onRendererError", "onProjectedBounds",
+      )
       Prop("active", true) { view: FilamentAssemblyView, active: Boolean -> view.setActive(active) }
       AsyncFunction("load") {
         view: FilamentAssemblyView, bytes: ArrayBuffer, componentIds: List<String>,

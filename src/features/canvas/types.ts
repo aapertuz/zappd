@@ -13,6 +13,11 @@ export type CanvasViewProps = {
   readonly draft: string;
   readonly placeholder?: string;
   readonly canSubmit: boolean;
+  readonly voiceState?: 'idle' | 'recording' | 'submitting';
+  readonly voiceDurationSec?: number;
+  readonly onStartVoice?: () => void;
+  readonly onFinishVoice?: () => void;
+  readonly onCancelVoice?: () => void;
   readonly surfaceContent?: ReactNode;
   readonly onBackToCatalog?: () => void;
   readonly guideEntry?: { readonly label: 'Build' | 'Walkthrough'; readonly onOpen: () => void };

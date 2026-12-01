@@ -46,3 +46,51 @@ export {
   type LearningResult,
 } from './services/learningEngine';
 export { resolveCanvasPromptRoute } from './services/promptRoutingService';
+export {
+  WhiteboardDrawingClock,
+  buildArcLengthStroke,
+  buildShapeGeometry,
+  sampleArcLengthStroke,
+  smoothPolyline,
+  type ArcLengthStroke,
+  type ArcLengthStrokeSample,
+  type WhiteboardDrawingMark,
+} from './model/whiteboardInk';
+export {
+  computeWhiteboardLayout,
+  type WhiteboardComponentAnnotation,
+  type WhiteboardConceptualConnector,
+  type WhiteboardConceptualNode,
+  type WhiteboardFreehandStroke,
+  type WhiteboardLayout,
+  type WhiteboardLayoutInput,
+} from './model/whiteboardLayout';
+export {
+  INITIAL_WHITEBOARD_SESSION_STATE,
+  isClearWhiteboardVisible,
+  reduceWhiteboardSession,
+  type WhiteboardInferenceSource,
+  type WhiteboardSessionAction,
+  type WhiteboardSessionState,
+} from './model/whiteboardSession';
+export {
+  HANDWRITTEN_FONT_FAMILY_ANDROID,
+  HANDWRITTEN_FONT_FAMILY_IOS,
+  HANDWRITTEN_FONT_FAMILY_WEB,
+  buildHandwrittenShapeStrokes,
+  computeStrokeProgress,
+  hashWhiteboardSeed,
+  revealHandwrittenText,
+} from './model/handwrittenInk';
+export {
+  useWhiteboardSession,
+  type WhiteboardPromptSubmission,
+} from './hooks/useWhiteboardSession';
+export { createVoiceCaptureSession, isVoiceCaptureSupported } from './services/voiceCapture';
+export { type VoiceCaptureSession, type CapturedVoiceAudio } from './services/voiceCaptureContract';
+export { WhiteboardOverlay } from './components/WhiteboardOverlay';
+export {
+  type WhiteboardGeometryFrame,
+  type WhiteboardOverlayHandle,
+  type WhiteboardOverlayProps,
+} from './components/whiteboardPresentation';

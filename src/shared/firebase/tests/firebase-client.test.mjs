@@ -7,11 +7,66 @@ import { loadFirebaseWebAuth } from '../firebaseAuth.ts';
 import {
   FIREBASE_EMULATOR_CONFIG,
   buildFirebaseStorageMediaUrl,
+  ensureFirebaseAppCheck,
   getFirebaseApp,
   resolveAssemblyAssetUrls,
 } from '../firebaseClient.ts';
 
 const file = { storagePath: 'assemblies/hash with space/model.glb', publicUrl: '/local.glb' };
+
+it('leaves App Check inactive in a browser without a site key', (test) => {
+  const app = initializeApp({ projectId: 'cloud' });
+  test.after(() => deleteApp(app));
+  test.mock.property(process, 'env', {
+    ...process.env,
+    EXPO_PUBLIC_FIREBASE_APP_CHECK_SITE_KEY: ' ',
+    EXPO_PUBLIC_FIREBASE_APP_CHECK_DEBUG_TOKEN: 'test-token',
+  });
+  const browser = {};
+  Object.defineProperty(globalThis, 'document', { configurable: true, value: {} });
+  Object.defineProperty(globalThis, 'self', { configurable: true, value: browser });
+  test.after(() => {
+    Reflect.deleteProperty(globalThis, 'document');
+    Reflect.deleteProperty(globalThis, 'self');
+  });
+
+  assert.doesNotThrow(() => ensureFirebaseAppCheck(app));
+  assert.deepEqual(browser, {});
+});
+
+it('coerces a true App Check debug token flag to boolean true and preserves literal tokens', (test) => {
+  const firstApp = initializeApp({ projectId: 'cloud-debug-bool' }, 'app-check-bool');
+  const secondApp = initializeApp({ projectId: 'cloud-debug-token' }, 'app-check-token');
+  test.after(async () => {
+    await deleteApp(firstApp);
+    await deleteApp(secondApp);
+  });
+  const browser = {};
+  Object.defineProperty(globalThis, 'document', { configurable: true, value: {} });
+  Object.defineProperty(globalThis, 'self', { configurable: true, value: browser });
+  test.after(() => {
+    Reflect.deleteProperty(globalThis, 'document');
+    Reflect.deleteProperty(globalThis, 'self');
+  });
+
+  const realSetTimeout = globalThis.setTimeout;
+  test.mock.method(globalThis, 'setTimeout', (...args) => realSetTimeout(...args).unref());
+  test.mock.method(globalThis, 'fetch', async () =>
+    Response.json({ token: 'debug-jwt', ttl: '3600s' }),
+  );
+  const env = {
+    ...process.env,
+    EXPO_PUBLIC_FIREBASE_APP_CHECK_SITE_KEY: 'site-key-123',
+    EXPO_PUBLIC_FIREBASE_APP_CHECK_DEBUG_TOKEN: ' TRUE ',
+  };
+  test.mock.property(process, 'env', env);
+  ensureFirebaseAppCheck(firstApp);
+  assert.strictEqual(browser.FIREBASE_APPCHECK_DEBUG_TOKEN, true);
+
+  env.EXPO_PUBLIC_FIREBASE_APP_CHECK_DEBUG_TOKEN = 'debug-token-abc';
+  ensureFirebaseAppCheck(secondApp);
+  assert.strictEqual(browser.FIREBASE_APPCHECK_DEBUG_TOKEN, 'debug-token-abc');
+});
 
 it('encodes the bucket and the entire Storage object path', () => {
   assert.equal(

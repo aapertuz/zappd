@@ -297,13 +297,13 @@ describe('part name callout placement', () => {
 });
 
 describe('assembly explorer manipulation state reducer', () => {
-  it('starts on DeepSeek and switches provider on selection', () => {
-    assert.equal(INITIAL_ASSEMBLY_EXPLORER_STATE.selectedProvider, 'deepseek');
+  it('starts on Gemini and switches provider on selection', () => {
+    assert.equal(INITIAL_ASSEMBLY_EXPLORER_STATE.selectedProvider, 'gemini');
     const switched = reduceAssemblyExplorerState(INITIAL_ASSEMBLY_EXPLORER_STATE, {
       type: 'setProvider',
-      provider: 'gemini',
+      provider: 'deepseek',
     });
-    assert.equal(switched.selectedProvider, 'gemini');
+    assert.equal(switched.selectedProvider, 'deepseek');
   });
 
   it('rotates and zooms the camera within physical bounds', () => {

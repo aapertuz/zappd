@@ -345,6 +345,7 @@ async function readPageDiagnostics(cdp) {
         selector: window.__zappdSelectorDiagnostics ?? null,
         webglContexts: window.__zappdVerifyWebglStats ?? null,
         learning: window.__zappdLearningDiagnostics ?? null,
+        whiteboard: window.__zappdWhiteboardDiagnostics ?? null,
         errors: Array.isArray(window.__zappdVerifyErrors) ? window.__zappdVerifyErrors : [],
       };
     })()`,

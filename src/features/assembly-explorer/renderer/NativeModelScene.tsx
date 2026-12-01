@@ -24,7 +24,12 @@ import { useReducedMotion } from 'react-native-reanimated';
 
 import { assemblyHasShellNodes, type AssemblyNode, type Vector3Tuple } from '@/shared/domain';
 
-import { LearningCallouts } from '@/features/learning';
+import {
+  LearningCallouts,
+  WhiteboardOverlay,
+  type CalloutRect,
+  type WhiteboardOverlayHandle,
+} from '@/features/learning';
 
 import { AssemblyParameters } from './AssemblyParameters';
 import { NativeAssemblyWarnings } from './NativeAssemblyWarnings';
@@ -73,6 +78,13 @@ export type NativeFrameSink = {
   setFrame(frame: NativeAssemblyFrame): Promise<void>;
 };
 
+export type ProjectedBoundsEvent = {
+  readonly viewportWidth: number;
+  readonly viewportHeight: number;
+  readonly robotBounds: CalloutRect | null;
+  readonly componentBounds: Readonly<Record<string, CalloutRect>>;
+};
+
 export type NativeAssemblyViewportProps<Handle extends NativeFrameSink> = ViewProps & {
   readonly ref: Ref<Handle>;
   readonly active: boolean;
@@ -81,6 +93,7 @@ export type NativeAssemblyViewportProps<Handle extends NativeFrameSink> = ViewPr
   readonly onCameraGesture: (event: NativeEvent<CameraGesture>) => void;
   readonly onCameraGestureEnd: () => void;
   readonly onRendererError: (event: NativeEvent<{ readonly message: string }>) => void;
+  readonly onProjectedBounds?: (event: NativeEvent<ProjectedBoundsEvent>) => void;
 };
 
 export type NativeExplodeSliderProps = {
@@ -173,6 +186,9 @@ function NativeModelSceneContent<Handle extends NativeFrameSink>({
   state,
   learningState,
   onDismissLearningAnswer,
+  whiteboardState,
+  onClearWhiteboard,
+  onToggleWhiteboardPause,
   onDismissWarning,
   onApplyParameters,
   onSetCamera,
@@ -188,6 +204,10 @@ function NativeModelSceneContent<Handle extends NativeFrameSink>({
   loadModel,
 }: NativeModelSceneProps<Handle> & { readonly onRetry: () => void }) {
   const view = useRef<Handle>(null);
+  const whiteboardOverlayRef = useRef<WhiteboardOverlayHandle>(null);
+  const projectedBoundsRef = useRef<ProjectedBoundsEvent | null>(null);
+  const viewportSizeRef = useRef<{ readonly width: number; readonly height: number } | null>(null);
+  const whiteboardActive = whiteboardState.generationState !== 'idle';
   const [viewReady, setViewReady] = useState(false);
   const [status, setStatus] = useState<RendererStatus>({ kind: 'loading' });
   const [showParts, setShowParts] = useState(false);
@@ -444,6 +464,55 @@ function NativeModelSceneContent<Handle extends NativeFrameSink>({
     focusedId === null ||
     learningState.answer.componentId === focusedId;
 
+  function syncWhiteboardGeometry(payload: ProjectedBoundsEvent) {
+    const { viewportWidth, viewportHeight, robotBounds } = payload;
+    if (viewportWidth <= 0 || viewportHeight <= 0) return;
+    const componentBounds: Record<string, CalloutRect> = { ...payload.componentBounds };
+    if (robotBounds !== null && componentBounds[assembly.rootNodeId] === undefined) {
+      componentBounds[assembly.rootNodeId] = robotBounds;
+    }
+    const uiObstacles: CalloutRect[] = [
+      {
+        x: Math.max(0, viewportWidth - 54),
+        y: Math.max(0, viewportHeight - 54),
+        width: 44,
+        height: 44,
+      },
+    ];
+    if (whiteboardActive) {
+      uiObstacles.push({
+        x: 10,
+        y: Math.max(0, viewportHeight - 96),
+        width: Math.max(0, viewportWidth - 72),
+        height: 86,
+      });
+    }
+    whiteboardOverlayRef.current?.syncGeometry({
+      viewportWidth,
+      viewportHeight,
+      robotBounds,
+      componentBounds,
+      uiObstacles,
+    });
+  }
+
+  useLayoutEffect(() => {
+    const projected = projectedBoundsRef.current;
+    if (projected !== null) {
+      syncWhiteboardGeometry(projected);
+      return;
+    }
+    const size = viewportSizeRef.current;
+    if (size !== null) {
+      syncWhiteboardGeometry({
+        viewportWidth: size.width,
+        viewportHeight: size.height,
+        robotBounds: null,
+        componentBounds: {},
+      });
+    }
+  });
+
   return (
     <View style={styles.container}>
       <View style={styles.header}>
@@ -473,7 +542,19 @@ function NativeModelSceneContent<Handle extends NativeFrameSink>({
             {supportsExplode ? `${Math.round(explodeFactor * 100)}%` : 'N/A'}
           </Text>
         </View>
-        <View style={styles.viewport}>
+        <View
+          style={styles.viewport}
+          onLayout={({ nativeEvent: { layout } }) => {
+            viewportSizeRef.current = { width: layout.width, height: layout.height };
+            if (projectedBoundsRef.current === null) {
+              syncWhiteboardGeometry({
+                viewportWidth: layout.width,
+                viewportHeight: layout.height,
+                robotBounds: null,
+                componentBounds: {},
+              });
+            }
+          }}>
           {status.kind !== 'failed' ? (
             <Viewport
               ref={view}
@@ -484,11 +565,21 @@ function NativeModelSceneContent<Handle extends NativeFrameSink>({
               onPartPicked={({ nativeEvent }) => focus(nativeEvent.componentId)}
               onCameraGesture={({ nativeEvent }) => moveCamera(nativeEvent)}
               onCameraGestureEnd={commitCamera}
+              onProjectedBounds={({ nativeEvent }) => {
+                projectedBoundsRef.current = nativeEvent;
+                syncWhiteboardGeometry(nativeEvent);
+              }}
               onRendererError={({ nativeEvent }) =>
                 setStatus({ kind: 'failed', message: nativeEvent.message })
               }
             />
           ) : null}
+          <WhiteboardOverlay
+            ref={whiteboardOverlayRef}
+            sessionState={whiteboardState}
+            onClear={onClearWhiteboard}
+            onTogglePause={onToggleWhiteboardPause}
+          />
           {status.kind === 'loading' ? (
             <View style={styles.viewportStatus} pointerEvents="none">
               <ActivityIndicator color="#F5C451" />
@@ -603,14 +694,16 @@ function NativeModelSceneContent<Handle extends NativeFrameSink>({
             onApplyParameters={onApplyParameters}
           />
         ) : null}
-        <LearningCallouts
-          learningState={
-            canShowAnswer ? learningState : { ...learningState, answer: { kind: 'idle' } }
-          }
-          explanationIsOverview={focusedId === null}
-          answeringInOverview={focusedId === null}
-          onDismissAnswer={onDismissLearningAnswer}
-        />
+        {!whiteboardActive ? (
+          <LearningCallouts
+            learningState={
+              canShowAnswer ? learningState : { ...learningState, answer: { kind: 'idle' } }
+            }
+            explanationIsOverview={focusedId === null}
+            answeringInOverview={focusedId === null}
+            onDismissAnswer={onDismissLearningAnswer}
+          />
+        ) : null}
       </ScrollView>
     </View>
   );

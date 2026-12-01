@@ -161,3 +161,22 @@ export {
   type PromptRouteCloudResponse,
   type PromptRouteConfidence,
 } from './promptRouting';
+export {
+  WHITEBOARD_INK_PALETTE,
+  buildFallbackWhiteboardProgram,
+  buildWhiteboardResponseJsonSchema,
+  buildWhiteboardSystemInstruction,
+  createIncrementalWhiteboardRecordParser,
+  parseWhiteboardProgram,
+  validateWhiteboardProgram,
+  type ComponentWhiteboardMark,
+  type ConceptualWhiteboardMark,
+  type IncrementalWhiteboardRecordParser,
+  type WhiteboardBeat,
+  type WhiteboardInkColor,
+  type WhiteboardMark,
+  type WhiteboardPoint,
+  type WhiteboardProgram,
+  type WhiteboardValidationResult,
+  type WhiteboardVisualCue,
+} from './whiteboard';
