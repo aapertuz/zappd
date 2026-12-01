@@ -7,10 +7,15 @@ const val ANDROID_ON_DEVICE_RUNTIME = "android_gemini_nano"
 const val FIREBASE_CLOUD_RUNTIME = "firebase_ai_logic_cloud"
 const val DEFAULT_CLOUD_MODEL_NAME = "gemini-3.8-flash"
 const val DEFAULT_TTS_MODEL_NAME = "gemini-3.8-flash-lite-tts"
+const val DEFAULT_CLOUD_BACKEND = "agent_platform"
+const val DEFAULT_CLOUD_LOCATION = "global"
 
 private const val FALLBACK_PROJECT_ID = "zappd-7e788"
 private const val FALLBACK_ON_DEVICE_APP_ID = "1:000000000000:android:0000000000000000000000"
 private const val FALLBACK_ON_DEVICE_API_KEY = "zappd-on-device-placeholder-key"
+private val QUERY_KEY_REGEX = Regex("([?&]key=)[^&\\s]+", RegexOption.IGNORE_CASE)
+private val GOOGLE_API_KEY_REGEX = Regex("AIza[0-9A-Za-z_-]+")
+private val WHITESPACE_REGEX = Regex("\\s+")
 
 data class RawFirebaseAiConfig(
   val projectId: String? = null,
@@ -20,6 +25,8 @@ data class RawFirebaseAiConfig(
   val messagingSenderId: String? = null,
   val cloudModelName: String? = null,
   val ttsModelName: String? = null,
+  val cloudBackend: String? = null,
+  val cloudLocation: String? = null,
   val responseJsonSchema: String? = null,
 )
 
@@ -32,6 +39,8 @@ data class ResolvedFirebaseAppOptions(
   val cloudModelName: String,
   val hasCloudCredentials: Boolean,
   val ttsModelName: String = DEFAULT_TTS_MODEL_NAME,
+  val cloudBackend: String = DEFAULT_CLOUD_BACKEND,
+  val cloudLocation: String = DEFAULT_CLOUD_LOCATION,
 )
 
 enum class AndroidOnDeviceStatus {
@@ -58,11 +67,31 @@ data class AvailabilityPayload(
 
 fun normalizeNonEmpty(value: String?): String? = value?.trim()?.takeIf { it.isNotEmpty() }
 
+fun formatFirebaseCloudFailureReason(fallback: String, detail: String?): String {
+  val raw = normalizeNonEmpty(detail) ?: return fallback
+  val sanitized = raw
+    .replace(QUERY_KEY_REGEX, "$1[redacted]")
+    .replace(GOOGLE_API_KEY_REGEX, "[redacted]")
+    .replace(WHITESPACE_REGEX, " ")
+    .trim()
+  if (sanitized.isEmpty()) return fallback
+  val base = fallback.removeSuffix(".")
+  val combined = "$base: $sanitized"
+  return if (combined.length <= 240) combined else "${combined.take(239).trimEnd()}…"
+}
+
 fun resolveFirebaseAppOptions(config: RawFirebaseAiConfig): ResolvedFirebaseAppOptions {
   val explicitProjectId = normalizeNonEmpty(config.projectId)
   val explicitApiKey = normalizeNonEmpty(config.apiKey)
   val explicitAppId = normalizeNonEmpty(config.appId)
   val cloudModelName = normalizeNonEmpty(config.cloudModelName) ?: DEFAULT_CLOUD_MODEL_NAME
+  val cloudBackend =
+    if (normalizeNonEmpty(config.cloudBackend)?.lowercase() == "google_ai") {
+      "google_ai"
+    } else {
+      DEFAULT_CLOUD_BACKEND
+    }
+  val cloudLocation = normalizeNonEmpty(config.cloudLocation) ?: DEFAULT_CLOUD_LOCATION
   val isEmulatorKey = explicitApiKey == "local-emulator-api-key"
   val isEmulatorApp = explicitAppId == "zappd-local-emulator"
   val hasCloudCredentials =
@@ -81,6 +110,8 @@ fun resolveFirebaseAppOptions(config: RawFirebaseAiConfig): ResolvedFirebaseAppO
     cloudModelName = cloudModelName,
     hasCloudCredentials = hasCloudCredentials,
     ttsModelName = normalizeNonEmpty(config.ttsModelName) ?: DEFAULT_TTS_MODEL_NAME,
+    cloudBackend = cloudBackend,
+    cloudLocation = cloudLocation,
   )
 }
 

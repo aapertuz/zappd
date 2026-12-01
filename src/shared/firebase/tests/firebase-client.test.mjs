@@ -49,19 +49,21 @@ it('coerces a true App Check debug token flag to boolean true and preserves lite
     Reflect.deleteProperty(globalThis, 'self');
   });
 
-  test.mock.property(process, 'env', {
+  const realSetTimeout = globalThis.setTimeout;
+  test.mock.method(globalThis, 'setTimeout', (...args) => realSetTimeout(...args).unref());
+  test.mock.method(globalThis, 'fetch', async () =>
+    Response.json({ token: 'debug-jwt', ttl: '3600s' }),
+  );
+  const env = {
     ...process.env,
     EXPO_PUBLIC_FIREBASE_APP_CHECK_SITE_KEY: 'site-key-123',
     EXPO_PUBLIC_FIREBASE_APP_CHECK_DEBUG_TOKEN: ' TRUE ',
-  });
+  };
+  test.mock.property(process, 'env', env);
   ensureFirebaseAppCheck(firstApp);
   assert.strictEqual(browser.FIREBASE_APPCHECK_DEBUG_TOKEN, true);
 
-  test.mock.property(process, 'env', {
-    ...process.env,
-    EXPO_PUBLIC_FIREBASE_APP_CHECK_SITE_KEY: 'site-key-123',
-    EXPO_PUBLIC_FIREBASE_APP_CHECK_DEBUG_TOKEN: 'debug-token-abc',
-  });
+  env.EXPO_PUBLIC_FIREBASE_APP_CHECK_DEBUG_TOKEN = 'debug-token-abc';
   ensureFirebaseAppCheck(secondApp);
   assert.strictEqual(browser.FIREBASE_APPCHECK_DEBUG_TOKEN, 'debug-token-abc');
 });

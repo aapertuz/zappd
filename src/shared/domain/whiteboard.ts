@@ -187,11 +187,13 @@ function createBeatValidator(validComponentIds: ReadonlySet<ComponentId>) {
     const narration = beat.narration.toLowerCase();
     const offsets = new Map<string, number>();
     for (const cue of beat.cues) {
-      const offset = narration.indexOf(cue.phrase.toLowerCase());
-      if (offset < 0) throw new Error('Visual cue phrase must appear in the beat narration');
-      const fraction = offset / narration.length;
       for (const id of cue.markIds) {
         if (!active.has(id)) throw new Error(`Visual cue references inactive mark: ${id}`);
+      }
+      const offset = narration.indexOf(cue.phrase.toLowerCase());
+      if (offset < 0) continue;
+      const fraction = offset / narration.length;
+      for (const id of cue.markIds) {
         offsets.set(id, Math.min(fraction, offsets.get(id) ?? 1));
       }
     }
@@ -463,21 +465,101 @@ export function buildWhiteboardResponseJsonSchema(
   validComponentIds: readonly ComponentId[],
 ): Record<string, unknown> {
   const ids = [...new Set(validComponentIds)];
-  const responseMarkSchema =
+  const pointJsonSchema = {
+    type: 'object',
+    properties: {
+      x: { type: 'number' },
+      y: { type: 'number' },
+    },
+    required: ['x', 'y'],
+  };
+  const conceptualMarkJsonSchema = {
+    type: 'object',
+    properties: {
+      id: { type: 'string' },
+      layer: { type: 'string', enum: ['conceptual'] },
+      kind: { type: 'string', enum: [...anchoredKindSchema.options, 'stroke'] },
+      color: { type: 'string', enum: [...colorSchema.options] },
+      text: { type: 'string' },
+      revealAt: { type: 'number' },
+      x: { type: 'number' },
+      y: { type: 'number' },
+      width: { type: 'number' },
+      height: { type: 'number' },
+      endX: { type: 'number' },
+      endY: { type: 'number' },
+      points: { type: 'array', items: pointJsonSchema },
+    },
+    required: [
+      'id',
+      'layer',
+      'kind',
+      'color',
+      'text',
+      'revealAt',
+      'x',
+      'y',
+      'width',
+      'height',
+      'endX',
+      'endY',
+      'points',
+    ],
+  };
+  const markItemsJsonSchema =
     ids.length === 0
-      ? conceptualMarkSchema
-      : z.discriminatedUnion('layer', [
-          conceptualMarkSchema,
-          z.strictObject({ ...componentMarkFields, componentId: z.enum(ids) }),
-        ]);
-  return z.toJSONSchema(
-    headerSchema.extend({
-      beats: z
-        .array(beatSchema.extend({ marks: z.array(responseMarkSchema).max(maxMarks) }))
-        .min(1)
-        .max(maxBeats),
-    }),
-  );
+      ? conceptualMarkJsonSchema
+      : {
+          anyOf: [
+            conceptualMarkJsonSchema,
+            {
+              type: 'object',
+              properties: {
+                id: { type: 'string' },
+                layer: { type: 'string', enum: ['component'] },
+                kind: { type: 'string', enum: [...anchoredKindSchema.options] },
+                color: { type: 'string', enum: [...colorSchema.options] },
+                text: { type: 'string' },
+                revealAt: { type: 'number' },
+                componentId: { type: 'string', enum: ids },
+              },
+              required: ['id', 'layer', 'kind', 'color', 'text', 'revealAt', 'componentId'],
+            },
+          ],
+        };
+  const beatJsonSchema = {
+    type: 'object',
+    properties: {
+      narration: { type: 'string' },
+      erase: { type: 'array', items: { type: 'string' } },
+      marks: { type: 'array', items: markItemsJsonSchema },
+      cues: {
+        type: 'array',
+        items: {
+          type: 'object',
+          properties: {
+            phrase: { type: 'string' },
+            markIds: { type: 'array', items: { type: 'string' } },
+          },
+          required: ['phrase', 'markIds'],
+        },
+      },
+    },
+    required: ['narration', 'erase', 'marks', 'cues'],
+  };
+  return {
+    type: 'object',
+    properties: {
+      title: { type: 'string' },
+      transcriptQuestion: { type: 'string' },
+      beats: {
+        type: 'array',
+        minItems: 1,
+        items: beatJsonSchema,
+      },
+    },
+    required: ['title', 'beats'],
+  };
 }
 
 function conciseText(text: string, max: number): string {

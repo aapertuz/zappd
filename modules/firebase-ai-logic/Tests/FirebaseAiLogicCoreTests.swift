@@ -80,6 +80,38 @@ final class FirebaseAiLogicCoreTests: XCTestCase {
     XCTAssertEqual(resolveFirebaseCloudOptions(RawFirebaseCloudConfig(ttsModelName: " test-tts ")).ttsModelName, "test-tts")
   }
 
+  func testCloudBackendAndLocationResolveDefaultsAndOverrides() {
+    let defaults = resolveFirebaseCloudOptions(RawFirebaseCloudConfig())
+    XCTAssertEqual(defaults.cloudBackend, defaultFirebaseCloudBackend)
+    XCTAssertEqual(defaults.cloudLocation, defaultFirebaseCloudLocation)
+
+    let googleAi = resolveFirebaseCloudOptions(
+      RawFirebaseCloudConfig(cloudBackend: " GOOGLE_AI ", cloudLocation: " us-central1 ")
+    )
+    XCTAssertEqual(googleAi.cloudBackend, "google_ai")
+    XCTAssertEqual(googleAi.cloudLocation, "us-central1")
+
+    let fallback = resolveFirebaseCloudOptions(
+      RawFirebaseCloudConfig(cloudBackend: "unsupported", cloudLocation: "  ")
+    )
+    XCTAssertEqual(fallback.cloudBackend, "agent_platform")
+    XCTAssertEqual(fallback.cloudLocation, "global")
+  }
+
+  func testCloudFailureReasonSanitizesKeysAndAppendsDetail() {
+    let redacted = formatFirebaseCloudFailureReason(
+      fallback: "Firebase AI Logic multimodal generation failed.",
+      detail: "Request failed for https://example.test/v1?key=AIzaSecret123&alt=sse\nstatus 429"
+    )
+    XCTAssertTrue(redacted.hasPrefix("Firebase AI Logic multimodal generation failed: "))
+    XCTAssertFalse(redacted.contains("AIzaSecret123"))
+    XCTAssertTrue(redacted.contains("status 429"))
+    XCTAssertEqual(
+      formatFirebaseCloudFailureReason(fallback: "Fallback failed.", detail: "   "),
+      "Fallback failed."
+    )
+  }
+
   func testWavContainsRiffHeaderAndPreservesPcmSamples() {
     let wav = wrapPcm16ToWav(pcmData: Data([1, 2, 3, 4]), sampleRate: 24000, channels: 1)
     XCTAssertEqual(

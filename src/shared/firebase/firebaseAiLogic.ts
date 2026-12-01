@@ -1,4 +1,5 @@
 import {
+  AgentPlatformBackend,
   GoogleAIBackend,
   InferenceMode,
   InferenceSource,
@@ -10,6 +11,7 @@ import {
 
 import { ensurePlayableAudioPayload } from './firebaseAiAudio';
 import {
+  DEFAULT_FIREBASE_AI_CLOUD_LOCATION,
   DEFAULT_FIREBASE_AI_TTS_MODEL,
   type FirebaseAiLogicCloudRunner,
   type FirebaseAiMultimodalRunner,
@@ -158,7 +160,11 @@ function getFirebaseCloudAI() {
   }
 
   ensureFirebaseAppCheck(app);
-  return { ai: getAI(app, { backend: new GoogleAIBackend() }), config };
+  const backend =
+    config.cloudBackend === 'google_ai'
+      ? new GoogleAIBackend()
+      : new AgentPlatformBackend(config.cloudLocation ?? DEFAULT_FIREBASE_AI_CLOUD_LOCATION);
+  return { ai: getAI(app, { backend }), config };
 }
 
 export function createFirebaseAiLogicMultimodalRunner(): FirebaseAiMultimodalRunner {

@@ -4,6 +4,8 @@ public let appleOnDeviceRuntime = "apple_foundation_models"
 public let firebaseCloudRuntime = "firebase_ai_logic_cloud"
 public let defaultFirebaseCloudModelName = "gemini-3.8-flash"
 public let defaultFirebaseTtsModelName = "gemini-3.8-flash-lite-tts"
+public let defaultFirebaseCloudBackend = "agent_platform"
+public let defaultFirebaseCloudLocation = "global"
 
 public enum AppleOnDeviceAvailabilityStatus: Equatable, Sendable {
   case available
@@ -121,6 +123,8 @@ public struct RawFirebaseCloudConfig: Sendable {
   public let messagingSenderId: String?
   public let cloudModelName: String?
   public let ttsModelName: String?
+  public let cloudBackend: String?
+  public let cloudLocation: String?
   public let responseJsonSchema: String?
 
   public init(
@@ -131,6 +135,8 @@ public struct RawFirebaseCloudConfig: Sendable {
     messagingSenderId: String? = nil,
     cloudModelName: String? = nil,
     ttsModelName: String? = nil,
+    cloudBackend: String? = nil,
+    cloudLocation: String? = nil,
     responseJsonSchema: String? = nil
   ) {
     self.projectId = projectId
@@ -140,6 +146,8 @@ public struct RawFirebaseCloudConfig: Sendable {
     self.messagingSenderId = messagingSenderId
     self.cloudModelName = cloudModelName
     self.ttsModelName = ttsModelName
+    self.cloudBackend = cloudBackend
+    self.cloudLocation = cloudLocation
     self.responseJsonSchema = responseJsonSchema
   }
 }
@@ -152,6 +160,8 @@ public struct ResolvedFirebaseCloudOptions: Equatable, Sendable {
   public let messagingSenderId: String?
   public let cloudModelName: String
   public let ttsModelName: String
+  public let cloudBackend: String
+  public let cloudLocation: String
   public let hasCloudCredentials: Bool
 }
 
@@ -162,11 +172,43 @@ public func normalizeNonEmpty(_ value: String?) -> String? {
   return trimmed
 }
 
+public func formatFirebaseCloudFailureReason(fallback: String, detail: String?) -> String {
+  guard let rawDetail = normalizeNonEmpty(detail) else {
+    return fallback
+  }
+  var sanitized = rawDetail
+  if let queryKeyRegex = try? NSRegularExpression(pattern: "([?&]key=)[^&\\s]+", options: [.caseInsensitive]) {
+    let range = NSRange(sanitized.startIndex..., in: sanitized)
+    sanitized = queryKeyRegex.stringByReplacingMatches(in: sanitized, options: [], range: range, withTemplate: "$1[redacted]")
+  }
+  if let apiKeyRegex = try? NSRegularExpression(pattern: "AIza[0-9A-Za-z_-]+") {
+    let range = NSRange(sanitized.startIndex..., in: sanitized)
+    sanitized = apiKeyRegex.stringByReplacingMatches(in: sanitized, options: [], range: range, withTemplate: "[redacted]")
+  }
+  if let whitespaceRegex = try? NSRegularExpression(pattern: "\\s+") {
+    let range = NSRange(sanitized.startIndex..., in: sanitized)
+    sanitized = whitespaceRegex.stringByReplacingMatches(in: sanitized, options: [], range: range, withTemplate: " ")
+  }
+  sanitized = sanitized.trimmingCharacters(in: .whitespacesAndNewlines)
+  guard !sanitized.isEmpty else {
+    return fallback
+  }
+  let base = fallback.hasSuffix(".") ? String(fallback.dropLast()) : fallback
+  let combined = "\(base): \(sanitized)"
+  if combined.count <= 240 {
+    return combined
+  }
+  return "\(String(combined.prefix(239)).trimmingCharacters(in: .whitespacesAndNewlines))…"
+}
+
 public func resolveFirebaseCloudOptions(_ config: RawFirebaseCloudConfig) -> ResolvedFirebaseCloudOptions {
   let projectId = normalizeNonEmpty(config.projectId)
   let apiKey = normalizeNonEmpty(config.apiKey)
   let appId = normalizeNonEmpty(config.appId)
   let cloudModelName = normalizeNonEmpty(config.cloudModelName) ?? defaultFirebaseCloudModelName
+  let normalizedBackend = normalizeNonEmpty(config.cloudBackend)?.lowercased()
+  let cloudBackend = normalizedBackend == "google_ai" ? "google_ai" : defaultFirebaseCloudBackend
+  let cloudLocation = normalizeNonEmpty(config.cloudLocation) ?? defaultFirebaseCloudLocation
   let isEmulatorKey = apiKey == "local-emulator-api-key"
   let isEmulatorApp = appId == "zappd-local-emulator"
   let hasCloudCredentials =
@@ -184,6 +226,8 @@ public func resolveFirebaseCloudOptions(_ config: RawFirebaseCloudConfig) -> Res
     messagingSenderId: normalizeNonEmpty(config.messagingSenderId),
     cloudModelName: cloudModelName,
     ttsModelName: normalizeNonEmpty(config.ttsModelName) ?? defaultFirebaseTtsModelName,
+    cloudBackend: cloudBackend,
+    cloudLocation: cloudLocation,
     hasCloudCredentials: hasCloudCredentials
   )
 }

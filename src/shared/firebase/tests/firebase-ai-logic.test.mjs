@@ -11,6 +11,8 @@ import {
   createFirebaseAiLogicSpeechRunner,
 } from '../firebaseAiLogic.ts';
 import {
+  DEFAULT_FIREBASE_AI_CLOUD_BACKEND,
+  DEFAULT_FIREBASE_AI_CLOUD_LOCATION,
   DEFAULT_FIREBASE_AI_CLOUD_MODEL,
   DEFAULT_FIREBASE_AI_TTS_MODEL,
   buildNativeFirebaseAiConfig,
@@ -21,6 +23,7 @@ import {
   createNativeFirebaseAiLogicMultimodalRunner,
   createNativeFirebaseAiLogicSpeechRunner,
 } from '../firebaseAiLogicNative.ts';
+import { formatFirebaseAiFailureReason } from '../firebaseAiRequest.ts';
 
 const require = createRequire(import.meta.url);
 const withFirebaseAiLogicMinSdk = require('../../../../modules/firebase-ai-logic/app.plugin.js');
@@ -96,17 +99,18 @@ describe('buildNativeFirebaseAiConfig', () => {
       storageBucket: 'zappd-7e788.firebasestorage.app',
       cloudModelName: DEFAULT_FIREBASE_AI_CLOUD_MODEL,
       ttsModelName: DEFAULT_FIREBASE_AI_TTS_MODEL,
-      cloudBackend: 'agent_platform',
-      cloudLocation: 'global',
+      cloudBackend: DEFAULT_FIREBASE_AI_CLOUD_BACKEND,
+      cloudLocation: DEFAULT_FIREBASE_AI_CLOUD_LOCATION,
     });
   });
 
   it('honors explicit cloud model, backend, and location overrides', (test) => {
-    test.mock.property(process, 'env', {
+    const env = {
       ...process.env,
       EXPO_PUBLIC_FIREBASE_AI_BACKEND: ' GOOGLE_AI ',
       EXPO_PUBLIC_FIREBASE_AI_LOCATION: ' us-central1 ',
-    });
+    };
+    test.mock.property(process, 'env', env);
     const googleAiConfig = buildNativeFirebaseAiConfig(
       { projectId: 'zappd-7e788' },
       ' gemini-2.5-flash-lite ',
@@ -115,11 +119,8 @@ describe('buildNativeFirebaseAiConfig', () => {
     assert.equal(googleAiConfig.cloudBackend, 'google_ai');
     assert.equal(googleAiConfig.cloudLocation, 'us-central1');
 
-    test.mock.property(process, 'env', {
-      ...process.env,
-      EXPO_PUBLIC_FIREBASE_AI_BACKEND: 'unknown-backend',
-      EXPO_PUBLIC_FIREBASE_AI_LOCATION: '   ',
-    });
+    env.EXPO_PUBLIC_FIREBASE_AI_BACKEND = 'unknown-backend';
+    env.EXPO_PUBLIC_FIREBASE_AI_LOCATION = '   ';
     const fallbackConfig = buildNativeFirebaseAiConfig({ projectId: 'zappd-7e788' });
     assert.equal(fallbackConfig.cloudBackend, 'agent_platform');
     assert.equal(fallbackConfig.cloudLocation, 'global');
@@ -254,11 +255,12 @@ describe('web Firebase AI Logic multimodal and speech runners', () => {
 
   it('routes cloud requests to custom Agent Platform location or Google AI backend when configured', async (test) => {
     setupCloudApp(test);
-    test.mock.property(process, 'env', {
+    const env = {
       ...process.env,
       EXPO_PUBLIC_FIREBASE_AI_BACKEND: 'agent_platform',
       EXPO_PUBLIC_FIREBASE_AI_LOCATION: 'us-central1',
-    });
+    };
+    test.mock.property(process, 'env', env);
     const fetch = test.mock.method(globalThis, 'fetch', async () =>
       firebaseTextStream(structuredResponse),
     );
@@ -267,10 +269,8 @@ describe('web Firebase AI Logic multimodal and speech runners', () => {
     assert.equal(regionalResult.available, true);
     assert.match(fetch.mock.calls[0].arguments[0], /\/locations\/us-central1\//);
 
-    test.mock.property(process, 'env', {
-      ...process.env,
-      EXPO_PUBLIC_FIREBASE_AI_BACKEND: 'google_ai',
-    });
+    env.EXPO_PUBLIC_FIREBASE_AI_BACKEND = 'google_ai';
+    delete env.EXPO_PUBLIC_FIREBASE_AI_LOCATION;
     const googleAiResult = await createFirebaseAiLogicMultimodalRunner()({ prompt: 'Gear' });
     assert.equal(googleAiResult.available, true);
     assert.doesNotMatch(fetch.mock.calls[1].arguments[0], /\/locations\//);
@@ -328,6 +328,25 @@ describe('web Firebase AI Logic multimodal and speech runners', () => {
     assert.match(networkFailure.reason, /^Firebase AI Logic multimodal generation failed:/);
     assert.match(networkFailure.reason, /Upstream socket failed/);
     assert.doesNotMatch(networkFailure.reason, /AIzaSuperSecret98765/);
+  });
+
+  it('formats API_NOT_ENABLED, empty or non-Error inputs, and long diagnostics cleanly', () => {
+    const apiDisabled = Object.assign(new Error('API not enabled'), { code: 'api-not-enabled' });
+    assert.match(
+      formatFirebaseAiFailureReason(apiDisabled, 'Fallback failed.'),
+      /^Firebase AI Logic authorization failed: API not enabled$/,
+    );
+    assert.equal(
+      formatFirebaseAiFailureReason(new Error('   '), 'Fallback failed.'),
+      'Fallback failed.',
+    );
+    assert.equal(
+      formatFirebaseAiFailureReason('raw failure', 'Fallback failed.'),
+      'Fallback failed.',
+    );
+    const capped = formatFirebaseAiFailureReason(new Error('x'.repeat(400)), 'Fallback failed.');
+    assert.ok(capped.length <= 240);
+    assert.ok(capped.endsWith('…'));
   });
 
   it('aborts an in-flight Firebase fetch and resolves as unavailable', async (test) => {

@@ -19,6 +19,8 @@ class FirebaseAiConfigRecord : Record {
   @Field var messagingSenderId: String? = null
   @Field var cloudModelName: String? = null
   @Field var ttsModelName: String? = null
+  @Field var cloudBackend: String? = null
+  @Field var cloudLocation: String? = null
   @Field var responseJsonSchema: String? = null
 
   fun toRawConfig(): RawFirebaseAiConfig = RawFirebaseAiConfig(
@@ -29,6 +31,8 @@ class FirebaseAiConfigRecord : Record {
     messagingSenderId = messagingSenderId,
     cloudModelName = cloudModelName,
     ttsModelName = ttsModelName,
+    cloudBackend = cloudBackend,
+    cloudLocation = cloudLocation,
     responseJsonSchema = responseJsonSchema,
   )
 }

@@ -156,7 +156,7 @@ internal class FirebaseAiLogicEngine(
       val instructionContent = systemInstruction?.trim()?.takeIf { it.isNotEmpty() }?.let { text ->
         content { text(text) }
       }
-      val model = Firebase.ai(app = app, backend = GenerativeBackend.googleAI()).generativeModel(
+      val model = Firebase.ai(app = app, backend = resolveCloudBackend(resolved)).generativeModel(
         modelName = resolved.cloudModelName,
         systemInstruction = instructionContent,
         onDeviceConfig = OnDeviceConfig.IN_CLOUD,
@@ -181,10 +181,11 @@ internal class FirebaseAiLogicEngine(
         "runtime" to FIREBASE_CLOUD_RUNTIME,
         "modelName" to resolved.cloudModelName,
       )
-    } catch (_: Throwable) {
-      mapOf(
-        "available" to false,
-        "reason" to "Firebase AI Logic cloud inference failed.",
+    } catch (cancelled: CancellationException) {
+      throw cancelled
+    } catch (error: Throwable) {
+      unavailable(
+        formatFirebaseCloudFailureReason("Firebase AI Logic cloud inference failed.", error.message),
       )
     }
   }
@@ -219,7 +220,7 @@ internal class FirebaseAiLogicEngine(
         text(prompt)
       }
       val instruction = normalizeNonEmpty(systemInstruction)?.let { content { text(it) } }
-      val model = Firebase.ai(app = resolveFirebaseApp(resolved), backend = GenerativeBackend.googleAI())
+      val model = Firebase.ai(app = resolveFirebaseApp(resolved), backend = resolveCloudBackend(resolved))
         .generativeModel(
           modelName = resolved.cloudModelName,
           systemInstruction = instruction,
@@ -244,8 +245,13 @@ internal class FirebaseAiLogicEngine(
       )
     } catch (cancelled: CancellationException) {
       throw cancelled
-    } catch (_: Exception) {
-      unavailable("Firebase AI Logic multimodal generation failed.")
+    } catch (error: Exception) {
+      unavailable(
+        formatFirebaseCloudFailureReason(
+          "Firebase AI Logic multimodal generation failed.",
+          error.message,
+        ),
+      )
     }
   }
 
@@ -260,7 +266,7 @@ internal class FirebaseAiLogicEngine(
       return unavailable("Firebase AI Logic cloud credentials are not configured.")
     }
     return try {
-      val model = Firebase.ai(app = resolveFirebaseApp(resolved), backend = GenerativeBackend.googleAI())
+      val model = Firebase.ai(app = resolveFirebaseApp(resolved), backend = resolveCloudBackend(resolved))
         .generativeModel(
           modelName = resolved.ttsModelName,
           generationConfig = generationConfig {
@@ -287,10 +293,22 @@ internal class FirebaseAiLogicEngine(
       )
     } catch (cancelled: CancellationException) {
       throw cancelled
-    } catch (_: Exception) {
-      unavailable("Firebase AI Logic speech synthesis failed.")
+    } catch (error: Exception) {
+      unavailable(
+        formatFirebaseCloudFailureReason(
+          "Firebase AI Logic speech synthesis failed.",
+          error.message,
+        ),
+      )
     }
   }
+
+  private fun resolveCloudBackend(resolved: ResolvedFirebaseAppOptions): GenerativeBackend =
+    if (resolved.cloudBackend == "google_ai") {
+      GenerativeBackend.googleAI()
+    } else {
+      GenerativeBackend.agentPlatform(resolved.cloudLocation)
+    }
 
   private fun unavailable(reason: String): Map<String, Any?> =
     mapOf("available" to false, "reason" to reason)

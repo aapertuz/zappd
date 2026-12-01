@@ -16,6 +16,40 @@ class FirebaseAiLogicConfigTest {
   }
 
   @Test
+  fun resolvesCloudBackendAndLocationDefaultsAndOverrides() {
+    val defaults = resolveFirebaseAppOptions(RawFirebaseAiConfig())
+    assertEquals(DEFAULT_CLOUD_BACKEND, defaults.cloudBackend)
+    assertEquals(DEFAULT_CLOUD_LOCATION, defaults.cloudLocation)
+
+    val googleAi = resolveFirebaseAppOptions(
+      RawFirebaseAiConfig(cloudBackend = " GOOGLE_AI ", cloudLocation = " us-central1 "),
+    )
+    assertEquals("google_ai", googleAi.cloudBackend)
+    assertEquals("us-central1", googleAi.cloudLocation)
+
+    val fallback = resolveFirebaseAppOptions(
+      RawFirebaseAiConfig(cloudBackend = "unknown", cloudLocation = "  "),
+    )
+    assertEquals("agent_platform", fallback.cloudBackend)
+    assertEquals("global", fallback.cloudLocation)
+  }
+
+  @Test
+  fun formatsCloudFailureReasonWithRedactionAndFallback() {
+    val formatted = formatFirebaseCloudFailureReason(
+      "Firebase AI Logic multimodal generation failed.",
+      "Request failed https://example.test/v1?key=AIzaSecret123&alt=sse\nstatus 429",
+    )
+    assertTrue(formatted.startsWith("Firebase AI Logic multimodal generation failed: "))
+    assertFalse(formatted.contains("AIzaSecret123"))
+    assertTrue(formatted.contains("status 429"))
+    assertEquals(
+      "Fallback failed.",
+      formatFirebaseCloudFailureReason("Fallback failed.", "   "),
+    )
+  }
+
+  @Test
   fun wrapsPcmWithRiffHeaderAndPreservesSamples() {
     val expected = "RIFF".encodeToByteArray() + byteArrayOf(40, 0, 0, 0) +
       "WAVEfmt ".encodeToByteArray() +

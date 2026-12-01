@@ -39,6 +39,19 @@ type WhiteboardRequestOptions = {
 
 const voiceUnavailable =
   'Voice questions require Firebase AI Logic connectivity. Try typing your question instead.';
+const voiceProviderUnavailable =
+  'Voice questions require Firebase AI Logic (Google Gemini). Switch the AI provider to Gemini or type your question instead.';
+const voiceFallbackSuggestion = 'Try typing your question instead.';
+
+function formatVoiceFailureMessage(reason: string | undefined): string {
+  const trimmed = reason?.trim();
+  if (!trimmed) return voiceUnavailable;
+  if (trimmed.toLowerCase().includes(voiceFallbackSuggestion.toLowerCase())) {
+    return trimmed;
+  }
+  const sentence = /[.!?]$/.test(trimmed) ? trimmed : `${trimmed}.`;
+  return `${sentence} ${voiceFallbackSuggestion}`;
+}
 
 export async function runWhiteboardRequest({
   assembly,
@@ -57,8 +70,9 @@ export async function runWhiteboardRequest({
 }> {
   signal.throwIfAborted();
   const useFirebase = providerExplicitlySelected !== true || provider === 'gemini';
-  if (request.kind === 'voice' && (!useFirebase || globalThis.navigator?.onLine === false)) {
-    throw new Error(voiceUnavailable);
+  if (request.kind === 'voice') {
+    if (!useFirebase) throw new Error(voiceProviderUnavailable);
+    if (globalThis.navigator?.onLine === false) throw new Error(voiceUnavailable);
   }
 
   const componentId = request.targetComponentId;
@@ -67,6 +81,7 @@ export async function runWhiteboardRequest({
   const validComponents = assembly.nodes.map(({ id, name }) => ({ id, name }));
   const validComponentIds = new Set(validComponents.map(({ id }) => id));
   let admitted = 0;
+  let failureReason: string | undefined;
 
   if (useFirebase) {
     const parser = createIncrementalWhiteboardRecordParser(validComponentIds);
@@ -99,13 +114,18 @@ export async function runWhiteboardRequest({
           program.beats.slice(admitted).forEach((beat) => onBeat(beat, admitted++));
           return { program, inferenceSource: 'firebase_ai_logic' };
         }
+      } else {
+        failureReason = result.reason;
       }
-    } catch {
+    } catch (error) {
       signal.throwIfAborted();
+      if (error instanceof Error && error.message.trim().length > 0) {
+        failureReason = error.message;
+      }
     }
     if (transcriptionFailure !== undefined) throw transcriptionFailure;
   }
-  if (request.kind === 'voice') throw new Error(voiceUnavailable);
+  if (request.kind === 'voice') throw new Error(formatVoiceFailureMessage(failureReason));
   if (admitted > 0) onFallback?.();
   const answer = await learningRunner({
     assembly,

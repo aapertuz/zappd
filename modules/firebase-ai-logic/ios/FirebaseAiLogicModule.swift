@@ -9,6 +9,8 @@ struct FirebaseAiConfigRecord: Record {
   @Field var messagingSenderId: String?
   @Field var cloudModelName: String?
   @Field var ttsModelName: String?
+  @Field var cloudBackend: String?
+  @Field var cloudLocation: String?
   @Field var responseJsonSchema: String?
 
   func toRawConfig() -> RawFirebaseCloudConfig {
@@ -20,6 +22,8 @@ struct FirebaseAiConfigRecord: Record {
       messagingSenderId: messagingSenderId,
       cloudModelName: cloudModelName,
       ttsModelName: ttsModelName,
+      cloudBackend: cloudBackend,
+      cloudLocation: cloudLocation,
       responseJsonSchema: responseJsonSchema
     )
   }

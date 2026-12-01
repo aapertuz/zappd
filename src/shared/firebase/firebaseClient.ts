@@ -81,8 +81,11 @@ export function ensureFirebaseAppCheck(app: FirebaseApp): void {
 
   try {
     const debugToken = readNonEmptyOption(process.env.EXPO_PUBLIC_FIREBASE_APP_CHECK_DEBUG_TOKEN);
-    if (debugToken !== undefined)
-      Object.assign(self, { FIREBASE_APPCHECK_DEBUG_TOKEN: debugToken });
+    if (debugToken !== undefined) {
+      Object.assign(self, {
+        FIREBASE_APPCHECK_DEBUG_TOKEN: debugToken.toLowerCase() === 'true' ? true : debugToken,
+      });
+    }
     initializeAppCheck(app, {
       provider: new ReCaptchaEnterpriseProvider(siteKey),
       isTokenAutoRefreshEnabled: true,

@@ -36,7 +36,8 @@ struct FirebaseAiCloudRunner: Sendable {
     }
 
     do {
-      let ai = FirebaseAI.firebaseAI(app: app, backend: .googleAI())
+      let backend = resolveCloudBackend(resolved)
+      let ai = FirebaseAI.firebaseAI(app: app, backend: backend)
       #if compiler(>=6.4) && canImport(FoundationModels) && canImport(GeminiLanguageModel)
       if #available(iOS 27.0, macOS 27.0, *) {
         let model = ai.geminiLanguageModel(name: resolved.cloudModelName)
@@ -82,7 +83,12 @@ struct FirebaseAiCloudRunner: Sendable {
       }
       return .success(text: finalText, modelName: resolved.cloudModelName)
     } catch {
-      return .unavailable(reason: "Firebase AI Logic cloud inference failed.")
+      return .unavailable(
+        reason: formatFirebaseCloudFailureReason(
+          fallback: "Firebase AI Logic cloud inference failed.",
+          detail: error.localizedDescription
+        )
+      )
     }
     #else
     return .unavailable(reason: "Firebase AI Logic native SDK is unavailable in this build.")
@@ -120,7 +126,8 @@ struct FirebaseAiCloudRunner: Sendable {
     parts.append(TextPart(prompt))
     let content = ModelContent(parts: parts)
     let instruction = normalizeNonEmpty(systemInstruction).map { ModelContent(role: "system", parts: $0) }
-    let model = FirebaseAI.firebaseAI(app: app, backend: .googleAI()).generativeModel(
+    let backend = resolveCloudBackend(resolved)
+    let model = FirebaseAI.firebaseAI(app: app, backend: backend).generativeModel(
       modelName: resolved.cloudModelName,
       generationConfig: GenerationConfig(responseMIMEType: responseMimeType, responseSchema: responseSchema),
       systemInstruction: instruction
@@ -140,7 +147,12 @@ struct FirebaseAiCloudRunner: Sendable {
       }
       return .success(text: finalText, modelName: resolved.cloudModelName)
     } catch {
-      return .unavailable(reason: "Firebase AI Logic multimodal generation failed.")
+      return .unavailable(
+        reason: formatFirebaseCloudFailureReason(
+          fallback: "Firebase AI Logic multimodal generation failed.",
+          detail: error.localizedDescription
+        )
+      )
     }
     #else
     return .unavailable(reason: "Firebase AI Logic native SDK is unavailable in this build.")
@@ -153,7 +165,8 @@ struct FirebaseAiCloudRunner: Sendable {
     guard let app = resolveFirebaseApp(resolved) else {
       return .unavailable(reason: "Firebase AI Logic cloud credentials are not configured.")
     }
-    let model = FirebaseAI.firebaseAI(app: app, backend: .googleAI()).generativeModel(
+    let backend = resolveCloudBackend(resolved)
+    let model = FirebaseAI.firebaseAI(app: app, backend: backend).generativeModel(
       modelName: resolved.ttsModelName,
       generationConfig: GenerationConfig(
         responseModalities: [.audio],
@@ -182,7 +195,12 @@ struct FirebaseAiCloudRunner: Sendable {
         modelName: resolved.ttsModelName
       )
     } catch {
-      return .unavailable(reason: "Firebase AI Logic speech synthesis failed.")
+      return .unavailable(
+        reason: formatFirebaseCloudFailureReason(
+          fallback: "Firebase AI Logic speech synthesis failed.",
+          detail: error.localizedDescription
+        )
+      )
     }
     #else
     return .unavailable(reason: "Firebase AI Logic native SDK is unavailable in this build.")
@@ -190,6 +208,11 @@ struct FirebaseAiCloudRunner: Sendable {
   }
 
   #if canImport(FirebaseAILogic) && canImport(FirebaseCore)
+  private func resolveCloudBackend(_ resolved: ResolvedFirebaseCloudOptions) -> Backend {
+    resolved.cloudBackend == "google_ai"
+      ? .googleAI()
+      : .agentPlatform(location: resolved.cloudLocation)
+  }
   private func resolveFirebaseApp(_ resolved: ResolvedFirebaseCloudOptions) -> FirebaseApp? {
     Self.appLock.withLock {
       if let defaultApp = FirebaseApp.app() {

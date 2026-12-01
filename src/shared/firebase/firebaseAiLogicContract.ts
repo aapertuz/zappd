@@ -82,6 +82,8 @@ export type FirebaseAiSpeechSynthesisRunner = (
   input: FirebaseAiSpeechSynthesisInput,
 ) => Promise<FirebaseAiSpeechSynthesisResult>;
 
+export type FirebaseAiCloudBackend = 'agent_platform' | 'google_ai';
+
 export type NativeFirebaseAiConfig = {
   readonly projectId?: string;
   readonly apiKey?: string;
@@ -90,6 +92,8 @@ export type NativeFirebaseAiConfig = {
   readonly messagingSenderId?: string;
   readonly cloudModelName: string;
   readonly ttsModelName?: string;
+  readonly cloudBackend?: FirebaseAiCloudBackend;
+  readonly cloudLocation?: string;
   readonly responseJsonSchema?: string;
 };
 
@@ -162,10 +166,18 @@ export type NativeFirebaseAiModule = {
 
 export const DEFAULT_FIREBASE_AI_CLOUD_MODEL = 'gemini-3.8-flash';
 export const DEFAULT_FIREBASE_AI_TTS_MODEL = 'gemini-3.8-flash-lite-tts';
+export const DEFAULT_FIREBASE_AI_CLOUD_BACKEND: FirebaseAiCloudBackend = 'agent_platform';
+export const DEFAULT_FIREBASE_AI_CLOUD_LOCATION = 'global';
 
 function readTrimmed(value: string | undefined): string | undefined {
   const trimmed = value?.trim();
   return trimmed === undefined || trimmed.length === 0 ? undefined : trimmed;
+}
+
+function resolveCloudBackend(value: string | undefined): FirebaseAiCloudBackend {
+  return readTrimmed(value)?.toLowerCase() === 'google_ai'
+    ? 'google_ai'
+    : DEFAULT_FIREBASE_AI_CLOUD_BACKEND;
 }
 
 export function buildNativeFirebaseAiConfig(
@@ -178,6 +190,9 @@ export function buildNativeFirebaseAiConfig(
   const storageBucket = readTrimmed(options.storageBucket);
   const messagingSenderId = readTrimmed(options.messagingSenderId);
   const cloudModelName = readTrimmed(cloudModelOverride) ?? DEFAULT_FIREBASE_AI_CLOUD_MODEL;
+  const cloudBackend = resolveCloudBackend(process.env.EXPO_PUBLIC_FIREBASE_AI_BACKEND);
+  const cloudLocation =
+    readTrimmed(process.env.EXPO_PUBLIC_FIREBASE_AI_LOCATION) ?? DEFAULT_FIREBASE_AI_CLOUD_LOCATION;
 
   return {
     ...(projectId !== undefined ? { projectId } : {}),
@@ -188,6 +203,8 @@ export function buildNativeFirebaseAiConfig(
     cloudModelName,
     ttsModelName:
       readTrimmed(process.env.EXPO_PUBLIC_FIREBASE_AI_TTS_MODEL) ?? DEFAULT_FIREBASE_AI_TTS_MODEL,
+    cloudBackend,
+    cloudLocation,
   };
 }
 
