@@ -71,6 +71,7 @@ import {
   zoomExplorerCamera,
 } from '../model/explorerState';
 import { getAssemblyValidationFailures } from '../model/parameterControls';
+import { getSourceInspectionPresentation } from '../model/sourceInspectionPresentation';
 import type {
   AssemblySceneProps,
   ExplorerCameraState,
@@ -1569,6 +1570,12 @@ export function AssemblyScene({
     };
   }, [assembly, glbArrayBuffer]);
 
+  const inspectionPresentation = getSourceInspectionPresentation({
+    archetypeId: assembly.archetypeId,
+    title: assembly.title,
+    sourceLicense: assembly.nodes.find((node) => node.id === assembly.rootNodeId)?.provenance
+      .spdxLicense,
+  });
   const unverified =
     assembly.verificationStatus === 'unverified' && !state.dismissedWarnings.unverified;
   const parameters = assembly.parameters;
@@ -2016,10 +2023,7 @@ export function AssemblyScene({
               aria-label="Partial CAD inspection warning"
               className={classes.inspectionStatus}>
               <div className={classes.warningHeader}>
-                <p className={classes.inspectionHeadline}>
-                  Partial CAD inspection · engineering unverified. Head shell is visual only; two
-                  thighs are surfaces.
-                </p>
+                <p className={classes.inspectionHeadline}>{inspectionPresentation.headline}</p>
                 <button
                   type="button"
                   className={classes.dismissPanel}
@@ -2035,7 +2039,7 @@ export function AssemblyScene({
                     assembly.nodes.find((node) => node.id === assembly.rootNodeId)?.provenance
                       .sourceUrl
                   }>
-                  Poppy project and authors · CC-BY-SA-4.0 · Official source STEP
+                  {inspectionPresentation.sourceLabel}
                 </a>
                 {assembly.nodes.map((node) =>
                   node.geometry?.kind === 'visual_only' ? (

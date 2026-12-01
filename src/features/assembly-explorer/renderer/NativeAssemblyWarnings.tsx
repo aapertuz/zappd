@@ -1,6 +1,7 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { getAssemblyValidationFailures } from '../model/parameterControls';
+import { getSourceInspectionPresentation } from '../model/sourceInspectionPresentation';
 import { type AssemblySceneProps, type InspectionWarningKind } from '../types';
 
 function Warning({
@@ -42,6 +43,12 @@ export function NativeAssemblyWarnings({
   state,
   onDismissWarning,
 }: Pick<AssemblySceneProps, 'assembly' | 'state' | 'onDismissWarning'>) {
+  const inspectionPresentation = getSourceInspectionPresentation({
+    archetypeId: assembly.archetypeId,
+    title: assembly.title,
+    sourceLicense: assembly.nodes.find((node) => node.id === assembly.rootNodeId)?.provenance
+      .spdxLicense,
+  });
   const unavailableCount = assembly.nodes.filter(
     ({ geometry }) => geometry?.kind === 'unavailable',
   ).length;
@@ -70,7 +77,7 @@ export function NativeAssemblyWarnings({
           title={
             assembly.archetypeId === 'dual_scorpion_v1'
               ? `Source CAD inspection · ${unavailableCount} motor-case STEP files are unavailable after source topology validation. Engineering remains unverified.`
-              : 'Partial CAD inspection · engineering unverified. Head shell is visual only; two thighs are surfaces.'
+              : inspectionPresentation.headline
           }
           warning="partial_inspection"
           messages={[]}
