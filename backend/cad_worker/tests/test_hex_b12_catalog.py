@@ -12,7 +12,18 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 import hex_b12_catalog
 import hex_b12_pipeline
-from ingest_upstream_catalog import exact_bounds_mm
+from ingest_upstream_catalog import center_and_write_step, exact_bounds_mm
+
+
+def test_pinned_hex_b12_import_is_stable_after_other_step_exports(tmp_path: Path) -> None:
+    archive = Path(__file__).resolve().parents[2] / "data/open_step_cache/hex_b12_pinned_source.zip"
+    if not archive.is_file():
+        pytest.skip("The pinned HEX-B12 archive is required for the CAD import regression")
+    for index in range(2):
+        center_and_write_step(BRepPrimAPI_MakeBox(2.0, 3.0, 4.0).Shape(), tmp_path / f"prior-{index}.step")
+    catalog = hex_b12_catalog.prepare_pinned_source(archive, tmp_path / "cache")
+    expected = json.loads(hex_b12_catalog.CATALOG_PATH.read_text(encoding="utf-8"))
+    assert catalog == expected
 
 
 def test_hex_b12_catalog_has_pinned_occurrences_and_unverified_engineering_state() -> None:

@@ -1,6 +1,7 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { getAssemblyValidationFailures } from '../model/parameterControls';
+import { getSourceInspectionPresentation } from '../model/sourceInspectionPresentation';
 import { type AssemblySceneProps, type InspectionWarningKind } from '../types';
 
 function Warning({
@@ -42,6 +43,12 @@ export function NativeAssemblyWarnings({
   state,
   onDismissWarning,
 }: Pick<AssemblySceneProps, 'assembly' | 'state' | 'onDismissWarning'>) {
+  const inspectionPresentation = getSourceInspectionPresentation({
+    archetypeId: assembly.archetypeId,
+    title: assembly.title,
+    sourceLicense: assembly.nodes.find((node) => node.id === assembly.rootNodeId)?.provenance
+      .spdxLicense,
+  });
   const unavailableCount = assembly.nodes.filter(
     ({ geometry }) => geometry?.kind === 'unavailable',
   ).length;
@@ -75,7 +82,7 @@ export function NativeAssemblyWarnings({
                 ? 'Source CAD inspection · engineering unverified. STEP-backed parts are shown alongside visual-only source STL occurrences.'
                 : assembly.archetypeId === 'hex_b12_v1'
                   ? 'Source CAD inspection · engineering unverified. Source STEP occurrences are shown with proposed internal electronics.'
-                  : 'Partial CAD inspection · engineering unverified. Head shell is visual only; two thighs are surfaces.'
+                  : inspectionPresentation.headline
           }
           warning="partial_inspection"
           messages={[]}

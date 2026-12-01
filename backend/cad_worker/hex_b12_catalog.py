@@ -6,6 +6,8 @@ import io
 import json
 import math
 import re
+import subprocess
+import sys
 import tempfile
 import urllib.request
 import zipfile
@@ -397,7 +399,21 @@ def prepare_pinned_source(archive_path: Path, cache_dir: Path, catalog_path: Pat
         raise ValueError("HEX-B12 source archive SHA-256 does not match the pinned catalog")
     catalog = _read_catalog(catalog_path)
     prepare_hex_b12_board_fixtures(catalog, cache_dir)
-    imported = _build_catalog(step_bytes, cache_dir)
+    with tempfile.TemporaryDirectory(prefix="hex-b12-pinned-import-") as temporary_directory:
+        imported_catalog_path = Path(temporary_directory) / "catalog.json"
+        subprocess.run(
+            [
+                sys.executable,
+                str(Path(__file__).resolve()),
+                "--archive", str(archive_path.resolve()),
+                "--cache-dir", str(cache_dir.resolve()),
+                "--catalog-out", str(imported_catalog_path),
+            ],
+            check=True,
+            capture_output=True,
+            text=True,
+        )
+        imported = _read_catalog(imported_catalog_path)
     expected = {
         node["specifications"]["sourceOccurrencePath"]: node
         for node in catalog["nodes"]

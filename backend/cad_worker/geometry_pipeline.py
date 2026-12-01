@@ -1043,7 +1043,12 @@ def run_cad_pipeline(
             or n.get("geometry", {}).get("kind") not in ("unavailable", "visual_only")
         )
     )
-    step_ids = re.findall(r"PRODUCT\('([^']+)'", step_out.read_text(encoding="ascii"))
+    step_ids = [
+        component_id.replace("\r", "").replace("\n", "")
+        for component_id in re.findall(
+            r"PRODUCT\(\s*'([^']+)'", step_out.read_text(encoding="ascii")
+        )
+    ]
     step_mapping_ok = Counter(cid for cid in step_ids if cid in expected_step_ids) == expected_step_ids
     glb_mapping_ok = Counter(parsed_glb_ids) == Counter(exported_glb_ids) == expected
     usdz_mapping_ok = Counter(re.findall(r'def Xform "([^"]+)"', usda_text)) == Counter(["World", *prim_paths])

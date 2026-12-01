@@ -1,7 +1,118 @@
 import assert from 'node:assert/strict';
 import { it } from 'node:test';
 
+import { canInspectSourceAssembly, verifyOneToOneNodeMapping } from '../assembly.ts';
 import { getCatalogArchetypeById, matchProjectArchetypeFromPrompt } from '../catalog.ts';
+
+it('rejects the incomplete AmazingHand export and accepts its explicit partial inspection', () => {
+  const catalog = getCatalogArchetypeById('amazinghand_v1');
+  const checksum = 'a'.repeat(64);
+  const failedId = 'amazinghand_occ_r_wrist_interface_custom_e1720fa5b26c378e_geom_0';
+  const originalNodes = catalog.nodes.map((node) => ({
+    ...node,
+    provenance: {
+      origin: node.origin,
+      verificationStatus: 'unverified',
+      spdxLicense: node.spdxLicense,
+      sourceUrl: node.sourceUrl,
+      sourceName: node.sourceName,
+      stepSha256: node.expectedStepSha256 ?? checksum,
+    },
+    glbNodeName: node.id,
+    usdzPrimPath: `/World/${node.id}`,
+  }));
+  const oldGlbNodeIds = originalNodes
+    .filter((node) => node.id !== failedId && node.level === 'component')
+    .map((node) => node.id);
+  const oldUsdzPaths = oldGlbNodeIds.map((nodeId) => `/World/${nodeId}`);
+  const originalValidation = {
+    valid: false,
+    brepValid: false,
+    interferenceCount: 0,
+    maxDimensionalErrorMm: 0,
+    nodeMappingComplete: false,
+    unitSystem: 'meters_y_up',
+    checkedAtIso: '2026-11-30T00:00:00.000Z',
+    failures: ['Incomplete 1:1 componentId mapping across Firestore, STEP, GLB, and USDZ'],
+  };
+  const originalAssembly = {
+    nodes: originalNodes,
+    verificationStatus: 'unverified',
+    validation: originalValidation,
+  };
+
+  assert.equal(
+    verifyOneToOneNodeMapping(originalNodes, oldGlbNodeIds, oldUsdzPaths, {
+      allowUnavailableNodes: true,
+    }),
+    false,
+  );
+  assert.equal(canInspectSourceAssembly(originalAssembly), false);
+
+  const sourceFailure = 'BRepCheck_Analyzer invalid topology in the cached STEP representation';
+  const partialNodes = originalNodes.map((node) =>
+    node.id === failedId
+      ? { ...node, geometry: { kind: 'unavailable', reason: sourceFailure } }
+      : node,
+  );
+  const renderableNodes = partialNodes.filter(
+    (node) => node.level === 'component' && node.geometry.kind !== 'unavailable',
+  );
+  const partialValidation = {
+    ...originalValidation,
+    brepValid: true,
+    nodeMappingComplete: true,
+    failures: [sourceFailure, 'Partial source inspection remains unverified'],
+    sourceInterferenceReport: {
+      status: 'partial',
+      solidCount: 41,
+      possiblePairCount: 820,
+      candidatePairCount: 0,
+      intersectionCount: 0,
+      unresolvedPairCount: 0,
+      volumeThresholdMm3: 0.001,
+      aabbToleranceMm: 1e-7,
+      excludedComponents: [{ componentId: failedId }],
+      pairs: [],
+      limitations: ['Only STEP-backed source geometry was included in the interference analysis'],
+    },
+    engineeringReport: {
+      status: 'unverified',
+      manufacturingReadiness: 'not_established',
+      materials: 'unknown',
+      manufacturingTolerances: 'unknown',
+      loadsAndConstraints: 'not_verified',
+      renderDimensionComparison: {
+        maximumErrorMm: 0,
+        thresholdMm: 0.1,
+        meaning: 'CAD to render bounds comparison; not manufacturing tolerance',
+      },
+      nodeMappingComplete: true,
+      rejectedCadComponentIds: [failedId],
+      surfaceComponentIds: [],
+    },
+  };
+  const partialAssembly = {
+    nodes: partialNodes,
+    verificationStatus: 'unverified',
+    validation: partialValidation,
+  };
+  const glbNodeIds = renderableNodes.map((node) => node.id);
+  const usdzPrimPaths = renderableNodes.map((node) => node.usdzPrimPath);
+
+  assert.equal(
+    verifyOneToOneNodeMapping(partialNodes, glbNodeIds, usdzPrimPaths, {
+      allowUnavailableNodes: true,
+    }),
+    true,
+  );
+  assert.equal(canInspectSourceAssembly(partialAssembly), true);
+  assert.equal(
+    partialNodes.find((node) => node.id === failedId).provenance.stepSha256,
+    originalNodes.find((node) => node.id === failedId).provenance.stepSha256,
+  );
+  assert.equal(partialNodes.find((node) => node.id === failedId).geometry.reason, sourceFailure);
+});
 
 it('matches AmazingHand prompts to its pinned assembled source catalog', () => {
   const catalog = getCatalogArchetypeById('amazinghand_v1');
@@ -40,7 +151,8 @@ it('matches AmazingHand prompts to its pinned assembled source catalog', () => {
   );
   const occurrencePaths = new Set(
     components.map(
-      (node) => `${node.specifications.mjcfBodyPath}/geom[${node.specifications.mjcfGeomIndex}]`,
+      (node) =>
+        node.specifications.mjcfBodyPath + '/geom[' + node.specifications.mjcfGeomIndex + ']',
     ),
   );
   assert.equal(occurrencePaths.size, components.length);
@@ -61,7 +173,7 @@ it('matches AmazingHand prompts to its pinned assembled source catalog', () => {
     );
     assert.ok(
       component.sourceUrl.startsWith(
-        `https://raw.githubusercontent.com/pollen-robotics/AmazingHand/3e8241074df3436a3044ced4881e3bb2133aa725/`,
+        'https://raw.githubusercontent.com/pollen-robotics/AmazingHand/3e8241074df3436a3044ced4881e3bb2133aa725/',
       ),
     );
   }
@@ -83,7 +195,7 @@ it('matches AmazingHand prompts to its pinned assembled source catalog', () => {
       new Set(
         occurrences.map(
           ({ specifications }) =>
-            `${specifications.mjcfBodyPath}/geom[${specifications.mjcfGeomIndex}]`,
+            specifications.mjcfBodyPath + '/geom[' + specifications.mjcfGeomIndex + ']',
         ),
       ).size,
       occurrences.length,

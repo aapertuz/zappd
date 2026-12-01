@@ -70,6 +70,7 @@ import {
   zoomExplorerCamera,
 } from '../model/explorerState';
 import { getAssemblyValidationFailures } from '../model/parameterControls';
+import { getSourceInspectionPresentation } from '../model/sourceInspectionPresentation';
 import type {
   AssemblySceneProps,
   ExplorerCameraState,
@@ -1653,6 +1654,12 @@ export function AssemblyScene({
     };
   }, [assembly, glbArrayBuffer]);
 
+  const inspectionPresentation = getSourceInspectionPresentation({
+    archetypeId: assembly.archetypeId,
+    title: assembly.title,
+    sourceLicense: assembly.nodes.find((node) => node.id === assembly.rootNodeId)?.provenance
+      .spdxLicense,
+  });
   const unverified =
     assembly.verificationStatus === 'unverified' && !state.dismissedWarnings.unverified;
   const parameters = assembly.parameters;
@@ -1854,7 +1861,7 @@ export function AssemblyScene({
               ? 'Source CAD inspection · engineering unverified. Thirteen motor-case STEP files are unavailable because their source topology is invalid.'
               : assembly.archetypeId === 'hex_b12_v1'
                 ? 'Source CAD inspection · engineering unverified. Source STEP occurrences are shown with proposed internal electronics.'
-                : 'Partial CAD inspection · engineering unverified. Head shell is visual only; two thighs are surfaces.'}
+                : inspectionPresentation.headline}
         </p>
         <button
           type="button"
@@ -1878,7 +1885,7 @@ export function AssemblyScene({
               ? 'Momoi Open Source Organization · Apache-2.0 · Official source URDF'
               : assembly.archetypeId === 'hex_b12_v1'
                 ? 'Josh4minee · MIT · Official HEX-B12 source STEP'
-                : 'Poppy project and authors · CC-BY-SA-4.0 · Official source STEP'}
+                : inspectionPresentation.sourceLabel}
         </a>
         {assembly.archetypeId === 'amazinghand_v1' ? (
           <a

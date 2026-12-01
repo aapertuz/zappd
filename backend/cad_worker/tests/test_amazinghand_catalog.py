@@ -10,6 +10,7 @@ import pytest
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from amazinghand_catalog import CATALOG_PATH, SOURCE_ARCHIVE_SHA256, SOURCE_COMMIT, _load_catalog, prepare_pinned_source
+from catalog_ingestor import InvalidBRepError
 import amazinghand_pipeline
 
 
@@ -114,12 +115,36 @@ def test_amazinghand_pipeline_preserves_visual_only_occurrences_as_unverified(
 
     monkeypatch.setattr(amazinghand_pipeline, "_visual_geometry", lambda _spec, _cache: {})
 
+    monkeypatch.setattr(
+        amazinghand_pipeline,
+        "analyze_source_interference",
+        lambda _spec, _cache: {
+            "status": "partial",
+            "solidCount": 1,
+            "possiblePairCount": 0,
+            "candidatePairCount": 0,
+            "intersectionCount": 0,
+            "unresolvedPairCount": 0,
+            "volumeThresholdMm3": 0.001,
+            "aabbToleranceMm": 1e-7,
+            "excludedComponents": [],
+            "pairs": [],
+            "limitations": [],
+            "sourceComponents": [],
+        },
+    )
+
     def fake_run_cad_pipeline(spec: dict, output_dir: Path, cache_dir: Path, **_kwargs: dict) -> dict:
         output_dir.mkdir(parents=True, exist_ok=True)
         return {
             "nodes": [{"id": node["id"], "provenance": {}} for node in spec["nodes"]],
             "manifest": {},
-            "validation": {"valid": True, "failures": []},
+            "validation": {
+                "valid": True,
+                "failures": [],
+                "nodeMappingComplete": True,
+                "maxDimensionalErrorMm": 0.02,
+            },
         }
 
     monkeypatch.setattr(amazinghand_pipeline, "run_cad_pipeline", fake_run_cad_pipeline)
@@ -138,4 +163,105 @@ def test_amazinghand_pipeline_preserves_visual_only_occurrences_as_unverified(
     assert result["nodes"][1]["provenance"]["stepSha256"] == visual["specifications"]["sourceSha256"]
     assert result["manifest"]["componentGeometry"] == {visual["id"]: visual["geometry"]}
     assert json.loads((output_dir / "manifest.json").read_text()) == result["manifest"]
+    assert json.loads((output_dir / "pipeline_result.json").read_text()) == result
+
+
+def test_amazinghand_pipeline_excludes_invalid_step_geometry_with_reports(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    catalog = json.loads(CATALOG_PATH.read_text(encoding="utf-8"))
+    root = next(node for node in catalog["nodes"] if node["level"] == "project")
+    visual = next(
+        node
+        for node in catalog["nodes"]
+        if node["level"] == "component" and node["geometry"]["kind"] == "visual_only"
+    )
+    step_nodes = [
+        node
+        for node in catalog["nodes"]
+        if node["level"] == "component" and node["geometry"]["kind"] == "available"
+    ][:2]
+    rejected, retained = step_nodes
+    rejected["stepFixtureName"] = "rejected.step"
+    retained["stepFixtureName"] = "retained.step"
+    spec = {"archetypeId": catalog["archetypeId"], "nodes": [root, visual, rejected, retained]}
+    source_failure = "BRepCheck_Analyzer invalid topology in rejected.step"
+
+    monkeypatch.setattr(amazinghand_pipeline, "_visual_geometry", lambda _spec, _cache: {})
+
+    def resolve_component_step(node: dict, _cache_dir: Path, _asset_cache: object) -> dict:
+        if node["id"] == rejected["id"]:
+            raise InvalidBRepError(source_failure)
+        return {"hasGeometry": True}
+
+    monkeypatch.setattr(amazinghand_pipeline, "resolve_component_step", resolve_component_step)
+
+    def fake_run_cad_pipeline(
+        source_spec: dict,
+        output_dir: Path,
+        _cache_dir: Path,
+        **kwargs: dict,
+    ) -> dict:
+        assert kwargs["allow_partial_geometry"] is True
+        assert kwargs["check_interference"] is False
+        failed_node = next(node for node in source_spec["nodes"] if node["id"] == rejected["id"])
+        assert failed_node["geometry"] == {"kind": "unavailable", "reason": source_failure}
+        assert failed_node["stepFixtureName"] is None
+        rendered_ids = [visual["id"], retained["id"]]
+        return {
+            "nodes": [{"id": node["id"], "provenance": {}} for node in source_spec["nodes"]],
+            "manifest": {},
+            "validation": {
+                "valid": False,
+                "brepValid": True,
+                "failures": [],
+                "nodeMappingComplete": True,
+                "maxDimensionalErrorMm": 0.02,
+                "interferenceCount": 0,
+            },
+            "glbNodeIds": rendered_ids,
+            "usdzPrimPaths": [f"/World/{node_id}" for node_id in rendered_ids],
+        }
+
+    monkeypatch.setattr(amazinghand_pipeline, "run_cad_pipeline", fake_run_cad_pipeline)
+    monkeypatch.setattr(
+        amazinghand_pipeline,
+        "analyze_source_interference",
+        lambda _spec, _cache: {
+            "status": "partial",
+            "solidCount": 1,
+            "possiblePairCount": 0,
+            "candidatePairCount": 0,
+            "intersectionCount": 0,
+            "unresolvedPairCount": 0,
+            "volumeThresholdMm3": 0.001,
+            "aabbToleranceMm": 1e-7,
+            "excludedComponents": [{"componentId": rejected["id"]}],
+            "pairs": [],
+            "limitations": ["Unavailable source geometry is excluded"],
+            "sourceComponents": [],
+        },
+    )
+    output_dir = tmp_path / "output"
+
+    result = amazinghand_pipeline.run_amazinghand_pipeline(spec, output_dir, tmp_path / "cache")
+
+    failed_output = next(node for node in result["nodes"] if node["id"] == rejected["id"])
+    assert failed_output["geometry"] == {"kind": "unavailable", "reason": source_failure}
+    assert failed_output["provenance"]["stepSha256"] == rejected["specifications"]["sourceSha256"]
+    assert result["validation"]["brepValid"] is True
+    assert result["validation"]["nodeMappingComplete"] is True
+    assert result["validation"]["unavailableComponentIds"] == [rejected["id"]]
+    assert result["validation"]["sourceInterferenceReport"]["solidCount"] == 1
+    assert result["validation"]["engineeringReport"]["rejectedCadComponentIds"] == sorted(
+        [rejected["id"], visual["id"]]
+    )
+    assert result["manifest"]["componentGeometry"] == {
+        rejected["id"]: failed_output["geometry"],
+        visual["id"]: visual["geometry"],
+    }
+    assert any(source_failure in failure for failure in result["validation"]["failures"])
+    assert (output_dir / "interference.json").is_file()
+    assert (output_dir / "engineering.json").is_file()
     assert json.loads((output_dir / "pipeline_result.json").read_text()) == result
