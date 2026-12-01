@@ -894,6 +894,25 @@ def test_unavailable_or_visual_only_leaf_cannot_certify_as_verified(tmp_path: Pa
     assert any("has visual_only CAD geometry" in f for f in visual_result["validation"]["failures"])
 
 
+def test_step_component_mapping_accepts_product_names_wrapped_across_lines(tmp_path: Path) -> None:
+    template = CATALOG_SPECS["quadcopter_drone_v1"]
+    root = copy.deepcopy(template["nodes"][0])
+    leaf = copy.deepcopy(next(n for n in template["nodes"] if n["id"] == "comp_base_plate_lower"))
+    leaf["id"] = "amazinghand_component_" + "x" * 70
+    leaf["parentId"] = root["id"]
+    leaf["depth"] = 1
+
+    result = run_cad_pipeline(
+        {**template, "nodes": [root, leaf], "relationships": [], "assemblySteps": []},
+        output_dir=tmp_path / "exports",
+        cache_dir=tmp_path / "cache",
+        check_interference=False,
+        xbf_cache_dir=tmp_path / "xbf",
+    )
+
+    assert result["validation"]["nodeMappingComplete"] is True
+
+
 def test_open_surface_declared_as_solid_cannot_certify_as_verified(tmp_path: Path) -> None:
     import hashlib
     from OCP.BRep import BRep_Builder
