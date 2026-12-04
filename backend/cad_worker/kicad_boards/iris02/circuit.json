@@ -1,0 +1,59 @@
+{
+  "design": "IRIS-02 Nano USB / isolated nominal 4.8 V servo prototype",
+  "connectors": [
+    {
+      "reference": "J1",
+      "label": "EXTERNAL_4V8",
+      "xMm": 88,
+      "nets": ["GND", "SERVO_4V8", null]
+    },
+    {
+      "reference": "J2",
+      "label": "NANO_GND_D9_D10",
+      "xMm": 96,
+      "nets": ["GND", "YAW_D9", "PITCH_D10"]
+    },
+    {
+      "reference": "J3",
+      "label": "YAW_GND_V_SIGNAL",
+      "xMm": 104,
+      "nets": ["GND", "SERVO_4V8", "YAW_D9"]
+    },
+    {
+      "reference": "J4",
+      "label": "PITCH_GND_V_SIGNAL",
+      "xMm": 112,
+      "nets": ["GND", "SERVO_4V8", "PITCH_D10"]
+    }
+  ],
+  "harnesses": {
+    "nano": "Nano GND to J2.1, D9 to J2.2, D10 to J2.3. Do not connect Nano +5V, 3V3 or VIN to J1/J3/J4 positive.",
+    "yaw": "J3.1 to yaw ground, J3.2 to yaw V+, J3.3 to yaw signal. Verify actual JR contact order; colors in CAD identify nets only.",
+    "pitch": "J4.1 to pitch ground, J4.2 to pitch V+, J4.3 to pitch signal. Verify actual JR contact order; leave a motion service loop."
+  },
+  "externalRequirements": [
+    "USB supply for classic Nano only",
+    "Current-limited nominal 4.8 V bench source to J1.2 positive, J1.1 ground; J1.3 NC",
+    "Confirm servo stall current, voltage tolerance, signal thresholds, pulse limits, JR contact order, wire gauge, fuse and connector ratings on actual hardware"
+  ],
+  "pinAssignments": {
+    "comp_iris2_nano": {
+      "GND": "GND",
+      "D9": "YAW_D9",
+      "D10": "PITCH_D10",
+      "5V": "USB_ONLY",
+      "VIN": null,
+      "3V3": null
+    },
+    "comp_iris2_yaw_servo": {
+      "ground": "GND",
+      "positive": "SERVO_4V8",
+      "signal": "YAW_D9"
+    },
+    "comp_iris2_pitch_servo": {
+      "ground": "GND",
+      "positive": "SERVO_4V8",
+      "signal": "PITCH_D10"
+    }
+  }
+}

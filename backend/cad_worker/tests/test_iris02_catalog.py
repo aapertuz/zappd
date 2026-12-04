@@ -20,11 +20,11 @@ def test_iris02_resolves_all_pinned_parts_without_runtime_source_cache(tmp_path:
     catalog_path = Path(__file__).resolve().parents[3] / "src/shared/domain/catalog/assemblies/robotic_eye_v2.json"
     catalog = json.loads(catalog_path.read_text())
     components = [node for node in catalog["nodes"] if node["stepFixtureName"]]
-    assert len(components) == 17
+    assert len(components) == 22
     for node in components:
         resolved = catalog_ingestor.resolve_component_step(node, tmp_path / "working-cache")
         assert resolved["hasGeometry"]
-        assert resolved["targetVerifiedStatus"] == "composed_validated"
+        assert resolved["targetVerifiedStatus"] == ("sourced_verified" if node["origin"] == "open_step_catalog" else "composed_validated")
         assert resolved["sha256"] == node["expectedStepSha256"]
         assert hashlib.sha256(resolved["stepPath"].read_bytes()).hexdigest() == node["expectedStepSha256"]
         assert resolved["faceCount"] >= 4
@@ -40,12 +40,14 @@ def test_iris02_pipeline_preserves_static_geometry_identity_and_validation_limit
     catalog = CATALOG_SPECS["robotic_eye_v2"]
     result = run_cad_pipeline(catalog, output_dir=tmp_path / "exports", cache_dir=tmp_path / "cache")
     component_ids = {node["id"] for node in catalog["nodes"] if node["level"] == "component"}
-    assert result["verificationStatus"] == "composed_validated"
-    assert result["validation"]["valid"]
+    assert result["verificationStatus"] == "unverified"
+    assert not result["validation"]["valid"]
+    assert result["validation"]["electricalValid"] is False
+    assert any("stall current" in failure for failure in result["validation"]["electricalFailures"])
     assert result["validation"]["interferenceCount"] == 0
     assert result["validation"]["nodeMappingComplete"]
     assert set(result["glbNodeIds"]) == component_ids
     assert {path.rsplit("/", 1)[-1] for path in result["usdzPrimPaths"]} == component_ids
     assert result["assemblySteps"] == catalog["assemblySteps"]
-    assert all(node["provenance"]["origin"] == "parametric_cad" for node in result["nodes"])
+    assert {node["provenance"]["origin"] for node in result["nodes"]} == {"parametric_cad", "open_step_catalog", "kicad_pcb_step", "procedural_harness"}
     assert "powered kinematics and electrical operation are unverified" in catalog["summary"]
