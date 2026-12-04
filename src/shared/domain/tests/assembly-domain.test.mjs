@@ -117,6 +117,7 @@ describe('shared domain contracts', () => {
         dual_scorpion_v1: 'Dual Scorpion',
         amazinghand_v1: 'AmazingHand',
         hex_b12_v1: 'HEX-B12 Hexapod',
+        robotic_eye_v1: 'IRIS-01',
       },
     );
     for (const { commercialName: _name, ...spec } of CATALOG_ARCHETYPES) {

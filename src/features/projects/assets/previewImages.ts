@@ -3,6 +3,7 @@ import {
   AMAZINGHAND_ARCHETYPE,
   DUAL_SCORPION_ARCHETYPE,
   HEX_B12_ARCHETYPE,
+  IRIS01_ARCHETYPE,
   OPEN_QUADRUPED_ARCHETYPE,
   PARAMETRIC_MULTIROTOR_ARCHETYPE,
   POPPY_ARCHETYPE,
@@ -22,6 +23,7 @@ import poppy from '@/assets/images/assembly-previews/poppy_humanoid_v1.png';
 import drone from '@/assets/images/assembly-previews/quadcopter_drone_v1.png';
 import reachy from '@/assets/images/assembly-previews/reachy_mini_v1.png';
 import arm from '@/assets/images/assembly-previews/robotic_arm_3dof_v1.png';
+import iris01 from '@/assets/images/assembly-previews/robotic_eye_v1.png';
 
 export const previewImages: Readonly<Record<CatalogArchetypeId, number>> = {
   [OPEN_QUADRUPED_ARCHETYPE.archetypeId]: quadruped,
@@ -34,4 +36,5 @@ export const previewImages: Readonly<Record<CatalogArchetypeId, number>> = {
   [DUAL_SCORPION_ARCHETYPE.archetypeId]: dualScorpion,
   [AMAZINGHAND_ARCHETYPE.archetypeId]: amazingHand,
   [HEX_B12_ARCHETYPE.archetypeId]: hexB12,
+  [IRIS01_ARCHETYPE.archetypeId]: iris01,
 };
