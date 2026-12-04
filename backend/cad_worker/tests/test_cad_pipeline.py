@@ -45,7 +45,6 @@ EXPECTED_NODE_COUNTS = {
     "amazinghand_v1": 196,
     "dual_scorpion_v1": 108,
     "hex_b12_v1": 31,
-    "robotic_eye_v1": 15,
 }
 SOURCE_INSPECTION_ARCHETYPES = {"amazinghand_v1", "dual_scorpion_v1", "hex_b12_v1"}
 @pytest.fixture(scope="module")

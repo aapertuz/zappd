@@ -34,7 +34,6 @@ import poppyCatalog from './catalog/assemblies/poppy_humanoid_v1.json' with { ty
 import quadcopterCatalog from './catalog/assemblies/quadcopter_drone_v1.json' with { type: 'json' };
 import reachyMiniCatalog from './catalog/assemblies/reachy_mini_v1.json' with { type: 'json' };
 import roboticArmCatalog from './catalog/assemblies/robotic_arm_3dof_v1.json' with { type: 'json' };
-import iris01Catalog from './catalog/assemblies/robotic_eye_v1.json' with { type: 'json' };
 
 export type CatalogComponentBlueprint = Omit<
   AssemblyNode,
@@ -139,7 +138,6 @@ export function parseCatalogArchetype(raw: unknown): CatalogArchetypeDefinition 
   return catalogArchetypeSchema.parse(raw);
 }
 
-export const IRIS01_ARCHETYPE = parseCatalogArchetype(iris01Catalog);
 export const QUADCOPTER_ARCHETYPE = parseCatalogArchetype(quadcopterCatalog);
 export const ROBOTIC_ARM_ARCHETYPE = parseCatalogArchetype(roboticArmCatalog);
 export const ROVER_ARCHETYPE = parseCatalogArchetype(roverCatalog);
@@ -163,7 +161,6 @@ export const CATALOG_ARCHETYPES: readonly CatalogArchetypeDefinition[] = [
   DUAL_SCORPION_ARCHETYPE,
   AMAZINGHAND_ARCHETYPE,
   HEX_B12_ARCHETYPE,
-  IRIS01_ARCHETYPE,
 ];
 
 export function listCatalogArchetypes(): readonly CatalogArchetypeDefinition[] {

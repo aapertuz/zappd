@@ -1,7 +1,0 @@
-SPDX-License-Identifier: CC0-1.0
-
-The newly generated IRIS-01 geometry and associated design data in this package are dedicated to the public domain under CC0 1.0 Universal, to the extent permitted by law.
-
-Full dedication text: https://creativecommons.org/publicdomain/zero/1.0/legalcode
-
-No AmazingHand geometry is included. SG90 names identify the intended third-party hardware. Approximate hardware envelopes do not imply manufacturer endorsement.

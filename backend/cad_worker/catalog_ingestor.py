@@ -32,7 +32,6 @@ if TYPE_CHECKING:
 
 REPO_STEP_CACHE_DIR = Path(__file__).resolve().parents[1] / "data" / "open_step_cache"
 REPO_COTS_LIBRARY_DIR = REPO_STEP_CACHE_DIR.with_name("cots_library")
-REPO_BUNDLED_STEP_DIR = Path(__file__).resolve().parent / "fixtures"
 MIN_CAD_BREP_FACES = 4
 STEP_PRESENTATION = "MECHANICAL_DESIGN_GEOMETRIC_PRESENTATION_REPRESENTATION("
 STEP_PRESENTATION_START = re.compile(rf"^#(\d+) = {STEP_PRESENTATION[:-1]}\(", re.MULTILINE)
@@ -319,7 +318,7 @@ def resolve_component_step(
     cache_dir.mkdir(parents=True, exist_ok=True)
     step_path = cache_dir / str(fixture_name)
     if not step_path.exists():
-        for fixture_dir in (REPO_STEP_CACHE_DIR, REPO_COTS_LIBRARY_DIR, REPO_BUNDLED_STEP_DIR):
+        for fixture_dir in (REPO_STEP_CACHE_DIR, REPO_COTS_LIBRARY_DIR):
             repo_step_path = fixture_dir / str(fixture_name)
             if repo_step_path.is_file():
                 step_path.parent.mkdir(parents=True, exist_ok=True)

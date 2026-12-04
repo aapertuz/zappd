@@ -1,7 +1,6 @@
 import {
   type CatalogArchetypeId,
   DUAL_SCORPION_ARCHETYPE,
-  IRIS01_ARCHETYPE,
   OPEN_QUADRUPED_ARCHETYPE,
   PARAMETRIC_MULTIROTOR_ARCHETYPE,
   POPPY_ARCHETYPE,
@@ -24,7 +23,6 @@ const categories: Readonly<Record<CatalogArchetypeId, string>> = {
   [REACHY_MINI_ARCHETYPE.archetypeId]: 'Desktop robot',
   [POPPY_ARCHETYPE.archetypeId]: 'Humanoid',
   [DUAL_SCORPION_ARCHETYPE.archetypeId]: 'Bimanual robot',
-  [IRIS01_ARCHETYPE.archetypeId]: 'Static prototype',
 };
 
 export function buildCatalogAssemblyCards(): readonly CatalogAssemblyCard[] {

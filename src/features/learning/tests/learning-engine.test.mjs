@@ -362,7 +362,6 @@ describe('component learning context', () => {
       open_quadruped_v1: /four-legged walking robot by Adham Elarabawy/i,
       parametric_multirotor_v1: /reconfigurable aircraft/i,
       reachy_mini_v1: /desktop companion robot/i,
-      robotic_eye_v1: /two-axis robotic eye CAD prototype/i,
     };
     for (const [index, archetype] of CATALOG_ARCHETYPES.filter(
       (entry) => entry.semantics !== 'source_inspection',
