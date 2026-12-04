@@ -1,0 +1,752 @@
+{
+  "archetypeId": "robotic_eye_v2",
+  "title": "IRIS-02 Orbital Eye Static CAD Prototype",
+  "commercialName": "IRIS-02",
+  "summary": "Two-axis robotic eye CAD prototype; servo envelopes are approximate, horn interfaces require physical fit checks, and powered kinematics and electrical operation are unverified",
+  "keywords": ["robotic eye", "animatronic", "iris", "two-axis"],
+  "generationMode": "reference_catalog",
+  "rootNodeId": "proj_iris02",
+  "nodes": [
+    {
+      "id": "proj_iris02",
+      "parentId": null,
+      "name": "IRIS-02 orbital eye",
+      "level": "project",
+      "depth": 0,
+      "category": "project",
+      "colorHex": "#435767",
+      "dimensionsMm": [127.0, 112.0, 90.0],
+      "restPositionMeters": [0, 0, 0],
+      "explodeDirection": [0, 1, 0],
+      "explodeDistanceMeters": 0.04,
+      "specifications": {
+        "engineeringStatus": "prototype; untested hardware interfaces"
+      },
+      "sourceUrl": "parametric://zappd/robotic_eye_v2",
+      "stepFixtureName": null,
+      "origin": "parametric_cad",
+      "spdxLicense": "CC0-1.0",
+      "sourceName": "IRIS-02 generated prototype",
+      "materialHint": "prototype geometry"
+    },
+    {
+      "id": "comp_iris2_base",
+      "parentId": "proj_iris02",
+      "name": "Mounting base",
+      "level": "component",
+      "depth": 1,
+      "category": "printed_part",
+      "colorHex": "#354654",
+      "dimensionsMm": [110.0, 5.0, 90.0],
+      "restPositionMeters": [0.0, 0.0025, -0.0],
+      "explodeDirection": [1, 0.6, 0.5],
+      "explodeDistanceMeters": 0.035,
+      "specifications": {
+        "printable": true,
+        "motionGroup": "fixed",
+        "brepFaces": 14,
+        "engineeringStatus": "prototype; hardware fit untested",
+        "assemblyNote": "M3 clearance holes; add washers under mounting screws."
+      },
+      "geometry": {
+        "kind": "available",
+        "role": "solid"
+      },
+      "sourceUrl": "parametric://zappd/robotic_eye_v2/base",
+      "stepFixtureName": "robotic_eye_v2/base.step",
+      "expectedStepSha256": "6f7d8b90dedda1983d8d52ce147a218730c9e3948f5f744a8fa617d83cfbd516",
+      "origin": "parametric_cad",
+      "spdxLicense": "CC0-1.0",
+      "sourceName": "IRIS-02 generated prototype",
+      "materialHint": "prototype geometry"
+    },
+    {
+      "id": "comp_iris2_yaw_cradle",
+      "parentId": "proj_iris02",
+      "name": "Yaw servo cradle",
+      "level": "component",
+      "depth": 1,
+      "category": "printed_part",
+      "colorHex": "#516678",
+      "dimensionsMm": [50.0, 28.0, 32.0],
+      "restPositionMeters": [0.0, 0.019, -0.0],
+      "explodeDirection": [1, 0.6, 0.5],
+      "explodeDistanceMeters": 0.035,
+      "specifications": {
+        "printable": true,
+        "motionGroup": "fixed",
+        "brepFaces": 36,
+        "engineeringStatus": "prototype; hardware fit untested",
+        "assemblyNote": "Nominal SG90 support; secure with cable ties through side slots. Trim or shim to actual servo."
+      },
+      "geometry": {
+        "kind": "available",
+        "role": "solid"
+      },
+      "sourceUrl": "parametric://zappd/robotic_eye_v2/yaw_cradle",
+      "stepFixtureName": "robotic_eye_v2/yaw_cradle.step",
+      "expectedStepSha256": "3298ab4d1c3e615a50b23e45f2c64e000d848c2c6bb56156f8f21721b643615d",
+      "origin": "parametric_cad",
+      "spdxLicense": "CC0-1.0",
+      "sourceName": "IRIS-02 generated prototype",
+      "materialHint": "prototype geometry"
+    },
+    {
+      "id": "comp_iris2_yaw_servo",
+      "parentId": "proj_iris02",
+      "name": "SG90 yaw servo envelope",
+      "level": "component",
+      "depth": 1,
+      "category": "hardware_envelope",
+      "colorHex": "#287ca6",
+      "dimensionsMm": [23.0, 26.0, 12.2],
+      "restPositionMeters": [0.0055, 0.021, -0.0],
+      "explodeDirection": [1, 0.6, 0.5],
+      "explodeDistanceMeters": 0.035,
+      "specifications": {
+        "printable": false,
+        "motionGroup": "fixed",
+        "brepFaces": 10,
+        "engineeringStatus": "prototype; hardware fit untested",
+        "assemblyNote": "Approximate case, output axis, and shoulder only; purchase positional SG90 with supplied horns."
+      },
+      "geometry": {
+        "kind": "available",
+        "role": "solid"
+      },
+      "sourceUrl": "parametric://zappd/robotic_eye_v2/yaw_servo",
+      "stepFixtureName": "robotic_eye_v2/yaw_servo.step",
+      "expectedStepSha256": "97b922855122533a7b6815953f7cddf3f248fadccdad55aac23f377bd1f93f28",
+      "origin": "parametric_cad",
+      "spdxLicense": "CC0-1.0",
+      "sourceName": "IRIS-02 generated prototype",
+      "materialHint": "prototype geometry"
+    },
+    {
+      "id": "comp_iris2_yaw_horn",
+      "parentId": "proj_iris02",
+      "name": "Supplied yaw horn envelope",
+      "level": "component",
+      "depth": 1,
+      "category": "hardware_envelope",
+      "colorHex": "#d3d8dd",
+      "dimensionsMm": [14.0, 1.0, 14.0],
+      "restPositionMeters": [0.0, 0.0345, -0.0],
+      "explodeDirection": [1, 0.6, 0.5],
+      "explodeDistanceMeters": 0.035,
+      "specifications": {
+        "printable": false,
+        "motionGroup": "yaw",
+        "brepFaces": 5,
+        "engineeringStatus": "prototype; hardware fit untested",
+        "assemblyNote": "Supplied servo horn is required; actual spline and screw pattern are not modeled."
+      },
+      "geometry": {
+        "kind": "available",
+        "role": "solid"
+      },
+      "sourceUrl": "parametric://zappd/robotic_eye_v2/yaw_horn",
+      "stepFixtureName": "robotic_eye_v2/yaw_horn.step",
+      "expectedStepSha256": "99d772fe1909c647c38adc553c9cb0d2d6a803e241c3aaec9333c8e87a60af88",
+      "origin": "parametric_cad",
+      "spdxLicense": "CC0-1.0",
+      "sourceName": "IRIS-02 generated prototype",
+      "materialHint": "prototype geometry"
+    },
+    {
+      "id": "comp_iris2_yaw_adapter",
+      "parentId": "proj_iris02",
+      "name": "Yaw horn adapter",
+      "level": "component",
+      "depth": 1,
+      "category": "printed_part",
+      "colorHex": "#bccf3a",
+      "dimensionsMm": [16.0, 2.0, 16.0],
+      "restPositionMeters": [0.0, 0.036, -0.0],
+      "explodeDirection": [1, 0.6, 0.5],
+      "explodeDistanceMeters": 0.035,
+      "specifications": {
+        "printable": true,
+        "motionGroup": "yaw",
+        "brepFaces": 5,
+        "engineeringStatus": "prototype; hardware fit untested",
+        "assemblyNote": "Pilot holes only. Transfer actual horn pattern and attach using supplied horn screws."
+      },
+      "geometry": {
+        "kind": "available",
+        "role": "solid"
+      },
+      "sourceUrl": "parametric://zappd/robotic_eye_v2/yaw_adapter",
+      "stepFixtureName": "robotic_eye_v2/yaw_adapter.step",
+      "expectedStepSha256": "23ded79e28ab735cef3c79f8ab037b9a28202bc96b2c95c073ed3d736b4cee70",
+      "origin": "parametric_cad",
+      "spdxLicense": "CC0-1.0",
+      "sourceName": "IRIS-02 generated prototype",
+      "materialHint": "prototype geometry"
+    },
+    {
+      "id": "comp_iris2_yoke",
+      "parentId": "proj_iris02",
+      "name": "Rotating yaw yoke",
+      "level": "component",
+      "depth": 1,
+      "category": "printed_part",
+      "colorHex": "#435767",
+      "dimensionsMm": [73.0, 52.0, 26.0],
+      "restPositionMeters": [0.0, 0.063, -0.0],
+      "explodeDirection": [1, 0.6, 0.5],
+      "explodeDistanceMeters": 0.035,
+      "specifications": {
+        "printable": true,
+        "motionGroup": "yaw",
+        "brepFaces": 18,
+        "engineeringStatus": "prototype; hardware fit untested",
+        "assemblyNote": "Pitch axis at Z=78 mm. Right bore gives clearance around the rotating eye trunnion."
+      },
+      "geometry": {
+        "kind": "available",
+        "role": "solid"
+      },
+      "sourceUrl": "parametric://zappd/robotic_eye_v2/yoke",
+      "stepFixtureName": "robotic_eye_v2/yoke.step",
+      "expectedStepSha256": "c89e0d5dfe35d018c6b38afe5953ac1e35d1750513bed4ccc7417ef7ebee04da",
+      "origin": "parametric_cad",
+      "spdxLicense": "CC0-1.0",
+      "sourceName": "IRIS-02 generated prototype",
+      "materialHint": "prototype geometry"
+    },
+    {
+      "id": "comp_iris2_pitch_bracket",
+      "parentId": "proj_iris02",
+      "name": "Pitch servo cable-tie bracket",
+      "level": "component",
+      "depth": 1,
+      "category": "printed_part",
+      "colorHex": "#516678",
+      "dimensionsMm": [35.5, 34.0, 24.0],
+      "restPositionMeters": [0.05425, 0.072, -0.0],
+      "explodeDirection": [1, 0.6, 0.5],
+      "explodeDistanceMeters": 0.035,
+      "specifications": {
+        "printable": true,
+        "motionGroup": "yaw",
+        "brepFaces": 30,
+        "engineeringStatus": "prototype; hardware fit untested",
+        "assemblyNote": "Fasten to right yoke wall after match-drilling. Cable-tie slots retain the nominal servo case."
+      },
+      "geometry": {
+        "kind": "available",
+        "role": "solid"
+      },
+      "sourceUrl": "parametric://zappd/robotic_eye_v2/pitch_bracket",
+      "stepFixtureName": "robotic_eye_v2/pitch_bracket.step",
+      "expectedStepSha256": "be286d7c522d6804370ecae1a1ec15d13d4298b71b17d3c04dbf2f9a224af89c",
+      "origin": "parametric_cad",
+      "spdxLicense": "CC0-1.0",
+      "sourceName": "IRIS-02 generated prototype",
+      "materialHint": "prototype geometry"
+    },
+    {
+      "id": "comp_iris2_pitch_servo",
+      "parentId": "proj_iris02",
+      "name": "SG90 pitch servo envelope",
+      "level": "component",
+      "depth": 1,
+      "category": "hardware_envelope",
+      "colorHex": "#287ca6",
+      "dimensionsMm": [29.0, 23.0, 12.2],
+      "restPositionMeters": [0.0545, 0.0725, -0.0],
+      "explodeDirection": [1, 0.6, 0.5],
+      "explodeDistanceMeters": 0.035,
+      "specifications": {
+        "printable": false,
+        "motionGroup": "yaw",
+        "brepFaces": 10,
+        "engineeringStatus": "prototype; hardware fit untested",
+        "assemblyNote": "Approximate horizontal output axis. Cable bend and plug keep-out must be checked."
+      },
+      "geometry": {
+        "kind": "available",
+        "role": "solid"
+      },
+      "sourceUrl": "parametric://zappd/robotic_eye_v2/pitch_servo",
+      "stepFixtureName": "robotic_eye_v2/pitch_servo.step",
+      "expectedStepSha256": "ee2f5acd22c2e2f62204c4b273b5fb122561f90d4e2319377b76fc40398bd76f",
+      "origin": "parametric_cad",
+      "spdxLicense": "CC0-1.0",
+      "sourceName": "IRIS-02 generated prototype",
+      "materialHint": "prototype geometry"
+    },
+    {
+      "id": "comp_iris2_pitch_horn",
+      "parentId": "proj_iris02",
+      "name": "Supplied pitch horn envelope",
+      "level": "component",
+      "depth": 1,
+      "category": "hardware_envelope",
+      "colorHex": "#d3d8dd",
+      "dimensionsMm": [2.000000000000007, 14.0, 14.0],
+      "restPositionMeters": [0.039, 0.078, -0.0],
+      "explodeDirection": [1, 0.6, 0.5],
+      "explodeDistanceMeters": 0.035,
+      "specifications": {
+        "printable": false,
+        "motionGroup": "pitch",
+        "brepFaces": 5,
+        "engineeringStatus": "prototype; hardware fit untested",
+        "assemblyNote": "Transfer actual horn pattern to the eye trunnion. No generated spline is used."
+      },
+      "geometry": {
+        "kind": "available",
+        "role": "solid"
+      },
+      "sourceUrl": "parametric://zappd/robotic_eye_v2/pitch_horn",
+      "stepFixtureName": "robotic_eye_v2/pitch_horn.step",
+      "expectedStepSha256": "ff623f7140419e05948d26e13a8434fa6c473e6b94c8975724f5f3ec767537a5",
+      "origin": "parametric_cad",
+      "spdxLicense": "CC0-1.0",
+      "sourceName": "IRIS-02 generated prototype",
+      "materialHint": "prototype geometry"
+    },
+    {
+      "id": "comp_iris2_eyeball",
+      "parentId": "proj_iris02",
+      "name": "Hollow eyeball with pitch trunnions",
+      "level": "component",
+      "depth": 1,
+      "category": "printed_part",
+      "colorHex": "#e1e8ea",
+      "dimensionsMm": [69.0000002, 50.0, 35.5000002],
+      "restPositionMeters": [0.0035, 0.078, 0.0037500000000000007],
+      "explodeDirection": [1, 0.6, 0.5],
+      "explodeDistanceMeters": 0.035,
+      "specifications": {
+        "printable": true,
+        "motionGroup": "pitch",
+        "brepFaces": 12,
+        "engineeringStatus": "prototype; hardware fit untested",
+        "assemblyNote": "50 mm outside diameter, 2.5 mm nominal wall. Open rear. Horn holes need final matching."
+      },
+      "geometry": {
+        "kind": "available",
+        "role": "solid"
+      },
+      "sourceUrl": "parametric://zappd/robotic_eye_v2/eyeball",
+      "stepFixtureName": "robotic_eye_v2/eyeball.step",
+      "expectedStepSha256": "c864e3f864a9753bb5bbe92448858594f587cfb38d03f9ff34a8621ce02d3f04",
+      "origin": "parametric_cad",
+      "spdxLicense": "CC0-1.0",
+      "sourceName": "IRIS-02 generated prototype",
+      "materialHint": "prototype geometry"
+    },
+    {
+      "id": "comp_iris2_iris",
+      "parentId": "proj_iris02",
+      "name": "Blue iris face",
+      "level": "component",
+      "depth": 1,
+      "category": "printed_part",
+      "colorHex": "#2288c7",
+      "dimensionsMm": [27.0, 27.0, 2.000000000000007],
+      "restPositionMeters": [0.0, 0.078, 0.0225],
+      "explodeDirection": [1, 0.6, 0.5],
+      "explodeDistanceMeters": 0.035,
+      "specifications": {
+        "printable": true,
+        "motionGroup": "pitch",
+        "brepFaces": 4,
+        "engineeringStatus": "prototype; hardware fit untested",
+        "assemblyNote": "Bond the perimeter flange to the front rim after checking fit. Central M2 screw retains pupil."
+      },
+      "geometry": {
+        "kind": "available",
+        "role": "solid"
+      },
+      "sourceUrl": "parametric://zappd/robotic_eye_v2/iris",
+      "stepFixtureName": "robotic_eye_v2/iris.step",
+      "expectedStepSha256": "e8f1b41332c7281e3f6294899c6c098336bc8b088f7305fae130ef44b7e37a18",
+      "origin": "parametric_cad",
+      "spdxLicense": "CC0-1.0",
+      "sourceName": "IRIS-02 generated prototype",
+      "materialHint": "prototype geometry"
+    },
+    {
+      "id": "comp_iris2_pupil",
+      "parentId": "proj_iris02",
+      "name": "Black pupil insert",
+      "level": "component",
+      "depth": 1,
+      "category": "printed_part",
+      "colorHex": "#15232d",
+      "dimensionsMm": [10.0, 10.0, 1.0],
+      "restPositionMeters": [0.0, 0.078, 0.024],
+      "explodeDirection": [1, 0.6, 0.5],
+      "explodeDistanceMeters": 0.035,
+      "specifications": {
+        "printable": true,
+        "motionGroup": "pitch",
+        "brepFaces": 4,
+        "engineeringStatus": "prototype; hardware fit untested",
+        "assemblyNote": "Central M2 clearance hole. Keep adhesive out of the hole."
+      },
+      "geometry": {
+        "kind": "available",
+        "role": "solid"
+      },
+      "sourceUrl": "parametric://zappd/robotic_eye_v2/pupil",
+      "stepFixtureName": "robotic_eye_v2/pupil.step",
+      "expectedStepSha256": "ae6a4d604f3c3798697a6daf335aafd720ed8af75a8f8e0da17ae2d907903c3f",
+      "origin": "parametric_cad",
+      "spdxLicense": "CC0-1.0",
+      "sourceName": "IRIS-02 generated prototype",
+      "materialHint": "prototype geometry"
+    },
+    {
+      "id": "comp_iris2_passive_bushing",
+      "parentId": "proj_iris02",
+      "name": "Left pitch bushing",
+      "level": "component",
+      "depth": 1,
+      "category": "printed_part",
+      "colorHex": "#2288c7",
+      "dimensionsMm": [5.0000000000000036, 8.0, 8.0],
+      "restPositionMeters": [-0.034, 0.078, -0.0],
+      "explodeDirection": [-1, 0.6, 0.5],
+      "explodeDistanceMeters": 0.035,
+      "specifications": {
+        "printable": true,
+        "motionGroup": "yaw",
+        "brepFaces": 4,
+        "engineeringStatus": "prototype; hardware fit untested",
+        "assemblyNote": "Bond into 8.4 mm yoke bore; 3.2 mm axle bore gives 0.2 mm nominal diametral clearance."
+      },
+      "geometry": {
+        "kind": "available",
+        "role": "solid"
+      },
+      "sourceUrl": "parametric://zappd/robotic_eye_v2/passive_bushing",
+      "stepFixtureName": "robotic_eye_v2/passive_bushing.step",
+      "expectedStepSha256": "dd48e8e1028a08e46b607c7b113f694a34f4c729929abad6b26d78f0c975680f",
+      "origin": "parametric_cad",
+      "spdxLicense": "CC0-1.0",
+      "sourceName": "IRIS-02 generated prototype",
+      "materialHint": "prototype geometry"
+    },
+    {
+      "id": "comp_iris2_passive_axle",
+      "parentId": "proj_iris02",
+      "name": "M3 passive axle envelope",
+      "level": "component",
+      "depth": 1,
+      "category": "hardware_envelope",
+      "colorHex": "#9facb3",
+      "dimensionsMm": [19.0, 6.0, 6.0],
+      "restPositionMeters": [-0.029, 0.078, -0.0],
+      "explodeDirection": [-1, 0.6, 0.5],
+      "explodeDistanceMeters": 0.035,
+      "specifications": {
+        "printable": false,
+        "motionGroup": "yaw",
+        "brepFaces": 5,
+        "engineeringStatus": "prototype; hardware fit untested",
+        "assemblyNote": "Use a smooth M3 shoulder or plain section through bearing. Add washer and retaining nut; not included in envelope."
+      },
+      "geometry": {
+        "kind": "available",
+        "role": "solid"
+      },
+      "sourceUrl": "parametric://zappd/robotic_eye_v2/passive_axle",
+      "stepFixtureName": "robotic_eye_v2/passive_axle.step",
+      "expectedStepSha256": "c1e9bd2df79af958570261dc300e0e25937af4ed1a1b819b19533f0d9c07b752",
+      "origin": "parametric_cad",
+      "spdxLicense": "CC0-1.0",
+      "sourceName": "IRIS-02 generated prototype",
+      "materialHint": "prototype geometry"
+    },
+    {
+      "id": "comp_iris2_bezel",
+      "parentId": "proj_iris02",
+      "name": "Circular orbital frame",
+      "level": "component",
+      "depth": 1,
+      "category": "printed_part",
+      "colorHex": "#52727c",
+      "dimensionsMm": [68.0, 68.0, 4.000000000000014],
+      "restPositionMeters": [0.0, 0.078, 0.012],
+      "explodeDirection": [1, 0.6, 0.5],
+      "explodeDistanceMeters": 0.035,
+      "specifications": {
+        "printable": true,
+        "motionGroup": "yaw",
+        "brepFaces": 4,
+        "engineeringStatus": "prototype; hardware fit untested",
+        "assemblyNote": "Bond the rear rim to the two front yoke faces after dry fitting."
+      },
+      "geometry": {
+        "kind": "available",
+        "role": "solid"
+      },
+      "sourceUrl": "parametric://zappd/robotic_eye_v2/bezel",
+      "stepFixtureName": "robotic_eye_v2/bezel.step",
+      "expectedStepSha256": "3447b2644dcb943eda6d99343769da42bc9df4480c32e34392f415983c3e8222",
+      "origin": "parametric_cad",
+      "spdxLicense": "CC0-1.0",
+      "sourceName": "IRIS-02 generated prototype",
+      "materialHint": "prototype geometry"
+    },
+    {
+      "id": "comp_iris2_upper_lid",
+      "parentId": "proj_iris02",
+      "name": "Upper Lid",
+      "level": "component",
+      "depth": 1,
+      "category": "printed_part",
+      "colorHex": "#bd9d69",
+      "dimensionsMm": [48.290785870598555, 15.532998322843227, 17.422482992204227],
+      "restPositionMeters": [3.552713678800501e-18, 0.09676649916142159, 0.019199329977803613],
+      "explodeDirection": [1, 0.6, 0.5],
+      "explodeDistanceMeters": 0.035,
+      "specifications": {
+        "printable": true,
+        "motionGroup": "yaw",
+        "brepFaces": 5,
+        "engineeringStatus": "prototype; hardware fit untested",
+        "assemblyNote": "Bond the shaped edge to the inner bezel. Fixed expression."
+      },
+      "geometry": {
+        "kind": "available",
+        "role": "solid"
+      },
+      "sourceUrl": "parametric://zappd/robotic_eye_v2/upper_lid",
+      "stepFixtureName": "robotic_eye_v2/upper_lid.step",
+      "expectedStepSha256": "0604a8d470d9ca525bac81b73bff99eab3da618e3d3b3e55b6b3a04de2d25aee",
+      "origin": "parametric_cad",
+      "spdxLicense": "CC0-1.0",
+      "sourceName": "IRIS-02 generated prototype",
+      "materialHint": "prototype geometry"
+    },
+    {
+      "id": "comp_iris2_lower_lid",
+      "parentId": "proj_iris02",
+      "name": "Lower Lid",
+      "level": "component",
+      "depth": 1,
+      "category": "printed_part",
+      "colorHex": "#bd9d69",
+      "dimensionsMm": [48.290785870598555, 15.532998322843213, 17.422482992204216],
+      "restPositionMeters": [1.7763568394002505e-18, 0.05923350083857841, 0.019199329977803617],
+      "explodeDirection": [1, 0.6, 0.5],
+      "explodeDistanceMeters": 0.035,
+      "specifications": {
+        "printable": true,
+        "motionGroup": "yaw",
+        "brepFaces": 5,
+        "engineeringStatus": "prototype; hardware fit untested",
+        "assemblyNote": "Bond the shaped edge to the inner bezel. Fixed expression."
+      },
+      "geometry": {
+        "kind": "available",
+        "role": "solid"
+      },
+      "sourceUrl": "parametric://zappd/robotic_eye_v2/lower_lid",
+      "stepFixtureName": "robotic_eye_v2/lower_lid.step",
+      "expectedStepSha256": "e8bea9c3422dea50eaac144456e0dcd6b36c9bf1893964e5697c971f31a080ff",
+      "origin": "parametric_cad",
+      "spdxLicense": "CC0-1.0",
+      "sourceName": "IRIS-02 generated prototype",
+      "materialHint": "prototype geometry"
+    }
+  ],
+  "relationships": [
+    {
+      "id": "rel_iris_yaw_cradle",
+      "fromComponentId": "comp_iris2_yaw_cradle",
+      "toComponentId": "comp_iris2_base",
+      "connectionType": "assembly_mount",
+      "howConnected": "Nominal SG90 support; secure with cable ties through side slots. Trim or shim to actual servo.",
+      "whyConnected": "Locates the component in the two-axis eye mechanism."
+    },
+    {
+      "id": "rel_iris_yaw_servo",
+      "fromComponentId": "comp_iris2_yaw_servo",
+      "toComponentId": "comp_iris2_yaw_cradle",
+      "connectionType": "assembly_mount",
+      "howConnected": "Approximate case, output axis, and shoulder only; purchase positional SG90 with supplied horns.",
+      "whyConnected": "Locates the component in the two-axis eye mechanism."
+    },
+    {
+      "id": "rel_iris_yaw_horn",
+      "fromComponentId": "comp_iris2_yaw_horn",
+      "toComponentId": "comp_iris2_yaw_servo",
+      "connectionType": "assembly_mount",
+      "howConnected": "Supplied servo horn is required; actual spline and screw pattern are not modeled.",
+      "whyConnected": "Locates the component in the two-axis eye mechanism."
+    },
+    {
+      "id": "rel_iris_yaw_adapter",
+      "fromComponentId": "comp_iris2_yaw_adapter",
+      "toComponentId": "comp_iris2_yaw_horn",
+      "connectionType": "assembly_mount",
+      "howConnected": "Pilot holes only. Transfer actual horn pattern and attach using supplied horn screws.",
+      "whyConnected": "Locates the component in the two-axis eye mechanism."
+    },
+    {
+      "id": "rel_iris_yoke",
+      "fromComponentId": "comp_iris2_yoke",
+      "toComponentId": "comp_iris2_yaw_adapter",
+      "connectionType": "assembly_mount",
+      "howConnected": "Pitch axis at Z=78 mm. Right bore gives clearance around the rotating eye trunnion.",
+      "whyConnected": "Locates the component in the two-axis eye mechanism."
+    },
+    {
+      "id": "rel_iris_pitch_bracket",
+      "fromComponentId": "comp_iris2_pitch_bracket",
+      "toComponentId": "comp_iris2_yoke",
+      "connectionType": "assembly_mount",
+      "howConnected": "Fasten to right yoke wall after match-drilling. Cable-tie slots retain the nominal servo case.",
+      "whyConnected": "Locates the component in the two-axis eye mechanism."
+    },
+    {
+      "id": "rel_iris_pitch_servo",
+      "fromComponentId": "comp_iris2_pitch_servo",
+      "toComponentId": "comp_iris2_pitch_bracket",
+      "connectionType": "assembly_mount",
+      "howConnected": "Approximate horizontal output axis. Cable bend and plug keep-out must be checked.",
+      "whyConnected": "Locates the component in the two-axis eye mechanism."
+    },
+    {
+      "id": "rel_iris_pitch_horn",
+      "fromComponentId": "comp_iris2_pitch_horn",
+      "toComponentId": "comp_iris2_pitch_servo",
+      "connectionType": "assembly_mount",
+      "howConnected": "Transfer actual horn pattern to the eye trunnion. No generated spline is used.",
+      "whyConnected": "Locates the component in the two-axis eye mechanism."
+    },
+    {
+      "id": "rel_iris_eyeball",
+      "fromComponentId": "comp_iris2_eyeball",
+      "toComponentId": "comp_iris2_pitch_horn",
+      "connectionType": "assembly_mount",
+      "howConnected": "50 mm outside diameter, 2.5 mm nominal wall. Open rear. Horn holes need final matching.",
+      "whyConnected": "Locates the component in the two-axis eye mechanism."
+    },
+    {
+      "id": "rel_iris_iris",
+      "fromComponentId": "comp_iris2_iris",
+      "toComponentId": "comp_iris2_eyeball",
+      "connectionType": "assembly_mount",
+      "howConnected": "Bond the perimeter flange to the front rim after checking fit. Central M2 screw retains pupil.",
+      "whyConnected": "Locates the component in the two-axis eye mechanism."
+    },
+    {
+      "id": "rel_iris_pupil",
+      "fromComponentId": "comp_iris2_pupil",
+      "toComponentId": "comp_iris2_iris",
+      "connectionType": "assembly_mount",
+      "howConnected": "Central M2 clearance hole. Keep adhesive out of the hole.",
+      "whyConnected": "Locates the component in the two-axis eye mechanism."
+    },
+    {
+      "id": "rel_iris_passive_bushing",
+      "fromComponentId": "comp_iris2_passive_bushing",
+      "toComponentId": "comp_iris2_yoke",
+      "connectionType": "assembly_mount",
+      "howConnected": "Bond into 8.4 mm yoke bore; 3.2 mm axle bore gives 0.2 mm nominal diametral clearance.",
+      "whyConnected": "Locates the component in the two-axis eye mechanism."
+    },
+    {
+      "id": "rel_iris_passive_axle",
+      "fromComponentId": "comp_iris2_passive_axle",
+      "toComponentId": "comp_iris2_passive_bushing",
+      "connectionType": "assembly_mount",
+      "howConnected": "Use a smooth M3 shoulder or plain section through bearing. Add washer and retaining nut; not included in envelope.",
+      "whyConnected": "Locates the component in the two-axis eye mechanism."
+    },
+    {
+      "id": "rel_iris_bezel",
+      "fromComponentId": "comp_iris2_bezel",
+      "toComponentId": "comp_iris2_yoke",
+      "connectionType": "assembly_mount",
+      "howConnected": "Bond the rear rim to the two front yoke faces after dry fitting.",
+      "whyConnected": "Locates the component in the two-axis eye mechanism."
+    },
+    {
+      "id": "rel_iris_upper_lid",
+      "fromComponentId": "comp_iris2_upper_lid",
+      "toComponentId": "comp_iris2_bezel",
+      "connectionType": "assembly_mount",
+      "howConnected": "Bond the shaped edge to the inner bezel. Fixed expression.",
+      "whyConnected": "Locates the component in the two-axis eye mechanism."
+    },
+    {
+      "id": "rel_iris_lower_lid",
+      "fromComponentId": "comp_iris2_lower_lid",
+      "toComponentId": "comp_iris2_bezel",
+      "connectionType": "assembly_mount",
+      "howConnected": "Bond the shaped edge to the inner bezel. Fixed expression.",
+      "whyConnected": "Locates the component in the two-axis eye mechanism."
+    }
+  ],
+  "assemblySteps": [
+    {
+      "id": "step_iris_1",
+      "order": 1,
+      "title": "Mount the yaw servo on the base",
+      "summary": "Mount the yaw servo on the base",
+      "componentIds": ["comp_iris2_base", "comp_iris2_yaw_cradle", "comp_iris2_yaw_servo"],
+      "relationshipIds": ["rel_iris_yaw_cradle", "rel_iris_yaw_servo"]
+    },
+    {
+      "id": "step_iris_2",
+      "order": 2,
+      "title": "Fit the yaw horn and rotating frame",
+      "summary": "Fit the yaw horn and rotating frame",
+      "componentIds": ["comp_iris2_yaw_horn", "comp_iris2_yaw_adapter", "comp_iris2_yoke"],
+      "relationshipIds": ["rel_iris_yaw_horn", "rel_iris_yaw_adapter", "rel_iris_yoke"]
+    },
+    {
+      "id": "step_iris_3",
+      "order": 3,
+      "title": "Attach the pitch servo",
+      "summary": "Attach the pitch servo",
+      "componentIds": [
+        "comp_iris2_pitch_bracket",
+        "comp_iris2_pitch_servo",
+        "comp_iris2_pitch_horn"
+      ],
+      "relationshipIds": ["rel_iris_pitch_bracket", "rel_iris_pitch_servo", "rel_iris_pitch_horn"]
+    },
+    {
+      "id": "step_iris_4",
+      "order": 4,
+      "title": "Fit the eye and passive pivot",
+      "summary": "Fit the eye and passive pivot",
+      "componentIds": [
+        "comp_iris2_passive_bushing",
+        "comp_iris2_passive_axle",
+        "comp_iris2_eyeball"
+      ],
+      "relationshipIds": ["rel_iris_passive_bushing", "rel_iris_passive_axle", "rel_iris_eyeball"]
+    },
+    {
+      "id": "step_iris_5",
+      "order": 5,
+      "title": "Fit the iris, pupil, bezel and lids",
+      "summary": "Fit the iris, pupil, bezel and lids",
+      "componentIds": [
+        "comp_iris2_iris",
+        "comp_iris2_pupil",
+        "comp_iris2_bezel",
+        "comp_iris2_upper_lid",
+        "comp_iris2_lower_lid"
+      ],
+      "relationshipIds": [
+        "rel_iris_iris",
+        "rel_iris_pupil",
+        "rel_iris_bezel",
+        "rel_iris_upper_lid",
+        "rel_iris_lower_lid"
+      ]
+    }
+  ]
+}

@@ -17,7 +17,7 @@ const assemblies = listCatalogArchetypes()
   .filter(({ archetypeId }) => archetypeId !== AERO_X4_BUILD_GUIDE_ID)
   .map((catalog, index) => ({
     ...catalog,
-    manifest: { manifestHash: String(index + 1).repeat(64) },
+    manifest: { manifestHash: (index + 1).toString(16).padStart(64, '0') },
   }));
 
 function assemblyByName(name) {

@@ -90,16 +90,20 @@ describe('Genkit multi-provider orchestrator with OpenCascade and Firebase emula
       process.chdir(isolatedCwd);
       assert.deepEqual(listConfiguredAiProviders(), []);
 
-      const assembly = await loadCatalogProjectAssembly({
-        archetypeId: 'quadcopter_drone_v1',
-        repository,
-        syncCloudStorage: false,
-      });
-      assert.equal(assembly.archetypeId, 'quadcopter_drone_v1');
-      assert.equal(assembly.title, 'Quadcopter Drone CAD Assembly');
-      assert.equal(assembly.orchestration.executionMode, 'local_catalog_planner');
-      assert.equal(assembly.validation.valid, true);
-      assert.deepEqual(repository.getProjectAssembly(assembly.projectId), assembly);
+      for (const archetypeId of ['quadcopter_drone_v1', 'robotic_eye_v2']) {
+        const catalog = getCatalogArchetypeById(archetypeId);
+        const assembly = await loadCatalogProjectAssembly({
+          archetypeId,
+          repository,
+          syncCloudStorage: false,
+        });
+        assert.equal(assembly.archetypeId, archetypeId);
+        assert.equal(assembly.title, catalog.title);
+        assert.equal(assembly.orchestration.executionMode, 'local_catalog_planner');
+        assert.equal(assembly.validation.valid, true);
+        assert.deepEqual(assembly.assemblySteps, catalog.assemblySteps);
+        assert.deepEqual(repository.getProjectAssembly(assembly.projectId), assembly);
+      }
     } finally {
       process.chdir(cwd);
       fs.rmSync(isolatedCwd, { recursive: true, force: true });
