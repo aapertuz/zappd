@@ -93,7 +93,7 @@ type ProviderEnvKeyName = AiModelDescriptor['envKeyName'];
 
 const DOT_ENV_FILE_NAMES = ['.env.local', '.env'] as const;
 
-const CONFIGURED_PROVIDER_PRIORITY: readonly AiProviderId[] = ['deepseek', 'gemini', 'openai'];
+const CONFIGURED_PROVIDER_PRIORITY: readonly AiProviderId[] = ['gemini', 'deepseek', 'openai'];
 
 function toNonEmptyTrimmed(value: string | undefined): string | undefined {
   const trimmed = value?.trim();

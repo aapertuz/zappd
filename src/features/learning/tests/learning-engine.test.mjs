@@ -893,7 +893,7 @@ describe('cloud learning API', () => {
     assert.deepEqual(providerUrls, [
       'https://api.deepseek.com/chat/completions',
       'https://api.openai.com/v1/chat/completions',
-      'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent',
+      'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent',
     ]);
   });
 });

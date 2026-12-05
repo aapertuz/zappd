@@ -76,4 +76,16 @@ final class RealityKitAssembly {
     guard entity.isEnabledInHierarchy else { return nil }
     return owners[ObjectIdentifier(entity)]
   }
+
+  func visibleComponentWorldBounds() -> (assembly: BoundingBox?, components: [String: BoundingBox]) {
+    let components = meshes.compactMapValues { componentMeshes in
+      componentMeshes.reduce(nil as BoundingBox?) { bounds, mesh in
+        guard mesh.entity.isEnabledInHierarchy else { return bounds }
+        let meshBounds = mesh.entity.visualBounds(recursive: false, relativeTo: nil)
+        return bounds?.union(meshBounds) ?? meshBounds
+      }
+    }
+    let assembly = components.values.reduce(nil as BoundingBox?) { $0?.union($1) ?? $1 }
+    return (assembly, components)
+  }
 }

@@ -10,8 +10,13 @@ Pod::Spec.new do |s|
   s.swift_version = '6.0'
   s.static_framework = true
   s.dependency 'ExpoModulesCore'
-  s.dependency 'FirebaseAILogic', '~> 13.2.0'
-  s.dependency 'FirebaseCore', '~> 13.2.0'
+  s.dependency 'FirebaseAILogic', '~> 12.19.0'
+  s.dependency 'FirebaseAppCheck'
+  s.dependency 'FirebaseAppCheckInterop'
+  s.dependency 'FirebaseAuthInterop'
+  s.dependency 'FirebaseCore', '~> 12.19.0'
+  s.dependency 'GoogleUtilities/Environment'
+  s.dependency 'RecaptchaInterop'
   s.weak_frameworks = 'FoundationModels'
   s.source_files = '**/*.swift'
 end

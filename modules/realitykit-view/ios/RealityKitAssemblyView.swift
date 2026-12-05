@@ -1,6 +1,7 @@
 import ExpoModulesCore
 import os
 import RealityKit
+import simd
 import UIKit
 
 @available(iOS 18.0, *)
@@ -9,6 +10,7 @@ final class RealityKitAssemblyView: ExpoView, UIGestureRecognizerDelegate {
   let onPartPicked = EventDispatcher()
   let onCameraGesture = EventDispatcher()
   let onCameraGestureEnd = EventDispatcher()
+  let onProjectedBounds = EventDispatcher()
 
   private let viewport = ARView(frame: .zero, cameraMode: .nonAR, automaticallyConfigureSession: false)
   private let anchor = AnchorEntity(world: .zero)
@@ -16,10 +18,13 @@ final class RealityKitAssemblyView: ExpoView, UIGestureRecognizerDelegate {
   private var assembly: RealityKitAssembly?
   private var loadTask: Task<Void, Never>?
   private var didReportReady = false
+  private var lastProjectedBounds: ProjectedBoundsSnapshot?
 
   private lazy var pan = UIPanGestureRecognizer(target: self, action: #selector(orbit))
   private lazy var pinch = UIPinchGestureRecognizer(target: self, action: #selector(zoom))
   private static let logger = Logger(subsystem: "com.zappd.app", category: "assembly-picking")
+  private static let nearPlane: Float = 0.001
+  private static let farPlane: Float = 100
 
   required init(appContext: AppContext? = nil) {
     super.init(appContext: appContext)
@@ -44,16 +49,19 @@ final class RealityKitAssemblyView: ExpoView, UIGestureRecognizerDelegate {
 
   override func layoutSubviews() {
     super.layoutSubviews()
+    let sizeChanged = lastProjectedBounds?.viewportWidth != Double(bounds.width)
+      || lastProjectedBounds?.viewportHeight != Double(bounds.height)
     viewport.frame = bounds
     guard bounds.width > 0 && bounds.height > 0 else { return }
     let aspect = Float(bounds.width / bounds.height)
     let verticalFov = 2 * atan(tan(17 * Float.pi / 180) / aspect) * 180 / .pi
     camera.camera = PerspectiveCameraComponent(
-      near: 0.001,
-      far: 100,
+      near: Self.nearPlane,
+      far: Self.farPlane,
       fieldOfViewInDegrees: min(84, max(40, verticalFov))
     )
     reportReady()
+    if sizeChanged { publishProjectedBounds() }
   }
 
   override func didMoveToWindow() {
@@ -82,8 +90,9 @@ final class RealityKitAssemblyView: ExpoView, UIGestureRecognizerDelegate {
         guard let self, self.window != nil else { throw CancellationError() }
         self.assembly?.root.removeFromParent()
         self.assembly = candidate
-        self.apply(initialFrame)
         self.anchor.addChild(candidate.root)
+        self.lastProjectedBounds = nil
+        self.apply(initialFrame)
         promise.resolve()
       } catch {
         promise.reject(error)
@@ -94,6 +103,45 @@ final class RealityKitAssemblyView: ExpoView, UIGestureRecognizerDelegate {
   func apply(_ frame: AssemblyFrame) {
     camera.look(at: frame.target, from: frame.eye, relativeTo: anchor)
     if let parts = frame.parts { assembly?.apply(parts) }
+    publishProjectedBounds()
+  }
+
+  private func publishProjectedBounds() {
+    guard let assembly, viewport.bounds.width > 0, viewport.bounds.height > 0 else { return }
+    let width = Double(viewport.bounds.width)
+    let height = Double(viewport.bounds.height)
+    let worldToCamera = camera.transformMatrix(relativeTo: nil).inverse
+    func project(_ box: BoundingBox) -> ProjectedRect? {
+      let corners = ProjectedBoundsCalculator.boxCorners(min: box.min, max: box.max).map { corner -> SIMD2<Double>? in
+        let depth = -(worldToCamera * SIMD4(corner.x, corner.y, corner.z, 1)).z
+        guard depth >= Self.nearPlane, depth <= Self.farPlane, let point = viewport.project(corner) else {
+          return nil
+        }
+        return SIMD2(Double(point.x), Double(point.y))
+      }
+      return ProjectedBoundsCalculator.boundingRect(for: corners, viewportWidth: width, viewportHeight: height)
+    }
+
+    let worldBounds = assembly.visibleComponentWorldBounds()
+    let componentBounds = worldBounds.components.compactMapValues(project)
+    let snapshot = ProjectedBoundsSnapshot(
+      viewportWidth: width,
+      viewportHeight: height,
+      robotBounds: ProjectedBoundsCalculator.assemblyRect(
+        projectedBox: worldBounds.assembly.flatMap(project), components: componentBounds
+      ),
+      componentBounds: componentBounds
+    )
+    guard ProjectedBoundsCalculator.shouldEmitUpdate(
+      previous: lastProjectedBounds, next: snapshot, tolerancePx: 1.5
+    ) else { return }
+    lastProjectedBounds = snapshot
+    onProjectedBounds([
+      "viewportWidth": snapshot.viewportWidth,
+      "viewportHeight": snapshot.viewportHeight,
+      "robotBounds": snapshot.robotBounds.map { $0.eventPayload as Any } ?? NSNull(),
+      "componentBounds": snapshot.componentBounds.mapValues(\.eventPayload),
+    ])
   }
 
   func gestureRecognizer(
@@ -150,5 +198,11 @@ final class RealityKitAssemblyView: ExpoView, UIGestureRecognizerDelegate {
     guard let id = hits.lazy.compactMap({ assembly.componentID(for: $0.entity) }).first else { return }
     Self.logger.debug("Picked component \(id, privacy: .public)")
     onPartPicked(["componentId": id])
+  }
+}
+
+private extension ProjectedRect {
+  var eventPayload: [String: Double] {
+    ["x": x, "y": y, "width": width, "height": height]
   }
 }

@@ -8,6 +8,10 @@ struct FirebaseAiConfigRecord: Record {
   @Field var storageBucket: String?
   @Field var messagingSenderId: String?
   @Field var cloudModelName: String?
+  @Field var ttsModelName: String?
+  @Field var cloudBackend: String?
+  @Field var cloudLocation: String?
+  @Field var responseJsonSchema: String?
 
   func toRawConfig() -> RawFirebaseCloudConfig {
     RawFirebaseCloudConfig(
@@ -16,17 +20,22 @@ struct FirebaseAiConfigRecord: Record {
       appId: appId,
       storageBucket: storageBucket,
       messagingSenderId: messagingSenderId,
-      cloudModelName: cloudModelName
+      cloudModelName: cloudModelName,
+      ttsModelName: ttsModelName,
+      cloudBackend: cloudBackend,
+      cloudLocation: cloudLocation,
+      responseJsonSchema: responseJsonSchema
     )
   }
 }
 
 public final class FirebaseAiLogicModule: Module {
+  private static let moduleName = "ZappdFirebaseAi"
   private let onDeviceRunner = AppleFoundationModelsRunner()
   private let cloudRunner = FirebaseAiCloudRunner()
 
   public func definition() -> ModuleDefinition {
-    Name("ZappdFirebaseAi")
+    Name(Self.moduleName)
     Events("onInferenceChunk")
 
     AsyncFunction("checkOnDeviceAvailability") { (_: FirebaseAiConfigRecord, promise: Promise) in
@@ -42,17 +51,13 @@ public final class FirebaseAiLogicModule: Module {
         promise: Promise
       ) in
       let runner = self.onDeviceRunner
+      let onDelta = self.inferenceChunkHandler(requestId: requestId, inferenceSource: "on_device")
       Task {
         let outcome = await runner.generate(
           prompt: prompt,
-          systemInstruction: systemInstruction
-        ) { [weak self] delta in
-          self?.sendEvent("onInferenceChunk", [
-            "requestId": requestId,
-            "chunk": delta,
-            "inferenceSource": "on_device",
-          ])
-        }
+          systemInstruction: systemInstruction,
+          onDelta: onDelta
+        )
 
         switch outcome {
         case .success(let text, let modelName):
@@ -82,35 +87,96 @@ public final class FirebaseAiLogicModule: Module {
       ) in
       let runner = self.cloudRunner
       let rawConfig = config.toRawConfig()
+      let onDelta = self.inferenceChunkHandler(requestId: requestId, inferenceSource: "in_cloud")
       Task {
         let outcome = await runner.generate(
           prompt: prompt,
           systemInstruction: systemInstruction,
-          config: rawConfig
-        ) { [weak self] delta in
-          self?.sendEvent("onInferenceChunk", [
-            "requestId": requestId,
-            "chunk": delta,
-            "inferenceSource": "in_cloud",
-          ])
-        }
+          config: rawConfig,
+          onDelta: onDelta
+        )
 
+        promise.resolve(outcome.toDictionary())
+      }
+    }
+
+    AsyncFunction("generateMultimodalContent") {
+      (
+        requestId: String,
+        prompt: String,
+        systemInstruction: String?,
+        audioBase64: String?,
+        audioMimeType: String?,
+        responseMimeType: String?,
+        config: FirebaseAiConfigRecord,
+        promise: Promise
+      ) in
+      let runner = self.cloudRunner
+      let rawConfig = config.toRawConfig()
+      let onDelta = self.inferenceChunkHandler(requestId: requestId, inferenceSource: "in_cloud")
+      Task {
+        let outcome = await runner.generateMultimodal(
+          prompt: prompt,
+          systemInstruction: systemInstruction,
+          audioBase64: audioBase64,
+          audioMimeType: audioMimeType,
+          responseMimeType: responseMimeType,
+          config: rawConfig,
+          onDelta: onDelta
+        )
+        promise.resolve(outcome.toDictionary())
+      }
+    }
+
+    AsyncFunction("synthesizeSpeechAudio") {
+      (_: String, text: String, voiceName: String?, config: FirebaseAiConfigRecord, promise: Promise) in
+      let runner = self.cloudRunner
+      let rawConfig = config.toRawConfig()
+      Task {
+        let outcome = await runner.synthesizeSpeech(text: text, voiceName: voiceName, config: rawConfig)
         switch outcome {
-        case .success(let text, let modelName):
+        case .success(let audioBase64, let mimeType, let modelName):
           promise.resolve([
             "available": true,
-            "text": text,
-            "inferenceSource": "in_cloud",
-            "runtime": firebaseCloudRuntime,
+            "audioBase64": audioBase64,
+            "mimeType": mimeType,
             "modelName": modelName,
           ])
         case .unavailable(let reason):
-          promise.resolve([
-            "available": false,
-            "reason": reason,
-          ])
+          promise.resolve(["available": false, "reason": reason])
         }
       }
+    }
+  }
+
+  private func inferenceChunkHandler(
+    requestId: String,
+    inferenceSource: String
+  ) -> @Sendable (String) -> Void {
+    { [weak appContext] chunk in
+      let module = appContext?.moduleRegistry.get(moduleWithName: Self.moduleName) as? FirebaseAiLogicModule
+      module?.sendEvent("onInferenceChunk", [
+        "requestId": requestId,
+        "chunk": chunk,
+        "inferenceSource": inferenceSource,
+      ])
+    }
+  }
+}
+
+private extension FirebaseAiCloudInferenceResult {
+  func toDictionary() -> [String: Any] {
+    switch self {
+    case .success(let text, let modelName):
+      return [
+        "available": true,
+        "text": text,
+        "inferenceSource": "in_cloud",
+        "runtime": firebaseCloudRuntime,
+        "modelName": modelName,
+      ]
+    case .unavailable(let reason):
+      return ["available": false, "reason": reason]
     }
   }
 }
