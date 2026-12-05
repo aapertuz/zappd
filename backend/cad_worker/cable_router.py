@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import json
 from itertools import combinations
 from math import acos, pi, tan
 from pathlib import Path
@@ -301,6 +302,19 @@ def _sweep_bundle(
         builder.Add(compound, solid)
 
     return compound
+def _validate_bundle_conductor_clearance(solid: TopoDS_Shape, bundle: TopoDS_Compound) -> None:
+    children = TopoDS_Iterator(bundle)
+    while children.More():
+        common = BRepAlgoAPI_Common(solid, children.Value())
+        properties = GProp_GProps()
+        if not common.IsDone():
+            raise RuntimeError("Could not validate rounded cable conductor clearance")
+        BRepGProp.VolumeProperties_s(common.Shape(), properties)
+        if properties.Mass() > 1e-6:
+            raise RuntimeError("Rounded cable bundle has overlapping conductors")
+        children.Next()
+
+
 def _rounded_bundle(
     points: list[np.ndarray], start_exit: np.ndarray, wire_count: int, diameter_mm: float,
 ) -> TopoDS_Compound:
@@ -351,16 +365,7 @@ def _rounded_bundle(
         solid = swept.Shape()
         if not BRepCheck_Analyzer(solid).IsValid() or count_brep_faces(solid) < MIN_CAD_BREP_FACES:
             raise RuntimeError("Rounded cable conductor produced an invalid BRep")
-        children = TopoDS_Iterator(bundle)
-        while children.More():
-            common = BRepAlgoAPI_Common(solid, children.Value())
-            properties = GProp_GProps()
-            if not common.IsDone():
-                raise RuntimeError("Could not validate rounded cable conductor clearance")
-            BRepGProp.VolumeProperties_s(common.Shape(), properties)
-            if properties.Mass() > 1e-6:
-                raise RuntimeError("Rounded cable bundle has overlapping conductors")
-            children.Next()
+        _validate_bundle_conductor_clearance(solid, bundle)
         builder.Add(bundle, solid)
     return bundle
 def _auto_route_bundle(
@@ -471,7 +476,41 @@ def route_harness_for_node(
         else min(2.2, max(0.9, bundle_mm / (len(colors) * 0.85)))
     )
 
-    if relationship.get("routingStyle") == "filleted_polyline" and not auto_route:
+    terminal_data = node_spec.get("specifications", {}).get("conductorTerminals")
+    if terminal_data:
+        from cad_pose import node_transform
+
+        conductors = json.loads(terminal_data)
+        if not isinstance(conductors, list) or len(conductors) != len(colors):
+            raise RuntimeError("Terminal map must declare one conductor per port wire")
+        if len({c["net"] for c in conductors}) != len(conductors):
+            raise RuntimeError("Terminal map requires distinct conductor net identities")
+        compound = TopoDS_Compound()
+        builder = BRep_Builder()
+        builder.MakeCompound(compound)
+        for conductor in conductors:
+            if not conductor["net"] or conductor["color"] not in colors:
+                raise RuntimeError("Terminal map requires a named net and a declared port wire color")
+            points = [np.asarray(p, dtype=float) for p in conductor["routeWorldCadMm"]]
+            if len(points) < 2 or any(p.shape != (3,) or not np.isfinite(p).all() for p in points):
+                raise RuntimeError("Conductor route requires finite three-dimensional points")
+            for index, end_name in ((0, "from"), (-1, "to")):
+                terminal = conductor[end_name]
+                if terminal["componentId"] != relationship[end_name+"ComponentId"] or not terminal["pin"]:
+                    raise RuntimeError("Conductor terminal must identify a pin on its relationship endpoint")
+                local_point = np.asarray(terminal["localCadMm"], dtype=float)
+                if local_point.shape != (3,) or not np.isfinite(local_point).all():
+                    raise RuntimeError("Conductor terminal requires a finite three-dimensional position")
+                point = gp_Pnt(*terminal["localCadMm"]).Transformed(node_transform(nodes[terminal["componentId"]]))
+                intended = np.array([point.X(), point.Y(), point.Z()])
+                if np.linalg.norm(points[index] - intended) > 1e-6:
+                    raise RuntimeError("Conductor route does not end on its declared terminal")
+            single = _rounded_bundle(points, _unit(points[1] - points[0]), 1, 0.9)
+            solid = TopoDS_Iterator(single).Value()
+            _validate_bundle_conductor_clearance(solid, compound)
+            builder.Add(compound, solid)
+        colors = tuple(c["color"] for c in conductors)
+    elif relationship.get("routingStyle") == "filleted_polyline" and not auto_route:
         points = [start, *waypoints, end]
         for endpoint, adjacent, field in (
             (0, 1, "fromConnectorClearanceMm"),

@@ -275,7 +275,11 @@ def _port_failures(first: dict, second: dict) -> list[str]:
 
 def electrical_failures(nodes: list[dict], relationships: list[dict]) -> list[str]:
     by_id = {node["id"]: node for node in nodes}
-    failures = []
+    failures = [
+        f"{node['id']}: {reason}"
+        for node in nodes
+        if (reason := node.get("specifications", {}).get("electricalVerificationFailure"))
+    ]
     for relationship in relationships:
         if relationship.get("connectionType") not in {"power_bus", "electrical_bus"}:
             continue

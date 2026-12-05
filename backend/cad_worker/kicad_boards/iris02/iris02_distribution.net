@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<export version="E">
+  <design>
+    <source>/Users/shearytan/Documents/SurnX/zappd-robotics/zappd/backend/cad_worker/kicad_boards/iris02/iris02_distribution.kicad_sch</source>
+    <date>2026-12-05T00:35:51</date>
+    <tool>Eeschema 10.99.0-6305-g5ac898839d</tool>
+    <sheet number="1" name="/" tstamps="/">
+      <title_block>
+        <title/>
+        <company/>
+        <rev/>
+        <date/>
+        <source>iris02_distribution.kicad_sch</source>
+        <comment number="1" value=""/>
+        <comment number="2" value=""/>
+        <comment number="3" value=""/>
+        <comment number="4" value=""/>
+        <comment number="5" value=""/>
+        <comment number="6" value=""/>
+        <comment number="7" value=""/>
+        <comment number="8" value=""/>
+        <comment number="9" value=""/>
+      </title_block>
+    </sheet>
+  </design>
+  <components>
+    <comp ref="J1">
+      <value>EXTERNAL_4V8</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Zappd" part="Connector3" description=""/>
+      <property name="Sheetname" value="Root"/>
+      <property name="Sheetfile" value="backend/cad_worker/kicad_boards/iris02/iris02_distribution.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>3ee8c4f3-4a83-53c8-baf7-1d42cb57fa84</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J2">
+      <value>NANO_GND_D9_D10</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Zappd" part="Connector3" description=""/>
+      <property name="Sheetname" value="Root"/>
+      <property name="Sheetfile" value="backend/cad_worker/kicad_boards/iris02/iris02_distribution.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>7e3c5c1e-0ac5-5f65-b26d-42a31c04efeb</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J3">
+      <value>YAW_GND_V_SIGNAL</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Zappd" part="Connector3" description=""/>
+      <property name="Sheetname" value="Root"/>
+      <property name="Sheetfile" value="backend/cad_worker/kicad_boards/iris02/iris02_distribution.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>dbfaf133-553f-5ca0-8659-ef6ea5dde6f8</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J4">
+      <value>PITCH_GND_V_SIGNAL</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Zappd" part="Connector3" description=""/>
+      <property name="Sheetname" value="Root"/>
+      <property name="Sheetfile" value="backend/cad_worker/kicad_boards/iris02/iris02_distribution.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>5da08d80-78e0-5127-a771-7eb39e440c23</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+  </components>
+  <libparts>
+    <libpart lib="Zappd" part="Connector3">
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">Connector3</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+        <pin num="3" name="3" type="passive"/>
+      </pins>
+    </libpart>
+  </libparts>
+  <libraries/>
+  <nets>
+    <net code="1" name="/GND" class="Default">
+      <node ref="J1" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="J2" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="J3" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="J4" pin="1" pinfunction="1_1" pintype="passive"/>
+    </net>
+    <net code="2" name="/PITCH_D10" class="Default">
+      <node ref="J2" pin="3" pinfunction="3_3" pintype="passive"/>
+      <node ref="J4" pin="3" pinfunction="3_3" pintype="passive"/>
+    </net>
+    <net code="3" name="/SERVO_4V8" class="Default">
+      <node ref="J1" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="J3" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="J4" pin="2" pinfunction="2_2" pintype="passive"/>
+    </net>
+    <net code="4" name="/YAW_D9" class="Default">
+      <node ref="J2" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="J3" pin="3" pinfunction="3_3" pintype="passive"/>
+    </net>
+    <net code="5" name="unconnected-(J1-Pad3)" class="Default">
+      <node ref="J1" pin="3" pinfunction="3_3" pintype="passive+no_connect"/>
+    </net>
+  </nets>
+</export>

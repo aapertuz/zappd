@@ -17,13 +17,12 @@ it('loads IRIS-02 with reproducible fixtures, stable relationships and complete 
   const components = catalog.nodes.filter(({ level }) => level === 'component');
   const ids = new Set(catalog.nodes.map(({ id }) => id));
   const relationships = new Set(catalog.relationships.map(({ id }) => id));
-  assert.equal(components.length, 17);
-  assert.equal(ids.size, 18);
+  assert.equal(components.length, 22);
+  assert.equal(ids.size, 23);
   for (const node of components) {
     assert.equal(node.parentId, catalog.rootNodeId);
-    assert.equal(node.origin, 'parametric_cad');
-    assert.equal(node.spdxLicense, 'CC0-1.0');
-    assert.ok(node.sourceUrl.startsWith('parametric://zappd/robotic_eye_v2/'));
+    assert.ok(node.spdxLicense);
+    assert.ok(node.sourceUrl);
     const fixture = readFileSync(
       new URL(`../../../../backend/cad_worker/fixtures/${node.stepFixtureName}`, import.meta.url),
     );
@@ -32,11 +31,17 @@ it('loads IRIS-02 with reproducible fixtures, stable relationships and complete 
   for (const relationship of catalog.relationships) {
     assert.ok(ids.has(relationship.fromComponentId));
     assert.ok(ids.has(relationship.toComponentId));
+    if (relationship.connectionType === 'electrical_bus') {
+      const from = components.find(({ id }) => id === relationship.fromComponentId);
+      const to = components.find(({ id }) => id === relationship.toComponentId);
+      assert.ok(from?.ports.some(({ portId }) => portId === relationship.fromPortId));
+      assert.ok(to?.ports.some(({ portId }) => portId === relationship.toPortId));
+    }
   }
-  assert.equal(catalog.assemblySteps.length, 5);
+  assert.equal(catalog.assemblySteps.length, 6);
   assert.deepEqual(
     catalog.assemblySteps.map(({ order }) => order),
-    [1, 2, 3, 4, 5],
+    [1, 2, 3, 4, 5, 6],
   );
   assert.deepEqual(
     new Set(catalog.assemblySteps.flatMap(({ componentIds }) => componentIds)),

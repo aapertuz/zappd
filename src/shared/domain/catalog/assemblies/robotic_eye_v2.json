@@ -108,7 +108,9 @@
         "motionGroup": "fixed",
         "brepFaces": 10,
         "engineeringStatus": "prototype; hardware fit untested",
-        "assemblyNote": "Approximate case, output axis, and shoulder only; purchase positional SG90 with supplied horns."
+        "assemblyNote": "Approximate case, output axis, and shoulder only; purchase positional SG90 with supplied horns.",
+        "electricalVerificationFailure": "SG90 nominal 4.8 V only documented; stall current, supply tolerance, signal thresholds, pulse limits and actual JR contact order require verification.",
+        "leadTermination": "Inspection lead termination near servo envelope; actual lead exit and free lead length require physical confirmation."
       },
       "geometry": {
         "kind": "available",
@@ -120,7 +122,19 @@
       "origin": "parametric_cad",
       "spdxLicense": "CC0-1.0",
       "sourceName": "IRIS-02 generated prototype",
-      "materialHint": "prototype geometry"
+      "materialHint": "prototype geometry",
+      "ports": [
+        {
+          "portId": "port_servo",
+          "label": "JR functional order GND / V+ / signal; confirm actual plug",
+          "connectorType": "Prototype soldered lead / 2.54 mm header; verify JR mating",
+          "busKind": "pwm_signal",
+          "localPositionMeters": [0.008, 0.013, 0],
+          "exitDirection": [0, 0, -1],
+          "wireColorsHex": ["#222428", "#cc2929", "#e5c158"],
+          "role": "sink"
+        }
+      ]
     },
     {
       "id": "comp_iris2_yaw_horn",
@@ -263,7 +277,9 @@
         "motionGroup": "yaw",
         "brepFaces": 10,
         "engineeringStatus": "prototype; hardware fit untested",
-        "assemblyNote": "Approximate horizontal output axis. Cable bend and plug keep-out must be checked."
+        "assemblyNote": "Approximate horizontal output axis. Cable bend and plug keep-out must be checked.",
+        "electricalVerificationFailure": "SG90 nominal 4.8 V only documented; stall current, supply tolerance, signal thresholds, pulse limits and actual JR contact order require verification.",
+        "leadTermination": "Inspection lead termination near servo envelope; actual lead exit and free lead length require physical confirmation."
       },
       "geometry": {
         "kind": "available",
@@ -275,7 +291,19 @@
       "origin": "parametric_cad",
       "spdxLicense": "CC0-1.0",
       "sourceName": "IRIS-02 generated prototype",
-      "materialHint": "prototype geometry"
+      "materialHint": "prototype geometry",
+      "ports": [
+        {
+          "portId": "port_servo",
+          "label": "JR functional order GND / V+ / signal; confirm actual plug",
+          "connectorType": "Prototype soldered lead / 2.54 mm header; verify JR mating",
+          "busKind": "pwm_signal",
+          "localPositionMeters": [0, 0, -0.014],
+          "exitDirection": [0, 0, -1],
+          "wireColorsHex": ["#222428", "#cc2929", "#3b82f6"],
+          "role": "sink"
+        }
+      ]
     },
     {
       "id": "comp_iris2_pitch_horn",
@@ -555,6 +583,205 @@
       "spdxLicense": "CC0-1.0",
       "sourceName": "IRIS-02 generated prototype",
       "materialHint": "prototype geometry"
+    },
+    {
+      "id": "comp_iris2_nano",
+      "parentId": "proj_iris02",
+      "name": "Classic Nano Rev3 community CAD",
+      "level": "component",
+      "depth": 1,
+      "category": "pcb",
+      "colorHex": "#267b8c",
+      "dimensionsMm": [46.300000000000004, 18.5, 18.0],
+      "restPositionMeters": [0, 0.01425, -0.032],
+      "explodeDirection": [-1, 1, -1],
+      "explodeDistanceMeters": 0.035,
+      "specifications": {
+        "electricalVerificationFailure": "Nano D9/D10 logic compatibility with actual SG90 signal thresholds is unknown; community CAD pin locations require physical confirmation.",
+        "power": "USB only; leave +5V, 3V3 and VIN disconnected from servo rail.",
+        "brepFaces": 701
+      },
+      "geometry": {
+        "kind": "available",
+        "role": "solid"
+      },
+      "sourceUrl": "https://raw.githubusercontent.com/FreeCAD/FreeCAD-library/2be7a39a67d06c91b245f0489187e57bbc7f40ba/Computing/SingleBoardComputers/Arduino/Arduino%20Nano%20Rev3/Nano-Rev3_0.step",
+      "stepFixtureName": "robotic_eye_v2/nano.step",
+      "origin": "open_step_catalog",
+      "spdxLicense": "CC-BY-3.0",
+      "sourceName": "Classic Nano Rev3 community CAD",
+      "materialHint": "fr4_pcb",
+      "ports": [
+        {
+          "portId": "port_control",
+          "label": "D9 yaw / D10 pitch / GND",
+          "connectorType": "Prototype soldered lead / 2.54 mm header; verify JR mating",
+          "busKind": "pwm_signal",
+          "localPositionMeters": [0.003063333333, 0.00175, 0.0077],
+          "exitDirection": [0, 1, 0],
+          "wireColorsHex": ["#222428", "#e5c158", "#3b82f6"],
+          "role": "source"
+        }
+      ],
+      "expectedStepSha256": "ef7c385a804c8a0f3e2e703064a2074281d31e163d588fe28c323d39a496144a"
+    },
+    {
+      "id": "comp_iris2_distribution",
+      "parentId": "proj_iris02",
+      "name": "Zappd IRIS-02 servo distribution prototype",
+      "level": "component",
+      "depth": 1,
+      "category": "pcb",
+      "colorHex": "#247052",
+      "dimensionsMm": [32.0, 11.54000000000044, 20.0],
+      "restPositionMeters": [-0.038, 0.01077, 0.028],
+      "explodeDirection": [-1, 1, -1],
+      "explodeDistanceMeters": 0.035,
+      "specifications": {
+        "electricalVerificationFailure": "External current-limited nominal 4.8 V source required; current capacity, fuse, wire gauge and connector ratings are not established.",
+        "mounting": "Insulating adhesive supports on base; retention and standoff dimensions require bench verification.",
+        "brepFaces": 559
+      },
+      "geometry": {
+        "kind": "available",
+        "role": "solid"
+      },
+      "sourceUrl": "kicad://zappd/iris02/distribution",
+      "stepFixtureName": "robotic_eye_v2/distribution.step",
+      "origin": "kicad_pcb_step",
+      "spdxLicense": "CC-BY-SA-4.0",
+      "sourceName": "Zappd IRIS-02 servo distribution prototype",
+      "materialHint": "fr4_pcb",
+      "ports": [
+        {
+          "portId": "port_nano",
+          "label": "J2: GND / D9 / D10",
+          "connectorType": "Prototype soldered lead / 2.54 mm header; verify JR mating",
+          "busKind": "pwm_signal",
+          "localPositionMeters": [-0.004, 0.00577, 0],
+          "exitDirection": [0, 1, 0],
+          "wireColorsHex": ["#222428", "#e5c158", "#3b82f6"],
+          "role": "bidirectional"
+        },
+        {
+          "portId": "port_yaw",
+          "label": "J3: GND / SERVO_4V8 / D9",
+          "connectorType": "Prototype soldered lead / 2.54 mm header; verify JR mating",
+          "busKind": "pwm_signal",
+          "localPositionMeters": [0.004, 0.00577, 0],
+          "exitDirection": [0, 1, 0],
+          "wireColorsHex": ["#222428", "#cc2929", "#e5c158"],
+          "role": "source"
+        },
+        {
+          "portId": "port_pitch",
+          "label": "J4: GND / SERVO_4V8 / D10",
+          "connectorType": "Prototype soldered lead / 2.54 mm header; verify JR mating",
+          "busKind": "pwm_signal",
+          "localPositionMeters": [0.012, 0.00577, 0],
+          "exitDirection": [0, 1, 0],
+          "wireColorsHex": ["#222428", "#cc2929", "#3b82f6"],
+          "role": "source"
+        },
+        {
+          "portId": "port_inlet",
+          "label": "J1: GND / SERVO_4V8 / NC",
+          "connectorType": "Prototype soldered lead / 2.54 mm header; verify JR mating",
+          "busKind": "dc_power",
+          "localPositionMeters": [-0.012, 0.00577, 0],
+          "exitDirection": [0, 1, 0],
+          "wireColorsHex": ["#222428", "#cc2929"],
+          "role": "sink"
+        }
+      ],
+      "expectedStepSha256": "edd84bb72842710b2e39b152c231c590446c6c0734dd2b6124f28985911ee9e4"
+    },
+    {
+      "id": "comp_iris2_wire_nano",
+      "parentId": "proj_iris02",
+      "name": "Nano three-conductor harness",
+      "level": "component",
+      "depth": 1,
+      "category": "wiring",
+      "colorHex": "#cc2929",
+      "dimensionsMm": [63.0300002, 30.450000100000004, 85.4400002],
+      "restPositionMeters": [-0.019535000000000004, 0.031225000050000003, -0.011730000000000003],
+      "explodeDirection": [-1, 1, -1],
+      "explodeDistanceMeters": 0.035,
+      "specifications": {
+        "relationshipId": "rel_iris2_elec_nano",
+        "engineeringStatus": "Routing proposal; bend, slack, gauge and moving clearances untested.",
+        "conductorTerminals": "[{\"net\":\"GND\",\"color\":\"#222428\",\"routeWorldCadMm\":[[-11.33,24.3,16.0],[-11.33,24.3,25.0],[-11.33,50.0,25.0],[-11.33,50.0,40.0],[-48.0,50.0,40.0],[-48.0,-25.46,40.0],[-42.0,-25.46,40.0],[-42.0,-25.46,16.54]],\"from\":{\"componentId\":\"comp_iris2_nano\",\"pin\":\"GND\",\"localCadMm\":[-11.33,-7.7,1.75]},\"to\":{\"componentId\":\"comp_iris2_distribution\",\"pin\":\"J2.1\",\"localCadMm\":[-4,2.54,5.77]}},{\"net\":\"YAW_D9\",\"color\":\"#e5c158\",\"routeWorldCadMm\":[[8.99,24.3,16.0],[8.99,24.3,26.5],[8.99,52.0,26.5],[8.99,52.0,43.0],[-49.3,52.0,43.0],[-49.3,-28.0,43.0],[-42.0,-28.0,43.0],[-42.0,-28.0,16.54]],\"from\":{\"componentId\":\"comp_iris2_nano\",\"pin\":\"D9\",\"localCadMm\":[8.99,-7.7,1.75]},\"to\":{\"componentId\":\"comp_iris2_distribution\",\"pin\":\"J2.2\",\"localCadMm\":[-4,0.0,5.77]}},{\"net\":\"PITCH_D10\",\"color\":\"#3b82f6\",\"routeWorldCadMm\":[[11.53,24.3,16.0],[11.53,24.3,28.0],[11.53,54.0,28.0],[11.53,54.0,46.0],[-50.6,54.0,46.0],[-50.6,-30.54,46.0],[-42.0,-30.54,46.0],[-42.0,-30.54,16.54]],\"from\":{\"componentId\":\"comp_iris2_nano\",\"pin\":\"D10\",\"localCadMm\":[11.53,-7.7,1.75]},\"to\":{\"componentId\":\"comp_iris2_distribution\",\"pin\":\"J2.3\",\"localCadMm\":[-4,-2.54,5.77]}}]"
+      },
+      "geometry": {
+        "kind": "available",
+        "role": "solid"
+      },
+      "sourceUrl": "harness://zappd/robotic_eye_v2/nano",
+      "stepFixtureName": "robotic_eye_v2/wire_nano.step",
+      "origin": "procedural_harness",
+      "spdxLicense": "CC0-1.0",
+      "sourceName": "Nano three-conductor harness",
+      "materialHint": "insulated_wire",
+      "expectedStepSha256": "2a5b9e57cf9ec571d6044e265384fe3e296c51e30fc361e103057fb6d9fa579b"
+    },
+    {
+      "id": "comp_iris2_wire_yaw",
+      "parentId": "proj_iris02",
+      "name": "Yaw three-conductor harness",
+      "level": "component",
+      "depth": 1,
+      "category": "wiring",
+      "colorHex": "#cc2929",
+      "dimensionsMm": [56.97801931739725, 20.010000100000013, 56.7400002],
+      "restPositionMeters": [-0.013260990441301378, 0.026545000050000007, 0.002619999999999999],
+      "explodeDirection": [-1, 1, -1],
+      "explodeDistanceMeters": 0.035,
+      "specifications": {
+        "relationshipId": "rel_iris2_elec_yaw",
+        "engineeringStatus": "Routing proposal; bend, slack, gauge and moving clearances untested.",
+        "conductorTerminals": "[{\"net\":\"GND\",\"color\":\"#222428\",\"routeWorldCadMm\":[[-34.0,-25.46,16.54],[-34.0,-25.46,19.54],[-36.6,-25.46,22.4],[-41.3,-26.7,23.7],[-41.3,25.3,33.5],[12.2,25.3,33.5],[12.3,-2.638099452968077e-16,34.0]],\"from\":{\"componentId\":\"comp_iris2_distribution\",\"pin\":\"J3.1\",\"localCadMm\":[4,2.54,5.77]},\"to\":{\"componentId\":\"comp_iris2_yaw_servo\",\"pin\":\"ground\",\"localCadMm\":[6.8,0,13]}},{\"net\":\"SERVO_4V8\",\"color\":\"#cc2929\",\"routeWorldCadMm\":[[-34.0,-28.0,16.54],[-34.0,-28.0,19.54],[-34.0,-28.0,25.0],[-40.0,-28.0,25.0],[-40.0,24.0,34.8],[13.5,24.0,34.8],[13.5,-2.638099452968077e-16,34.0]],\"from\":{\"componentId\":\"comp_iris2_distribution\",\"pin\":\"J3.2\",\"localCadMm\":[4,0.0,5.77]},\"to\":{\"componentId\":\"comp_iris2_yaw_servo\",\"pin\":\"positive\",\"localCadMm\":[8.0,0,13]}},{\"net\":\"YAW_D9\",\"color\":\"#e5c158\",\"routeWorldCadMm\":[[-34.0,-30.54,16.54],[-34.0,-30.54,19.54],[-31.4,-30.54,27.6],[-38.7,-29.3,26.3],[-38.7,22.7,36.099999999999994],[14.8,22.7,36.099999999999994],[14.7,-2.638099452968077e-16,34.0]],\"from\":{\"componentId\":\"comp_iris2_distribution\",\"pin\":\"J3.3\",\"localCadMm\":[4,-2.54,5.77]},\"to\":{\"componentId\":\"comp_iris2_yaw_servo\",\"pin\":\"signal\",\"localCadMm\":[9.2,0,13]}}]"
+      },
+      "geometry": {
+        "kind": "available",
+        "role": "solid"
+      },
+      "sourceUrl": "harness://zappd/robotic_eye_v2/yaw",
+      "stepFixtureName": "robotic_eye_v2/wire_yaw.step",
+      "origin": "procedural_harness",
+      "spdxLicense": "CC0-1.0",
+      "sourceName": "Yaw three-conductor harness",
+      "materialHint": "insulated_wire",
+      "expectedStepSha256": "620961fae4cb59f4abf1d9988caa87a5731d60b551351ad8f705e1b5a682beba"
+    },
+    {
+      "id": "comp_iris2_wire_pitch",
+      "parentId": "proj_iris02",
+      "name": "Pitch three-conductor harness",
+      "level": "component",
+      "depth": 1,
+      "category": "wiring",
+      "colorHex": "#cc2929",
+      "dimensionsMm": [110.63261463110832, 57.71000010000004, 68.50000020000002],
+      "restPositionMeters": [0.026433692784445833, 0.04539500005000002, 0.007499999999999996],
+      "explodeDirection": [-1, 1, -1],
+      "explodeDistanceMeters": 0.035,
+      "specifications": {
+        "relationshipId": "rel_iris2_elec_pitch",
+        "engineeringStatus": "Routing proposal; bend, slack, gauge and moving clearances untested.",
+        "conductorTerminals": "[{\"net\":\"GND\",\"color\":\"#222428\",\"routeWorldCadMm\":[[-26.0,-25.46,16.54],[-26.0,-25.46,19.54],[-28.6,-25.46,22.4],[-27.3,-38.7,23.7],[78.7,-38.7,23.7],[78.7,26.3,71.2],[53.2,26.3,71.2],[53.3,14.0,72.5]],\"from\":{\"componentId\":\"comp_iris2_distribution\",\"pin\":\"J4.1\",\"localCadMm\":[12,2.54,5.77]},\"to\":{\"componentId\":\"comp_iris2_pitch_servo\",\"pin\":\"ground\",\"localCadMm\":[-1.2,14,0]}},{\"net\":\"SERVO_4V8\",\"color\":\"#cc2929\",\"routeWorldCadMm\":[[-26.0,-28.0,16.54],[-26.0,-28.0,19.54],[-26.0,-28.0,25.0],[-26.0,-40.0,25.0],[80.0,-40.0,25.0],[80.0,25.0,72.5],[54.5,25.0,72.5],[54.5,14.0,72.5]],\"from\":{\"componentId\":\"comp_iris2_distribution\",\"pin\":\"J4.2\",\"localCadMm\":[12,0.0,5.77]},\"to\":{\"componentId\":\"comp_iris2_pitch_servo\",\"pin\":\"positive\",\"localCadMm\":[0.0,14,0]}},{\"net\":\"PITCH_D10\",\"color\":\"#3b82f6\",\"routeWorldCadMm\":[[-26.0,-30.54,16.54],[-26.0,-30.54,19.54],[-23.4,-30.54,27.6],[-24.7,-41.3,26.3],[81.3,-41.3,26.3],[81.3,23.7,73.8],[55.8,23.7,73.8],[55.7,14.0,72.5]],\"from\":{\"componentId\":\"comp_iris2_distribution\",\"pin\":\"J4.3\",\"localCadMm\":[12,-2.54,5.77]},\"to\":{\"componentId\":\"comp_iris2_pitch_servo\",\"pin\":\"signal\",\"localCadMm\":[1.2,14,0]}}]"
+      },
+      "geometry": {
+        "kind": "available",
+        "role": "solid"
+      },
+      "sourceUrl": "harness://zappd/robotic_eye_v2/pitch",
+      "stepFixtureName": "robotic_eye_v2/wire_pitch.step",
+      "origin": "procedural_harness",
+      "spdxLicense": "CC0-1.0",
+      "sourceName": "Pitch three-conductor harness",
+      "materialHint": "insulated_wire",
+      "expectedStepSha256": "7ec682e5cdbfdbddea2c5619b1770f51dbe43962717a0916568e3b88f08b55e8"
     }
   ],
   "relationships": [
@@ -685,6 +912,92 @@
       "connectionType": "assembly_mount",
       "howConnected": "Bond the shaped edge to the inner bezel. Fixed expression.",
       "whyConnected": "Locates the component in the two-axis eye mechanism."
+    },
+    {
+      "id": "rel_iris2_elec_mount_comp_iris2_nano",
+      "fromComponentId": "comp_iris2_nano",
+      "toComponentId": "comp_iris2_base",
+      "connectionType": "assembly_mount",
+      "howConnected": "Insulate and secure on base; prototype adhesive retention pending hardware fit.",
+      "whyConnected": "Keep controller and distribution clear of the moving eye."
+    },
+    {
+      "id": "rel_iris2_elec_mount_comp_iris2_distribution",
+      "fromComponentId": "comp_iris2_distribution",
+      "toComponentId": "comp_iris2_base",
+      "connectionType": "assembly_mount",
+      "howConnected": "Insulate and secure on base; prototype adhesive retention pending hardware fit.",
+      "whyConnected": "Keep controller and distribution clear of the moving eye."
+    },
+    {
+      "id": "rel_iris2_elec_nano",
+      "fromComponentId": "comp_iris2_nano",
+      "toComponentId": "comp_iris2_distribution",
+      "fromPortId": "port_control",
+      "toPortId": "port_nano",
+      "connectionType": "electrical_bus",
+      "howConnected": "Nano GND to J2.1, D9 to J2.2, D10 to J2.3. Do not connect Nano +5V, 3V3 or VIN to J1/J3/J4 positive.",
+      "whyConnected": "Common GND; servo positive isolated from USB/Nano +5V.",
+      "wireBundleDiameterMm": 2.7
+    },
+    {
+      "id": "rel_iris2_elec_retain_nano",
+      "fromComponentId": "comp_iris2_wire_nano",
+      "toComponentId": "comp_iris2_distribution",
+      "connectionType": "assembly_mount",
+      "howConnected": "Secure with insulating strain relief adjacent to distribution header; physical retention untested.",
+      "whyConnected": "Keep leads clear of moving hardware."
+    },
+    {
+      "id": "rel_iris2_elec_yaw",
+      "fromComponentId": "comp_iris2_distribution",
+      "toComponentId": "comp_iris2_yaw_servo",
+      "fromPortId": "port_yaw",
+      "toPortId": "port_servo",
+      "connectionType": "electrical_bus",
+      "howConnected": "J3.1 to yaw ground, J3.2 to yaw V+, J3.3 to yaw signal. Verify actual JR contact order; colors in CAD identify nets only.",
+      "whyConnected": "Common GND; servo positive isolated from USB/Nano +5V.",
+      "wireBundleDiameterMm": 2.7,
+      "routingWaypointsMeters": [
+        [-0.04, 0.025, 0.028],
+        [-0.04, 0.0348, -0.024],
+        [0.0135, 0.0348, -0.024]
+      ],
+      "routingStyle": "filleted_polyline"
+    },
+    {
+      "id": "rel_iris2_elec_retain_yaw",
+      "fromComponentId": "comp_iris2_wire_yaw",
+      "toComponentId": "comp_iris2_distribution",
+      "connectionType": "assembly_mount",
+      "howConnected": "Secure with insulating strain relief adjacent to distribution header; physical retention untested.",
+      "whyConnected": "Keep leads clear of moving hardware."
+    },
+    {
+      "id": "rel_iris2_elec_pitch",
+      "fromComponentId": "comp_iris2_distribution",
+      "toComponentId": "comp_iris2_pitch_servo",
+      "fromPortId": "port_pitch",
+      "toPortId": "port_servo",
+      "connectionType": "electrical_bus",
+      "howConnected": "J4.1 to pitch ground, J4.2 to pitch V+, J4.3 to pitch signal. Verify actual JR contact order; leave a motion service loop.",
+      "whyConnected": "Common GND; servo positive isolated from USB/Nano +5V.",
+      "wireBundleDiameterMm": 2.7,
+      "routingWaypointsMeters": [
+        [-0.026, 0.025, 0.04],
+        [0.08, 0.025, 0.04],
+        [0.08, 0.0725, -0.025],
+        [0.0545, 0.0725, -0.025]
+      ],
+      "routingStyle": "filleted_polyline"
+    },
+    {
+      "id": "rel_iris2_elec_retain_pitch",
+      "fromComponentId": "comp_iris2_wire_pitch",
+      "toComponentId": "comp_iris2_distribution",
+      "connectionType": "assembly_mount",
+      "howConnected": "Secure with insulating strain relief adjacent to distribution header; physical retention untested.",
+      "whyConnected": "Keep leads clear of moving hardware."
     }
   ],
   "assemblySteps": [
@@ -746,6 +1059,29 @@
         "rel_iris_bezel",
         "rel_iris_upper_lid",
         "rel_iris_lower_lid"
+      ]
+    },
+    {
+      "id": "step_iris_6",
+      "order": 6,
+      "title": "Install controller, distribution and harnesses with power off",
+      "summary": "USB powers Nano only. J1 requires an external current-limited nominal 4.8 V bench source. Confirm actual JR contact order, shared ground and positive isolation before connecting. Verify signal thresholds, pulse limits and current draw before enabling motion.",
+      "componentIds": [
+        "comp_iris2_nano",
+        "comp_iris2_distribution",
+        "comp_iris2_wire_nano",
+        "comp_iris2_wire_yaw",
+        "comp_iris2_wire_pitch"
+      ],
+      "relationshipIds": [
+        "rel_iris2_elec_mount_comp_iris2_nano",
+        "rel_iris2_elec_mount_comp_iris2_distribution",
+        "rel_iris2_elec_nano",
+        "rel_iris2_elec_retain_nano",
+        "rel_iris2_elec_yaw",
+        "rel_iris2_elec_retain_yaw",
+        "rel_iris2_elec_pitch",
+        "rel_iris2_elec_retain_pitch"
       ]
     }
   ]
