@@ -95,9 +95,142 @@
   display: block;
 }
 
+.composerRecording {
+  align-items: center;
+  border-color: rgba(248, 113, 113, 0.56);
+  box-shadow:
+    0 0 0 1px rgba(248, 113, 113, 0.24),
+    0 0 28px rgba(248, 113, 113, 0.16),
+    0 18px 48px rgba(0, 0, 0, 0.62);
+}
+
+.voiceButton {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  margin: 0;
+  padding: 0;
+  border: 1px solid rgba(245, 196, 81, 0.26);
+  border-radius: 50%;
+  background: rgba(245, 196, 81, 0.08);
+  color: #f5c451;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition:
+    background-color 120ms ease,
+    border-color 120ms ease,
+    color 120ms ease;
+}
+
+.voiceButton:hover {
+  background: rgba(245, 196, 81, 0.18);
+  border-color: rgba(245, 196, 81, 0.58);
+  color: #fde68a;
+}
+
+.voiceButton:focus-visible,
+.voiceCancelButton:focus-visible,
+.voiceFinishButton:focus-visible {
+  outline: 2px solid #fde073;
+  outline-offset: 2px;
+}
+
+.voiceStatus {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 40px;
+  color: #faf6ed;
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.voicePulse {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #f87171;
+  box-shadow: 0 0 0 4px rgba(248, 113, 113, 0.24);
+  animation: voicePulseRing 1.2s ease-in-out infinite;
+}
+
+@keyframes voicePulseRing {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.55;
+    transform: scale(0.86);
+  }
+}
+
+.voiceActions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.voiceCancelButton,
+.voiceFinishButton {
+  min-height: 40px;
+  padding: 0 15px;
+  border-radius: 999px;
+  font: 600 13px/1 var(--font-display);
+  cursor: pointer;
+  transition:
+    background-color 120ms ease,
+    border-color 120ms ease,
+    filter 120ms ease;
+}
+
+.voiceCancelButton {
+  border: 1px solid rgba(245, 196, 81, 0.24);
+  background: transparent;
+  color: #d9cdb9;
+}
+
+.voiceCancelButton:hover {
+  border-color: rgba(245, 196, 81, 0.48);
+  background: rgba(245, 196, 81, 0.08);
+  color: #faf6ed;
+}
+
+.voiceFinishButton {
+  border: 1px solid rgba(254, 243, 199, 0.38);
+  background: linear-gradient(135deg, #fde073 0%, #eab308 55%, #ca8a04 100%);
+  color: #141008;
+}
+
+.voiceFinishButton:enabled:hover {
+  filter: brightness(1.1);
+}
+
+.voiceFinishButton:disabled {
+  background: rgba(186, 176, 158, 0.14);
+  border-color: rgba(245, 196, 81, 0.16);
+  color: rgba(217, 205, 185, 0.6);
+  cursor: default;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .composer,
-  .sendButton {
+  .sendButton,
+  .voiceButton,
+  .voiceCancelButton,
+  .voiceFinishButton {
     transition: none;
+  }
+
+  .voicePulse {
+    animation: none;
   }
 }

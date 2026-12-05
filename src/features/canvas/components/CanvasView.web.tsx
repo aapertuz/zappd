@@ -1,3 +1,5 @@
+import { useLayoutEffect, useRef } from 'react';
+
 import { CanvasComposer } from '@/shared/ui/CanvasComposer';
 
 import { type CanvasViewProps } from '../types';
@@ -7,6 +9,11 @@ export function CanvasView({
   draft,
   placeholder = 'Describe a CAD assembly to explore...',
   canSubmit,
+  voiceState = 'idle',
+  voiceDurationSec = 0,
+  onStartVoice,
+  onFinishVoice,
+  onCancelVoice,
   surfaceContent,
   onBackToCatalog,
   guideEntry,
@@ -15,8 +22,30 @@ export function CanvasView({
   onDraftChange,
   onSubmit,
 }: CanvasViewProps) {
+  const mainRef = useRef<HTMLElement>(null);
+  const composerDockRef = useRef<HTMLDivElement>(null);
+
+  useLayoutEffect(() => {
+    const main = mainRef.current;
+    const dock = composerDockRef.current;
+    if (main === null || dock === null) return;
+    const syncDockHeight = () => {
+      main.style.setProperty(
+        '--composer-dock-height',
+        `${Math.ceil(dock.getBoundingClientRect().height)}px`,
+      );
+    };
+    syncDockHeight();
+    const observer = new ResizeObserver(syncDockHeight);
+    observer.observe(dock);
+    return () => observer.disconnect();
+  }, []);
+
   return (
-    <main className={classes.canvas} data-catalog-navigation={onBackToCatalog !== undefined}>
+    <main
+      ref={mainRef}
+      className={classes.canvas}
+      data-catalog-navigation={onBackToCatalog !== undefined}>
       {onBackToCatalog !== undefined && (
         <button
           type="button"
@@ -34,7 +63,7 @@ export function CanvasView({
         </button>
       ) : null}
       <div className={classes.surface}>{surfaceContent}</div>
-      <div className={classes.composerDock}>
+      <div ref={composerDockRef} className={classes.composerDock} data-composer-dock="">
         {notice !== null ? (
           <div className={classes.notice}>
             <span role="status">{notice}</span>
@@ -51,6 +80,11 @@ export function CanvasView({
           draft={draft}
           placeholder={placeholder}
           canSubmit={canSubmit}
+          voiceState={voiceState}
+          voiceDurationSec={voiceDurationSec}
+          onStartVoice={onStartVoice}
+          onFinishVoice={onFinishVoice}
+          onCancelVoice={onCancelVoice}
           onDraftChange={onDraftChange}
           onSubmit={onSubmit}
         />

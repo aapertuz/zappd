@@ -11,7 +11,7 @@ import {
   SUPPORTED_AI_PROVIDERS,
 } from '@/shared/domain';
 
-import { useComponentLearning } from '@/features/learning';
+import { useComponentLearning, useWhiteboardSession } from '@/features/learning';
 
 import {
   INITIAL_ASSEMBLY_EXPLORER_STATE,
@@ -108,6 +108,8 @@ function ProviderSwitcher({
 export function AssemblyExplorerView({
   request,
   submittedQuestion = null,
+  whiteboardPrompt = null,
+  voiceRecordingStartedAtMs = null,
   submittedParameterEdit = null,
   onActiveLearningContextChange,
   selectedProvider,
@@ -132,6 +134,13 @@ export function AssemblyExplorerView({
     submittedQuestion,
     selectedProvider,
     providerExplicitlySelected,
+  });
+  const whiteboard = useWhiteboardSession({
+    assembly,
+    submittedPrompt: whiteboardPrompt,
+    provider: selectedProvider,
+    providerExplicitlySelected,
+    recordingStartedAtMs: voiceRecordingStartedAtMs,
   });
 
   useLayoutEffect(() => {
@@ -322,6 +331,9 @@ export function AssemblyExplorerView({
         state={state}
         learningState={learningState}
         onDismissLearningAnswer={dismissAnswer}
+        whiteboardState={whiteboard.state}
+        onClearWhiteboard={whiteboard.clearWhiteboard}
+        onToggleWhiteboardPause={whiteboard.togglePause}
         onDismissWarning={dismissWarning}
         onApplyParameters={applyParameters}
         onSetCamera={setCamera}
