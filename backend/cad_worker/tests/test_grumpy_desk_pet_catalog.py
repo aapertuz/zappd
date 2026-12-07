@@ -30,7 +30,7 @@ def test_grumpy_desk_pet_rebuilds_from_bundled_fixtures(tmp_path: Path, monkeypa
     assert result["assemblySteps"] == catalog["assemblySteps"]
     sensor_step = catalog_ingestor.REPO_BUNDLED_STEP_DIR / "grumpy_desk_pet_v2" / "range_sensor.step"
     sensor_colors = {color for _, color in catalog_ingestor.read_xcaf_face_colors(sensor_step) if color}
-    assert sensor_colors == {"#195773", "#c6cbd0", "#494e50"}
+    assert sensor_colors == {"#195773", "#c6cbd0", "#494e50", "#252c32", "#d4d8dc"}
     catalog_nodes = {node["id"]: node for node in catalog["nodes"]}
     for node in result["nodes"]:
         if node["id"] in component_ids:

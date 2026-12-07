@@ -144,8 +144,8 @@
     {
       "id": "comp_range_sensor",
       "name": "HC-SR04 ultrasonic distance sensor",
-      "dimensionsMm": [45.0, 20.43425580833059, 17.045217804703597],
-      "restPositionMeters": [0.0, 0.04957694236804464, -0.007240947877198636],
+      "dimensionsMm": [45.0, 26.09711630804312, 17.368924906307107],
+      "restPositionMeters": [0.0, 0.04674551211818708, -0.007402801427999218],
       "explodeDirection": [0, 0, 1],
       "explodeDistanceMeters": 0.055,
       "sourceUrl": "parametric://zappd/grumpy_desk_pet_v2/range_sensor",
@@ -167,7 +167,7 @@
         "role": "solid"
       },
       "stepFixtureName": "grumpy_desk_pet_v2/range_sensor.step",
-      "expectedStepSha256": "5065d4e33332bd1f46e1cead9330eb5abaee1f1df1da5651757eade7c5c82182",
+      "expectedStepSha256": "fae8c7447c90e51ad271fb075388fe00365a35d0e86d19dcdcd225fef7caec72",
       "ports": [
         {
           "portId": "port_vcc",
@@ -175,7 +175,7 @@
           "connectorType": "Nominal terminal; see pin map",
           "busKind": "dc_power",
           "role": "sink",
-          "localPositionMeters": [-0.00381, 0.0005424957039069922, -0.006651403684989034],
+          "localPositionMeters": [-0.00381, 0.0033739259537645533, -0.006489550134188452],
           "exitDirection": [0, 1, 0]
         },
         {
@@ -184,7 +184,7 @@
           "connectorType": "Nominal terminal; see pin map",
           "busKind": "pwm_signal",
           "role": "sink",
-          "localPositionMeters": [-0.00127, 0.0005424957039069922, -0.006651403684989034],
+          "localPositionMeters": [-0.00127, 0.0033739259537645533, -0.006489550134188452],
           "exitDirection": [0, 1, 0]
         },
         {
@@ -193,7 +193,7 @@
           "connectorType": "Nominal terminal; see pin map",
           "busKind": "pwm_signal",
           "role": "source",
-          "localPositionMeters": [0.00127, 0.0005424957039069922, -0.006651403684989034],
+          "localPositionMeters": [0.00127, 0.0033739259537645533, -0.006489550134188452],
           "exitDirection": [0, 1, 0]
         },
         {
@@ -202,7 +202,7 @@
           "connectorType": "Nominal terminal; see pin map",
           "busKind": "dc_power",
           "role": "bidirectional",
-          "localPositionMeters": [0.00381, 0.0005424957039069922, -0.006651403684989034],
+          "localPositionMeters": [0.00381, 0.0033739259537645533, -0.006489550134188452],
           "exitDirection": [0, 1, 0]
         }
       ]
