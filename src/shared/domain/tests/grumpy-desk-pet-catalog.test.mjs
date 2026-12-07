@@ -26,8 +26,8 @@ it('keeps Grumpy Desk Pet fixtures, hierarchy, connections and guide references 
   const ids = new Set(catalog.nodes.map(({ id }) => id));
   const components = catalog.nodes.filter(({ level }) => level === 'component');
   const relationshipIds = new Set(catalog.relationships.map(({ id }) => id));
-  assert.equal(ids.size, 28);
-  assert.equal(components.length, 27);
+  assert.equal(ids.size, 24);
+  assert.equal(components.length, 23);
   assert.equal(catalog.nodes.find(({ id }) => id === catalog.rootNodeId)?.parentId, null);
   for (const node of components) {
     assert.equal(node.parentId, catalog.rootNodeId);
@@ -38,7 +38,7 @@ it('keeps Grumpy Desk Pet fixtures, hierarchy, connections and guide references 
     );
     assert.equal(createHash('sha256').update(fixture).digest('hex'), node.expectedStepSha256);
   }
-  assert.equal(catalog.relationships.length, 33);
+  assert.equal(catalog.relationships.length, 29);
   assert.equal(relationshipIds.size, catalog.relationships.length);
   for (const relationship of catalog.relationships) {
     assert.ok(ids.has(relationship.fromComponentId));
@@ -86,19 +86,20 @@ it('anchors the tray and separates the face, sensor, controller and breadboard w
   assert.equal(new Set(offsets.map((offset) => offset.join(','))).size, componentIds.length);
 });
 
-it('describes the HC-SR04 board, transducers and grilles as one purchased sensor module', () => {
+it('models the HC-SR04 board, transducers and grilles as a single sensor component', () => {
   const catalog = getCatalogArchetypeById('grumpy_desk_pet_v2');
   assert.ok(catalog);
   const nodes = new Map(catalog.nodes.map((node) => [node.id, node]));
-  assert.equal(nodes.get('comp_range_sensor')?.name, 'HC-SR04 ultrasonic distance sensor PCB');
-  assert.equal(nodes.get('comp_eye0')?.name, 'HC-SR04 ultrasonic transducer 1');
-  assert.equal(nodes.get('comp_eye1')?.name, 'HC-SR04 ultrasonic transducer 2');
-  assert.equal(nodes.get('comp_mesh0')?.name, 'HC-SR04 transducer grille 1');
-  assert.equal(nodes.get('comp_mesh1')?.name, 'HC-SR04 transducer grille 2');
+  assert.equal(nodes.get('comp_range_sensor')?.name, 'HC-SR04 ultrasonic distance sensor');
+  for (const splitId of ['comp_eye0', 'comp_eye1', 'comp_mesh0', 'comp_mesh1']) {
+    assert.equal(nodes.has(splitId), false);
+  }
 
   const sensorStep = catalog.assemblySteps.find(({ id }) => id === 'step_range_sensor');
   assert.ok(sensorStep);
+  assert.deepEqual(sensorStep.componentIds, ['comp_range_sensor']);
+  assert.deepEqual(sensorStep.relationshipIds, ['rel_range_sensor']);
   assert.match(sensorStep.title, /HC-SR04 ultrasonic distance sensor/);
-  assert.match(sensorStep.summary, /blue PCB and two silver transducers form one HC-SR04 module/);
+  assert.match(sensorStep.summary, /form one HC-SR04 module/);
   assert.match(sensorStep.summary, /Install the complete module from behind the face/);
 });

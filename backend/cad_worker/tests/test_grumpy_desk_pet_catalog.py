@@ -18,7 +18,9 @@ def test_grumpy_desk_pet_rebuilds_from_bundled_fixtures(tmp_path: Path, monkeypa
     catalog = CATALOG_SPECS["grumpy_desk_pet_v2"]
     result = run_cad_pipeline(catalog, output_dir=tmp_path / "exports", cache_dir=tmp_path / "cache")
     component_ids = {node["id"] for node in catalog["nodes"] if node["level"] == "component"}
-    assert len(component_ids) == 27
+    assert len(component_ids) == 23
+    assert "comp_range_sensor" in component_ids
+    assert not ({"comp_eye0", "comp_eye1", "comp_mesh0", "comp_mesh1"} & component_ids)
     assert result["verificationStatus"] == "composed_validated"
     assert result["validation"]["valid"]
     assert result["validation"]["interferenceCount"] == 0
@@ -26,6 +28,9 @@ def test_grumpy_desk_pet_rebuilds_from_bundled_fixtures(tmp_path: Path, monkeypa
     assert set(result["glbNodeIds"]) == component_ids
     assert {path.rsplit("/", 1)[-1] for path in result["usdzPrimPaths"]} == component_ids
     assert result["assemblySteps"] == catalog["assemblySteps"]
+    sensor_step = catalog_ingestor.REPO_BUNDLED_STEP_DIR / "grumpy_desk_pet_v2" / "range_sensor.step"
+    sensor_colors = {color for _, color in catalog_ingestor.read_xcaf_face_colors(sensor_step) if color}
+    assert sensor_colors == {"#195773", "#c6cbd0", "#494e50"}
     catalog_nodes = {node["id"]: node for node in catalog["nodes"]}
     for node in result["nodes"]:
         if node["id"] in component_ids:

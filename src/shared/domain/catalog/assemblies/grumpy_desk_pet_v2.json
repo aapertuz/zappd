@@ -143,9 +143,9 @@
     },
     {
       "id": "comp_range_sensor",
-      "name": "HC-SR04 ultrasonic distance sensor PCB",
-      "dimensionsMm": [45.0, 19.895610719984532, 5.7232699775292755],
-      "restPositionMeters": [0.0, 0.04930761982387204, -0.012901921790782868],
+      "name": "HC-SR04 ultrasonic distance sensor",
+      "dimensionsMm": [45.0, 20.43425580833059, 17.045217804703597],
+      "restPositionMeters": [0.0, 0.04957694236804464, -0.007240947877198636],
       "explodeDirection": [0, 0, 1],
       "explodeDistanceMeters": 0.055,
       "sourceUrl": "parametric://zappd/grumpy_desk_pet_v2/range_sensor",
@@ -167,7 +167,7 @@
         "role": "solid"
       },
       "stepFixtureName": "grumpy_desk_pet_v2/range_sensor.step",
-      "expectedStepSha256": "88d1a406d0fae515b2864e1697d5320f71c4bfbffadd9f5620e9d3d90fb1c1ce",
+      "expectedStepSha256": "5065d4e33332bd1f46e1cead9330eb5abaee1f1df1da5651757eade7c5c82182",
       "ports": [
         {
           "portId": "port_vcc",
@@ -175,7 +175,7 @@
           "connectorType": "Nominal terminal; see pin map",
           "busKind": "dc_power",
           "role": "sink",
-          "localPositionMeters": [-0.00381, 0.0008118182480795974, -0.0009904297714048022],
+          "localPositionMeters": [-0.00381, 0.0005424957039069922, -0.006651403684989034],
           "exitDirection": [0, 1, 0]
         },
         {
@@ -184,7 +184,7 @@
           "connectorType": "Nominal terminal; see pin map",
           "busKind": "pwm_signal",
           "role": "sink",
-          "localPositionMeters": [-0.00127, 0.0008118182480795974, -0.0009904297714048022],
+          "localPositionMeters": [-0.00127, 0.0005424957039069922, -0.006651403684989034],
           "exitDirection": [0, 1, 0]
         },
         {
@@ -193,7 +193,7 @@
           "connectorType": "Nominal terminal; see pin map",
           "busKind": "pwm_signal",
           "role": "source",
-          "localPositionMeters": [0.00127, 0.0008118182480795974, -0.0009904297714048022],
+          "localPositionMeters": [0.00127, 0.0005424957039069922, -0.006651403684989034],
           "exitDirection": [0, 1, 0]
         },
         {
@@ -202,122 +202,10 @@
           "connectorType": "Nominal terminal; see pin map",
           "busKind": "dc_power",
           "role": "bidirectional",
-          "localPositionMeters": [0.00381, 0.0008118182480795974, -0.0009904297714048022],
+          "localPositionMeters": [0.00381, 0.0005424957039069922, -0.006651403684989034],
           "exitDirection": [0, 1, 0]
         }
       ]
-    },
-    {
-      "id": "comp_eye0",
-      "name": "HC-SR04 ultrasonic transducer 1",
-      "dimensionsMm": [16.0, 18.145301901554, 15.064358261889819],
-      "restPositionMeters": [-0.013, 0.05072141932143281, -0.00625051810579299],
-      "explodeDirection": [0, 0, 1],
-      "explodeDistanceMeters": 0.075,
-      "sourceUrl": "parametric://zappd/grumpy_desk_pet_v2/eye0",
-      "origin": "parametric_cad",
-      "spdxLicense": "CC0-1.0",
-      "sourceName": "Desk creature original nominal CAD",
-      "specifications": {
-        "printable": false,
-        "engineeringStatus": "Nominal prototype; physical fit untested."
-      },
-      "level": "component",
-      "depth": 1,
-      "parentId": "proj_desk",
-      "category": "hardware_envelope",
-      "colorHex": "#c6cbd0",
-      "materialHint": "reference",
-      "geometry": {
-        "kind": "available",
-        "role": "solid"
-      },
-      "stepFixtureName": "grumpy_desk_pet_v2/eye0.step",
-      "expectedStepSha256": "64aad77e5261f37213e21b60b435601b3eb85d7f43e84e29349f920c82d14f07"
-    },
-    {
-      "id": "comp_mesh0",
-      "name": "HC-SR04 transducer grille 1",
-      "dimensionsMm": [14.259999999999998, 14.073131800954734, 3.5517092715015313],
-      "restPositionMeters": [-0.013, 0.05180256011368515, -0.0011641505819772],
-      "explodeDirection": [0, 0, 1],
-      "explodeDistanceMeters": 0.09,
-      "sourceUrl": "parametric://zappd/grumpy_desk_pet_v2/mesh0",
-      "origin": "parametric_cad",
-      "spdxLicense": "CC0-1.0",
-      "sourceName": "Desk creature original nominal CAD",
-      "specifications": {
-        "printable": false,
-        "engineeringStatus": "Nominal prototype; physical fit untested."
-      },
-      "level": "component",
-      "depth": 1,
-      "parentId": "proj_desk",
-      "category": "hardware_envelope",
-      "colorHex": "#494e50",
-      "materialHint": "reference",
-      "geometry": {
-        "kind": "available",
-        "role": "solid"
-      },
-      "stepFixtureName": "grumpy_desk_pet_v2/mesh0.step",
-      "expectedStepSha256": "6b052efb4ab7556f12a23c7bae43524de2088df61691e3e0ef5ea027e1e5ab3c"
-    },
-    {
-      "id": "comp_eye1",
-      "name": "HC-SR04 ultrasonic transducer 2",
-      "dimensionsMm": [16.0, 18.145301901554, 15.064358261889819],
-      "restPositionMeters": [0.013, 0.05072141932143281, -0.00625051810579299],
-      "explodeDirection": [0, 0, 1],
-      "explodeDistanceMeters": 0.075,
-      "sourceUrl": "parametric://zappd/grumpy_desk_pet_v2/eye1",
-      "origin": "parametric_cad",
-      "spdxLicense": "CC0-1.0",
-      "sourceName": "Desk creature original nominal CAD",
-      "specifications": {
-        "printable": false,
-        "engineeringStatus": "Nominal prototype; physical fit untested."
-      },
-      "level": "component",
-      "depth": 1,
-      "parentId": "proj_desk",
-      "category": "hardware_envelope",
-      "colorHex": "#c6cbd0",
-      "materialHint": "reference",
-      "geometry": {
-        "kind": "available",
-        "role": "solid"
-      },
-      "stepFixtureName": "grumpy_desk_pet_v2/eye1.step",
-      "expectedStepSha256": "6fc78092b418760695e5a1838509e791925f446bba795479f566ff4a25e923e2"
-    },
-    {
-      "id": "comp_mesh1",
-      "name": "HC-SR04 transducer grille 2",
-      "dimensionsMm": [14.259999999999998, 14.073131800954734, 3.5517092715015313],
-      "restPositionMeters": [0.013, 0.05180256011368515, -0.0011641505819772],
-      "explodeDirection": [0, 0, 1],
-      "explodeDistanceMeters": 0.09,
-      "sourceUrl": "parametric://zappd/grumpy_desk_pet_v2/mesh1",
-      "origin": "parametric_cad",
-      "spdxLicense": "CC0-1.0",
-      "sourceName": "Desk creature original nominal CAD",
-      "specifications": {
-        "printable": false,
-        "engineeringStatus": "Nominal prototype; physical fit untested."
-      },
-      "level": "component",
-      "depth": 1,
-      "parentId": "proj_desk",
-      "category": "hardware_envelope",
-      "colorHex": "#494e50",
-      "materialHint": "reference",
-      "geometry": {
-        "kind": "available",
-        "role": "solid"
-      },
-      "stepFixtureName": "grumpy_desk_pet_v2/mesh1.step",
-      "expectedStepSha256": "6434d9e97e185a349d1fa20d8644e733a5a66bfb8fd03ef21fe17400f817c743"
     },
     {
       "id": "comp_nose_led",
@@ -1064,38 +952,6 @@
       "whyConnected": "Part of the prototype assembly."
     },
     {
-      "id": "rel_attach_eye0",
-      "fromComponentId": "comp_eye0",
-      "toComponentId": "comp_range_sensor",
-      "connectionType": "assembly_mount",
-      "howConnected": "The transducer is mounted on the HC-SR04 sensor PCB.",
-      "whyConnected": "Part of the prototype assembly."
-    },
-    {
-      "id": "rel_attach_mesh0",
-      "fromComponentId": "comp_mesh0",
-      "toComponentId": "comp_eye0",
-      "connectionType": "assembly_mount",
-      "howConnected": "The grille covers the front of the transducer in the CAD model.",
-      "whyConnected": "Part of the prototype assembly."
-    },
-    {
-      "id": "rel_attach_eye1",
-      "fromComponentId": "comp_eye1",
-      "toComponentId": "comp_range_sensor",
-      "connectionType": "assembly_mount",
-      "howConnected": "The transducer is mounted on the HC-SR04 sensor PCB.",
-      "whyConnected": "Part of the prototype assembly."
-    },
-    {
-      "id": "rel_attach_mesh1",
-      "fromComponentId": "comp_mesh1",
-      "toComponentId": "comp_eye1",
-      "connectionType": "assembly_mount",
-      "howConnected": "The grille covers the front of the transducer in the CAD model.",
-      "whyConnected": "Part of the prototype assembly."
-    },
-    {
       "id": "rel_attach_pad",
       "fromComponentId": "comp_pad",
       "toComponentId": "comp_stand",
@@ -1221,15 +1077,9 @@
       "id": "step_range_sensor",
       "order": 2,
       "title": "Install the HC-SR04 ultrasonic distance sensor",
-      "summary": "The blue PCB and two silver transducers form one HC-SR04 module. Install the complete module from behind the face. The CAD model shows the grilles separately for reference.",
-      "componentIds": ["comp_range_sensor", "comp_eye0", "comp_mesh0", "comp_eye1", "comp_mesh1"],
-      "relationshipIds": [
-        "rel_range_sensor",
-        "rel_attach_eye0",
-        "rel_attach_mesh0",
-        "rel_attach_eye1",
-        "rel_attach_mesh1"
-      ]
+      "summary": "The blue PCB, two silver transducers, and front grilles form one HC-SR04 module. Install the complete module from behind the face.",
+      "componentIds": ["comp_range_sensor"],
+      "relationshipIds": ["rel_range_sensor"]
     },
     {
       "id": "step_nose_led",
