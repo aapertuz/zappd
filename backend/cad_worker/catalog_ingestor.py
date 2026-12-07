@@ -319,7 +319,7 @@ def resolve_component_step(
     cache_dir.mkdir(parents=True, exist_ok=True)
     step_path = cache_dir / str(fixture_name)
     if not step_path.exists():
-        for fixture_dir in (REPO_STEP_CACHE_DIR, REPO_COTS_LIBRARY_DIR, REPO_BUNDLED_STEP_DIR):
+        for fixture_dir in (REPO_BUNDLED_STEP_DIR, REPO_COTS_LIBRARY_DIR, REPO_STEP_CACHE_DIR):
             repo_step_path = fixture_dir / str(fixture_name)
             if repo_step_path.is_file():
                 step_path.parent.mkdir(parents=True, exist_ok=True)
