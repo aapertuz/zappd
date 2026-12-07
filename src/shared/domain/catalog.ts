@@ -26,6 +26,7 @@ import {
 } from './assembly';
 import amazingHandSourceCatalog from './catalog/assemblies/amazinghand_v1.json' with { type: 'json' };
 import dualScorpionSourceCatalog from './catalog/assemblies/dual_scorpion_v1.json' with { type: 'json' };
+import grumpyDeskPetCatalog from './catalog/assemblies/grumpy_desk_pet_v2.json' with { type: 'json' };
 import hexB12Catalog from './catalog/assemblies/hex_b12_v1.json' with { type: 'json' };
 import openQuadrupedCatalog from './catalog/assemblies/open_quadruped_v1.json' with { type: 'json' };
 import roverCatalog from './catalog/assemblies/open_source_rover_v1.json' with { type: 'json' };
@@ -140,6 +141,7 @@ export function parseCatalogArchetype(raw: unknown): CatalogArchetypeDefinition 
 }
 
 export const IRIS02_ARCHETYPE = parseCatalogArchetype(iris02Catalog);
+export const GRUMPY_DESK_PET_ARCHETYPE = parseCatalogArchetype(grumpyDeskPetCatalog);
 export const QUADCOPTER_ARCHETYPE = parseCatalogArchetype(quadcopterCatalog);
 export const ROBOTIC_ARM_ARCHETYPE = parseCatalogArchetype(roboticArmCatalog);
 export const ROVER_ARCHETYPE = parseCatalogArchetype(roverCatalog);
@@ -164,6 +166,7 @@ export const CATALOG_ARCHETYPES: readonly CatalogArchetypeDefinition[] = [
   AMAZINGHAND_ARCHETYPE,
   HEX_B12_ARCHETYPE,
   IRIS02_ARCHETYPE,
+  GRUMPY_DESK_PET_ARCHETYPE,
 ];
 
 export function listCatalogArchetypes(): readonly CatalogArchetypeDefinition[] {

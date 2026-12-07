@@ -44,6 +44,7 @@ EXPECTED_NODE_COUNTS = {
     "poppy_humanoid_v1": 303,
     "amazinghand_v1": 196,
     "dual_scorpion_v1": 108,
+    "grumpy_desk_pet_v2": 28,
     "hex_b12_v1": 31,
     "robotic_eye_v2": 23,
 }

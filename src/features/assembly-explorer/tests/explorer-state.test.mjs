@@ -117,6 +117,7 @@ describe('geometry-driven camera framing', () => {
     open_quadruped_v1: [1.4, 1.7],
     hex_b12_v1: [1.45, 1.9],
     robotic_eye_v2: [0.45, 0.6],
+    grumpy_desk_pet_v2: [0.45, 0.6],
     reachy_mini_v1: [1.25, 1.4],
     poppy_humanoid_v1: [2.8, 3.4],
     dual_scorpion_v1: [1.95, 2.15],

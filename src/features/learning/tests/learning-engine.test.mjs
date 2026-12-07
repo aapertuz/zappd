@@ -363,6 +363,7 @@ describe('component learning context', () => {
       parametric_multirotor_v1: /reconfigurable aircraft/i,
       reachy_mini_v1: /desktop companion robot/i,
       robotic_eye_v2: /two-axis robotic eye CAD prototype/i,
+      grumpy_desk_pet_v2: /ultrasonic desk pet CAD prototype/i,
     };
     for (const [index, archetype] of CATALOG_ARCHETYPES.filter(
       (entry) => entry.semantics !== 'source_inspection',

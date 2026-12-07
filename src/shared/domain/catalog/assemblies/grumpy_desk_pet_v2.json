@@ -1,0 +1,1147 @@
+{
+  "archetypeId": "grumpy_desk_pet_v2",
+  "title": "Grumpy Desk Pet / folded tent",
+  "commercialName": "Grumpy Desk Pet",
+  "summary": "Ultrasonic desk pet CAD prototype with a folded face, open electronics deck, and color-coded reference wiring. Physical fit, printer tolerances, USB plug variation, and circuit operation require bench checks. Board contacts and lead extensions are simplified.",
+  "keywords": ["grumpy desk pet", "desk pet", "desk creature", "ultrasonic"],
+  "generationMode": "reference_catalog",
+  "rootNodeId": "proj_desk",
+  "nodes": [
+    {
+      "id": "proj_desk",
+      "name": "Desk creature",
+      "dimensionsMm": [179, 77, 119],
+      "restPositionMeters": [0, 0, 0],
+      "explodeDirection": [0, 1, 0],
+      "explodeDistanceMeters": 0,
+      "sourceUrl": "parametric://zappd/grumpy_desk_pet_v2",
+      "origin": "parametric_cad",
+      "spdxLicense": "CC0-1.0",
+      "sourceName": "Desk creature original nominal CAD",
+      "specifications": {
+        "engineeringStatus": "Physical fit untested"
+      },
+      "level": "project",
+      "depth": 0,
+      "category": "project",
+      "parentId": null,
+      "colorHex": "#504c48",
+      "materialHint": "assembly",
+      "stepFixtureName": null
+    },
+    {
+      "id": "comp_stand",
+      "name": "Open electronics deck",
+      "dimensionsMm": [133.0, 3.2, 119.0],
+      "restPositionMeters": [0.0325, 0.0016, -0.0545],
+      "explodeDirection": [0, 1, 0],
+      "explodeDistanceMeters": 0,
+      "sourceUrl": "parametric://zappd/grumpy_desk_pet_v2/stand",
+      "origin": "parametric_cad",
+      "spdxLicense": "CC0-1.0",
+      "sourceName": "Desk creature original nominal CAD",
+      "specifications": {
+        "printable": true,
+        "engineeringStatus": "Nominal prototype; physical fit untested."
+      },
+      "level": "component",
+      "depth": 1,
+      "parentId": "proj_desk",
+      "category": "printed_part",
+      "colorHex": "#bc9165",
+      "materialHint": "PLA",
+      "geometry": {
+        "kind": "available",
+        "role": "solid"
+      },
+      "stepFixtureName": "grumpy_desk_pet_v2/stand.step",
+      "expectedStepSha256": "b1294ffba29c4b3c432a89228aea2632dbcd8ec8c536ea6db652d6dc19de4138"
+    },
+    {
+      "id": "comp_face",
+      "name": "Leaning portrait face and folded sides",
+      "dimensionsMm": [60.0, 73.18292245430162, 43.17004524933602],
+      "restPositionMeters": [0.0, 0.03979146122715081, -0.02141497737533199],
+      "explodeDirection": [0, 1, 0],
+      "explodeDistanceMeters": 0.055,
+      "sourceUrl": "parametric://zappd/grumpy_desk_pet_v2/face",
+      "origin": "parametric_cad",
+      "spdxLicense": "CC0-1.0",
+      "sourceName": "Desk creature original nominal CAD",
+      "specifications": {
+        "printable": true,
+        "engineeringStatus": "Nominal prototype; physical fit untested."
+      },
+      "level": "component",
+      "depth": 1,
+      "parentId": "proj_desk",
+      "category": "printed_part",
+      "colorHex": "#ceaa7b",
+      "materialHint": "reference",
+      "geometry": {
+        "kind": "available",
+        "role": "solid"
+      },
+      "stepFixtureName": "grumpy_desk_pet_v2/face.step",
+      "expectedStepSha256": "821ab0d0972423eb1dd4be9953ed3315fbd8f16b046176c785fc9f3e2a92996e"
+    },
+    {
+      "id": "comp_ink",
+      "name": "Face markings / ink",
+      "dimensionsMm": [45.7, 49.62634065349436, 10.921986180213032],
+      "restPositionMeters": [0.0, 0.040746571055699614, -0.007606256677789657],
+      "explodeDirection": [0, 1, 0],
+      "explodeDistanceMeters": 0.055,
+      "sourceUrl": "parametric://zappd/grumpy_desk_pet_v2/ink",
+      "origin": "parametric_cad",
+      "spdxLicense": "CC0-1.0",
+      "sourceName": "Desk creature original nominal CAD",
+      "specifications": {
+        "printable": false,
+        "engineeringStatus": "Nominal prototype; physical fit untested."
+      },
+      "level": "component",
+      "depth": 1,
+      "parentId": "proj_desk",
+      "category": "hardware_envelope",
+      "colorHex": "#30251e",
+      "materialHint": "reference",
+      "geometry": {
+        "kind": "available",
+        "role": "solid"
+      },
+      "stepFixtureName": "grumpy_desk_pet_v2/ink.step",
+      "expectedStepSha256": "0293d9ab695b1d80c2284a2632663ee62f2348b3e4319adea64fd2148829f05a"
+    },
+    {
+      "id": "comp_blush",
+      "name": "Face markings / blush",
+      "dimensionsMm": [45.1, 4.093569839335711, 1.243696972646335],
+      "restPositionMeters": [0.0, 0.029962493757609402, -0.005314030286523861],
+      "explodeDirection": [0, 1, 0],
+      "explodeDistanceMeters": 0.055,
+      "sourceUrl": "parametric://zappd/grumpy_desk_pet_v2/blush",
+      "origin": "parametric_cad",
+      "spdxLicense": "CC0-1.0",
+      "sourceName": "Desk creature original nominal CAD",
+      "specifications": {
+        "printable": false,
+        "engineeringStatus": "Nominal prototype; physical fit untested."
+      },
+      "level": "component",
+      "depth": 1,
+      "parentId": "proj_desk",
+      "category": "hardware_envelope",
+      "colorHex": "#b86d61",
+      "materialHint": "reference",
+      "geometry": {
+        "kind": "available",
+        "role": "solid"
+      },
+      "stepFixtureName": "grumpy_desk_pet_v2/blush.step",
+      "expectedStepSha256": "efaf7ffbe59c9cd3a142df037f50b179ea54356dc35094610ba9442509527793"
+    },
+    {
+      "id": "comp_range_sensor",
+      "name": "HC-SR04 ultrasonic distance sensor",
+      "dimensionsMm": [45.0, 26.09711630804312, 17.368924906307107],
+      "restPositionMeters": [0.0, 0.04674551211818708, -0.007402801427999218],
+      "explodeDirection": [0, 0, 1],
+      "explodeDistanceMeters": 0.055,
+      "sourceUrl": "parametric://zappd/grumpy_desk_pet_v2/range_sensor",
+      "origin": "parametric_cad",
+      "spdxLicense": "CC0-1.0",
+      "sourceName": "Desk creature original nominal CAD",
+      "specifications": {
+        "printable": false,
+        "engineeringStatus": "Nominal prototype; physical fit untested."
+      },
+      "level": "component",
+      "depth": 1,
+      "parentId": "proj_desk",
+      "category": "hardware_envelope",
+      "colorHex": "#195773",
+      "materialHint": "reference",
+      "geometry": {
+        "kind": "available",
+        "role": "solid"
+      },
+      "stepFixtureName": "grumpy_desk_pet_v2/range_sensor.step",
+      "expectedStepSha256": "fae8c7447c90e51ad271fb075388fe00365a35d0e86d19dcdcd225fef7caec72",
+      "ports": [
+        {
+          "portId": "port_vcc",
+          "label": "VCC",
+          "connectorType": "Nominal terminal; see pin map",
+          "busKind": "dc_power",
+          "role": "sink",
+          "localPositionMeters": [-0.00381, 0.0033739259537645533, -0.006489550134188452],
+          "exitDirection": [0, 1, 0]
+        },
+        {
+          "portId": "port_trig",
+          "label": "TRIG",
+          "connectorType": "Nominal terminal; see pin map",
+          "busKind": "pwm_signal",
+          "role": "sink",
+          "localPositionMeters": [-0.00127, 0.0033739259537645533, -0.006489550134188452],
+          "exitDirection": [0, 1, 0]
+        },
+        {
+          "portId": "port_echo",
+          "label": "ECHO",
+          "connectorType": "Nominal terminal; see pin map",
+          "busKind": "pwm_signal",
+          "role": "source",
+          "localPositionMeters": [0.00127, 0.0033739259537645533, -0.006489550134188452],
+          "exitDirection": [0, 1, 0]
+        },
+        {
+          "portId": "port_gnd",
+          "label": "GND",
+          "connectorType": "Nominal terminal; see pin map",
+          "busKind": "dc_power",
+          "role": "bidirectional",
+          "localPositionMeters": [0.00381, 0.0033739259537645533, -0.006489550134188452],
+          "exitDirection": [0, 1, 0]
+        }
+      ]
+    },
+    {
+      "id": "comp_nose_led",
+      "name": "Red LED nose",
+      "dimensionsMm": [6.0, 6.55716593261732, 8.40573211641583],
+      "restPositionMeters": [0.0, 0.03004722563513961, -0.005360186508819806],
+      "explodeDirection": [0, 0, 1],
+      "explodeDistanceMeters": 0.08,
+      "sourceUrl": "parametric://zappd/grumpy_desk_pet_v2/nose_led",
+      "origin": "parametric_cad",
+      "spdxLicense": "CC0-1.0",
+      "sourceName": "Desk creature original nominal CAD",
+      "specifications": {
+        "printable": false,
+        "engineeringStatus": "Nominal prototype; physical fit untested."
+      },
+      "level": "component",
+      "depth": 1,
+      "parentId": "proj_desk",
+      "category": "hardware_envelope",
+      "colorHex": "#ed392f",
+      "materialHint": "reference",
+      "geometry": {
+        "kind": "available",
+        "role": "solid"
+      },
+      "stepFixtureName": "grumpy_desk_pet_v2/nose_led.step",
+      "expectedStepSha256": "e1ca36f7e81e62b7c7391cdbc667c3fba8b97269b7210968a870a0c94b62e4cc",
+      "ports": [
+        {
+          "portId": "port_anode",
+          "label": "LED anode",
+          "connectorType": "Nominal terminal; see pin map",
+          "busKind": "dc_power",
+          "role": "bidirectional",
+          "localPositionMeters": [-0.00125, -0.00034414016410723794, -0.0035791309857546366],
+          "exitDirection": [0, 1, 0]
+        },
+        {
+          "portId": "port_k",
+          "label": "LED cathode",
+          "connectorType": "Nominal terminal; see pin map",
+          "busKind": "dc_power",
+          "role": "bidirectional",
+          "localPositionMeters": [0.00125, -0.00034414016410723794, -0.0035791309857546366],
+          "exitDirection": [0, 1, 0]
+        }
+      ]
+    },
+    {
+      "id": "comp_uno",
+      "name": "Uno-compatible PCB",
+      "dimensionsMm": [68.6, 1.6000000000000005, 53.400000000000006],
+      "restPositionMeters": [0.0633, 0.006, -0.0747],
+      "explodeDirection": [0, 1, 0],
+      "explodeDistanceMeters": 0.045,
+      "sourceUrl": "parametric://zappd/grumpy_desk_pet_v2/uno",
+      "origin": "parametric_cad",
+      "spdxLicense": "CC0-1.0",
+      "sourceName": "Desk creature original nominal CAD",
+      "specifications": {
+        "printable": false,
+        "engineeringStatus": "Nominal prototype; physical fit untested."
+      },
+      "level": "component",
+      "depth": 1,
+      "parentId": "proj_desk",
+      "category": "hardware_envelope",
+      "colorHex": "#165e81",
+      "materialHint": "reference",
+      "geometry": {
+        "kind": "available",
+        "role": "solid"
+      },
+      "stepFixtureName": "grumpy_desk_pet_v2/uno.step",
+      "expectedStepSha256": "962bdbcf6f9f05826d10b37fa8b13216d7278e847a2ffec4fe8f42f9a789c34c",
+      "ports": [
+        {
+          "portId": "port_supply",
+          "label": "5V",
+          "connectorType": "Nominal terminal; see pin map",
+          "busKind": "dc_power",
+          "role": "source",
+          "localPositionMeters": [-0.028029999999999992, 0.004999999999999999, 0.02343],
+          "exitDirection": [0, 1, 0]
+        },
+        {
+          "portId": "port_trig",
+          "label": "D9",
+          "connectorType": "Nominal terminal; see pin map",
+          "busKind": "pwm_signal",
+          "role": "source",
+          "localPositionMeters": [-0.025489999999999992, 0.004999999999999999, 0.02343],
+          "exitDirection": [0, 1, 0]
+        },
+        {
+          "portId": "port_echo",
+          "label": "D10",
+          "connectorType": "Nominal terminal; see pin map",
+          "busKind": "pwm_signal",
+          "role": "sink",
+          "localPositionMeters": [-0.02294999999999999, 0.004999999999999999, 0.02343],
+          "exitDirection": [0, 1, 0]
+        },
+        {
+          "portId": "port_ground",
+          "label": "GND",
+          "connectorType": "Nominal terminal; see pin map",
+          "busKind": "dc_power",
+          "role": "bidirectional",
+          "localPositionMeters": [-0.020409999999999998, 0.004999999999999999, 0.02343],
+          "exitDirection": [0, 1, 0]
+        },
+        {
+          "portId": "port_nose",
+          "label": "D6",
+          "connectorType": "Nominal terminal; see pin map",
+          "busKind": "dc_power",
+          "role": "bidirectional",
+          "localPositionMeters": [
+            -0.006489999999999996, 0.004999999999999999, -0.022569999999999993
+          ],
+          "exitDirection": [0, 1, 0]
+        },
+        {
+          "portId": "port_return",
+          "label": "Spare GND",
+          "connectorType": "Nominal terminal; see pin map",
+          "busKind": "dc_power",
+          "role": "bidirectional",
+          "localPositionMeters": [
+            -0.003949999999999995, 0.004999999999999999, -0.022569999999999993
+          ],
+          "exitDirection": [0, 1, 0]
+        }
+      ]
+    },
+    {
+      "id": "comp_pad",
+      "name": "Insulating adhesive pad",
+      "dimensionsMm": [68.6, 2.0, 53.400000000000006],
+      "restPositionMeters": [0.0633, 0.004200000000000001, -0.0747],
+      "explodeDirection": [0, 1, 0],
+      "explodeDistanceMeters": 0.023,
+      "sourceUrl": "parametric://zappd/grumpy_desk_pet_v2/pad",
+      "origin": "parametric_cad",
+      "spdxLicense": "CC0-1.0",
+      "sourceName": "Desk creature original nominal CAD",
+      "specifications": {
+        "printable": false,
+        "engineeringStatus": "Nominal prototype; physical fit untested."
+      },
+      "level": "component",
+      "depth": 1,
+      "parentId": "proj_desk",
+      "category": "hardware_envelope",
+      "colorHex": "#647175",
+      "materialHint": "reference",
+      "geometry": {
+        "kind": "available",
+        "role": "solid"
+      },
+      "stepFixtureName": "grumpy_desk_pet_v2/pad.step",
+      "expectedStepSha256": "b95e72018074d28817c90547c92c28a7012ce07e38cc6f0b1b6b00ce8ad37bf4"
+    },
+    {
+      "id": "comp_headers",
+      "name": "Uno header sockets",
+      "dimensionsMm": [47.31999999999999, 7.000000000000001, 48.540000000000006],
+      "restPositionMeters": [0.057659999999999996, 0.0103, -0.07427000000000002],
+      "explodeDirection": [0, 1, 0],
+      "explodeDistanceMeters": 0.045,
+      "sourceUrl": "parametric://zappd/grumpy_desk_pet_v2/headers",
+      "origin": "parametric_cad",
+      "spdxLicense": "CC0-1.0",
+      "sourceName": "Desk creature original nominal CAD",
+      "specifications": {
+        "printable": false,
+        "engineeringStatus": "Nominal prototype; physical fit untested."
+      },
+      "level": "component",
+      "depth": 1,
+      "parentId": "proj_desk",
+      "category": "hardware_envelope",
+      "colorHex": "#252c32",
+      "materialHint": "reference",
+      "geometry": {
+        "kind": "available",
+        "role": "solid"
+      },
+      "stepFixtureName": "grumpy_desk_pet_v2/headers.step",
+      "expectedStepSha256": "f5e3240d142d1c24dc9db4baf28f16d982d4a5ee95b337a68d2e45d5e5febf29"
+    },
+    {
+      "id": "comp_usb",
+      "name": "USB-B socket / cable entry",
+      "dimensionsMm": [16.0, 11.0, 12.0],
+      "restPositionMeters": [0.09, 0.0123, -0.084],
+      "explodeDirection": [0, 1, 0],
+      "explodeDistanceMeters": 0.045,
+      "sourceUrl": "parametric://zappd/grumpy_desk_pet_v2/usb",
+      "origin": "parametric_cad",
+      "spdxLicense": "CC0-1.0",
+      "sourceName": "Desk creature original nominal CAD",
+      "specifications": {
+        "printable": false,
+        "engineeringStatus": "Nominal prototype; physical fit untested."
+      },
+      "level": "component",
+      "depth": 1,
+      "parentId": "proj_desk",
+      "category": "hardware_envelope",
+      "colorHex": "#a6afb0",
+      "materialHint": "reference",
+      "geometry": {
+        "kind": "available",
+        "role": "solid"
+      },
+      "stepFixtureName": "grumpy_desk_pet_v2/usb.step",
+      "expectedStepSha256": "1f03524ba94b62a0e7a8ba18ba6e788cc4e5c6aad2dbefca043b8a15dcbbf517"
+    },
+    {
+      "id": "comp_usbplug",
+      "name": "USB plug shield",
+      "dimensionsMm": [9.0, 8.399999999999999, 10.0],
+      "restPositionMeters": [0.0955, 0.012199999999999999, -0.084],
+      "explodeDirection": [1, 0, 0],
+      "explodeDistanceMeters": 0.06,
+      "sourceUrl": "parametric://zappd/grumpy_desk_pet_v2/usbplug",
+      "origin": "parametric_cad",
+      "spdxLicense": "CC0-1.0",
+      "sourceName": "Desk creature original nominal CAD",
+      "specifications": {
+        "printable": false,
+        "engineeringStatus": "Nominal prototype; physical fit untested."
+      },
+      "level": "component",
+      "depth": 1,
+      "parentId": "proj_desk",
+      "category": "hardware_envelope",
+      "colorHex": "#929ea3",
+      "materialHint": "reference",
+      "geometry": {
+        "kind": "available",
+        "role": "solid"
+      },
+      "stepFixtureName": "grumpy_desk_pet_v2/usbplug.step",
+      "expectedStepSha256": "b84b270b6a23a58e9d0047ec093b8984c7fe376a819835d398eab7654a045f41"
+    },
+    {
+      "id": "comp_usbcord",
+      "name": "USB power and data cable / partial length",
+      "dimensionsMm": [43.434274331201266, 12.312697867982635, 15.028370211348445],
+      "restPositionMeters": [0.12171713716560063, 0.011843651066008683, -0.08451418510567421],
+      "explodeDirection": [1, 0, 0],
+      "explodeDistanceMeters": 0.06,
+      "sourceUrl": "parametric://zappd/grumpy_desk_pet_v2/usbcord",
+      "origin": "parametric_cad",
+      "spdxLicense": "CC0-1.0",
+      "sourceName": "Desk creature original nominal CAD",
+      "specifications": {
+        "printable": false,
+        "engineeringStatus": "Nominal prototype; physical fit untested."
+      },
+      "level": "component",
+      "depth": 1,
+      "parentId": "proj_desk",
+      "category": "hardware_envelope",
+      "colorHex": "#326ab0",
+      "materialHint": "reference",
+      "geometry": {
+        "kind": "available",
+        "role": "solid"
+      },
+      "stepFixtureName": "grumpy_desk_pet_v2/usbcord.step",
+      "expectedStepSha256": "eb633320dee0dd6f023118a87b1ba22e06f2dba8d8a508de39788018b2e5a232"
+    },
+    {
+      "id": "comp_chip",
+      "name": "Controller IC envelope",
+      "dimensionsMm": [34.0, 3.6000000000000005, 8.0],
+      "restPositionMeters": [0.06, 0.0086, -0.069],
+      "explodeDirection": [0, 1, 0],
+      "explodeDistanceMeters": 0.045,
+      "sourceUrl": "parametric://zappd/grumpy_desk_pet_v2/chip",
+      "origin": "parametric_cad",
+      "spdxLicense": "CC0-1.0",
+      "sourceName": "Desk creature original nominal CAD",
+      "specifications": {
+        "printable": false,
+        "engineeringStatus": "Nominal prototype; physical fit untested."
+      },
+      "level": "component",
+      "depth": 1,
+      "parentId": "proj_desk",
+      "category": "hardware_envelope",
+      "colorHex": "#303536",
+      "materialHint": "reference",
+      "geometry": {
+        "kind": "available",
+        "role": "solid"
+      },
+      "stepFixtureName": "grumpy_desk_pet_v2/chip.step",
+      "expectedStepSha256": "c68b9b172eb3c3f32df85672c705eb1f3461f66085d1b51888f5147cc5c6712f"
+    },
+    {
+      "id": "comp_breadboard",
+      "name": "Half-size breadboard",
+      "dimensionsMm": [55.0, 7.999999999999999, 82.0],
+      "restPositionMeters": [-0.0005, 0.007199999999999999, -0.07],
+      "explodeDirection": [-1, 0, 0],
+      "explodeDistanceMeters": 0.047,
+      "sourceUrl": "parametric://zappd/grumpy_desk_pet_v2/breadboard",
+      "origin": "parametric_cad",
+      "spdxLicense": "CC0-1.0",
+      "sourceName": "Desk creature original nominal CAD",
+      "specifications": {
+        "printable": false,
+        "engineeringStatus": "Nominal prototype; physical fit untested."
+      },
+      "level": "component",
+      "depth": 1,
+      "parentId": "proj_desk",
+      "category": "hardware_envelope",
+      "colorHex": "#e7e5da",
+      "materialHint": "reference",
+      "geometry": {
+        "kind": "available",
+        "role": "solid"
+      },
+      "stepFixtureName": "grumpy_desk_pet_v2/breadboard.step",
+      "expectedStepSha256": "9dbed998e7873591b9cd07f4dd594dc305c42bd84271e98e69c8c5d04bbe24f1"
+    },
+    {
+      "id": "comp_r1",
+      "name": "330 ohm series resistor",
+      "dimensionsMm": [7.816055985401432, 6.6500001000000015, 4.228365193390339],
+      "restPositionMeters": [-0.017628027992700714, 0.013675000050000002, -0.05612999999999999],
+      "explodeDirection": [-1, 0, 0],
+      "explodeDistanceMeters": 0.047,
+      "sourceUrl": "parametric://zappd/grumpy_desk_pet_v2/r1",
+      "origin": "parametric_cad",
+      "spdxLicense": "CC0-1.0",
+      "sourceName": "Desk creature original nominal CAD",
+      "specifications": {
+        "printable": false,
+        "engineeringStatus": "Nominal prototype; physical fit untested."
+      },
+      "level": "component",
+      "depth": 1,
+      "parentId": "proj_desk",
+      "category": "hardware_envelope",
+      "colorHex": "#458198",
+      "materialHint": "reference",
+      "geometry": {
+        "kind": "available",
+        "role": "solid"
+      },
+      "stepFixtureName": "grumpy_desk_pet_v2/r1.step",
+      "expectedStepSha256": "127ed38e733b5d6a385209f49330daf237e2522fbf0f6a07e910598d67f4e522",
+      "ports": [
+        {
+          "portId": "port_in",
+          "label": "R1 lead 1",
+          "connectorType": "Nominal terminal; see pin map",
+          "busKind": "dc_power",
+          "role": "bidirectional",
+          "localPositionMeters": [
+            0.003628027992700714, 0.00032499994999999823, 0.0012699999999999934
+          ],
+          "exitDirection": [0, 1, 0]
+        },
+        {
+          "portId": "port_out",
+          "label": "R1 lead 2",
+          "connectorType": "Nominal terminal; see pin map",
+          "busKind": "dc_power",
+          "role": "bidirectional",
+          "localPositionMeters": [
+            0.003628027992700714, 0.00032499994999999823, -0.0012700000000000072
+          ],
+          "exitDirection": [0, 1, 0]
+        }
+      ]
+    },
+    {
+      "id": "comp_wire_supply",
+      "name": "5V / sensor jumper",
+      "dimensionsMm": [40.04, 40.48, 37.95744604940485],
+      "restPositionMeters": [0.01573, 0.031239999999999997, -0.032771276975297574],
+      "explodeDirection": [0, 1, 0],
+      "explodeDistanceMeters": 0.085,
+      "sourceUrl": "parametric://zappd/grumpy_desk_pet_v2/wire_supply",
+      "origin": "parametric_cad",
+      "spdxLicense": "CC0-1.0",
+      "sourceName": "Desk creature original nominal CAD",
+      "specifications": {
+        "printable": false,
+        "engineeringStatus": "Nominal prototype; physical fit untested."
+      },
+      "level": "component",
+      "depth": 1,
+      "parentId": "proj_desk",
+      "category": "hardware_envelope",
+      "colorHex": "#d54136",
+      "materialHint": "reference",
+      "geometry": {
+        "kind": "available",
+        "role": "solid"
+      },
+      "stepFixtureName": "grumpy_desk_pet_v2/wire_supply.step",
+      "expectedStepSha256": "efd2c0df0f96a18fbbb1fcaf63ff7063a723328051dc9209f3b7c824fc705318"
+    },
+    {
+      "id": "comp_wire_trig",
+      "name": "D9 / sensor jumper",
+      "dimensionsMm": [40.04, 41.68, 37.95744604940485],
+      "restPositionMeters": [0.018269999999999998, 0.03184, -0.032771276975297574],
+      "explodeDirection": [0, 1, 0],
+      "explodeDistanceMeters": 0.085,
+      "sourceUrl": "parametric://zappd/grumpy_desk_pet_v2/wire_trig",
+      "origin": "parametric_cad",
+      "spdxLicense": "CC0-1.0",
+      "sourceName": "Desk creature original nominal CAD",
+      "specifications": {
+        "printable": false,
+        "engineeringStatus": "Nominal prototype; physical fit untested."
+      },
+      "level": "component",
+      "depth": 1,
+      "parentId": "proj_desk",
+      "category": "hardware_envelope",
+      "colorHex": "#399967",
+      "materialHint": "reference",
+      "geometry": {
+        "kind": "available",
+        "role": "solid"
+      },
+      "stepFixtureName": "grumpy_desk_pet_v2/wire_trig.step",
+      "expectedStepSha256": "5ff422bd5edefc41be628147cc9f816991ecd8d2fe66f9ff4a3dba8653a15df9"
+    },
+    {
+      "id": "comp_wire_echo",
+      "name": "D10 / sensor jumper",
+      "dimensionsMm": [40.04, 42.879999999999995, 37.95744604940485],
+      "restPositionMeters": [0.02081, 0.03244, -0.032771276975297574],
+      "explodeDirection": [0, 1, 0],
+      "explodeDistanceMeters": 0.085,
+      "sourceUrl": "parametric://zappd/grumpy_desk_pet_v2/wire_echo",
+      "origin": "parametric_cad",
+      "spdxLicense": "CC0-1.0",
+      "sourceName": "Desk creature original nominal CAD",
+      "specifications": {
+        "printable": false,
+        "engineeringStatus": "Nominal prototype; physical fit untested."
+      },
+      "level": "component",
+      "depth": 1,
+      "parentId": "proj_desk",
+      "category": "hardware_envelope",
+      "colorHex": "#4491d1",
+      "materialHint": "reference",
+      "geometry": {
+        "kind": "available",
+        "role": "solid"
+      },
+      "stepFixtureName": "grumpy_desk_pet_v2/wire_echo.step",
+      "expectedStepSha256": "0ef89ff69616e69a34670996c0b1ed1a46c77377b069e21000e49fb4ce49bf11"
+    },
+    {
+      "id": "comp_wire_ground",
+      "name": "GND / sensor jumper",
+      "dimensionsMm": [40.04, 44.08, 37.95744604940485],
+      "restPositionMeters": [0.02335, 0.03304, -0.032771276975297574],
+      "explodeDirection": [0, 1, 0],
+      "explodeDistanceMeters": 0.085,
+      "sourceUrl": "parametric://zappd/grumpy_desk_pet_v2/wire_ground",
+      "origin": "parametric_cad",
+      "spdxLicense": "CC0-1.0",
+      "sourceName": "Desk creature original nominal CAD",
+      "specifications": {
+        "printable": false,
+        "engineeringStatus": "Nominal prototype; physical fit untested."
+      },
+      "level": "component",
+      "depth": 1,
+      "parentId": "proj_desk",
+      "category": "hardware_envelope",
+      "colorHex": "#424951",
+      "materialHint": "reference",
+      "geometry": {
+        "kind": "available",
+        "role": "solid"
+      },
+      "stepFixtureName": "grumpy_desk_pet_v2/wire_ground.step",
+      "expectedStepSha256": "e211acde8a3254127d01ac393eea44e42b98d00e8aedd1f94cb4ed94b978f826"
+    },
+    {
+      "id": "comp_wire_drive",
+      "name": "D6 to R1 via row 10",
+      "dimensionsMm": [64.09, 13.1, 43.31],
+      "restPositionMeters": [0.025215000000000005, 0.0169, -0.076065],
+      "explodeDirection": [0, 1, 0],
+      "explodeDistanceMeters": 0.085,
+      "sourceUrl": "parametric://zappd/grumpy_desk_pet_v2/wire_drive",
+      "origin": "parametric_cad",
+      "spdxLicense": "CC0-1.0",
+      "sourceName": "Desk creature original nominal CAD",
+      "specifications": {
+        "printable": false,
+        "engineeringStatus": "Nominal prototype; physical fit untested."
+      },
+      "level": "component",
+      "depth": 1,
+      "parentId": "proj_desk",
+      "category": "hardware_envelope",
+      "colorHex": "#e2a522",
+      "materialHint": "reference",
+      "geometry": {
+        "kind": "available",
+        "role": "solid"
+      },
+      "stepFixtureName": "grumpy_desk_pet_v2/wire_drive.step",
+      "expectedStepSha256": "0441d84907adb0a649fc32950a2de154d0f23fd8ed9e2616393d85f2a03cdb6b"
+    },
+    {
+      "id": "comp_wire_anode",
+      "name": "R1 to LED anode via row 11",
+      "dimensionsMm": [17.65, 23.1, 49.00424276629355],
+      "restPositionMeters": [-0.009625, 0.021900000000000003, -0.033347878616853226],
+      "explodeDirection": [0, 1, 0],
+      "explodeDistanceMeters": 0.085,
+      "sourceUrl": "parametric://zappd/grumpy_desk_pet_v2/wire_anode",
+      "origin": "parametric_cad",
+      "spdxLicense": "CC0-1.0",
+      "sourceName": "Desk creature original nominal CAD",
+      "specifications": {
+        "printable": false,
+        "engineeringStatus": "Nominal prototype; physical fit untested."
+      },
+      "level": "component",
+      "depth": 1,
+      "parentId": "proj_desk",
+      "category": "hardware_envelope",
+      "colorHex": "#e27336",
+      "materialHint": "reference",
+      "geometry": {
+        "kind": "available",
+        "role": "solid"
+      },
+      "stepFixtureName": "grumpy_desk_pet_v2/wire_anode.step",
+      "expectedStepSha256": "7a297d43b18a2a63504bb6406a95d0440a30abfb77d7dec507df10039dba0127"
+    },
+    {
+      "id": "comp_wire_return",
+      "name": "LED cathode to spare GND via row 12",
+      "dimensionsMm": [13.649999999999999, 18.943251891362586, 51.54424276629355],
+      "restPositionMeters": [0.007625, 0.020671625945681293, -0.034617878616853226],
+      "explodeDirection": [0, 1, 0],
+      "explodeDistanceMeters": 0.085,
+      "sourceUrl": "parametric://zappd/grumpy_desk_pet_v2/wire_return",
+      "origin": "parametric_cad",
+      "spdxLicense": "CC0-1.0",
+      "sourceName": "Desk creature original nominal CAD",
+      "specifications": {
+        "printable": false,
+        "engineeringStatus": "Nominal prototype; physical fit untested."
+      },
+      "level": "component",
+      "depth": 1,
+      "parentId": "proj_desk",
+      "category": "hardware_envelope",
+      "colorHex": "#636674",
+      "materialHint": "reference",
+      "geometry": {
+        "kind": "available",
+        "role": "solid"
+      },
+      "stepFixtureName": "grumpy_desk_pet_v2/wire_return.step",
+      "expectedStepSha256": "073c73ffada2884032fd8811e209f99700e0868b11b8cc6c6740a1657fab3433"
+    },
+    {
+      "id": "comp_groundlead",
+      "name": "Row 12 return to board GND",
+      "dimensionsMm": [48.790000000000006, 12.1, 38.230000000000004],
+      "restPositionMeters": [0.035405, 0.016399999999999998, -0.078605],
+      "explodeDirection": [0, 1, 0],
+      "explodeDistanceMeters": 0.085,
+      "sourceUrl": "parametric://zappd/grumpy_desk_pet_v2/groundlead",
+      "origin": "parametric_cad",
+      "spdxLicense": "CC0-1.0",
+      "sourceName": "Desk creature original nominal CAD",
+      "specifications": {
+        "printable": false,
+        "engineeringStatus": "Nominal prototype; physical fit untested."
+      },
+      "level": "component",
+      "depth": 1,
+      "parentId": "proj_desk",
+      "category": "hardware_envelope",
+      "colorHex": "#454f53",
+      "materialHint": "reference",
+      "geometry": {
+        "kind": "available",
+        "role": "solid"
+      },
+      "stepFixtureName": "grumpy_desk_pet_v2/groundlead.step",
+      "expectedStepSha256": "d81bfd5fd6d889080278c1ad73c032f0a33541ce608a4b0b207f4b50aa04f235"
+    }
+  ],
+  "relationships": [
+    {
+      "id": "rel_range_sensor",
+      "fromComponentId": "comp_range_sensor",
+      "toComponentId": "comp_face",
+      "connectionType": "assembly_mount",
+      "howConnected": "Insert from rear and retain with removable tape.",
+      "whyConnected": "Locate the sensing or indicator face."
+    },
+    {
+      "id": "rel_nose_led",
+      "fromComponentId": "comp_nose_led",
+      "toComponentId": "comp_face",
+      "connectionType": "assembly_mount",
+      "howConnected": "Insert from rear and retain with removable tape.",
+      "whyConnected": "Locate the sensing or indicator face."
+    },
+    {
+      "id": "rel_mount_uno",
+      "fromComponentId": "comp_uno",
+      "toComponentId": "comp_stand",
+      "connectionType": "assembly_mount",
+      "howConnected": "Rear tray; use insulating mounting pads.",
+      "whyConnected": "Positions the component in the assembly."
+    },
+    {
+      "id": "rel_mount_breadboard",
+      "fromComponentId": "comp_breadboard",
+      "toComponentId": "comp_stand",
+      "connectionType": "assembly_mount",
+      "howConnected": "Position the breadboard on the tray.",
+      "whyConnected": "Positions the component in the assembly."
+    },
+    {
+      "id": "rel_mount_r1",
+      "fromComponentId": "comp_r1",
+      "toComponentId": "comp_breadboard",
+      "connectionType": "assembly_mount",
+      "howConnected": "R1 joins breadboard rows 10 and 11.",
+      "whyConnected": "Positions the component in the assembly."
+    },
+    {
+      "id": "rel_elec_supply",
+      "fromComponentId": "comp_uno",
+      "toComponentId": "comp_range_sensor",
+      "fromPortId": "port_supply",
+      "toPortId": "port_vcc",
+      "connectionType": "power_bus",
+      "howConnected": "5V / HC-SR04 VCC",
+      "whyConnected": "See the included bench schematic and connection list."
+    },
+    {
+      "id": "rel_elec_trig",
+      "fromComponentId": "comp_uno",
+      "toComponentId": "comp_range_sensor",
+      "fromPortId": "port_trig",
+      "toPortId": "port_trig",
+      "connectionType": "electrical_bus",
+      "howConnected": "D9 / HC-SR04 TRIG",
+      "whyConnected": "See the included bench schematic and connection list."
+    },
+    {
+      "id": "rel_elec_echo",
+      "fromComponentId": "comp_range_sensor",
+      "toComponentId": "comp_uno",
+      "fromPortId": "port_echo",
+      "toPortId": "port_echo",
+      "connectionType": "electrical_bus",
+      "howConnected": "D10 / HC-SR04 ECHO",
+      "whyConnected": "See the included bench schematic and connection list."
+    },
+    {
+      "id": "rel_elec_ground",
+      "fromComponentId": "comp_uno",
+      "toComponentId": "comp_range_sensor",
+      "fromPortId": "port_ground",
+      "toPortId": "port_gnd",
+      "connectionType": "power_bus",
+      "howConnected": "GND / HC-SR04 GND",
+      "whyConnected": "See the included bench schematic and connection list."
+    },
+    {
+      "id": "rel_elec_drive",
+      "fromComponentId": "comp_uno",
+      "toComponentId": "comp_r1",
+      "fromPortId": "port_nose",
+      "toPortId": "port_in",
+      "connectionType": "power_bus",
+      "howConnected": "D6 to R1 via row 10",
+      "whyConnected": "See the included bench schematic and connection list."
+    },
+    {
+      "id": "rel_elec_anode",
+      "fromComponentId": "comp_r1",
+      "toComponentId": "comp_nose_led",
+      "fromPortId": "port_out",
+      "toPortId": "port_anode",
+      "connectionType": "power_bus",
+      "howConnected": "R1 to LED anode via row 11",
+      "whyConnected": "See the included bench schematic and connection list."
+    },
+    {
+      "id": "rel_elec_return",
+      "fromComponentId": "comp_nose_led",
+      "toComponentId": "comp_uno",
+      "fromPortId": "port_k",
+      "toPortId": "port_return",
+      "connectionType": "power_bus",
+      "howConnected": "LED cathode to spare GND via row 12",
+      "whyConnected": "See the included bench schematic and connection list."
+    },
+    {
+      "id": "rel_attach_face",
+      "fromComponentId": "comp_face",
+      "toComponentId": "comp_stand",
+      "connectionType": "assembly_mount",
+      "howConnected": "Located on Open electronics deck",
+      "whyConnected": "Part of the prototype assembly."
+    },
+    {
+      "id": "rel_attach_ink",
+      "fromComponentId": "comp_ink",
+      "toComponentId": "comp_face",
+      "connectionType": "assembly_mount",
+      "howConnected": "Located on Leaning portrait face and folded sides",
+      "whyConnected": "Part of the prototype assembly."
+    },
+    {
+      "id": "rel_attach_blush",
+      "fromComponentId": "comp_blush",
+      "toComponentId": "comp_face",
+      "connectionType": "assembly_mount",
+      "howConnected": "Located on Leaning portrait face and folded sides",
+      "whyConnected": "Part of the prototype assembly."
+    },
+    {
+      "id": "rel_attach_pad",
+      "fromComponentId": "comp_pad",
+      "toComponentId": "comp_stand",
+      "connectionType": "assembly_mount",
+      "howConnected": "Located on Open electronics deck",
+      "whyConnected": "Part of the prototype assembly."
+    },
+    {
+      "id": "rel_attach_headers",
+      "fromComponentId": "comp_headers",
+      "toComponentId": "comp_uno",
+      "connectionType": "assembly_mount",
+      "howConnected": "Located on Uno-compatible PCB",
+      "whyConnected": "Part of the prototype assembly."
+    },
+    {
+      "id": "rel_attach_usb",
+      "fromComponentId": "comp_usb",
+      "toComponentId": "comp_uno",
+      "connectionType": "assembly_mount",
+      "howConnected": "Located on Uno-compatible PCB",
+      "whyConnected": "Part of the prototype assembly."
+    },
+    {
+      "id": "rel_attach_usbplug",
+      "fromComponentId": "comp_usbplug",
+      "toComponentId": "comp_usb",
+      "connectionType": "assembly_mount",
+      "howConnected": "Located on USB-B socket / cable entry",
+      "whyConnected": "Part of the prototype assembly."
+    },
+    {
+      "id": "rel_attach_usbcord",
+      "fromComponentId": "comp_usbcord",
+      "toComponentId": "comp_usbplug",
+      "connectionType": "assembly_mount",
+      "howConnected": "Located on USB plug shield",
+      "whyConnected": "Part of the prototype assembly."
+    },
+    {
+      "id": "rel_attach_chip",
+      "fromComponentId": "comp_chip",
+      "toComponentId": "comp_uno",
+      "connectionType": "assembly_mount",
+      "howConnected": "Located on Uno-compatible PCB",
+      "whyConnected": "Part of the prototype assembly."
+    },
+    {
+      "id": "rel_attach_groundlead",
+      "fromComponentId": "comp_groundlead",
+      "toComponentId": "comp_breadboard",
+      "connectionType": "assembly_mount",
+      "howConnected": "Located on Half-size breadboard",
+      "whyConnected": "Part of the prototype assembly."
+    },
+    {
+      "id": "rel_retain_wire_supply",
+      "fromComponentId": "comp_wire_supply",
+      "toComponentId": "comp_breadboard",
+      "connectionType": "assembly_mount",
+      "howConnected": "The reference jumper runs beside the breadboard. Socket positions and physical retention require bench checks.",
+      "whyConnected": "Shows the reference wiring layout without claiming verified breadboard contact positions."
+    },
+    {
+      "id": "rel_retain_wire_trig",
+      "fromComponentId": "comp_wire_trig",
+      "toComponentId": "comp_breadboard",
+      "connectionType": "assembly_mount",
+      "howConnected": "The reference jumper runs beside the breadboard. Socket positions and physical retention require bench checks.",
+      "whyConnected": "Shows the reference wiring layout without claiming verified breadboard contact positions."
+    },
+    {
+      "id": "rel_retain_wire_echo",
+      "fromComponentId": "comp_wire_echo",
+      "toComponentId": "comp_breadboard",
+      "connectionType": "assembly_mount",
+      "howConnected": "The reference jumper runs beside the breadboard. Socket positions and physical retention require bench checks.",
+      "whyConnected": "Shows the reference wiring layout without claiming verified breadboard contact positions."
+    },
+    {
+      "id": "rel_retain_wire_ground",
+      "fromComponentId": "comp_wire_ground",
+      "toComponentId": "comp_breadboard",
+      "connectionType": "assembly_mount",
+      "howConnected": "The reference jumper runs beside the breadboard. Socket positions and physical retention require bench checks.",
+      "whyConnected": "Shows the reference wiring layout without claiming verified breadboard contact positions."
+    },
+    {
+      "id": "rel_retain_wire_drive",
+      "fromComponentId": "comp_wire_drive",
+      "toComponentId": "comp_breadboard",
+      "connectionType": "assembly_mount",
+      "howConnected": "The reference jumper runs beside the breadboard. Socket positions and physical retention require bench checks.",
+      "whyConnected": "Shows the reference wiring layout without claiming verified breadboard contact positions."
+    },
+    {
+      "id": "rel_retain_wire_anode",
+      "fromComponentId": "comp_wire_anode",
+      "toComponentId": "comp_breadboard",
+      "connectionType": "assembly_mount",
+      "howConnected": "The reference jumper runs beside the breadboard. Socket positions and physical retention require bench checks.",
+      "whyConnected": "Shows the reference wiring layout without claiming verified breadboard contact positions."
+    },
+    {
+      "id": "rel_retain_wire_return",
+      "fromComponentId": "comp_wire_return",
+      "toComponentId": "comp_breadboard",
+      "connectionType": "assembly_mount",
+      "howConnected": "The reference jumper runs beside the breadboard. Socket positions and physical retention require bench checks.",
+      "whyConnected": "Shows the reference wiring layout without claiming verified breadboard contact positions."
+    }
+  ],
+  "assemblySteps": [
+    {
+      "id": "step_stand",
+      "order": 1,
+      "title": "Face and electronics tray",
+      "summary": "Print the stand flat on its base.",
+      "componentIds": ["comp_stand", "comp_face", "comp_ink", "comp_blush"],
+      "relationshipIds": ["rel_attach_face", "rel_attach_ink", "rel_attach_blush"]
+    },
+    {
+      "id": "step_range_sensor",
+      "order": 2,
+      "title": "Install the HC-SR04 ultrasonic distance sensor",
+      "summary": "The blue PCB, two silver transducers, and front grilles form one HC-SR04 module. Install the complete module from behind the face.",
+      "componentIds": ["comp_range_sensor"],
+      "relationshipIds": ["rel_range_sensor"]
+    },
+    {
+      "id": "step_nose_led",
+      "order": 3,
+      "title": "Red LED fit reference",
+      "summary": "Fit the purchased component from behind the face.",
+      "componentIds": ["comp_nose_led"],
+      "relationshipIds": ["rel_nose_led"]
+    },
+    {
+      "id": "step_wire",
+      "order": 4,
+      "title": "Wire and test the USB-powered breadboard circuit",
+      "summary": "Follow the PDF pin map. Colored paths group electrical nets. Breadboard contacts and lead extensions are simplified.",
+      "componentIds": [
+        "comp_stand",
+        "comp_range_sensor",
+        "comp_nose_led",
+        "comp_uno",
+        "comp_breadboard",
+        "comp_r1",
+        "comp_wire_supply",
+        "comp_wire_trig",
+        "comp_wire_echo",
+        "comp_wire_ground",
+        "comp_wire_drive",
+        "comp_wire_anode",
+        "comp_wire_return",
+        "comp_pad",
+        "comp_headers",
+        "comp_usb",
+        "comp_usbplug",
+        "comp_usbcord",
+        "comp_chip",
+        "comp_groundlead"
+      ],
+      "relationshipIds": [
+        "rel_mount_uno",
+        "rel_mount_breadboard",
+        "rel_mount_r1",
+        "rel_elec_supply",
+        "rel_elec_trig",
+        "rel_elec_echo",
+        "rel_elec_ground",
+        "rel_elec_drive",
+        "rel_elec_anode",
+        "rel_elec_return",
+        "rel_attach_pad",
+        "rel_attach_headers",
+        "rel_attach_usb",
+        "rel_attach_usbplug",
+        "rel_attach_usbcord",
+        "rel_attach_chip",
+        "rel_attach_groundlead",
+        "rel_retain_wire_supply",
+        "rel_retain_wire_trig",
+        "rel_retain_wire_echo",
+        "rel_retain_wire_ground",
+        "rel_retain_wire_drive",
+        "rel_retain_wire_anode",
+        "rel_retain_wire_return"
+      ]
+    }
+  ]
+}
