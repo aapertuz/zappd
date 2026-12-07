@@ -3,6 +3,7 @@ import {
   AMAZINGHAND_ARCHETYPE,
   DUAL_SCORPION_ARCHETYPE,
   IRIS02_ARCHETYPE,
+  GRUMPY_DESK_PET_ARCHETYPE,
   HEX_B12_ARCHETYPE,
   OPEN_QUADRUPED_ARCHETYPE,
   PARAMETRIC_MULTIROTOR_ARCHETYPE,
@@ -15,6 +16,7 @@ import {
 
 import amazingHand from '@/assets/images/assembly-previews/amazinghand_v1.png';
 import dualScorpion from '@/assets/images/assembly-previews/dual_scorpion_v1.png';
+import grumpyDeskPet from '@/assets/images/assembly-previews/grumpy_desk_pet_v2.png';
 import hexB12 from '@/assets/images/assembly-previews/hex_b12_v1.png';
 import quadruped from '@/assets/images/assembly-previews/open_quadruped_v1.png';
 import rover from '@/assets/images/assembly-previews/open_source_rover_v1.png';
@@ -37,4 +39,5 @@ export const previewImages: Readonly<Record<CatalogArchetypeId, number>> = {
   [AMAZINGHAND_ARCHETYPE.archetypeId]: amazingHand,
   [HEX_B12_ARCHETYPE.archetypeId]: hexB12,
   [IRIS02_ARCHETYPE.archetypeId]: iris02,
+  [GRUMPY_DESK_PET_ARCHETYPE.archetypeId]: grumpyDeskPet,
 };
