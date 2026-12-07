@@ -257,9 +257,9 @@
     },
     {
       "id": "comp_uno",
-      "name": "Uno-compatible PCB",
-      "dimensionsMm": [68.6, 1.6000000000000005, 53.400000000000006],
-      "restPositionMeters": [0.0633, 0.006, -0.0747],
+      "name": "Uno-compatible controller board",
+      "dimensionsMm": [69.0000001, 12.6000001, 53.4],
+      "restPositionMeters": [0.0635, 0.0115, -0.0747],
       "explodeDirection": [0, 1, 0],
       "explodeDistanceMeters": 0.045,
       "sourceUrl": "parametric://zappd/grumpy_desk_pet_v2/uno",
@@ -275,13 +275,13 @@
       "parentId": "proj_desk",
       "category": "hardware_envelope",
       "colorHex": "#165e81",
-      "materialHint": "reference",
+      "materialHint": "fr4_pcb",
       "geometry": {
         "kind": "available",
         "role": "solid"
       },
       "stepFixtureName": "grumpy_desk_pet_v2/uno.step",
-      "expectedStepSha256": "962bdbcf6f9f05826d10b37fa8b13216d7278e847a2ffec4fe8f42f9a789c34c",
+      "expectedStepSha256": "25b2d1a379c27b4eefc67945398b91e70eef5c9462715e3c51967a8f1577b316",
       "ports": [
         {
           "portId": "port_supply",
@@ -289,7 +289,7 @@
           "connectorType": "Nominal terminal; see pin map",
           "busKind": "dc_power",
           "role": "source",
-          "localPositionMeters": [-0.028029999999999992, 0.004999999999999999, 0.02343],
+          "localPositionMeters": [-0.02823, -0.0005, 0.02343],
           "exitDirection": [0, 1, 0]
         },
         {
@@ -298,7 +298,7 @@
           "connectorType": "Nominal terminal; see pin map",
           "busKind": "pwm_signal",
           "role": "source",
-          "localPositionMeters": [-0.025489999999999992, 0.004999999999999999, 0.02343],
+          "localPositionMeters": [-0.02569, -0.0005, 0.02343],
           "exitDirection": [0, 1, 0]
         },
         {
@@ -307,7 +307,7 @@
           "connectorType": "Nominal terminal; see pin map",
           "busKind": "pwm_signal",
           "role": "sink",
-          "localPositionMeters": [-0.02294999999999999, 0.004999999999999999, 0.02343],
+          "localPositionMeters": [-0.02315, -0.0005, 0.02343],
           "exitDirection": [0, 1, 0]
         },
         {
@@ -316,7 +316,7 @@
           "connectorType": "Nominal terminal; see pin map",
           "busKind": "dc_power",
           "role": "bidirectional",
-          "localPositionMeters": [-0.020409999999999998, 0.004999999999999999, 0.02343],
+          "localPositionMeters": [-0.02061, -0.0005, 0.02343],
           "exitDirection": [0, 1, 0]
         },
         {
@@ -325,9 +325,7 @@
           "connectorType": "Nominal terminal; see pin map",
           "busKind": "dc_power",
           "role": "bidirectional",
-          "localPositionMeters": [
-            -0.006489999999999996, 0.004999999999999999, -0.022569999999999993
-          ],
+          "localPositionMeters": [-0.00669, -0.0005, -0.02257],
           "exitDirection": [0, 1, 0]
         },
         {
@@ -336,9 +334,7 @@
           "connectorType": "Nominal terminal; see pin map",
           "busKind": "dc_power",
           "role": "bidirectional",
-          "localPositionMeters": [
-            -0.003949999999999995, 0.004999999999999999, -0.022569999999999993
-          ],
+          "localPositionMeters": [-0.00415, -0.0005, -0.02257],
           "exitDirection": [0, 1, 0]
         }
       ]
@@ -370,62 +366,6 @@
       },
       "stepFixtureName": "grumpy_desk_pet_v2/pad.step",
       "expectedStepSha256": "b95e72018074d28817c90547c92c28a7012ce07e38cc6f0b1b6b00ce8ad37bf4"
-    },
-    {
-      "id": "comp_headers",
-      "name": "Uno header sockets",
-      "dimensionsMm": [47.31999999999999, 7.000000000000001, 48.540000000000006],
-      "restPositionMeters": [0.057659999999999996, 0.0103, -0.07427000000000002],
-      "explodeDirection": [0, 1, 0],
-      "explodeDistanceMeters": 0.045,
-      "sourceUrl": "parametric://zappd/grumpy_desk_pet_v2/headers",
-      "origin": "parametric_cad",
-      "spdxLicense": "CC0-1.0",
-      "sourceName": "Desk creature original nominal CAD",
-      "specifications": {
-        "printable": false,
-        "engineeringStatus": "Nominal prototype; physical fit untested."
-      },
-      "level": "component",
-      "depth": 1,
-      "parentId": "proj_desk",
-      "category": "hardware_envelope",
-      "colorHex": "#252c32",
-      "materialHint": "reference",
-      "geometry": {
-        "kind": "available",
-        "role": "solid"
-      },
-      "stepFixtureName": "grumpy_desk_pet_v2/headers.step",
-      "expectedStepSha256": "f5e3240d142d1c24dc9db4baf28f16d982d4a5ee95b337a68d2e45d5e5febf29"
-    },
-    {
-      "id": "comp_usb",
-      "name": "USB-B socket / cable entry",
-      "dimensionsMm": [16.0, 11.0, 12.0],
-      "restPositionMeters": [0.09, 0.0123, -0.084],
-      "explodeDirection": [0, 1, 0],
-      "explodeDistanceMeters": 0.045,
-      "sourceUrl": "parametric://zappd/grumpy_desk_pet_v2/usb",
-      "origin": "parametric_cad",
-      "spdxLicense": "CC0-1.0",
-      "sourceName": "Desk creature original nominal CAD",
-      "specifications": {
-        "printable": false,
-        "engineeringStatus": "Nominal prototype; physical fit untested."
-      },
-      "level": "component",
-      "depth": 1,
-      "parentId": "proj_desk",
-      "category": "hardware_envelope",
-      "colorHex": "#a6afb0",
-      "materialHint": "reference",
-      "geometry": {
-        "kind": "available",
-        "role": "solid"
-      },
-      "stepFixtureName": "grumpy_desk_pet_v2/usb.step",
-      "expectedStepSha256": "1f03524ba94b62a0e7a8ba18ba6e788cc4e5c6aad2dbefca043b8a15dcbbf517"
     },
     {
       "id": "comp_usbplug",
@@ -482,34 +422,6 @@
       },
       "stepFixtureName": "grumpy_desk_pet_v2/usbcord.step",
       "expectedStepSha256": "eb633320dee0dd6f023118a87b1ba22e06f2dba8d8a508de39788018b2e5a232"
-    },
-    {
-      "id": "comp_chip",
-      "name": "Controller IC envelope",
-      "dimensionsMm": [34.0, 3.6000000000000005, 8.0],
-      "restPositionMeters": [0.06, 0.0086, -0.069],
-      "explodeDirection": [0, 1, 0],
-      "explodeDistanceMeters": 0.045,
-      "sourceUrl": "parametric://zappd/grumpy_desk_pet_v2/chip",
-      "origin": "parametric_cad",
-      "spdxLicense": "CC0-1.0",
-      "sourceName": "Desk creature original nominal CAD",
-      "specifications": {
-        "printable": false,
-        "engineeringStatus": "Nominal prototype; physical fit untested."
-      },
-      "level": "component",
-      "depth": 1,
-      "parentId": "proj_desk",
-      "category": "hardware_envelope",
-      "colorHex": "#303536",
-      "materialHint": "reference",
-      "geometry": {
-        "kind": "available",
-        "role": "solid"
-      },
-      "stepFixtureName": "grumpy_desk_pet_v2/chip.step",
-      "expectedStepSha256": "c68b9b172eb3c3f32df85672c705eb1f3461f66085d1b51888f5147cc5c6712f"
     },
     {
       "id": "comp_breadboard",
@@ -960,27 +872,11 @@
       "whyConnected": "Part of the prototype assembly."
     },
     {
-      "id": "rel_attach_headers",
-      "fromComponentId": "comp_headers",
-      "toComponentId": "comp_uno",
-      "connectionType": "assembly_mount",
-      "howConnected": "Located on Uno-compatible PCB",
-      "whyConnected": "Part of the prototype assembly."
-    },
-    {
-      "id": "rel_attach_usb",
-      "fromComponentId": "comp_usb",
-      "toComponentId": "comp_uno",
-      "connectionType": "assembly_mount",
-      "howConnected": "Located on Uno-compatible PCB",
-      "whyConnected": "Part of the prototype assembly."
-    },
-    {
       "id": "rel_attach_usbplug",
       "fromComponentId": "comp_usbplug",
-      "toComponentId": "comp_usb",
+      "toComponentId": "comp_uno",
       "connectionType": "assembly_mount",
-      "howConnected": "Located on USB-B socket / cable entry",
+      "howConnected": "Insert the USB plug into the controller board's USB-B socket.",
       "whyConnected": "Part of the prototype assembly."
     },
     {
@@ -989,14 +885,6 @@
       "toComponentId": "comp_usbplug",
       "connectionType": "assembly_mount",
       "howConnected": "Located on USB plug shield",
-      "whyConnected": "Part of the prototype assembly."
-    },
-    {
-      "id": "rel_attach_chip",
-      "fromComponentId": "comp_chip",
-      "toComponentId": "comp_uno",
-      "connectionType": "assembly_mount",
-      "howConnected": "Located on Uno-compatible PCB",
       "whyConnected": "Part of the prototype assembly."
     },
     {
@@ -1093,7 +981,7 @@
       "id": "step_wire",
       "order": 4,
       "title": "Wire and test the USB-powered breadboard circuit",
-      "summary": "Follow the PDF pin map. Colored paths group electrical nets. Breadboard contacts and lead extensions are simplified.",
+      "summary": "The Uno PCB, headers, USB-B socket, and microcontroller form one complete controller board. Follow the PDF pin map. Colored paths group electrical nets. Breadboard contacts and lead extensions are simplified.",
       "componentIds": [
         "comp_stand",
         "comp_range_sensor",
@@ -1109,11 +997,8 @@
         "comp_wire_anode",
         "comp_wire_return",
         "comp_pad",
-        "comp_headers",
-        "comp_usb",
         "comp_usbplug",
         "comp_usbcord",
-        "comp_chip",
         "comp_groundlead"
       ],
       "relationshipIds": [
@@ -1128,11 +1013,8 @@
         "rel_elec_anode",
         "rel_elec_return",
         "rel_attach_pad",
-        "rel_attach_headers",
-        "rel_attach_usb",
         "rel_attach_usbplug",
         "rel_attach_usbcord",
-        "rel_attach_chip",
         "rel_attach_groundlead",
         "rel_retain_wire_supply",
         "rel_retain_wire_trig",
