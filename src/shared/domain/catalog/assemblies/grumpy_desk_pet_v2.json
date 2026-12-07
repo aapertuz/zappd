@@ -143,7 +143,7 @@
     },
     {
       "id": "comp_range_sensor",
-      "name": "HC-SR04 blue carrier",
+      "name": "HC-SR04 ultrasonic distance sensor PCB",
       "dimensionsMm": [45.0, 19.895610719984532, 5.7232699775292755],
       "restPositionMeters": [0.0, 0.04930761982387204, -0.012901921790782868],
       "explodeDirection": [0, 0, 1],
@@ -209,7 +209,7 @@
     },
     {
       "id": "comp_eye0",
-      "name": "Silver ultrasonic barrel 1",
+      "name": "HC-SR04 ultrasonic transducer 1",
       "dimensionsMm": [16.0, 18.145301901554, 15.064358261889819],
       "restPositionMeters": [-0.013, 0.05072141932143281, -0.00625051810579299],
       "explodeDirection": [0, 0, 1],
@@ -237,7 +237,7 @@
     },
     {
       "id": "comp_mesh0",
-      "name": "Perforated transducer face 1",
+      "name": "HC-SR04 transducer grille 1",
       "dimensionsMm": [14.259999999999998, 14.073131800954734, 3.5517092715015313],
       "restPositionMeters": [-0.013, 0.05180256011368515, -0.0011641505819772],
       "explodeDirection": [0, 0, 1],
@@ -265,7 +265,7 @@
     },
     {
       "id": "comp_eye1",
-      "name": "Silver ultrasonic barrel 2",
+      "name": "HC-SR04 ultrasonic transducer 2",
       "dimensionsMm": [16.0, 18.145301901554, 15.064358261889819],
       "restPositionMeters": [0.013, 0.05072141932143281, -0.00625051810579299],
       "explodeDirection": [0, 0, 1],
@@ -293,7 +293,7 @@
     },
     {
       "id": "comp_mesh1",
-      "name": "Perforated transducer face 2",
+      "name": "HC-SR04 transducer grille 2",
       "dimensionsMm": [14.259999999999998, 14.073131800954734, 3.5517092715015313],
       "restPositionMeters": [0.013, 0.05180256011368515, -0.0011641505819772],
       "explodeDirection": [0, 0, 1],
@@ -1068,7 +1068,7 @@
       "fromComponentId": "comp_eye0",
       "toComponentId": "comp_range_sensor",
       "connectionType": "assembly_mount",
-      "howConnected": "Located on HC-SR04 blue carrier",
+      "howConnected": "The transducer is mounted on the HC-SR04 sensor PCB.",
       "whyConnected": "Part of the prototype assembly."
     },
     {
@@ -1076,7 +1076,7 @@
       "fromComponentId": "comp_mesh0",
       "toComponentId": "comp_eye0",
       "connectionType": "assembly_mount",
-      "howConnected": "Located on Silver ultrasonic barrel 1",
+      "howConnected": "The grille covers the front of the transducer in the CAD model.",
       "whyConnected": "Part of the prototype assembly."
     },
     {
@@ -1084,7 +1084,7 @@
       "fromComponentId": "comp_eye1",
       "toComponentId": "comp_range_sensor",
       "connectionType": "assembly_mount",
-      "howConnected": "Located on HC-SR04 blue carrier",
+      "howConnected": "The transducer is mounted on the HC-SR04 sensor PCB.",
       "whyConnected": "Part of the prototype assembly."
     },
     {
@@ -1092,7 +1092,7 @@
       "fromComponentId": "comp_mesh1",
       "toComponentId": "comp_eye1",
       "connectionType": "assembly_mount",
-      "howConnected": "Located on Silver ultrasonic barrel 2",
+      "howConnected": "The grille covers the front of the transducer in the CAD model.",
       "whyConnected": "Part of the prototype assembly."
     },
     {
@@ -1220,8 +1220,8 @@
     {
       "id": "step_range_sensor",
       "order": 2,
-      "title": "HC-SR04 fit reference",
-      "summary": "Fit the purchased component from behind the face.",
+      "title": "Install the HC-SR04 ultrasonic distance sensor",
+      "summary": "The blue PCB and two silver transducers form one HC-SR04 module. Install the complete module from behind the face. The CAD model shows the grilles separately for reference.",
       "componentIds": ["comp_range_sensor", "comp_eye0", "comp_mesh0", "comp_eye1", "comp_mesh1"],
       "relationshipIds": [
         "rel_range_sensor",

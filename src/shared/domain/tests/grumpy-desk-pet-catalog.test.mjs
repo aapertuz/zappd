@@ -85,3 +85,20 @@ it('anchors the tray and separates the face, sensor, controller and breadboard w
   assert.equal(nodes.get('comp_stand')?.explodeDistanceMeters, 0);
   assert.equal(new Set(offsets.map((offset) => offset.join(','))).size, componentIds.length);
 });
+
+it('describes the HC-SR04 board, transducers and grilles as one purchased sensor module', () => {
+  const catalog = getCatalogArchetypeById('grumpy_desk_pet_v2');
+  assert.ok(catalog);
+  const nodes = new Map(catalog.nodes.map((node) => [node.id, node]));
+  assert.equal(nodes.get('comp_range_sensor')?.name, 'HC-SR04 ultrasonic distance sensor PCB');
+  assert.equal(nodes.get('comp_eye0')?.name, 'HC-SR04 ultrasonic transducer 1');
+  assert.equal(nodes.get('comp_eye1')?.name, 'HC-SR04 ultrasonic transducer 2');
+  assert.equal(nodes.get('comp_mesh0')?.name, 'HC-SR04 transducer grille 1');
+  assert.equal(nodes.get('comp_mesh1')?.name, 'HC-SR04 transducer grille 2');
+
+  const sensorStep = catalog.assemblySteps.find(({ id }) => id === 'step_range_sensor');
+  assert.ok(sensorStep);
+  assert.match(sensorStep.title, /HC-SR04 ultrasonic distance sensor/);
+  assert.match(sensorStep.summary, /blue PCB and two silver transducers form one HC-SR04 module/);
+  assert.match(sensorStep.summary, /Install the complete module from behind the face/);
+});
