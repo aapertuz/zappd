@@ -1,0 +1,115 @@
+{
+  "method": "OCCT BRepBuilderAPI_Sewing at 1e-7 mm, with all source faces retained; ShapeFix_Solid.SolidFromShell tested only on closed shells",
+  "publishedGeometryChanged": false,
+  "verificationStatus": "unverified",
+  "components": [
+    {
+      "componentId": "poppy_1_6_1",
+      "original": {
+        "valid": true,
+        "faces": 931,
+        "areaMm2": 43867.84342994096,
+        "signedVolumeMm3": 67481.57721924022,
+        "boundsMm": [
+          [-34.36343168004223, -31.875524847725654, -94.95684617528723],
+          [34.36264438478472, 31.874788959496666, 94.95719995159943]
+        ],
+        "maxEdgeToleranceMm": 0.03721345165142829
+      },
+      "sewing": {
+        "freeEdges": 83,
+        "multipleEdges": 0,
+        "metrics": {
+          "valid": true,
+          "faces": 931,
+          "areaMm2": 43867.843429940986,
+          "signedVolumeMm3": 67481.57721924031,
+          "boundsMm": [
+            [-34.36343168004223, -31.875524847725654, -94.95684617528723],
+            [34.36264438478472, 31.874788959496666, 94.95719995159943]
+          ],
+          "maxEdgeToleranceMm": 0.03721345165142829
+        }
+      },
+      "shells": [
+        {
+          "closed": true,
+          "faces": 929,
+          "solidValid": true,
+          "solidMetrics": {
+            "valid": true,
+            "faces": 929,
+            "areaMm2": 40512.565976444945,
+            "signedVolumeMm3": 44029.667508820894,
+            "boundsMm": [
+              [-34.36343168004223, -31.875524847725654, -94.95684617528723],
+              [34.36264438478472, 31.874788959496666, 94.95719995159943]
+            ],
+            "maxEdgeToleranceMm": 0.03721345165142829
+          }
+        },
+        {
+          "closed": false,
+          "faces": 2
+        }
+      ],
+      "fixtureSha256": "ee4e125b922a9f3266877dfe1267bf4c8ae0b09f52adb748b6e386fe314d3c51"
+    },
+    {
+      "componentId": "poppy_1_7_1",
+      "original": {
+        "valid": true,
+        "faces": 931,
+        "areaMm2": 43819.68227258133,
+        "signedVolumeMm3": 20646.55710703652,
+        "boundsMm": [
+          [-34.36264438477561, -31.87552484772566, -94.95684617528723],
+          [34.36343168005135, 31.874788959496666, 94.95719995159943]
+        ],
+        "maxEdgeToleranceMm": 0.03727049761517787
+      },
+      "sewing": {
+        "freeEdges": 83,
+        "multipleEdges": 0,
+        "metrics": {
+          "valid": true,
+          "faces": 931,
+          "areaMm2": 43819.68227258133,
+          "signedVolumeMm3": 20646.55710703652,
+          "boundsMm": [
+            [-34.36264438477561, -31.87552484772566, -94.95684617528723],
+            [34.36343168005135, 31.874788959496666, 94.95719995159943]
+          ],
+          "maxEdgeToleranceMm": 0.03727049761517787
+        }
+      },
+      "shells": [
+        {
+          "closed": true,
+          "faces": 929,
+          "solidValid": true,
+          "solidMetrics": {
+            "valid": true,
+            "faces": 929,
+            "areaMm2": 40475.21280961611,
+            "signedVolumeMm3": 44012.764464299195,
+            "boundsMm": [
+              [-34.36264438477561, -31.87552484772566, -94.95684617528723],
+              [34.36343168005135, 31.874788959496666, 94.95719995159943]
+            ],
+            "maxEdgeToleranceMm": 0.03727049761517787
+          }
+        },
+        {
+          "closed": false,
+          "faces": 2
+        }
+      ],
+      "fixtureSha256": "db8b489959ab46294754bf96c3c975ad37e42c84e101746f3fe33d599f5e09d4"
+    }
+  ],
+  "limitations": [
+    "Signed-volume integrals for open or mixed shells do not establish physical volume.",
+    "Converting the closed shell alone does not validate or preserve coverage of the complete component."
+  ]
+}

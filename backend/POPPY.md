@@ -373,7 +373,7 @@ intersections, 493 below-threshold results and zero unresolved pairs. With the
 (30,876 possible pairs) and 978 candidate pairs (595 source-to-source plus 383
 involving added parts), retaining the same 102 source intersections, zero
 measured overlap across all 383 added-part pairs, and zero unresolved pairs.
-`retryHistory` preserves all original timeout results and retry deadlines. No
+The historical report's `retryHistory` preserved its original timeout results and retry deadlines. No
 fuzzy tolerance, geometry repair or source change was applied. The largest
 reported common volume is 486.074918567 mm³. These are source-placement
 measurements, not an intended-fit classification. No overlap has been removed
@@ -381,6 +381,43 @@ by changing placement or CAD. The report pins its input catalog and each
 analyzed fixture by SHA-256.
 
 ## Published inspection reports
+
+### Source repair investigation, 2026-12-06
+
+Regenerating all 43 harnesses twice from the existing electronics overlay produced
+identical metadata and STEP digests. All generated digests matched the catalog's
+original pins. Installing those generated files restored mismatched local
+cable fixtures without changing the catalog, routes, or digest requirements.
+
+A fresh analysis of the current, digest-checked fixtures completed all 978
+candidate pairs across 249 solids at a 90-second per-pair deadline. It measured
+102 source intersections and zero unresolved pairs. All 383 candidates involving
+added parts measured zero overlap. The refreshed report pins the exact current
+catalog bytes and each analyzed fixture. It reuses no historical pair results
+and needs no retries. These measurements retain the source interference failure.
+
+Each thigh contains a closed 929-face shell and an additional open two-face shell.
+Sewing all 931 faces at `1e-7 mm` preserves the faces, bounds, area, and maximum
+edge tolerance, but leaves 83 free edges. The closed shell alone can be converted
+to a valid solid. That does not validate the complete component or justify
+discarding the two open BSpline faces. No modified thigh geometry is published.
+Signed-volume integrals for the open components do not establish physical volume.
+The fixture-pinned measurements are in
+[`poppy-thigh-topology.json`](cad_worker/tests/evidence/poppy-thigh-topology.json).
+
+The official 1.0.2 `solidworks-packngo.zip` was downloaded again. Its SHA-256 is
+`1f1a0b448b174824df79c2183929783edcde059f0e7118d7127c3c28f893d95b`.
+It contains `head_face.sldprt`, `thigh.SLDPRT`, and their assemblies, but no STEP
+members. No compatible native SolidWorks exporter is installed on this host.
+These files provide a possible re-export path, not validated replacement CAD.
+
+The upstream head bill of materials specifies one camera with a 120 or 170 degree
+field of view. The pinned STEP includes overlapping 170 and 65 degree lens parts.
+An independent Boolean check reproduces `486.0749185670535 mm³` overlap between
+`poppy_1_28_8_3` and `poppy_1_28_8_4`. The bill of materials alone does not establish
+the suppression state of every occurrence in the imported assembly. No lens is
+silently removed. See the
+[pinned head bill of materials](https://github.com/poppy-project/Poppy-minimal-head-design/blob/a77147710b08ade90432a84fe97682e49d0967b2/doc/BOM.md).
 
 The exporter publishes `interference.json` and `engineering.json` alongside the
 regenerated render assets and pipeline result. The app validates and retains both
