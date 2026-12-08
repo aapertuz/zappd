@@ -281,60 +281,60 @@
         "role": "solid"
       },
       "stepFixtureName": "grumpy_desk_pet_v2/uno.step",
-      "expectedStepSha256": "25b2d1a379c27b4eefc67945398b91e70eef5c9462715e3c51967a8f1577b316",
+      "expectedStepSha256": "63cf7d3ef59803ad75aa7948b5269b215887ab750b08465b7aa42ce026d0edff",
       "ports": [
         {
           "portId": "port_supply",
-          "label": "5V",
-          "connectorType": "Nominal terminal; see pin map",
+          "label": "Power 5V",
+          "connectorType": "Uno R3 Power header pin 5 (5V)",
           "busKind": "dc_power",
           "role": "source",
-          "localPositionMeters": [-0.02823, -0.0005, 0.02343],
+          "localPositionMeters": [-0.00146, -0.0005, -0.02257],
           "exitDirection": [0, 1, 0]
         },
         {
           "portId": "port_trig",
-          "label": "D9",
-          "connectorType": "Nominal terminal; see pin map",
+          "label": "Digital D9",
+          "connectorType": "Uno R3 Digital header pin D9",
           "busKind": "pwm_signal",
           "role": "source",
-          "localPositionMeters": [-0.02569, -0.0005, 0.02343],
+          "localPositionMeters": [-0.00349, -0.0005, 0.02343],
           "exitDirection": [0, 1, 0]
         },
         {
           "portId": "port_echo",
-          "label": "D10",
-          "connectorType": "Nominal terminal; see pin map",
+          "label": "Digital D10",
+          "connectorType": "Uno R3 Digital header pin D10",
           "busKind": "pwm_signal",
           "role": "sink",
-          "localPositionMeters": [-0.02315, -0.0005, 0.02343],
+          "localPositionMeters": [-0.00095, -0.0005, 0.02343],
           "exitDirection": [0, 1, 0]
         },
         {
           "portId": "port_ground",
-          "label": "GND",
-          "connectorType": "Nominal terminal; see pin map",
+          "label": "Digital GND",
+          "connectorType": "Uno R3 Digital header GND pin",
           "busKind": "dc_power",
           "role": "bidirectional",
-          "localPositionMeters": [-0.02061, -0.0005, 0.02343],
+          "localPositionMeters": [0.00921, -0.0005, 0.02343],
           "exitDirection": [0, 1, 0]
         },
         {
           "portId": "port_nose",
-          "label": "D6",
-          "connectorType": "Nominal terminal; see pin map",
+          "label": "Digital D6",
+          "connectorType": "Uno R3 Digital header pin D6",
           "busKind": "dc_power",
           "role": "bidirectional",
-          "localPositionMeters": [-0.00669, -0.0005, -0.02257],
+          "localPositionMeters": [-0.01263, -0.0005, 0.02343],
           "exitDirection": [0, 1, 0]
         },
         {
           "portId": "port_return",
-          "label": "Spare GND",
-          "connectorType": "Nominal terminal; see pin map",
+          "label": "Power GND",
+          "connectorType": "Uno R3 Power header GND pin",
           "busKind": "dc_power",
           "role": "bidirectional",
-          "localPositionMeters": [-0.00415, -0.0005, -0.02257],
+          "localPositionMeters": [-0.004, -0.0005, -0.02257],
           "exitDirection": [0, 1, 0]
         }
       ]
@@ -371,7 +371,7 @@
       "id": "comp_usbplug",
       "name": "USB plug shield",
       "dimensionsMm": [9.0, 8.399999999999999, 10.0],
-      "restPositionMeters": [0.0955, 0.012199999999999999, -0.084],
+      "restPositionMeters": [0.0955, 0.0122, -0.0634],
       "explodeDirection": [1, 0, 0],
       "explodeDistanceMeters": 0.06,
       "sourceUrl": "parametric://zappd/grumpy_desk_pet_v2/usbplug",
@@ -399,7 +399,7 @@
       "id": "comp_usbcord",
       "name": "USB power and data cable / partial length",
       "dimensionsMm": [43.434274331201266, 12.312697867982635, 15.028370211348445],
-      "restPositionMeters": [0.12171713716560063, 0.011843651066008683, -0.08451418510567421],
+      "restPositionMeters": [0.12171713716560063, 0.011843651066008683, -0.063914185],
       "explodeDirection": [1, 0, 0],
       "explodeDistanceMeters": 0.06,
       "sourceUrl": "parametric://zappd/grumpy_desk_pet_v2/usbcord",
@@ -426,8 +426,8 @@
     {
       "id": "comp_breadboard",
       "name": "Half-size breadboard",
-      "dimensionsMm": [55.0, 7.999999999999999, 82.0],
-      "restPositionMeters": [-0.0005, 0.007199999999999999, -0.07],
+      "dimensionsMm": [55.0, 8.04, 82.0],
+      "restPositionMeters": [-0.0005, 0.00722, -0.07],
       "explodeDirection": [-1, 0, 0],
       "explodeDistanceMeters": 0.047,
       "sourceUrl": "parametric://zappd/grumpy_desk_pet_v2/breadboard",
@@ -449,7 +449,63 @@
         "role": "solid"
       },
       "stepFixtureName": "grumpy_desk_pet_v2/breadboard.step",
-      "expectedStepSha256": "9dbed998e7873591b9cd07f4dd594dc305c42bd84271e98e69c8c5d04bbe24f1"
+      "expectedStepSha256": "ab2bc3838eda927bedeab87deb0630fa3af0bca52a9486e2eeb2cb8b7e5f1cc6",
+      "ports": [
+        {
+          "portId": "port_a10",
+          "label": "Breadboard a10",
+          "connectorType": "Half-size breadboard tie-point socket",
+          "busKind": "dc_power",
+          "role": "bidirectional",
+          "localPositionMeters": [-0.0135, 0.00313, 0.01514],
+          "exitDirection": [0, 1, 0]
+        },
+        {
+          "portId": "port_d10",
+          "label": "Breadboard d10",
+          "connectorType": "Half-size breadboard tie-point socket",
+          "busKind": "dc_power",
+          "role": "bidirectional",
+          "localPositionMeters": [-0.00588, 0.00313, 0.01514],
+          "exitDirection": [0, 1, 0]
+        },
+        {
+          "portId": "port_a11",
+          "label": "Breadboard a11",
+          "connectorType": "Half-size breadboard tie-point socket",
+          "busKind": "dc_power",
+          "role": "bidirectional",
+          "localPositionMeters": [-0.0135, 0.00313, 0.0126],
+          "exitDirection": [0, 1, 0]
+        },
+        {
+          "portId": "port_c11",
+          "label": "Breadboard c11",
+          "connectorType": "Half-size breadboard tie-point socket",
+          "busKind": "dc_power",
+          "role": "bidirectional",
+          "localPositionMeters": [-0.00842, 0.00313, 0.0126],
+          "exitDirection": [0, 1, 0]
+        },
+        {
+          "portId": "port_i12",
+          "label": "Breadboard i12",
+          "connectorType": "Half-size breadboard tie-point socket",
+          "busKind": "dc_power",
+          "role": "bidirectional",
+          "localPositionMeters": [0.01196, 0.00313, 0.01006],
+          "exitDirection": [0, 1, 0]
+        },
+        {
+          "portId": "port_j12",
+          "label": "Breadboard j12",
+          "connectorType": "Half-size breadboard tie-point socket",
+          "busKind": "dc_power",
+          "role": "bidirectional",
+          "localPositionMeters": [0.0145, 0.00313, 0.01006],
+          "exitDirection": [0, 1, 0]
+        }
+      ]
     },
     {
       "id": "comp_r1",
@@ -505,9 +561,9 @@
     },
     {
       "id": "comp_wire_supply",
-      "name": "5V / sensor jumper",
-      "dimensionsMm": [40.04, 40.48, 37.95744604940485],
-      "restPositionMeters": [0.01573, 0.031239999999999997, -0.032771276975297574],
+      "name": "Uno Power 5V to HC-SR04 VCC",
+      "dimensionsMm": [66.7500001, 39.527390281, 83.561136593],
+      "restPositionMeters": [0.029115, 0.030763695, -0.055939432],
       "explodeDirection": [0, 1, 0],
       "explodeDistanceMeters": 0.085,
       "sourceUrl": "parametric://zappd/grumpy_desk_pet_v2/wire_supply",
@@ -529,13 +585,13 @@
         "role": "solid"
       },
       "stepFixtureName": "grumpy_desk_pet_v2/wire_supply.step",
-      "expectedStepSha256": "efd2c0df0f96a18fbbb1fcaf63ff7063a723328051dc9209f3b7c824fc705318"
+      "expectedStepSha256": "4eca3fe44f03a34f8bc2c72f2259d3e70568c9a889ec0041e7c378cf0291628f"
     },
     {
       "id": "comp_wire_trig",
-      "name": "D9 / sensor jumper",
-      "dimensionsMm": [40.04, 41.68, 37.95744604940485],
-      "restPositionMeters": [0.018269999999999998, 0.03184, -0.032771276975297574],
+      "name": "Uno Digital D9 to HC-SR04 TRIG",
+      "dimensionsMm": [62.1800002, 39.5700001, 37.37],
+      "restPositionMeters": [0.02937, 0.030785, -0.033035],
       "explodeDirection": [0, 1, 0],
       "explodeDistanceMeters": 0.085,
       "sourceUrl": "parametric://zappd/grumpy_desk_pet_v2/wire_trig",
@@ -557,13 +613,13 @@
         "role": "solid"
       },
       "stepFixtureName": "grumpy_desk_pet_v2/wire_trig.step",
-      "expectedStepSha256": "5ff422bd5edefc41be628147cc9f816991ecd8d2fe66f9ff4a3dba8653a15df9"
+      "expectedStepSha256": "c8d4ed47724712e64381a39a065cf5cf5d02da9893e4b8e0692e11b71ae70203"
     },
     {
       "id": "comp_wire_echo",
-      "name": "D10 / sensor jumper",
-      "dimensionsMm": [40.04, 42.879999999999995, 37.95744604940485],
-      "restPositionMeters": [0.02081, 0.03244, -0.032771276975297574],
+      "name": "Uno Digital D10 to HC-SR04 ECHO",
+      "dimensionsMm": [62.1800002, 42.2500001, 37.463265883],
+      "restPositionMeters": [0.03191, 0.032125, -0.032988367],
       "explodeDirection": [0, 1, 0],
       "explodeDistanceMeters": 0.085,
       "sourceUrl": "parametric://zappd/grumpy_desk_pet_v2/wire_echo",
@@ -585,13 +641,13 @@
         "role": "solid"
       },
       "stepFixtureName": "grumpy_desk_pet_v2/wire_echo.step",
-      "expectedStepSha256": "0ef89ff69616e69a34670996c0b1ed1a46c77377b069e21000e49fb4ce49bf11"
+      "expectedStepSha256": "0ce8b390780fb984b5e745ab88e1ceb3a8bbe0c5f74616400dadf2358fe21833"
     },
     {
       "id": "comp_wire_ground",
-      "name": "GND / sensor jumper",
-      "dimensionsMm": [40.04, 44.08, 37.95744604940485],
-      "restPositionMeters": [0.02335, 0.03304, -0.032771276975297574],
+      "name": "Uno Digital GND to HC-SR04 GND",
+      "dimensionsMm": [69.8000002, 44.9500001, 37.516293595],
+      "restPositionMeters": [0.03826, 0.033475, -0.032961853],
       "explodeDirection": [0, 1, 0],
       "explodeDistanceMeters": 0.085,
       "sourceUrl": "parametric://zappd/grumpy_desk_pet_v2/wire_ground",
@@ -613,13 +669,13 @@
         "role": "solid"
       },
       "stepFixtureName": "grumpy_desk_pet_v2/wire_ground.step",
-      "expectedStepSha256": "e211acde8a3254127d01ac393eea44e42b98d00e8aedd1f94cb4ed94b978f826"
+      "expectedStepSha256": "fcc0b54539c06740b434328e62ce6e43a6a6e05a204b9bcaabf167dace8fdd61"
     },
     {
       "id": "comp_wire_drive",
-      "name": "D6 to R1 via row 10",
-      "dimensionsMm": [64.09, 13.1, 43.31],
-      "restPositionMeters": [0.025215000000000005, 0.0169, -0.076065],
+      "name": "Uno Digital D6 to breadboard d10 (R1 lead 1)",
+      "dimensionsMm": [58.15, 9.1000001, 4.49],
+      "restPositionMeters": [0.022245, 0.0149, -0.053065],
       "explodeDirection": [0, 1, 0],
       "explodeDistanceMeters": 0.085,
       "sourceUrl": "parametric://zappd/grumpy_desk_pet_v2/wire_drive",
@@ -641,13 +697,13 @@
         "role": "solid"
       },
       "stepFixtureName": "grumpy_desk_pet_v2/wire_drive.step",
-      "expectedStepSha256": "0441d84907adb0a649fc32950a2de154d0f23fd8ed9e2616393d85f2a03cdb6b"
+      "expectedStepSha256": "43608929ea937877a44e0617d4c5a75d0f7e2efc9512bc225c706c4cea983219"
     },
     {
       "id": "comp_wire_anode",
-      "name": "R1 to LED anode via row 11",
-      "dimensionsMm": [17.65, 23.1, 49.00424276629355],
-      "restPositionMeters": [-0.009625, 0.021900000000000003, -0.033347878616853226],
+      "name": "Breadboard c11 (R1 lead 2) to LED anode",
+      "dimensionsMm": [8.5700002, 19.797247681, 48.199694287],
+      "restPositionMeters": [-0.005085, 0.020248624, -0.033750153],
       "explodeDirection": [0, 1, 0],
       "explodeDistanceMeters": 0.085,
       "sourceUrl": "parametric://zappd/grumpy_desk_pet_v2/wire_anode",
@@ -669,13 +725,13 @@
         "role": "solid"
       },
       "stepFixtureName": "grumpy_desk_pet_v2/wire_anode.step",
-      "expectedStepSha256": "7a297d43b18a2a63504bb6406a95d0440a30abfb77d7dec507df10039dba0127"
+      "expectedStepSha256": "6e70b5cbd91713d83f178acb8f9ed76aee9589bc8eec7b8cf118f29ad669015a"
     },
     {
       "id": "comp_wire_return",
-      "name": "LED cathode to spare GND via row 12",
-      "dimensionsMm": [13.649999999999999, 18.943251891362586, 51.54424276629355],
-      "restPositionMeters": [0.007625, 0.020671625945681293, -0.034617878616853226],
+      "name": "LED cathode to breadboard j12",
+      "dimensionsMm": [13.6500001, 19.797247681, 50.739694287],
+      "restPositionMeters": [0.007625, 0.020248624, -0.035020153],
       "explodeDirection": [0, 1, 0],
       "explodeDistanceMeters": 0.085,
       "sourceUrl": "parametric://zappd/grumpy_desk_pet_v2/wire_return",
@@ -697,13 +753,13 @@
         "role": "solid"
       },
       "stepFixtureName": "grumpy_desk_pet_v2/wire_return.step",
-      "expectedStepSha256": "073c73ffada2884032fd8811e209f99700e0868b11b8cc6c6740a1657fab3433"
+      "expectedStepSha256": "fa2f5fb81d1f580220605332ef7be578bbe1774a99d66bb50ddf8a486cd117a5"
     },
     {
       "id": "comp_groundlead",
-      "name": "Row 12 return to board GND",
-      "dimensionsMm": [48.790000000000006, 12.1, 38.230000000000004],
-      "restPositionMeters": [0.035405, 0.016399999999999998, -0.078605],
+      "name": "Breadboard i12 to Uno Power GND",
+      "dimensionsMm": [48.9400001, 15.1000001, 38.2300002],
+      "restPositionMeters": [0.03548, 0.0179, -0.078605],
       "explodeDirection": [0, 1, 0],
       "explodeDistanceMeters": 0.085,
       "sourceUrl": "parametric://zappd/grumpy_desk_pet_v2/groundlead",
@@ -725,7 +781,7 @@
         "role": "solid"
       },
       "stepFixtureName": "grumpy_desk_pet_v2/groundlead.step",
-      "expectedStepSha256": "d81bfd5fd6d889080278c1ad73c032f0a33541ce608a4b0b207f4b50aa04f235"
+      "expectedStepSha256": "524d209cefc795bffc916cf17219aa56b4add751f71de1e65f9ca6b07d984a07"
     }
   ],
   "relationships": [
@@ -766,8 +822,8 @@
       "fromComponentId": "comp_r1",
       "toComponentId": "comp_breadboard",
       "connectionType": "assembly_mount",
-      "howConnected": "R1 joins breadboard rows 10 and 11.",
-      "whyConnected": "Positions the component in the assembly."
+      "howConnected": "Insert R1 leads into breadboard holes a10 and a11.",
+      "whyConnected": "Bridges breadboard row 10 (D6 input) to row 11 (LED anode) through a 330 ohm resistor."
     },
     {
       "id": "rel_elec_supply",
@@ -776,8 +832,8 @@
       "fromPortId": "port_supply",
       "toPortId": "port_vcc",
       "connectionType": "power_bus",
-      "howConnected": "5V / HC-SR04 VCC",
-      "whyConnected": "See the included bench schematic and connection list."
+      "howConnected": "Red jumper from Uno Power 5V socket to HC-SR04 VCC pin.",
+      "whyConnected": "Supplies 5V power to the HC-SR04 ultrasonic sensor."
     },
     {
       "id": "rel_elec_trig",
@@ -786,8 +842,8 @@
       "fromPortId": "port_trig",
       "toPortId": "port_trig",
       "connectionType": "electrical_bus",
-      "howConnected": "D9 / HC-SR04 TRIG",
-      "whyConnected": "See the included bench schematic and connection list."
+      "howConnected": "Green jumper from Uno Digital D9 socket to HC-SR04 TRIG pin.",
+      "whyConnected": "Drives the ultrasonic trigger pulse from Digital pin D9."
     },
     {
       "id": "rel_elec_echo",
@@ -796,8 +852,8 @@
       "fromPortId": "port_echo",
       "toPortId": "port_echo",
       "connectionType": "electrical_bus",
-      "howConnected": "D10 / HC-SR04 ECHO",
-      "whyConnected": "See the included bench schematic and connection list."
+      "howConnected": "Blue jumper from HC-SR04 ECHO pin to Uno Digital D10 socket.",
+      "whyConnected": "Returns the ultrasonic echo pulse to Digital pin D10."
     },
     {
       "id": "rel_elec_ground",
@@ -806,8 +862,8 @@
       "fromPortId": "port_ground",
       "toPortId": "port_gnd",
       "connectionType": "power_bus",
-      "howConnected": "GND / HC-SR04 GND",
-      "whyConnected": "See the included bench schematic and connection list."
+      "howConnected": "Dark grey jumper from Uno Digital GND socket to HC-SR04 GND pin.",
+      "whyConnected": "Completes the HC-SR04 ground reference on the Digital header GND pin."
     },
     {
       "id": "rel_elec_drive",
@@ -816,8 +872,8 @@
       "fromPortId": "port_nose",
       "toPortId": "port_in",
       "connectionType": "power_bus",
-      "howConnected": "D6 to R1 via row 10",
-      "whyConnected": "See the included bench schematic and connection list."
+      "howConnected": "Yellow jumper from Uno Digital D6 socket to breadboard d10 (row 10, joined to R1 at a10).",
+      "whyConnected": "Drives the nose LED circuit through R1 from Digital pin D6."
     },
     {
       "id": "rel_elec_anode",
@@ -826,8 +882,8 @@
       "fromPortId": "port_out",
       "toPortId": "port_anode",
       "connectionType": "power_bus",
-      "howConnected": "R1 to LED anode via row 11",
-      "whyConnected": "See the included bench schematic and connection list."
+      "howConnected": "Orange jumper from breadboard c11 (row 11, joined to R1 at a11) to LED anode.",
+      "whyConnected": "Feeds current-limited output from R1 to the red LED anode."
     },
     {
       "id": "rel_elec_return",
@@ -836,8 +892,8 @@
       "fromPortId": "port_k",
       "toPortId": "port_return",
       "connectionType": "power_bus",
-      "howConnected": "LED cathode to spare GND via row 12",
-      "whyConnected": "See the included bench schematic and connection list."
+      "howConnected": "Slate jumper from LED cathode to breadboard j12 (row 12), then charcoal jumper from i12 to Uno Power GND.",
+      "whyConnected": "Returns the nose LED cathode to the Uno Power header GND pin via breadboard row 12."
     },
     {
       "id": "rel_attach_face",
@@ -892,64 +948,64 @@
       "fromComponentId": "comp_groundlead",
       "toComponentId": "comp_breadboard",
       "connectionType": "assembly_mount",
-      "howConnected": "Located on Half-size breadboard",
-      "whyConnected": "Part of the prototype assembly."
+      "howConnected": "Charcoal jumper plugged into breadboard i12 and Uno Power GND.",
+      "whyConnected": "Connects breadboard row 12 return bus to the Uno Power header GND socket."
     },
     {
       "id": "rel_retain_wire_supply",
       "fromComponentId": "comp_wire_supply",
-      "toComponentId": "comp_breadboard",
+      "toComponentId": "comp_uno",
       "connectionType": "assembly_mount",
-      "howConnected": "The reference jumper runs beside the breadboard. Socket positions and physical retention require bench checks.",
-      "whyConnected": "Shows the reference wiring layout without claiming verified breadboard contact positions."
+      "howConnected": "Routed from Uno Power 5V socket to HC-SR04 VCC pin.",
+      "whyConnected": "Direct 5V power jumper between the Uno Power header and HC-SR04."
     },
     {
       "id": "rel_retain_wire_trig",
       "fromComponentId": "comp_wire_trig",
-      "toComponentId": "comp_breadboard",
+      "toComponentId": "comp_uno",
       "connectionType": "assembly_mount",
-      "howConnected": "The reference jumper runs beside the breadboard. Socket positions and physical retention require bench checks.",
-      "whyConnected": "Shows the reference wiring layout without claiming verified breadboard contact positions."
+      "howConnected": "Routed from Uno Digital D9 socket to HC-SR04 TRIG pin.",
+      "whyConnected": "Direct trigger signal jumper between the Uno Digital header and HC-SR04."
     },
     {
       "id": "rel_retain_wire_echo",
       "fromComponentId": "comp_wire_echo",
-      "toComponentId": "comp_breadboard",
+      "toComponentId": "comp_uno",
       "connectionType": "assembly_mount",
-      "howConnected": "The reference jumper runs beside the breadboard. Socket positions and physical retention require bench checks.",
-      "whyConnected": "Shows the reference wiring layout without claiming verified breadboard contact positions."
+      "howConnected": "Routed from Uno Digital D10 socket to HC-SR04 ECHO pin.",
+      "whyConnected": "Direct echo signal jumper between the Uno Digital header and HC-SR04."
     },
     {
       "id": "rel_retain_wire_ground",
       "fromComponentId": "comp_wire_ground",
-      "toComponentId": "comp_breadboard",
+      "toComponentId": "comp_uno",
       "connectionType": "assembly_mount",
-      "howConnected": "The reference jumper runs beside the breadboard. Socket positions and physical retention require bench checks.",
-      "whyConnected": "Shows the reference wiring layout without claiming verified breadboard contact positions."
+      "howConnected": "Routed from Uno Digital GND socket to HC-SR04 GND pin.",
+      "whyConnected": "Direct ground jumper between the Uno Digital header and HC-SR04."
     },
     {
       "id": "rel_retain_wire_drive",
       "fromComponentId": "comp_wire_drive",
       "toComponentId": "comp_breadboard",
       "connectionType": "assembly_mount",
-      "howConnected": "The reference jumper runs beside the breadboard. Socket positions and physical retention require bench checks.",
-      "whyConnected": "Shows the reference wiring layout without claiming verified breadboard contact positions."
+      "howConnected": "Plugged into Uno Digital D6 socket and breadboard hole d10.",
+      "whyConnected": "Connects Digital D6 to breadboard row 10 (R1 lead 1 at a10)."
     },
     {
       "id": "rel_retain_wire_anode",
       "fromComponentId": "comp_wire_anode",
       "toComponentId": "comp_breadboard",
       "connectionType": "assembly_mount",
-      "howConnected": "The reference jumper runs beside the breadboard. Socket positions and physical retention require bench checks.",
-      "whyConnected": "Shows the reference wiring layout without claiming verified breadboard contact positions."
+      "howConnected": "Plugged into breadboard hole c11 and routed to the nose LED anode.",
+      "whyConnected": "Connects breadboard row 11 (R1 lead 2 at a11) to the nose LED anode."
     },
     {
       "id": "rel_retain_wire_return",
       "fromComponentId": "comp_wire_return",
       "toComponentId": "comp_breadboard",
       "connectionType": "assembly_mount",
-      "howConnected": "The reference jumper runs beside the breadboard. Socket positions and physical retention require bench checks.",
-      "whyConnected": "Shows the reference wiring layout without claiming verified breadboard contact positions."
+      "howConnected": "Routed from the nose LED cathode to breadboard hole j12.",
+      "whyConnected": "Connects the nose LED cathode to breadboard row 12 (return jumper at i12)."
     }
   ],
   "assemblySteps": [
@@ -981,7 +1037,7 @@
       "id": "step_wire",
       "order": 4,
       "title": "Wire and test the USB-powered breadboard circuit",
-      "summary": "The Uno PCB, headers, USB-B socket, and microcontroller form one complete controller board. Follow the PDF pin map. Colored paths group electrical nets. Breadboard contacts and lead extensions are simplified.",
+      "summary": "The Uno PCB, labeled headers, USB-B socket, and microcontroller form one complete controller board. Seat R1 across breadboard a10\u2013a11, jump Uno D6 to d10, c11 to the LED anode, LED cathode to j12, and i12 to Uno Power GND. Connect HC-SR04 VCC to Uno Power 5V, TRIG to Digital D9, ECHO to Digital D10, and GND to Digital GND. Breadboard contacts and lead extensions are simplified.",
       "componentIds": [
         "comp_stand",
         "comp_range_sensor",

@@ -53,25 +53,46 @@ PIN_PITCH = 2.54
 HEADER_TOP = 13.8
 SOCKET_BOTTOM = 11.0
 SOCKET_WIDTH = 1.25
+USB_CENTER_Y = 63.4
+JACK_CENTER_Y = 93.8
 DEFAULT_STEP = Path(__file__).resolve().parent / "fixtures/grumpy_desk_pet_v2/uno.step"
 
 
 @dataclass(frozen=True)
 class HeaderBank:
+    name: str
     x: float
     y: float
-    count: int
+    pins: tuple[str, ...]
 
-    def pin_centers(self) -> list[tuple[float, float]]:
-        return [(self.x + (index + 0.5) * PIN_PITCH, self.y + PIN_PITCH / 2) for index in range(self.count)]
+    @property
+    def count(self) -> int:
+        return len(self.pins)
+
+    def pin_centers(self) -> list[tuple[str, float, float]]:
+        return [
+            (pin, round(self.x + (index + 0.5) * PIN_PITCH, 4), round(self.y + PIN_PITCH / 2, 4))
+            for index, pin in enumerate(self.pins)
+        ]
 
 
 HEADER_BANKS = (
-    HeaderBank(34, 50, 10),
-    HeaderBank(61, 50, 8),
-    HeaderBank(34, 96, 6),
-    HeaderBank(53, 96, 8),
+    HeaderBank("digital_low", 34.36, 50.0, ("D0", "D1", "D2", "D3", "D4", "D5", "D6", "D7")),
+    HeaderBank(
+        "digital_high",
+        56.20,
+        50.0,
+        ("D8", "D9", "D10", "D11", "D12", "D13", "GND_D", "AREF", "SDA", "SCL"),
+    ),
+    HeaderBank("analog", 35.37, 96.0, ("A5", "A4", "A3", "A2", "A1", "A0")),
+    HeaderBank("power", 53.15, 96.0, ("VIN", "GND_P2", "GND_P1", "5V", "3V3", "RST", "IOREF", "NC")),
 )
+
+UNO_PINS: dict[str, Point] = {
+    pin: (x, y, SOCKET_BOTTOM)
+    for bank in HEADER_BANKS
+    for pin, x, y in bank.pin_centers()
+}
 
 
 def box(x: float, y: float, z: float, dx: float, dy: float, dz: float) -> TopoDS_Shape:
@@ -124,7 +145,7 @@ def build_pcb() -> list[Part]:
     ]
     board = prism([(x, y, 5.2) for x, y in outline], (0, 0, 1.6))
     pads = []
-    for x, y in ((34.9, 55.9), (34.9, 92.9), (93.7, 64.7), (93.9, 96.4)):
+    for x, y in ((34.9, 58.2), (34.9, 91.2), (93.7, 84.7), (93.9, 53.0)):
         hole = cylinder((x, y, 5), 1.6, 2.1)
         board = cut(board, hole)
         pads.append((cut(cylinder((x, y, PCB_TOP), 2.16, 0.14), hole), Color.SILVER))
@@ -135,7 +156,7 @@ def build_headers() -> list[Part]:
     parts: list[Part] = []
     for bank in HEADER_BANKS:
         housing = box(bank.x, bank.y, PCB_TOP, bank.count * PIN_PITCH, PIN_PITCH, HEADER_TOP - PCB_TOP)
-        for x, y in bank.pin_centers():
+        for _, x, y in bank.pin_centers():
             opening = box(
                 x - SOCKET_WIDTH / 2, y - SOCKET_WIDTH / 2, SOCKET_BOTTOM, SOCKET_WIDTH, SOCKET_WIDTH, 3
             )
@@ -155,41 +176,46 @@ def build_headers() -> list[Part]:
 
 
 def build_usb_socket() -> list[Part]:
+    y0 = USB_CENTER_Y - 6.0
+    y1 = USB_CENTER_Y + 6.0
+
     def shield_profile(x: float, inset: float) -> list[Point]:
         return [
-            (x, 78 + inset, PCB_TOP + inset),
-            (x, 90 - inset, PCB_TOP + inset),
-            (x, 90 - inset, 16.8 - inset),
-            (x, 89 - inset, 17.8 - inset),
-            (x, 79 + inset, 17.8 - inset),
-            (x, 78 + inset, 16.8 - inset),
+            (x, y0 + inset, PCB_TOP + inset),
+            (x, y1 - inset, PCB_TOP + inset),
+            (x, y1 - inset, 16.8 - inset),
+            (x, y1 - 1.0 - inset, 17.8 - inset),
+            (x, y0 + 1.0 + inset, 17.8 - inset),
+            (x, y0 + inset, 16.8 - inset),
         ]
 
     shell = loft([shield_profile(82, 0), shield_profile(97.45, 0), shield_profile(98, 0.32)])
-    cavity = box(85.2, 79, 8, 13, 10, 8.4)
+    cavity = box(85.2, y0 + 1.0, 8, 13, 10, 8.4)
     shell = cut(shell, cavity)
     return [
         (shell, Color.SHIELD),
-        (box(85.2, 79, 8, 0.8, 10, 8.4), Color.SOCKET),
-        (box(86, 80.65, 10.7, 4.6, 6.7, 2.7), Color.SILK),
-        (box(84.8, 76.8, PCB_TOP, 2.5, 1.2, 0.55), Color.SHIELD),
-        (box(84.8, 90, PCB_TOP, 2.5, 1.2, 0.55), Color.SHIELD),
+        (box(85.2, y0 + 1.0, 8, 0.8, 10, 8.4), Color.SOCKET),
+        (box(86, y0 + 2.65, 10.7, 4.6, 6.7, 2.7), Color.SILK),
+        (box(84.8, y0 - 1.2, PCB_TOP, 2.5, 1.2, 0.55), Color.SHIELD),
+        (box(84.8, y1, PCB_TOP, 2.5, 1.2, 0.55), Color.SHIELD),
     ]
 
 
 def build_main_controller() -> list[Part]:
+    center_y = 80.4
+
     def chip_profile(z: float, inset: float) -> list[Point]:
         return [
-            (43 + inset, 66.15 + inset, z),
-            (77 - inset, 66.15 + inset, z),
-            (77 - inset, 71.85 - inset, z),
-            (43 + inset, 71.85 - inset, z),
+            (43 + inset, center_y - 2.85 + inset, z),
+            (77 - inset, center_y - 2.85 + inset, z),
+            (77 - inset, center_y + 2.85 - inset, z),
+            (43 + inset, center_y + 2.85 - inset, z),
         ]
 
-    socket = box(43, 66.15, PCB_TOP, 34, 5.7, 1.8)
+    socket = box(43, center_y - 2.85, PCB_TOP, 34, 5.7, 1.8)
     chip = loft([chip_profile(8.6, 0), chip_profile(10.9, 0), chip_profile(11.4, 0.45)])
-    chip = cut(chip, cylinder((43.35, 69, 10.45), 0.96, 1.1))
-    etched_stripe = box(45.1, 67.1, 11.38, 0.38, 3.8, 0.02)
+    chip = cut(chip, cylinder((43.35, center_y, 10.45), 0.96, 1.1))
+    etched_stripe = box(45.1, center_y - 1.9, 11.38, 0.38, 3.8, 0.02)
     chip = cut(chip, etched_stripe)
     parts = [(socket, Color.SOCKET), (chip, Color.MICROCONTROLLER), (etched_stripe, Color.ETCH)]
     for pin in range(14):
@@ -204,43 +230,43 @@ def build_main_controller() -> list[Part]:
                 (3.4, 8.4),
                 (2.85, 8.64),
             ]
-            points = [(x - 0.21, 69 + side * reach, z) for reach, z in profile]
+            points = [(x - 0.21, center_y + side * reach, z) for reach, z in profile]
             parts.append((prism(points, (0.42, 0, 0)), Color.SILVER))
     return parts
 
 
 def build_power_input() -> list[Part]:
     axis = (1, 0, 0)
-    jack_center = (93, 56, 12.8)
+    jack_center = (93, JACK_CENTER_Y, 12.8)
     bore = cylinder(jack_center, 2.7, 5.2, axis)
-    rim_blank = cylinder((97.3, 56, 12.8), 3.45, 0.7, axis)
-    jack = cut(cut(box(83.6, 51.5, PCB_TOP, 14.4, 9, 10.8), bore), rim_blank)
+    rim_blank = cylinder((97.3, JACK_CENTER_Y, 12.8), 3.45, 0.7, axis)
+    jack = cut(cut(box(83.6, JACK_CENTER_Y - 4.5, PCB_TOP, 14.4, 9, 10.8), bore), rim_blank)
     parts = [
         (jack, Color.SOCKET),
         (cut(rim_blank, bore), Color.SHIELD),
         (cylinder(jack_center, 0.75, 4.35, axis), Color.SILVER),
-        (box(72.2, 57.6, 6.98, 5, 3.1, 1.65), Color.SOCKET),
-        (box(73.7, 60.7, PCB_TOP, 2, 1.7, 0.35), Color.SILVER),
+        (box(72.2, 88.7, 6.98, 5, 3.1, 1.65), Color.SOCKET),
+        (box(73.7, 87.0, PCB_TOP, 2, 1.7, 0.35), Color.SILVER),
     ]
     for x in (73, 74.7, 76.4):
         lead = prism(
             [
                 (x - 0.24, y, z)
                 for y, z in (
-                    (57.6, 7.58),
-                    (57, 7.58),
-                    (56.2, 6.98),
-                    (55.5, 6.98),
-                    (55.5, PCB_TOP),
-                    (56.27, PCB_TOP),
-                    (57.05, 7.35),
-                    (57.6, 7.35),
+                    (91.8, 7.58),
+                    (92.4, 7.58),
+                    (93.2, 6.98),
+                    (93.9, 6.98),
+                    (93.9, PCB_TOP),
+                    (93.13, PCB_TOP),
+                    (92.35, 7.35),
+                    (91.8, 7.35),
                 )
             ],
             (0.48, 0, 0),
         )
         parts.append((lead, Color.SILVER))
-    for x, y in ((81, 61.6), (87.3, 65.4)):
+    for x, y in ((81, 87.8), (87.3, 84.0)):
         parts.extend(
             (
                 (cylinder((x, y, PCB_TOP), 2.6, 6.2), Color.PACKAGE),
@@ -260,7 +286,7 @@ def build_icsp(x: float, y: float) -> list[Part]:
 
 
 def build_usb_controller() -> list[Part]:
-    x, y = 74, 83.8
+    x, y = 74, 65.6
     parts = [(box(x - 2.6, y - 2.6, PCB_TOP, 5.2, 5.2, 1.4), Color.PACKAGE)]
     for direction_x, direction_y in ((1, 0), (0, 1), (-1, 0), (0, -1)):
         for pin in range(8):
@@ -291,7 +317,7 @@ def build_crystal() -> Part:
     from OCP.BRepBuilderAPI import BRepBuilderAPI_MakeEdge, BRepBuilderAPI_MakeWire
     from OCP.GC import GC_MakeArcOfCircle
 
-    x, y, radius, length = 55, 77.5, 1.55, 6.4
+    x, y, radius, length = 55, 71.9, 1.55, 6.4
     left, right = x - length / 2 + radius, x + length / 2 - radius
     lower_left, lower_right = gp_Pnt(left, y - radius, PCB_TOP), gp_Pnt(right, y - radius, PCB_TOP)
     upper_left, upper_right = gp_Pnt(left, y + radius, PCB_TOP), gp_Pnt(right, y + radius, PCB_TOP)
@@ -311,22 +337,20 @@ def build_crystal() -> Part:
 
 def build_surface_components() -> list[Part]:
     parts = [
-        (box(87, 92.25, PCB_TOP, 4.5, 4.5, 1.65), Color.SHIELD),
-        (cylinder((89.25, 94.5, 8.45), 1.38, 1.25), Color.RED),
+        (box(86.2, 51.6, PCB_TOP, 4.5, 4.5, 1.65), Color.SHIELD),
+        (cylinder((88.45, 53.85, 8.45), 1.38, 1.25), Color.RED),
     ]
     markings = (
-        (68.5, 88.6, Color.GREEN),
-        (65.2, 88.6, Color.AMBER),
-        (61.9, 88.6, Color.AMBER),
-        (58.6, 88.6, Color.AMBER),
-        (66, 81.8, Color.PACKAGE),
-        (66, 79.7, Color.PACKAGE),
-        (69.1, 79.7, Color.ETCH),
-        (78.6, 78.5, Color.PACKAGE),
-        (78.6, 76.4, Color.PACKAGE),
-        (60.7, 55.9, Color.PACKAGE),
-        (63.4, 55.9, Color.ETCH),
-        (66.1, 55.9, Color.PACKAGE),
+        (67.2, 60.8, Color.GREEN),
+        (63.9, 60.8, Color.AMBER),
+        (60.6, 60.8, Color.AMBER),
+        (57.3, 60.8, Color.AMBER),
+        (65.0, 68.0, Color.PACKAGE),
+        (65.0, 70.1, Color.PACKAGE),
+        (68.1, 70.1, Color.ETCH),
+        (60.7, 89.2, Color.PACKAGE),
+        (63.4, 89.2, Color.ETCH),
+        (66.1, 89.2, Color.PACKAGE),
     )
     for x, y, color in markings:
         parts.extend(
@@ -340,12 +364,23 @@ def build_surface_components() -> list[Part]:
 
 
 GLYPHS: dict[str, tuple[str, ...]] = {
+    "0": ("111", "101", "101", "101", "111"),
+    "1": ("010", "110", "010", "010", "111"),
+    "3": ("111", "001", "111", "001", "111"),
+    "5": ("111", "100", "111", "001", "111"),
+    "6": ("111", "100", "111", "101", "111"),
+    "9": ("111", "101", "111", "001", "111"),
+    "A": ("010", "101", "111", "101", "101"),
+    "D": ("110", "101", "101", "101", "110"),
+    "G": ("111", "100", "101", "101", "111"),
+    "I": ("111", "010", "010", "010", "111"),
     "L": ("100", "100", "100", "100", "111"),
     "N": ("1001", "1101", "1011", "1001", "1001"),
     "O": ("0110", "1001", "1001", "1001", "0110"),
     "R": ("110", "101", "110", "101", "101"),
     "T": ("111", "010", "010", "010", "010"),
     "U": ("1001", "1001", "1001", "1001", "0110"),
+    "V": ("101", "101", "101", "101", "010"),
     "X": ("101", "101", "010", "101", "101"),
 }
 
@@ -367,27 +402,53 @@ def silk_text(text: str, x: float, y: float, pitch: float) -> list[Part]:
     return parts
 
 
+def silk_centered(text: str, center_x: float, top_y: float, pitch: float) -> list[Part]:
+    total_cols = sum(len(GLYPHS[ch][0]) + 1 for ch in text) - 1
+    return silk_text(text, center_x - (total_cols * pitch) / 2, top_y, pitch)
+
+
 def build_silkscreen() -> list[Part]:
     lines = [
         (30.6, 48.65, 65.6, 0.26),
         (30.6, 100.5, 65.6, 0.26),
         (33.3, 58.2, 0.24, 32.1),
-        (96.5, 61.4, 0.24, 15.9),
-        (96.5, 91.1, 0.24, 9.1),
-        (46.8, 60.5, 15, 0.35),
-        (46.8, 59.75, 15, 0.21),
+        (96.5, 71.0, 0.24, 16.5),
+        (46.8, 89.8, 15, 0.35),
+        (46.8, 89.05, 15, 0.21),
     ]
     for bank in HEADER_BANKS:
-        legend_y = 53.15 if bank.y == 50 else 95.15
-        lines.append((bank.x, legend_y, bank.count * PIN_PITCH, 0.28))
-    return [
+        legend_y = 53.05 if bank.y == 50 else 95.35
+        lines.append((bank.x, legend_y, bank.count * PIN_PITCH, 0.22))
+        for pin, px, _ in bank.pin_centers():
+            if pin in ("D6", "D9", "D10", "GND_D", "5V", "GND_P1"):
+                tick_y = 53.27 if bank.y == 50 else 94.55
+                lines.append((px - 0.22, tick_y, 0.44, 0.8))
+
+    pin_labels = (
+        ("D0", UNO_PINS["D0"][0], 55.6),
+        ("D6", UNO_PINS["D6"][0], 55.6),
+        ("D9", UNO_PINS["D9"][0] - 0.6, 55.6),
+        ("10", UNO_PINS["D10"][0] + 0.6, 55.6),
+        ("GND", UNO_PINS["GND_D"][0], 55.6),
+        ("A5", UNO_PINS["A5"][0], 94.1),
+        ("A0", UNO_PINS["A0"][0], 94.1),
+        ("VIN", UNO_PINS["VIN"][0] - 0.5, 94.1),
+        ("GND", UNO_PINS["GND_P1"][0] - 0.6, 94.1),
+        ("5V", UNO_PINS["5V"][0] + 0.7, 94.1),
+        ("3V3", UNO_PINS["3V3"][0] + 1.8, 94.1),
+    )
+
+    parts: list[Part] = [
         *((box(x, y, PCB_TOP, dx, dy, 0.045), Color.SILK) for x, y, dx, dy in lines),
-        *silk_text("UNO", 47, 64, 0.62),
-        *silk_text("ON", 68.3, 88, 0.21),
-        *silk_text("L", 65.5, 88, 0.21),
-        *silk_text("TX", 61.9, 88, 0.21),
-        *silk_text("RX", 58.6, 88, 0.21),
+        *silk_text("UNO", 47, 87.8, 0.56),
+        *silk_text("ON", 67.0, 60.2, 0.21),
+        *silk_text("L", 64.2, 60.2, 0.21),
+        *silk_text("TX", 60.6, 60.2, 0.21),
+        *silk_text("RX", 57.3, 60.2, 0.21),
     ]
+    for label, cx, ty in pin_labels:
+        parts.extend(silk_centered(label, cx, ty, 0.24))
+    return parts
 
 
 def write_board(destination: Path, parts: list[Part]) -> Point:
@@ -432,8 +493,8 @@ def main() -> None:
         *build_usb_socket(),
         *build_main_controller(),
         *build_power_input(),
-        *build_icsp(35, 68),
-        *build_icsp(78.2, 91.5),
+        *build_icsp(35.0, 79.0),
+        *build_icsp(75.3, 58.2),
         *build_usb_controller(),
         build_crystal(),
         *build_surface_components(),
@@ -450,6 +511,7 @@ def main() -> None:
                 "dimensionsMm": dimensions,
                 "restPositionMeters": [round(axis / 1000, 9) for axis in (x, z, -y)],
                 "expectedStepSha256": hashlib.sha256(destination.read_bytes()).hexdigest(),
+                "pins": UNO_PINS,
             }
         )
     )

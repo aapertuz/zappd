@@ -56,6 +56,11 @@ def test_grumpy_desk_pet_rebuilds_from_bundled_fixtures(
     }
     lower, upper = shape_bounds_mm(catalog_ingestor.xcaf_shape(uno_document))
     assert [lo + hi for lo, hi in zip(lower, upper)] == pytest.approx([0, 0, 0], abs=0.002)
+    breadboard_step = catalog_ingestor.REPO_BUNDLED_STEP_DIR / "grumpy_desk_pet_v2" / "breadboard.step"
+    breadboard_colors = {
+        color for _, color in catalog_ingestor.read_xcaf_face_colors(breadboard_step) if color
+    }
+    assert breadboard_colors == {"#e7e5da", "#363a3e", "#d9483b", "#2d6eb5", "#44494f"}
     catalog_nodes = {node["id"]: node for node in catalog["nodes"]}
     for node in result["nodes"]:
         if node["id"] in component_ids:

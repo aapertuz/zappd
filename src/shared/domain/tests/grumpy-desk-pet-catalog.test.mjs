@@ -119,7 +119,7 @@ it('models the Uno PCB, headers, USB-B socket and microcontroller as one control
   assert.ok(wiringStep.componentIds.every((id) => !splitIds.includes(id)));
   assert.match(
     wiringStep.summary,
-    /Uno PCB, headers, USB-B socket, and microcontroller form one complete controller board/,
+    /Uno PCB, labeled headers, USB-B socket, and microcontroller form one complete controller board/,
   );
 
   const usbPlug = catalog.relationships.find(({ id }) => id === 'rel_attach_usbplug');
@@ -127,12 +127,12 @@ it('models the Uno PCB, headers, USB-B socket and microcontroller as one control
   assert.equal(usbPlug.toComponentId, 'comp_uno');
 
   const expectedWorldPortPositionsMm = {
-    port_supply: [35.27, 11, -51.27],
-    port_trig: [37.81, 11, -51.27],
-    port_echo: [40.35, 11, -51.27],
-    port_ground: [42.89, 11, -51.27],
-    port_nose: [56.81, 11, -97.27],
-    port_return: [59.35, 11, -97.27],
+    port_supply: [62.04, 11, -97.27],
+    port_trig: [60.01, 11, -51.27],
+    port_echo: [62.55, 11, -51.27],
+    port_ground: [72.71, 11, -51.27],
+    port_nose: [50.87, 11, -51.27],
+    port_return: [59.5, 11, -97.27],
   };
   const worldPortPositionsMm = Object.fromEntries(
     uno.ports.map(({ portId, localPositionMeters }) => [
@@ -143,4 +143,27 @@ it('models the Uno PCB, headers, USB-B socket and microcontroller as one control
     ]),
   );
   assert.deepEqual(worldPortPositionsMm, expectedWorldPortPositionsMm);
+
+  const breadboard = catalog.nodes.find(({ id }) => id === 'comp_breadboard');
+  assert.ok(breadboard?.ports);
+  assert.deepEqual(
+    breadboard.ports.map(({ portId }) => portId),
+    ['port_a10', 'port_d10', 'port_a11', 'port_c11', 'port_i12', 'port_j12'],
+  );
+  const breadboardPortsMm = Object.fromEntries(
+    breadboard.ports.map(({ portId, localPositionMeters }) => [
+      portId,
+      localPositionMeters.map((axis, index) =>
+        Number(((axis + breadboard.restPositionMeters[index]) * 1000).toFixed(6)),
+      ),
+    ]),
+  );
+  assert.deepEqual(breadboardPortsMm, {
+    port_a10: [-14, 10.35, -54.86],
+    port_d10: [-6.38, 10.35, -54.86],
+    port_a11: [-14, 10.35, -57.4],
+    port_c11: [-8.92, 10.35, -57.4],
+    port_i12: [11.46, 10.35, -59.94],
+    port_j12: [14, 10.35, -59.94],
+  });
 });
