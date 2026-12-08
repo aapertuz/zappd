@@ -666,6 +666,86 @@
   white-space: nowrap;
 }
 
+.portBadgesOverlay {
+  position: absolute;
+  inset: 0;
+  z-index: 14;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.portBadgesDrawing {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+
+.portBadgeLeader {
+  stroke: rgba(243, 237, 224, 0.52);
+  stroke-width: 1;
+  visibility: hidden;
+}
+
+.portBadgeAnchorDot {
+  fill: #f5c451;
+  stroke: rgba(18, 16, 13, 0.9);
+  stroke-width: 1.25;
+  visibility: hidden;
+}
+
+.portBadgeAnchorDot[data-bus-kind='dc_power'] {
+  fill: #f87171;
+}
+
+.portBadgeAnchorDot[data-bus-kind='pwm_signal'] {
+  fill: #34d399;
+}
+
+.portBadgePill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(18, 16, 13, 0.82);
+  border: 1px solid rgba(245, 196, 81, 0.34);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.42);
+  color: #f8f4ec;
+  font:
+    600 10.5px/1.25 ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    Monaco,
+    Consolas,
+    monospace;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  visibility: hidden;
+}
+
+.portBadgeBusDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #f5c451;
+  flex-shrink: 0;
+}
+
+.portBadgePill[data-bus-kind='dc_power'] .portBadgeBusDot {
+  background: #f87171;
+}
+
+.portBadgePill[data-bus-kind='pwm_signal'] .portBadgeBusDot {
+  background: #34d399;
+}
+
+.portBadgeText {
+  display: inline-block;
+}
+
 @media (max-width: 800px) {
   .inspectionControls {
     --inspection-top: calc(var(--explorer-top) + 52px);

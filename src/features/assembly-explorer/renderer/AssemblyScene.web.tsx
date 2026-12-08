@@ -70,6 +70,12 @@ import {
   zoomExplorerCamera,
 } from '../model/explorerState';
 import { getAssemblyValidationFailures } from '../model/parameterControls';
+import {
+  layoutPortBadges,
+  type PortBadgeAnchorInput,
+  type PortBadgeTarget,
+  selectVisiblePortBadges,
+} from '../model/portBadges';
 import { getSourceInspectionPresentation } from '../model/sourceInspectionPresentation';
 import type {
   AssemblySceneProps,
@@ -83,6 +89,14 @@ type ScreenPoint = CalloutAnchor;
 type FocusedPartCallout = {
   readonly componentId: ComponentId;
   readonly name: string;
+  readonly anchorPx: ScreenPoint;
+  readonly labelPx: ScreenPoint;
+};
+
+type VisiblePortBadgeDiagnostic = {
+  readonly componentId: ComponentId;
+  readonly portId: string;
+  readonly label: string;
   readonly anchorPx: ScreenPoint;
   readonly labelPx: ScreenPoint;
 };
@@ -111,6 +125,7 @@ declare global {
       readonly focusedPartCallout: FocusedPartCallout | null;
       readonly hoveredComponentId: ComponentId | null;
       readonly hoveredPartCallout: FocusedPartCallout | null;
+      readonly visiblePortBadges: readonly VisiblePortBadgeDiagnostic[];
       readonly nodeScreenPositions: Readonly<Record<string, ScreenPoint>>;
       readonly selectedComponentId: string | null;
       readonly isolatedComponentId: string | null;
@@ -985,7 +1000,10 @@ export function AssemblyScene({
       .map(({ id }) => id);
   }, [assembly.nodes]);
   const hasWiring = useMemo(
-    () => assembly.nodes.some(({ category }) => category === 'wiring'),
+    () =>
+      assembly.nodes.some(
+        ({ category, ports }) => category === 'wiring' || (ports?.length ?? 0) > 0,
+      ),
     [assembly.nodes],
   );
   const shellNodeIds = useMemo(
@@ -1018,6 +1036,18 @@ export function AssemblyScene({
       ? (assembly.nodes.find(({ id }) => id === hoveredComponentId) ?? null)
       : null;
   const calloutNode = focusedNode ?? hoveredNode;
+  const visiblePortBadgeTargets = useMemo(
+    () =>
+      selectVisiblePortBadges(assembly.nodes, {
+        focusedComponentId: focusedId,
+        selectedComponentId: state.selectedComponentId,
+        wiringVisibility: state.wiringVisibility,
+      }),
+    [assembly.nodes, focusedId, state.selectedComponentId, state.wiringVisibility],
+  );
+  const portBadgeLabelRefs = useRef<Map<string, HTMLDivElement>>(new Map());
+  const portBadgeLeaderRefs = useRef<Map<string, SVGLineElement>>(new Map());
+  const portBadgeDotRefs = useRef<Map<string, SVGCircleElement>>(new Map());
   const propsRef = useRef({
     assembly,
     glbArrayBuffer,
@@ -1026,6 +1056,7 @@ export function AssemblyScene({
     leafPartIds,
     focusedNode,
     calloutNode,
+    visiblePortBadgeTargets,
     learningState,
     whiteboardState,
     cameraGeometry,
@@ -1083,6 +1114,7 @@ export function AssemblyScene({
       leafPartIds,
       focusedNode,
       calloutNode,
+      visiblePortBadgeTargets,
       learningState,
       whiteboardState,
       cameraGeometry,
@@ -1134,6 +1166,7 @@ export function AssemblyScene({
       previous.state.explodeFactor !== state.explodeFactor ||
       previous.state.activeExplodeStage !== state.activeExplodeStage ||
       previous.state.wiringVisibility !== state.wiringVisibility ||
+      previous.visiblePortBadgeTargets !== visiblePortBadgeTargets ||
       shellVisibilityChanged ||
       previous.state.selectedComponentId !== state.selectedComponentId ||
       previous.state.viewMode !== state.viewMode ||
@@ -1311,8 +1344,16 @@ export function AssemblyScene({
       frameId = null;
       const dtSec = lastFrameTime === null ? 0 : (now - lastFrameTime) / 1000;
       lastFrameTime = now;
-      const { assembly, state, hasShell, leafPartIds, focusedNode, calloutNode, learningState } =
-        propsRef.current;
+      const {
+        assembly,
+        state,
+        hasShell,
+        leafPartIds,
+        focusedNode,
+        calloutNode,
+        visiblePortBadgeTargets,
+        learningState,
+      } = propsRef.current;
       const targets = targetsRef.current;
       const circuitHighlightIds = targets.circuitHighlightIds ?? EMPTY_CIRCUIT_IDS;
       const model = runtime.model;
@@ -1507,6 +1548,88 @@ export function AssemblyScene({
             }
           : null;
 
+      const portObstacles = calloutRect === null ? obstacles : [...obstacles, calloutRect];
+      const portInputs: PortBadgeAnchorInput[] = [];
+      const portTargetsByKey = new Map<string, PortBadgeTarget>();
+      if (renderer !== null && model !== null && snapshot !== undefined) {
+        for (const target of visiblePortBadgeTargets) {
+          portTargetsByKey.set(target.key, target);
+          const part = model.objectsById.get(target.componentId);
+          if (part === undefined || !snapshot.nodePoses[target.componentId]?.visible) continue;
+          const labelEl = portBadgeLabelRefs.current.get(target.key);
+          if (labelEl === undefined) continue;
+          projectedPoint.set(
+            target.localPositionMeters[0],
+            target.localPositionMeters[1],
+            target.localPositionMeters[2],
+          );
+          part.localToWorld(projectedPoint);
+          projectedPoint.project(camera);
+          if (Math.abs(projectedPoint.z) > 1) continue;
+          const anchorX = ((projectedPoint.x + 1) * viewport.width) / 2;
+          const anchorY = ((1 - projectedPoint.y) * viewport.height) / 2;
+          const width = labelEl.offsetWidth || 64;
+          const height = labelEl.offsetHeight || 22;
+          portInputs.push({ key: target.key, anchorX, anchorY, width, height });
+        }
+      }
+      const placedPortBadges = layoutPortBadges(portInputs, viewport, portObstacles);
+      const placedKeys = new Set<string>();
+      const visiblePortBadges: VisiblePortBadgeDiagnostic[] = [];
+      for (const badge of placedPortBadges) {
+        placedKeys.add(badge.key);
+        const target = portTargetsByKey.get(badge.key);
+        const labelEl = portBadgeLabelRefs.current.get(badge.key);
+        const leaderEl = portBadgeLeaderRefs.current.get(badge.key);
+        const dotEl = portBadgeDotRefs.current.get(badge.key);
+        if (labelEl !== undefined) {
+          labelEl.style.transform = `translate(${badge.labelX}px, ${badge.labelY}px)`;
+          labelEl.style.visibility = 'visible';
+        }
+        if (leaderEl !== undefined) {
+          const edgeX =
+            badge.anchorX < badge.labelX
+              ? badge.labelX
+              : badge.anchorX > badge.labelX + badge.width
+                ? badge.labelX + badge.width
+                : badge.labelX + badge.width / 2;
+          const edgeY =
+            badge.anchorY < badge.labelY
+              ? badge.labelY
+              : badge.anchorY > badge.labelY + badge.height
+                ? badge.labelY + badge.height
+                : badge.labelY + badge.height / 2;
+          leaderEl.setAttribute('x1', String(badge.anchorX));
+          leaderEl.setAttribute('y1', String(badge.anchorY));
+          leaderEl.setAttribute('x2', String(edgeX));
+          leaderEl.setAttribute('y2', String(edgeY));
+          leaderEl.style.visibility = 'visible';
+        }
+        if (dotEl !== undefined) {
+          dotEl.setAttribute('cx', String(badge.anchorX));
+          dotEl.setAttribute('cy', String(badge.anchorY));
+          dotEl.style.visibility = 'visible';
+        }
+        if (target !== undefined) {
+          visiblePortBadges.push({
+            componentId: target.componentId,
+            portId: target.portId,
+            label: target.label,
+            anchorPx: [badge.anchorX, badge.anchorY],
+            labelPx: [badge.labelX, badge.labelY],
+          });
+        }
+      }
+      for (const target of visiblePortBadgeTargets) {
+        if (placedKeys.has(target.key)) continue;
+        const labelEl = portBadgeLabelRefs.current.get(target.key);
+        const leaderEl = portBadgeLeaderRefs.current.get(target.key);
+        const dotEl = portBadgeDotRefs.current.get(target.key);
+        if (labelEl !== undefined) labelEl.style.visibility = 'hidden';
+        if (leaderEl !== undefined) leaderEl.style.visibility = 'hidden';
+        if (dotEl !== undefined) dotEl.style.visibility = 'hidden';
+      }
+
       publishedDiagnostics = {
         projectId: assembly.projectId,
         archetypeId: assembly.archetypeId,
@@ -1528,6 +1651,7 @@ export function AssemblyScene({
         focusedPartCallout: focusedNode === null ? null : callout,
         hoveredComponentId,
         hoveredPartCallout: focusedNode === null ? callout : null,
+        visiblePortBadges,
         nodeScreenPositions,
         selectedComponentId: state.selectedComponentId,
         isolatedComponentId: targets.isolatedComponentId,
@@ -2076,6 +2200,47 @@ export function AssemblyScene({
             {focusedNode === null ? null : <span className={classes.calloutEyebrow}>Part</span>}
             <strong className={classes.calloutName}>{calloutNode.name}</strong>
           </div>
+        </div>
+      ) : null}
+
+      {visiblePortBadgeTargets.length > 0 ? (
+        <div className={classes.portBadgesOverlay} role="group" aria-label="Electrical port labels">
+          <svg className={classes.portBadgesDrawing} width="100%" height="100%" aria-hidden="true">
+            {visiblePortBadgeTargets.map((target) => (
+              <g key={target.key}>
+                <line
+                  ref={(node) => {
+                    if (node === null) portBadgeLeaderRefs.current.delete(target.key);
+                    else portBadgeLeaderRefs.current.set(target.key, node);
+                  }}
+                  className={classes.portBadgeLeader}
+                />
+                <circle
+                  ref={(node) => {
+                    if (node === null) portBadgeDotRefs.current.delete(target.key);
+                    else portBadgeDotRefs.current.set(target.key, node);
+                  }}
+                  r="3"
+                  className={classes.portBadgeAnchorDot}
+                  data-bus-kind={target.busKind}
+                />
+              </g>
+            ))}
+          </svg>
+          {visiblePortBadgeTargets.map((target) => (
+            <div
+              key={target.key}
+              ref={(node) => {
+                if (node === null) portBadgeLabelRefs.current.delete(target.key);
+                else portBadgeLabelRefs.current.set(target.key, node);
+              }}
+              className={classes.portBadgePill}
+              data-bus-kind={target.busKind}
+              data-port-id={target.portId}>
+              <span className={classes.portBadgeBusDot} aria-hidden="true" />
+              <span className={classes.portBadgeText}>{target.label}</span>
+            </div>
+          ))}
         </div>
       ) : null}
 
